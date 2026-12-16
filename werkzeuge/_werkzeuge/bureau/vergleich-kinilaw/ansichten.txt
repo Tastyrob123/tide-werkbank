@@ -1,0 +1,23 @@
+# name | url-catgun | url-kinilaw   (Website bearbeiten · Edit website; Grösse im Namen: @Breite×Höhe, sonst 1440×900; nach «!»: Aktion)
+# Cat & Gun hat sechs Seiten (Home, Menu, Visit, Pool & Bar, Juices, Playground), KINILAW fünf (Start, Karte, Siargao, Hamburg, Geschichte). Gegenstücke wie unten; Playground ohne Gegenstück.
+# Veröffentlichen und Zurückholen laufen im Prüflauf kinilaw/bedienen-kinilaw.js (Wegwerf-Kopie), nicht auf diesen Adressen.
+uebersicht | http://127.0.0.1:9729/_werkzeuge/bureau/ | http://127.0.0.1:9790/_werkzeuge/bureau/
+uebersicht@390x844 | http://127.0.0.1:9729/_werkzeuge/bureau/ | http://127.0.0.1:9790/_werkzeuge/bureau/
+seiten-start | http://127.0.0.1:9729/_werkzeuge/bureau/?ansicht=b%3Astart | http://127.0.0.1:9790/_werkzeuge/bureau/?ansicht=b%3Astart
+seiten-start@390x844 | http://127.0.0.1:9729/_werkzeuge/bureau/?ansicht=b%3Astart | http://127.0.0.1:9790/_werkzeuge/bureau/?ansicht=b%3Astart
+seiten-karte | http://127.0.0.1:9729/_werkzeuge/bureau/?ansicht=b%3Amenu | http://127.0.0.1:9790/_werkzeuge/bureau/?ansicht=b%3Akarte
+seiten-ort-1 | http://127.0.0.1:9729/_werkzeuge/bureau/?ansicht=b%3Avisit | http://127.0.0.1:9790/_werkzeuge/bureau/?ansicht=b%3Asiargao
+seiten-ort-2 | http://127.0.0.1:9729/_werkzeuge/bureau/?ansicht=b%3Apool | http://127.0.0.1:9790/_werkzeuge/bureau/?ansicht=b%3Ahamburg
+seiten-geschichte | http://127.0.0.1:9729/_werkzeuge/bureau/?ansicht=b%3Ajuices | http://127.0.0.1:9790/_werkzeuge/bureau/?ansicht=b%3Ageschichte
+telefon-adresse-zeiten | http://127.0.0.1:9729/_werkzeuge/bureau/?ansicht=angaben | http://127.0.0.1:9790/_werkzeuge/bureau/?ansicht=angaben
+telefon-adresse-zeiten@390x844 | http://127.0.0.1:9729/_werkzeuge/bureau/?ansicht=angaben | http://127.0.0.1:9790/_werkzeuge/bureau/?ansicht=angaben
+hinweis | http://127.0.0.1:9729/_werkzeuge/bureau/?ansicht=hinweis | http://127.0.0.1:9790/_werkzeuge/bureau/?ansicht=hinweis
+hinweis@390x844 | http://127.0.0.1:9729/_werkzeuge/bureau/?ansicht=hinweis | http://127.0.0.1:9790/_werkzeuge/bureau/?ansicht=hinweis
+entwurf-vergleich | http://127.0.0.1:9729/_werkzeuge/bureau/?ansicht=entwurf | http://127.0.0.1:9790/_werkzeuge/bureau/?ansicht=entwurf
+fruehere-fassungen | http://127.0.0.1:9729/_werkzeuge/bureau/?ansicht=verlauf | http://127.0.0.1:9790/_werkzeuge/bureau/?ansicht=verlauf
+fruehere-fassungen@390x844 | http://127.0.0.1:9729/_werkzeuge/bureau/?ansicht=verlauf | http://127.0.0.1:9790/_werkzeuge/bureau/?ansicht=verlauf
+rundgang | http://127.0.0.1:9729/_werkzeuge/bureau/?ansicht=start&rundgang | http://127.0.0.1:9790/_werkzeuge/bureau/?ansicht=start&rundgang
+pruefung | http://127.0.0.1:9729/_werkzeuge/bureau/pruefung.html?haus=catgun | http://127.0.0.1:9790/_werkzeuge/bureau/pruefung.html?haus=catgun
+anleitung | http://127.0.0.1:9729/_werkzeuge/bureau/anleitung.html | http://127.0.0.1:9790/_werkzeuge/bureau/anleitung.html
+foto-fenster | http://127.0.0.1:9729/_werkzeuge/bureau/?ansicht=b%3Astart!klick .ws-foto | http://127.0.0.1:9790/_werkzeuge/bureau/?ansicht=b%3Astart!klick .ws-foto
+text-feld | http://127.0.0.1:9729/_werkzeuge/bureau/?ansicht=b%3Astart!klick .ws-st | http://127.0.0.1:9790/_werkzeuge/bureau/?ansicht=b%3Astart!klick .ws-st

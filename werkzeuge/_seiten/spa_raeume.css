@@ -1,0 +1,25 @@
+/* Spa, «Die Räume.»: sechs Räume ruhig untereinander, breit – Paar – Paar – breit */
+.rf__folge{display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(64px,7vw,120px)}
+.rf .bild{border-radius:var(--r2)}
+.rf__breit .bild{aspect-ratio:21/9}
+.rf__paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,2.6vw,44px)}
+.rf__e .bild{aspect-ratio:4/3}
+
+/* Text unter dem Bild: Nummer und Name, darunter oder daneben der Satz */
+.rf__t{padding-top:clamp(20px,2vw,30px)}
+.rf__kopf{display:flex;align-items:baseline;gap:18px}
+.rf__nr{font:500 14px/1 var(--text);letter-spacing:.1em;color:var(--olivholz);font-variant-numeric:tabular-nums;flex:none}
+.rf__t h3{color:var(--kiefer)}
+.rf__t p{margin-top:10px;max-width:34em;color:var(--olive)}
+.rf__breit .rf__t{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:baseline}
+.rf__breit .rf__t p{margin-top:0}
+
+@media (max-width:900px){
+  .rf__breit .bild{aspect-ratio:4/3}
+  .rf__breit .rf__t{grid-template-columns:minmax(0,1fr);gap:0}
+  .rf__breit .rf__t p{margin-top:10px}
+}
+@media (max-width:700px){
+  .rf__folge{row-gap:52px}
+  .rf__paar{grid-template-columns:minmax(0,1fr);row-gap:52px}
+}

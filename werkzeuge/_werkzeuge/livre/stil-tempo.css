@@ -1,0 +1,178 @@
+/* Style guide: die Auftritte des Markenbuchs (marke/buch) mit den Werten aus TEMPO.md (Oberchat 06.12.2026, nach Robert: «Diese ganzen Effekte … das passiert alles
+   zu schnell»). stil_bau.py hängt diese Datei als letztes Stilblatt an. Kurve cubic-bezier(.16,1,.3,1); Tafeln, Feder-Tafeln und Flug 1,3 s, Fotos darin 1,8 s, Titel
+   aus der Maske und Buchstaben 1,4 s, Farbfelder 1,4 s, Staffel 110 ms (--i bis 7). Wege: Tafeln 48 px und .94, Feder, Flug und Titelfotos 48 px, alle in Richtung des
+   Scrollens (--wk-dir aus wiederkehr-stil.js). Formen, Unschärfe, Reihenfolge und Aussehen bleiben wie im Buch, die schwebenden Fotos im Titel bleiben. Unschärfe
+   kommt nicht auf die grossen Tafeln des Buchs (LEISTUNG.md Regel 12: nie auf ganzen Tafeln). */
+:root{--ap:cubic-bezier(.16,1,.3,1)}
+/* Tafeln */
+.js [data-r]:where(:not([data-r="kopf"],[data-r="maske"],[data-r="feder"],[data-r="flug"],[data-r="faecher"],[data-r="anteil"],[data-r="prunk"],[data-r="ende"],[data-r="zeichen"])){transition:opacity 1.3s var(--ap),transform 1.3s var(--ap);transition-delay:calc(min(var(--i,0),7) * 110ms)}
+/* Feder-Tafeln: 80–140 px und 0,93 wie im Buch, ohne Nachfedern; das Foto darin zoomt von 1,14 */
+.js [data-r="feder"]{transition:transform 1.3s var(--ap),opacity 1.3s var(--ap);transition-delay:calc(min(var(--i,0),7) * 110ms)}
+.js [data-r="feder"] .k3__b img,.js [data-r="feder"] .schirm__b img,.js [data-r="feder"] .kerbbild img{transition:transform 1.8s var(--ap);transition-delay:calc(min(var(--i,0),7) * 110ms)}
+/* Flug: voller Weg wie im Buch, ohne Überschwingen */
+.js [data-r="flug"]{transition:opacity 1.3s var(--ap),transform 1.3s var(--ap);transition-delay:calc(min(var(--i,0),7) * 110ms)}
+/* Titel aus der Maske (110 %), Wort für Wort */
+.z>span{transition:transform 1.4s var(--ap)}
+.z:nth-child(2)>span{transition-delay:.06s}.z:nth-child(3)>span{transition-delay:.12s}
+.titel__w .z>span{transition-duration:1.4s;transition-delay:calc(var(--start) + .15s)}
+.sch__aa .z>span{transition-duration:1.4s}
+.bau__t .z>span{transition-delay:.15s}
+/* Buchstaben rollen hoch (108 %, 2,5°) */
+.wo>span{transition:transform 1.4s var(--ap);transition-delay:calc(var(--d,0s) + min(var(--k,0),24) * 19ms)}
+.mk .wo>span{--d:0s}
+/* Text erscheint unscharf aus dem Nichts (Unschärfe, 0,28 em) */
+.bu{transition:opacity 1.3s var(--ap),filter 1.3s var(--ap),transform 1.3s var(--ap);transition-delay:calc(var(--d,0s) + min(var(--k,0),24) * 34ms)}
+.mk__lead{transition:opacity 1.3s var(--ap) 0s,transform 1.3s var(--ap) 0s}
+.mk::after{transition:transform 1.3s var(--ap) 0s}
+.mk__kap i{transition:transform 1.3s var(--ap) 0s}
+.mk__kap i::after{transition:transform 1.3s var(--ap) .45s}
+.sw__k::before{transition:transform 1.3s var(--ap);transition-delay:calc(min(var(--i,0),7) * 110ms)}
+/* Farbfelder füllen sich von links */
+.fz__f::before{transition:clip-path 1.4s var(--ap),background 1.3s var(--ap);transition-delay:calc(min(var(--i,0),7) * 110ms),0s}
+.fz__h{transition:opacity 1.3s var(--ap) .35s}
+.her__st{transition:clip-path 1.4s var(--ap);transition-delay:calc(min(var(--i,0),7) * 110ms)}
+.anteil__b{transition:clip-path 1.4s var(--ap) 0s}
+.js .ko .ko__p{transition:clip-path 1.4s var(--ap);transition-delay:calc(min(var(--i,0),7) * 110ms)}
+/* weitere Auftritte des Buchs mit ihren eigenen Wegen */
+.titel__kap i{transition:transform 1.3s var(--ap) calc(var(--start) + .1s)}
+.js .titel__z{transition:opacity 1.3s var(--ap) var(--start),transform 1.3s var(--ap) var(--start)}
+.fa{transition:transform 1.3s var(--ap),opacity 1.3s var(--ap);transition-delay:calc(min(var(--j,0),12) * 45ms)}
+.da .fa:hover,.da .fa:focus-visible{transition:transform .55s var(--ap);transition-delay:0s}
+.faecher__h{transition:opacity 1.3s var(--ap) .6s}
+.da .streif{animation:streif 1.4s var(--ap) both;animation-delay:calc(.3s + min(var(--i,0),7) * 110ms)}
+.prunk__z b>span{transition:transform 1.4s var(--ap);transition-delay:calc(var(--i) * 110ms)}
+.prunk__z i{transition:transform 1.3s var(--ap);transition-delay:calc(var(--i) * 110ms + .19s)}
+.prunk__z small{transition:opacity 1.3s var(--ap);transition-delay:calc(var(--i) * 110ms + .34s)}
+.strich::before{transition:transform 1.3s var(--ap) 0s}
+.strich svg{transition:transform 1.3s var(--ap) .2s}
+.ende__w{transition:opacity 1.3s var(--ap) 0s,transform 1.3s var(--ap) 0s}
+.ende__s{transition:opacity 1.3s var(--ap) .15s}
+.ende .knr{transition:opacity 1.3s var(--ap) .3s,transform 1.3s var(--ap) .3s}
+.da.lock--groessen svg{animation:wippen 1.3s var(--ap) both;animation-delay:calc(min(var(--k,0),7) * 110ms)}
+.nein i{transition:transform 1.3s var(--ap)}
+.nein:nth-child(1) i{transition-delay:.3s}.nein:nth-child(2) i{transition-delay:.36s}.nein:nth-child(3) i{transition-delay:.42s}.nein:nth-child(4) i{transition-delay:.48s}
+/* Wege (Robert 05.12.2026, 22:59: «Das ist viel zu weit»; 06.12.2026: Effekte deutlich, keine Mini-Wege, kein Effekt schwächer; TEMPO.md): Tafeln 48 px und .94,
+   Feder-Tafeln, Flug und Titelfotos 48 px statt 80–140 px, 40 vh und 90 px. Einblenden, Feder-Schrumpfen (0,93), Drehen, Zoomen (1,14), Rollen aus der Maske
+   und Unschärfe bleiben wie im Buch. Überlappen verhindert die Reihenfolge (spätere Stücke starten später). */
+.js [data-r]:where(:not([data-r="kopf"],[data-r="maske"],[data-r="feder"],[data-r="flug"],[data-r="faecher"],[data-r="anteil"],[data-r="prunk"],[data-r="ende"],[data-r="zeichen"])){transform:translate3d(0,calc(var(--wk-dir,1) * 48px),0) scale(.94)}
+.js [data-r="feder"]{transform:translate3d(0,calc(var(--wk-dir,1) * 48px),0) scale(.93)}
+.js [data-r="flug"]{transform:translate3d(0,calc(var(--wk-dir,1) * 48px),0) rotate(var(--fw,8deg)) scale(1.08)}
+.js .titel .hb[data-r]{translate:0 calc(var(--wk-dir,1) * 48px)}
+@media (prefers-reduced-motion:reduce){
+  .js [data-r],.js [data-r] img,.z>span,.wo>span,.bu,.mk__lead,.mk::after,.mk__kap i,.mk__kap i::after,.fa,.titel__z,.titel__kap i,.prunk__z b>span,.prunk__z i,.prunk__z small,.strich::before,.strich svg,.ende__w,.ende__s,.ende .knr,.lock--groessen svg,.streif,.nein i{transition:none!important;animation:none!important}
+  .fz__f::before,.her__st,.anteil__b,.js .ko .ko__p{clip-path:none!important;transition:none!important}
+}
+/* Wiederkehr (wiederkehr-stil.js): ein Stück, das das Bild ganz verlassen hat, geht ohne Übergang auf seinen Anfang zurück */
+.wk-zu,.wk-zu *,.wk-zu::before,.wk-zu::after,.wk-zu *::before,.wk-zu *::after{transition:none!important;animation:none!important}
+/* Erster Blick (Oberchat 06.12.2026 nach Robert, «hakelig geladen»; CLAUDE.md «erster Blick komplett»): Fotos und Sticker im Titel starten im selben Moment wie
+   der Schriftzug (--start + .15s), nicht mehr 0,45–0,96 s und 1,15–1,67 s danach der Reihe nach. Wege, Zoom, Drehen, Dauer und Schweben bleiben wie im Buch. */
+.js .titel .hb[data-r],.js .titel .fs[data-r]{transition-delay:calc(var(--start) + .15s)}
+/* Unschärfe der Buchstaben nur nahe am Bild (wiederkehr-stil.js setzt bu-nah): weit weg ohne Filter; nahe unscharf ohne Übergang; beim Auftritt (da) von unscharf
+   auf scharf in der Zeit des Buchs (1,3 s, Staffel 34 ms) */
+.bu{filter:none;transition-property:opacity,transform}
+.bu-nah .bu{filter:blur(5px)}
+.da .bu,.da.bu-nah .bu,.da .bu-nah .bu{filter:none;transition-property:opacity,filter,transform}
+/* Auftritt im nächsten Bild (Oberchat 06.12.2026 nach Robert: «… dann hängt die und dann lädt die so ganz schnell nach»; im Style guide standen Reihen Farbfelder
+   grau und Titel unscharf): Jedes Stück beginnt seinen Auftritt im ersten Bild nach dem Eintritt. Die Vorlaufzeit vor dem ersten Teil eines Stücks ist weg
+   (Farbfelder 0,25 s, Buchstaben 0,12 s, Kapitelköpfe 0,1 s, Striche, Ende, Prunkzahlen), die Abstände der Teile untereinander, Dauer, Kurve, Wege, Unschärfe
+   und die Staffel von 110 ms bleiben gleich. Vorher nach schnellem Scrollen 0,3 s lang nichts in Bewegung, danach alles zugleich. */
+/* Fotos und Sticker im Titel nie aus dem Nichts (Oberchat 06.12.2026, Robert: «Die Bilder … erscheinen aus dem Nichts, überblenden sich»; CLAUDE.md «erster
+   Blick komplett»): ab dem ersten Bild deckend, auch beim Zurückscrollen zum Titel. Steigen, Zoom und Drehen bleiben mit gleicher Dauer, das Schweben bleibt. */
+.js .titel .hb[data-r],.js .titel .fs[data-r]{opacity:1}
+/* Keine Schrift unter 13 px (Prüfung 07.12.2026, livre-F18, alle-014): Knöpfe, Farbwerte, Herkunft der Farben, Öffnungszeit in der Rangliste und die Felder
+   zum Ändern einer Farbe, gemessen bei 1440 und 390 */
+.kn,.laden .kn,.anteil__b small,.fz__w,.her__c li span,.her__c li b,.rang__l .z span,.mk__kap b,.ek__vg span,.ek__w label span,.ek__notiz span,.ek__kopie{font-size:13px!important}
+/* Knopf «See all 74 pieces» am Handy nie breiter als die Seite (livre-F19) */
+.knr .kn{max-width:100%}
+/* Nachprüfung 07.12.2026, livre-F18: auch im Bearbeiten (Knopf «Edit») keine Schrift unter 13 px: Zähltafeln, Nummern 01–03, «Change», «Note on this chapter»,
+   «Use», «Reset everything», Feldnamen (Your name, Role, E-mail), Stand «Not saved yet.» / «Not saved. …», «Your selection» mit Zähler */
+.zt__k b,.zt__k b .bu,.sw__n,.fz__tun,.fz__m,.notiz__k,.notiz__k small,.wahl__feld>span,.kf label>span,.ek label>span,.wahl__ok,.bi__aus,.ek__weg,.ue__leer,.ue__wo,.ue__vn,.ue__hin,.ab-senden__s,.glanz,.glanz .zaehl{font-size:13px!important}
+/* «This page» ohne die Überschrift «A draft for review.» (Robert 08.12.2026, Hinweise «for review» heraus): Kapitelzeile über dem Text in einer Spalte, keine leere Hälfte */
+#ablauf .mk{grid-template-columns:minmax(0,1fr);align-items:start;gap:26px}
+#ablauf .mk__lead{max-width:760px}
+/* Knopf «Save as PDF» in der Leiste (Robert 08.12.2026, livre-F22), gebaut wie «Edit» daneben; im Bearbeiten nicht da */
+.pdfkn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border-radius:999px;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--tinte,#25210f);box-shadow:inset 0 0 0 1px rgba(37,33,15,.35);background:none;border:0;cursor:pointer;transition:background .35s,box-shadow .35s}
+.pdfkn:hover{background:rgba(37,33,15,.06)}   /* TIDE: wie «Bearbeiten» des Markenbuchs TIDE (.modus) */
+.pdfkn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.pdfkn[aria-busy="true"]{opacity:.6;cursor:progress}
+.bearbeiten .pdfkn{display:none}
+@media (max-width:600px){.pdfkn span{display:none}.pdfkn{padding:0 13px}}
+/* Druck und PDF (livre-F22, livre-007): A4 ohne Rand, Farben und Grund wie am Bildschirm, alle Auftritte stehen, keine Bewegung; Leiste, Knöpfe und Fenster
+   fallen weg; Überschriften bleiben bei ihrem Inhalt, Karten werden nicht zerrissen, Abschnitte nur so hoch wie ihr Inhalt (keine Leerseite) */
+@page{size:A4;margin:0}
+@media print{
+ html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#25210f}   /* TIDE: Grund des Markenbuchs (Kiefer) */
+ html.druck *,html.druck *::before,html.druck *::after{animation:none!important;transition:none!important}
+ .leiste,.cg-hochleiste,.cg-oben-kn,.ek,.knr,.pdfkn,.modus,.glanz,.nur-bearbeiten,.titel__runter,#auswahl,.notiz,.fz__tun,.bi__aus{display:none!important}
+ .fu,.fu-pille,.pi,.fw,.her__pi,.her-pi,.sch__wechsel{display:none!important}
+ html.js.warte::after{display:none!important}
+ .ende{height:auto!important;min-height:0!important}
+ .titel{height:auto!important;min-height:100vh!important;padding-top:48px!important;break-after:page}
+ .mk,.mk__kap,h2,h3,.titel__kap{break-after:avoid;page-break-after:avoid}
+ [data-r],.zt__k,.sw__k,.fk,.fa,.k3,.bi,.sch,.pa,.her,figure,li{break-inside:avoid;page-break-inside:avoid}
+ .ende{break-before:avoid;page-break-before:avoid;break-inside:avoid;padding:12px 0 18px!important;margin-top:0!important}
+ .ende__buehne,.ende .strich{display:none!important}
+ .ende__w{width:130px!important;max-width:130px!important;margin:0 auto!important}
+ .ende__w svg{width:100%!important;height:auto!important}
+ .ende__s{margin-top:8px!important;break-before:avoid;page-break-before:avoid}
+ .schluss{padding-bottom:24px!important}
+ .fz__f::before{clip-path:none!important}
+}
+/* Leerraum-Prüfung Punkt 18 (Nachtrag 08.12.2026): Das Buch scrollte jeden Sprung weich (html scroll-behavior:smooth), auch Sprünge aus Skripten. Ein Durchlauf
+   in Schritten kam darum nie an den Stücken unten an, Fächer und Zeichen-Kacheln galten als Loch. Weich bleiben nur die Sprünge über die Kapitel-Links
+   (wiederkehr-stil.js) und «To the top» (eigenes smooth), alles andere springt sofort. */
+html{scroll-behavior:auto}
+/* livre-F07 (Robert 09.12.2026, «Bewegungen anpassen»): Beim Scrollen starteten an zwei Stellen 150 bis 300 Auftritte im selben Bild (WebKit 53–68 ms).
+   Titel steigen jetzt Wort für Wort statt Buchstabe für Buchstabe (gleiche Dauer, Kurve und Weg, ohne Unschärfe); die Texte unter «Herkunft» kommen mit ihrer
+   Karte, ohne eigenes Rollen je Wort. */
+.bu,.bu-nah .bu,.da .bu,.da.bu-nah .bu,.da .bu-nah .bu{filter:none!important;opacity:1!important;transform:none!important;transition:none!important}
+.bw{opacity:0;transform:translate3d(0,.28em,0);transition:opacity .55s var(--e2),transform .8s var(--e1);transition-delay:var(--d,.35s)}
+.da .bw,.da.bw{opacity:1;transform:none}
+.hers .wo>span{transform:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.bw{opacity:1!important;transform:none!important;transition:none!important}}
+.wk-zu .bw{transition:none!important}
+/* livre-F07 (09.12.2026, Nachprüfung: Style guide hinunter und hinauf, WebKit ein Bild 59 ms, im Abschnitt Colours bis 106 ms; Robert: «Bewegungen anpassen»):
+   Die 53 Farbfelder füllen sich nicht mehr; sie stehen gefüllt da und kommen mit ihrer Karte (opacity). Im Stillstand gleich. */
+/* Robert 09.12.2026, 23:12, «die Farbfelder alle diese Animation»: jedes Farbfeld füllt sich wieder von links nach rechts, sobald seine Karte ins Bild kommt
+   (.voll aus catgun.js, Staffel über --i), und beim erneuten Scrollen wieder. Wie livre-F07 gemeint: über transform scaleX statt clip-path (ruhiger in Safari).
+   Ecken des Felds schneidet .fz__f (overflow hidden, Pille); die Füllung selbst ist eckig, damit ihre rechte Kante gerade läuft wie vorher bei inset(). */
+.fz__f::before,.gr .fz[data-r] .fz__f::before{clip-path:none!important;border-radius:0;transform:scaleX(0);transform-origin:left center;transition:transform 1.4s var(--ap),background 1.3s var(--ap)!important;transition-delay:calc(min(var(--i,0),7) * 110ms),0s!important}
+.da .fz__f::before,.fz.da .fz__f::before{transform:scaleX(1)}
+.gr .fz[data-r]:not(.voll) .fz__f::before{transform:scaleX(0)}
+.gr .fz[data-r].voll .fz__f::before{transform:scaleX(1)}
+.gr .fz[data-r].still .fz__f::before{transition:none!important}
+@media (prefers-reduced-motion:reduce){.fz__f::before,.gr .fz[data-r] .fz__f::before{transform:none!important;transition:none!important}}
+@media print{.fz__f::before,.gr .fz[data-r] .fz__f::before{transform:none!important}}
+@media (max-width:760px){
+ .collage>.bi:nth-child(4):nth-last-child(4){grid-column:1/-1!important}
+ .collage>.bi:nth-child(4):nth-last-child(4) .k3__b{aspect-ratio:4/3}
+}
+/* KINILAW 11.12.2026 (oberflaeche_pruefen Punkt 37): lange Farbnamen (Kokosschale, Hafenblau, Elbnebel, Kokospalme) ragten unter «Herkunft» und im Anteil-Balken
+   unter «Farben» über ihr Feld. Sie trennen jetzt nach deutscher Silbe statt hinauszuragen; Schriftgrösse bleibt 13 px. */
+.her__c li b{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;min-width:0;max-width:100%}
+.anteil__b small{letter-spacing:.02em}   /* einzeilig wie im Buch, nur enger gesperrt (Hafenblau passte sonst nicht in sein Feld) */
+
+/* Angaben haben eine eigene Schriftrolle im Editor, mit Jost als TIDE-Vorgabe. */
+:root{--mono:'Jost',system-ui,sans-serif}
+.titel__kap,.mk__kap,.rang__l .r5{font-family:var(--mono);font-weight:500;letter-spacing:.12em}
+.titel__kap b,.mk__kap b{font-weight:inherit}
+.titel__kap,.mk__kap,.mk__kap span,.leiste__m small,.leiste__k,.her__c li small,.pi__l,.pi__ton small,.sch__neu,.fw__name,.fw__name small,.fw__l li small,.r7,.nein figcaption{font-size:13px}
+@media (min-width:761px){.laden>li:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* Die feste Leiste des Stilguides nimmt den vorhandenen Pfeil auf. */
+.leiste__r .cg-oben-kn{color:var(--tinte);border-color:rgba(37,33,15,.35);background:transparent}
+.leiste__r .cg-oben-kn .ico{stroke:currentColor}
+.leiste__r .cg-oben-kn[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){
+ .leiste__r .cg-oben-kn:not([hidden]){animation:stil-oben-auf .25s ease both}
+ @keyframes stil-oben-auf{from{opacity:0;transform:translateY(-8px)}}
+}
+@media (max-width:520px){
+ .leiste__r{gap:6px}
+ .leiste__r .modus{padding-inline:9px;gap:5px;letter-spacing:.08em}
+ .leiste__r .glanz{padding-inline:9px;gap:4px;letter-spacing:.06em}
+ .bearbeiten .leiste{gap:8px}
+ .bearbeiten .leiste__m svg{width:42px}
+ .bearbeiten .leiste__r .zaehl{margin-left:0}
+}
+.ue__was,.wahl__vor,.pi__foto span{min-width:0;overflow-wrap:anywhere}

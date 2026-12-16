@@ -1,0 +1,844 @@
+/* Karten & Preise · TIDE (Weg wie KINILAW) · neuer Look (Robert 26.11.2026): das Werkzeug im Look des Control panels.
+   Vorlage: Bereichs-Entwurf «Menus» (_entwurf-dashboard/menus-bereich: Overview und Kitchen), Bausteine in look/vorlage.css (gebaut von look/bau_look.py).
+   Diese Datei: der Rahmen des Werkzeugs (Hintergrund, Raster, Seitenleiste fest, Leiste unten fest), die Teile, die der Entwurf nicht zeigt
+   (Listenzeilen aller Arten, Fenster, Meldungen, Gestalten-Leiste, Rundgang, Handy), alle aus denselben Bausteinen abgeleitet: Rauchglas (.t-glas .p),
+   Lack mit Goldlinie (.lack6), Gold-Knopf (.wk.gold), Umschalter (.umsch), Pillen (.sekt), Feld (--feld). Schriften Gloock, Instrument Sans, DM Mono. */
+@font-face{font-family:"Gloock";src:url(/tide-werkbank/werkzeuge/assets/schrift/Gloock.woff2) format("woff2");font-display:block;font-weight:100 900}
+@font-face{font-family:"Instrument Sans";src:url(/tide-werkbank/werkzeuge/assets/schrift/InstrumentSans-normal-400_600.woff2) format("woff2");font-weight:400 700;font-display:block;size-adjust:106%}
+@font-face{font-family:"DM Mono";src:url(/tide-werkbank/werkzeuge/assets/schrift/DMMono-normal-400.woff2) format("woff2");font-display:block;size-adjust:106%}
+:root{--serif:"Gloock",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;--gold1:#e6d1ae;--gold2:#927d50;--rot:#c29649;--gruen:#c29649;
+  --oben:24px;--leiste:96px;color-scheme:dark}
+html,body{overscroll-behavior:none}html{background:radial-gradient(120% 90% at 70% 10%,#292513,#0d0d09 70%) fixed #0d0d09}
+body.cgl{position:relative;min-height:100vh;margin:0;padding:0;background:transparent;color:var(--tx);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  --tx:#f6eddf;--tx2:rgba(246,237,223,.7);--tx3:rgba(246,237,223,.5);--li:rgba(248,236,217,.1);--li2:rgba(248,236,217,.18);--akz:var(--gold1);--feld:rgba(0,0,0,.22);
+  /* Farben der älteren Teile (carte.css) auf den dunklen Look */
+  --tinte:#f6eddf;--navy:#f6eddf;--leise:rgba(246,237,223,.6);--tief:rgba(246,237,223,.62);--messing:#e6d1ae;--gold:#e6d1ae;--taupe:#e6d1ae;--weiss:#2c291a;
+  --kuhle:rgba(0,0,0,.28);--kuhle-s:inset 0 0 0 1px rgba(248,236,217,.18);--platte:rgba(250,241,227,.05);--platte-s:inset 0 0 0 1px rgba(248,236,217,.12)}
+body.cgl .bg{position:fixed;inset:-60px;z-index:-2;background-size:cover;background-position:center}
+/* grund.js: dieselbe Unschärfe einmal gerechnet (Ankunft aus einem anderen Werkzeug flüssig, Oberchat 06.12.2026); der Filter entfällt nur, wenn das fertige Bild da ist */
+body.t-glas .bg.cg-gebacken{filter:none!important;background-image:var(--cg-grund)!important;background-size:100% 100%!important}
+body.cgl::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+/* carte-F03: Glas der Tafeln einmal gerechnet (grund.js glas()); gleiches Bild, ohne backdrop-filter beim Scrollen. Verläufe wie .t-glas .p und .t-glas::before (look/vorlage.css) */
+body.t-glas.cg-glas .p:not(.leiste),body.t-glas.cg-glas .ef-rahmen{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  background-image:linear-gradient(165deg,rgba(249,238,221,.12),rgba(249,238,221,.035) 45%,rgba(19,17,9,.22)),radial-gradient(110% 70% at 50% 0%,rgba(15,14,8,.1),rgba(15,14,8,.62) 75%),linear-gradient(180deg,rgba(15,14,8,.7),rgba(15,14,8,.15) 18%,rgba(15,14,8,.35) 70%,rgba(15,14,8,.85)),var(--cg-glas)!important;
+  background-attachment:scroll,fixed,fixed,fixed!important;background-size:auto,auto,auto,var(--cg-glas-s)!important;background-position:0 0,0 0,0 0,var(--cg-glas-p)!important;background-repeat:repeat,no-repeat,no-repeat,no-repeat!important}
+body.cgl::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:where(.cgl button){font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:where(.cgl a){color:inherit;text-decoration:none}
+.cgl :focus-visible{outline:1.5px solid var(--gold1);outline-offset:3px}
+::selection{background:var(--gold1);color:#1a180c}
+[hidden]{display:none!important}
+
+/* ---------- Raster: Seitenleiste wie im Control panel, daneben das Werkzeug ---------- */
+.cg-lay{max-width:1528px;margin:0 auto;padding:clamp(20px,2.4vw,44px) clamp(16px,2.4vw,44px) 28px;display:grid;grid-template-columns:280px minmax(0,1fr);column-gap:22px;row-gap:22px;align-items:start}   /* Raster wie Edit website (dash-eigen.css, 27.11.2026) */
+.haupt{display:flex;flex-direction:column;gap:18px;min-width:0}
+.cg-oben{display:none}
+
+/* Seitenleiste: look/leiste.css (gleich in Werkzeug, Anleitung und Prüfseite) */
+
+/* ---------- Kopfkarte ---------- */
+.cgl .wkopf .wki .mono{flex-wrap:wrap}
+.kopf__zurueck{transition:color .3s}.kopf__zurueck:hover{color:var(--tx)}
+.cgl .wkopf .meta{margin-top:24px}
+.cgl .wkopf .meta .ck{width:14px;height:14px}
+.cgl .wkopf.klein .wki p{font-size:17px}
+.cgl .pt.au{width:8px;height:8px;border-radius:50%;background:var(--gold1);box-shadow:0 0 0 4px rgba(230,209,174,.2);flex:none}
+.cgl .pt.rt{width:8px;height:8px;border-radius:50%;background:var(--rot);box-shadow:0 0 0 4px rgba(194,150,73,.2);flex:none}
+.cgl .tabs{flex-wrap:wrap}
+.cgl .tab{cursor:pointer;transition:background-color .3s,color .3s}.cgl .tab:not(.an):hover{color:var(--tx);background:rgba(250,241,227,.06)}
+.cgl .wk{cursor:pointer;transition:transform .4s cubic-bezier(.32,.72,0,1),background-color .3s,border-color .3s}
+.cgl .wk:hover{transform:translateY(-1px);background-color:rgba(250,241,227,.1)}
+.cgl .wk.gold:hover{background-color:transparent;filter:brightness(1.05)}
+.cgl .wk:active{transform:translateY(1px)}
+.cgl .wk.warten{border-color:var(--gold1);box-shadow:0 0 0 3px rgba(230,209,174,.18)}
+.cgl .wk.fertig .ico{color:var(--gruen)}
+.cgl .wk.wo-aus{opacity:.5;cursor:default}
+
+/* ---------- Übersicht ---------- */
+.ueber{display:flex;flex-direction:column;gap:18px}
+.cgl .o2,.cgl .mkarte{text-align:left;cursor:pointer;width:100%;transition:transform .5s cubic-bezier(.32,.72,0,1),border-color .3s}
+.cgl .o2:hover,.cgl .mkarte:hover{transform:translateY(-3px);border-color:rgba(230,209,174,.38)}
+.cgl .o2 b,.cgl .o2 i{display:block}
+.cgl .mkarte .mkt b,.cgl .mkarte .mkt i{display:block}
+.cgl .mkchips span{white-space:nowrap}
+.cgl .mow .umsch button,.cgl .umsch button{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;font-size:13.5px;color:var(--tx2);cursor:pointer;transition:background-color .3s,color .3s}
+.cgl .umsch button.an,.cgl .umsch button[aria-pressed="true"]{background:rgba(250,241,227,.12);color:var(--tx);box-shadow:inset 0 0 0 1px var(--li2)}
+.cgl .umsch .ico{width:16px;height:16px}
+.mow__l{margin-top:14px;align-self:flex-start;cursor:pointer}
+.cgl .mow .mowb .papier img{height:100%}
+.cgl .stitel h3{margin:0}
+
+/* ---------- Reiter der drei Karten ---------- */
+.cgl .reiter .rt{position:relative;cursor:pointer;transition:background-color .3s,color .3s}
+.cgl .reiter .rt:not(.an):hover{background:rgba(250,241,227,.06);color:var(--tx)}
+.rt__m{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#1a180c;padding:3px 9px;border-radius:999px;background:linear-gradient(150deg,var(--gold1),var(--gold2))}
+
+/* ---------- Arbeitsfläche: Vorschau links (fest), Liste rechts ---------- */
+.cgl .arbeit{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px;align-items:start}
+.cgl .vorschau{position:sticky;top:24px;height:calc(100vh - 48px - var(--leiste));min-height:520px;display:flex;flex-direction:column;gap:14px;overflow:visible;border-radius:22px;box-shadow:inset 0 1px 0 rgba(249,240,226,.2),inset 0 -1px 0 rgba(0,0,0,.3)}
+.cgl .vorschau__k{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0;background:none;box-shadow:none;flex-wrap:nowrap}
+.cgl .vorschau__k .mono{min-width:0;flex-wrap:wrap}
+.cgl .ansicht{background:var(--feld);box-shadow:none;border:1px solid var(--li2);padding:5px;gap:4px;flex:none}
+.cgl .ansicht button{height:auto;text-box:normal}
+.cgl .mpap{flex:1 1 0;min-height:0;display:flex;padding:0;overflow:hidden;align-items:stretch;justify-content:stretch}
+.cgl .mpap .vorschau__f{flex:1;width:100%;height:100%;border:0;background:transparent;display:block}
+.cgl .mpap .web{flex:1;display:flex;background:#ffffff;border-radius:13px;overflow:hidden}
+.cgl .mpap .web iframe{flex:1;width:100%;border:0}
+.vsf2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:40px}
+.vsf2 .seiten2{display:flex;gap:6px}
+.vsf2 .seiten2:empty{display:none}
+.cgl .seiten2 button{padding:8px 16px;border-radius:999px;font-size:13px;color:var(--tx2);border:1px solid var(--li);cursor:pointer;transition:background-color .3s,color .3s}
+.cgl .seiten2 button.an{color:var(--tx);background:rgba(250,241,227,.1);border-color:rgba(230,209,174,.38)}
+.vsf2 #v-zahl{flex:1 1 auto;min-width:0}
+.cgl .vorschau__w{flex:1 1 100%;order:9;color:#f2b2a6;font-size:13px;white-space:normal}
+.vsf2__r{display:flex;gap:16px;flex-wrap:wrap}.vsf2__r:empty{display:none}
+.vsf2__r .link .ico{width:14px;height:14px;color:var(--gold1)}
+.cgl .vorschau__z{display:flex;gap:6px}
+.cgl .webwahl{display:none!important}   /* eine Seite (Menu page): kein Umschalter nötig */
+
+/* Liste */
+.cgl .liste-k{padding:24px 22px 18px;display:flex;flex-direction:column;min-width:0}
+.cgl .liste-k>.vk{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cgl .liste-k h4{font-size:24px;line-height:1.1;margin-top:10px}
+.cgl .liste-k .seg{flex:none;gap:2px}
+.cgl .liste-k .seg button{padding:7px 14px;border-radius:999px;font-size:13px;color:var(--tx2);cursor:pointer;transition:background-color .3s,color .3s}
+.cgl .liste-k .seg button[aria-pressed="true"]{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c}
+.cgl .sekt{position:sticky;top:0;z-index:3;margin:16px -22px 6px;padding:10px 22px;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;background:#211e13;border-block:1px solid var(--li)}
+.cgl .sekt::-webkit-scrollbar{display:none}
+.cgl .sekt button{flex:none;padding:8px 13px;border-radius:999px;font-size:13px;color:var(--tx2);border:1px solid var(--li);cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
+.cgl .sekt button:hover{color:var(--tx);border-color:var(--li2)}
+.cgl .sekt button.an{color:var(--tx);background:rgba(250,241,227,.1);border-color:rgba(230,209,174,.38)}
+.cgl #liste{margin-top:4px}
+.cgl .teil{margin:0 0 6px;border-radius:0;background:none;box-shadow:none;overflow:visible;animation:none}
+.cgl .teil+.teil{margin-top:22px}
+.cgl .teil__k{padding:10px 0 4px;background:none;color:var(--tx);gap:12px}
+.cgl .teil__k b.mono{font-family:var(--mono);font-size:12.5px;color:var(--gold1)}
+.cgl .teil__k span.mono{flex:1;font-size:12.5px}
+.cgl .teil__k .rund{color:var(--tx2);box-shadow:inset 0 0 0 1px var(--li2)}
+.cgl .teil.aus .teil__k{opacity:.6}
+
+/* Zeilen wie im Entwurf (.pz): Glasfeld, Name, Marken als Kreise, Beschreibung, Preis in DM Mono, Werkzeuge rechts */
+.cgl #liste .r{display:flex;align-items:center;gap:12px;padding:12px 10px 12px 14px;margin-top:8px;border-radius:15px;background:rgba(250,241,227,.04);border:1px solid var(--li);border-bottom:1px solid var(--li);transition:background-color .3s,border-color .3s}
+.cgl #liste .r:hover{background:rgba(250,241,227,.07)}
+.cgl #liste .r.gewaehlt{background:rgba(230,209,174,.12);border-color:rgba(230,209,174,.42);box-shadow:none}
+.cgl #liste .r.blitz{animation:cgBlitz 2s cubic-bezier(.16,1,.3,1)}
+@keyframes cgBlitz{0%,40%{background:rgba(230,209,174,.34)}100%{background:rgba(230,209,174,.12)}}
+.cgl .r__t{flex:1;min-width:0}
+.cgl .r__t b{display:inline;font-family:var(--sans);font-weight:500;font-size:14.5px;line-height:1.3;color:var(--tx)}
+.cgl .r__t small{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3)}
+.cgl .r__t span{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:var(--tx3)}
+.cgl .r__t .mark{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:7px;padding:0;border-radius:50%;border:1px solid var(--gold1);font:400 12.5px/1 var(--mono);letter-spacing:0;color:var(--gold1);vertical-align:1px}
+.cgl .r__p{font-family:var(--mono);font-size:14px;color:var(--tx);white-space:nowrap;opacity:1!important}
+.cgl .r__k{position:static;transform:none;opacity:1;padding:0;background:none;display:flex;gap:2px;align-items:center;flex:none}
+.cgl .r__k .rund{width:28px;height:28px;background:none;box-shadow:none;color:var(--tx3)}
+.cgl .r__k .rund:hover{color:var(--tx);background:rgba(250,241,227,.08)}
+.cgl .r__k .rund.gefahr:hover{color:var(--rot)}
+.cgl .r__k .rund svg{width:14px;height:14px}
+.cgl .r__k .wo-kn{margin-right:4px}
+.cgl #liste .r.aus .r__t,.cgl #liste .r.aus .r__p{opacity:.42}
+.cgl #liste .r.aus .r__t b{text-decoration:line-through;text-decoration-color:rgba(246,237,223,.6)}
+.cgl .chip{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;vertical-align:1px;background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c;font-style:normal;text-box:normal}
+.cgl .chip.grau{background:rgba(250,241,227,.1);color:var(--tx2)}
+/* Rubrik: Kopf der Gruppe mit Foto wie der Reiter, Titel in Gloock */
+.cgl #liste .r--rubrik{margin-top:18px;padding:12px 10px 12px 12px;background:rgba(250,241,227,.07);border-color:var(--li2)}
+.cgl #liste .r--rubrik .r__t b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:0}
+.cgl #liste .r__b{flex:none;width:58px;height:42px;border-radius:10px;background-size:cover;background-position:center;background-color:rgba(250,241,227,.06)}
+.cgl #liste .r--klein .r__t b{font-family:var(--mono);font-weight:400;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold1)}
+.cgl #liste .r--text .r__t b{font-weight:400;font-size:13.5px;color:var(--tx2)}
+.cgl #liste .r--klein,.cgl #liste .r--text{background:transparent}
+.cgl .neu-zeile{display:flex;gap:10px;flex-wrap:wrap;padding:14px 0 4px;background:none}
+.cgl .neu-zeile .wk{height:40px;padding:0 15px;font-size:13.5px}
+
+/* ---------- Leiste unten (bleibt sichtbar) ---------- */
+.cgl .leiste{position:sticky;bottom:16px;z-index:30;display:flex;align-items:center;gap:22px;padding:14px 14px 14px 26px;border-radius:999px;min-height:74px;
+  background:linear-gradient(165deg,rgba(55,50,29,.86),rgba(28,25,14,.9))!important}
+.wleist__t{min-width:0;flex:0 1 auto}
+.wleist__t>span{display:flex;flex-direction:column;min-width:0}
+.wleist__t b{font-weight:500;font-size:14.5px;line-height:1.25}
+.wleist__t small{font-size:13px;color:var(--tx3);line-height:1.3}
+.wleist__t .ck{flex:none}
+.wleist__m{white-space:nowrap}
+.cgl .leiste .wr{margin-left:auto;display:flex;gap:10px;flex:none}
+.cgl .leiste.eng .wleist__m{display:none}
+.cgl .leiste.eng .wr .wk{padding:0 15px}
+.cgl .leiste.enger .wr .wk:not(.gold) span{display:none}
+.cgl .leiste.enger .wleist__t small{display:none}
+
+/* ---------- Knöpfe der älteren Teile (WO.knopf, .kn, .rund) im Look von .wk ---------- */
+.cgl .wo-kn,.cgl .kn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--li2);background:rgba(250,241,227,.06);
+  font:500 14.5px/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--tx);white-space:nowrap;box-shadow:none;overflow:visible;cursor:pointer;transition:transform .4s cubic-bezier(.32,.72,0,1),background-color .3s}
+.cgl .wo-kn:hover,.cgl .kn:hover{transform:translateY(-1px);background:rgba(250,241,227,.1)}
+.cgl .wo-kn i,.cgl .kn i{order:-1;width:auto;height:auto;background:none;box-shadow:none;color:var(--gold1);display:grid;place-items:center}
+.cgl .wo-kn svg,.cgl .kn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cgl .wo-kn--gold,.cgl .kn--gold{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c;border:0;box-shadow:0 10px 24px -14px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+.cgl .wo-kn--gold i,.cgl .kn--gold i{color:#1a180c}
+.cgl .wo-kn--gold:hover,.cgl .kn--gold:hover{background:linear-gradient(150deg,var(--gold1),var(--gold2));filter:brightness(1.05)}
+.cgl .wo-kn--klein,.cgl .kn--klein{height:36px;padding:0 14px;font-size:13px;gap:8px}
+.cgl .kn:not(:has(i)){padding:0 20px}
+.cgl .kn[disabled],.cgl .wo-kn[disabled],.cgl .kn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.cgl .rund{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(250,241,227,.06);box-shadow:inset 0 0 0 1px var(--li2);color:var(--tx2);cursor:pointer;transition:background-color .3s,color .3s}
+.cgl .rund:hover{background:rgba(250,241,227,.12);color:var(--tx)}
+.cgl .rund svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cgl .rund--d{background:rgba(250,241,227,.06);color:var(--tx2)}
+.cgl .textknopf{color:var(--gold1);text-decoration-color:rgba(230,209,174,.5)}
+.cgl .wk--rund{width:46px;padding:0;justify-content:center}
+
+/* ---------- Fenster (Lack mit Goldlinie wie die Seitenleiste) ---------- */
+.cgl .fenster{background:rgba(9,8,4,.62);backdrop-filter:none;-webkit-backdrop-filter:none}
+/* carte-F04: dieselbe Unschärfe (10 px) liegt jetzt auf den Teilen der Seite hinter dem Fenster statt als backdrop-filter auf dem Fenster. Der Browser rechnet sie
+   so einmal und behält sie, während das Fenster und seine Vorschau sich bewegen (vorher bei jedem Bild über den ganzen Bildschirm neu: «Edit item» ruckelte).
+   Nur auf Teilen, die selbst fest stehen oder keine festen Kinder haben (sonst verrutschen die Seitenleiste und die Leisten). Blendet mit dem Fenster ein. */
+body.cgl:has(> #fenster:not([hidden])) > :not(#fenster,#meldung,script,.lay),body.cgl:has(> #fenster:not([hidden])) > .lay > *{filter:blur(10px);transition:filter .35s ease}
+.cgl .fenster__k{color:var(--tx);border-radius:30px;padding:40px 38px 32px;border:1px solid rgba(230,209,174,.35);background:linear-gradient(170deg,#1e1c13,#12110a 60%,#0f0e08);box-shadow:0 40px 80px -40px rgba(0,0,0,.95)}
+.cgl .fenster__k::before{inset:8px;border:1px solid rgba(230,209,174,.2);border-radius:23px}
+.cgl .fenster h2{font-family:var(--serif);font-size:34px;line-height:1.08;color:var(--tx);padding-right:44px}
+.cgl .fenster h2 em{font-style:normal;color:var(--gold1)}
+.cgl .fenster .satz{color:var(--tx2);font-size:15px;line-height:1.55}
+.cgl .fenster .mono{color:var(--tx3)}
+.cgl .fenster__zu{right:22px;top:22px}
+.cgl .feld>span,.cgl .gruppe-t{color:var(--tx3)}
+.cgl .gruppe-t{font-family:var(--serif);color:var(--tx);font-size:18px}
+.cgl .feld input,.cgl .feld textarea,.cgl textarea.daten{background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px var(--li2);color:var(--tx);border-radius:13px}
+.cgl .feld input:focus,.cgl .feld textarea:focus,.cgl textarea.daten:focus{background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1.5px var(--gold1);outline:0}
+.cgl .feld small{color:var(--tx3)}
+.cgl .fehler{color:#f2b2a6}
+.cgl .chips button{height:36px;padding:0 15px;border-radius:999px;font-size:13px;color:var(--tx2);background:var(--feld);box-shadow:inset 0 0 0 1px var(--li2)}
+.cgl .chips button[aria-pressed="true"]{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c;box-shadow:none}
+.cgl .schalter b{background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px var(--li2)}
+.cgl .schalter[aria-checked="true"] b{background:linear-gradient(150deg,var(--gold1),var(--gold2))}
+.cgl .mini{background:var(--feld);box-shadow:inset 0 0 0 1px var(--li)}
+.cgl .vgl__k{border-bottom-color:var(--li2)}
+.cgl .vgl__z{border-bottom-color:var(--li)}
+.cgl .vgl__z b{color:var(--tx);margin-right:.5em}   /* Abnahme 28.11.2026: Name und Beschreibung standen ohne Abstand aneinander («FISH & CHIPSBeer battered …») */
+.cgl .vgl__z .leer{color:var(--tx3)}
+.cgl .vgl mark{background:rgba(230,209,174,.45);color:var(--tx)}
+.cgl .vgl del{color:#f2b2a6}
+.cgl .verlauf__z,.cgl .gesund div{background:var(--feld);box-shadow:inset 0 0 0 1px var(--li)}
+.cgl .verlauf__z b{color:var(--tx)}
+.cgl .verlauf__b{border-radius:10px}
+.cgl .prot{background:var(--feld);box-shadow:inset 0 0 0 1px var(--li)}
+.cgl .prot div{border-bottom-color:var(--li)}
+.cgl .gesund .ja{color:var(--gruen)}.cgl .gesund .nein{color:#f2b2a6}
+.cgl .lade li{color:var(--tx3)}.cgl .lade li.jetzt{color:var(--tx)}.cgl .lade li.jetzt::before{background:var(--gold1)}
+.cgl .lade li.fertig{color:var(--gruen)}.cgl .lade li.fertig::before{background:var(--gruen)}
+.cgl .lade__r{border-color:var(--li2);border-top-color:var(--gold1)}
+.cgl .verlauf__bsp{color:var(--tx3)}
+
+/* ---------- Meldungen (Rauchglas, über der Leiste) ---------- */
+.cgl .meldung{bottom:calc(var(--leiste) + 22px)}
+.cgl .quit{color:var(--tx);border-radius:18px;background:linear-gradient(165deg,rgba(64,58,32,.95),rgba(28,25,14,.96));box-shadow:0 0 0 1px rgba(230,209,174,.32),0 22px 40px -20px rgba(0,0,0,.85);backdrop-filter:blur(20px)}
+.cgl .quit b{font-family:var(--serif);font-size:17px}
+.cgl .quit span{color:var(--tx2)}
+.cgl .quit a,.cgl .quit button{color:var(--gold1);box-shadow:inset 0 0 0 1px rgba(230,209,174,.35);font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.cgl .quit.fehl{box-shadow:0 0 0 1px rgba(194,150,73,.7),0 22px 40px -20px rgba(0,0,0,.85)}
+
+/* ---------- Gestalten (Fortgeschritten): Lack-Platte rechts ---------- */
+.cgl.gst-offen .cg-lay{padding-right:calc(296px + 36px)}
+/* Abnahme 28.11.2026: mit offener Design-Leiste ist die Kopfkarte so schmal wie am schmalen Rechner (unter 1180 px); der Satz im Kopf lief dort über das Foto */
+@media (min-width:1181px) and (max-width:1512px){.cgl.gst-offen .wkopf .wkb{width:46%}.cgl.gst-offen .wki{max-width:62%}}
+.cgl .gst{top:24px;bottom:calc(var(--leiste) + 24px);right:16px;color:var(--tx);border-radius:26px;border:1px solid rgba(230,209,174,.35);background:linear-gradient(170deg,#1e1c13,#12110a 60%,#0f0e08);box-shadow:0 40px 80px -40px rgba(0,0,0,.95)}
+.cgl .gst-kopf{background:linear-gradient(180deg,#1c1a11 70%,rgba(28,26,17,0))}
+.cgl .gst-kopf b,.cgl .gst-gruppe>label,.cgl .gst-gr span{color:var(--tx3)}
+.cgl .gst-name{color:var(--tx)}
+.cgl .gst-leer,.cgl .gst-tipp{color:var(--tx2)}
+.cgl.lc .gst .gst-zu,.cgl.lc .gst .gst-kn{background:rgba(250,241,227,.06);color:var(--tx);box-shadow:inset 0 0 0 1px var(--li2)}
+.cgl .gst-seg{background:var(--feld);box-shadow:inset 0 0 0 1px var(--li)}
+.cgl.lc .gst .gst-seg button{color:var(--tx2)}
+.cgl.lc .gst .gst-seg button:hover{background:rgba(250,241,227,.06)}
+.cgl.lc .gst .gst-seg button.an{background:rgba(250,241,227,.14);color:var(--tx);box-shadow:inset 0 0 0 1px rgba(230,209,174,.45)}
+.cgl .gst-gr input{background:rgba(0,0,0,.3);color:var(--tx);box-shadow:inset 0 0 0 1px var(--li2)}
+.cgl.lc .gst .gst-gr button{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c;box-shadow:none}
+.cgl.lc .gst .gst-farben button.an{box-shadow:0 0 0 2px #12110a,0 0 0 3.5px var(--gold1)}
+.cgl .gst-fuss{border-top-color:var(--li)}
+
+/* Fortgeschritten: die Karte nimmt die ganze Breite */
+.cgl.frei .arbeit{grid-template-columns:minmax(0,1fr)}
+.cgl.frei .liste-k{display:none}
+
+/* ---------- Rundgang im Look ---------- */
+body.cgl .rdg-karte,body.cgl .rdg-schild{background:linear-gradient(170deg,#1e1c13,#12110a 60%,#0f0e08)!important;border:1px solid rgba(230,209,174,.35)!important;color:var(--tx)!important;box-shadow:0 40px 80px -40px rgba(0,0,0,.95)!important}
+body.cgl .rdg-karte h3,body.cgl .rdg-schild__t b{color:var(--tx)!important}
+body.cgl .rdg-karte p{color:var(--tx2)!important}
+body.cgl .rdg-zier,body.cgl .rdg-schild__t small,body.cgl .rdg-karte .rdg-zu,body.cgl .rdg-schild__zu{color:var(--gold1)!important}
+body.cgl .rdg-karte .rdg-weg b{background:rgba(250,241,227,.14)!important}
+body.cgl .rdg-kegel{box-shadow:0 0 0 2px var(--gold1),0 0 0 9999px rgba(9,8,4,.6)!important}
+
+/* ---------- Auftritt beim Öffnen (Robert 24.11.2026: hereinschweben) ---------- */
+/* Oberchat 05.12.2026 («Effekte zurück», Stand 9cda5106): derselbe Auftritt, nur kürzer (0,7 s statt 1,4 s, Staffel 50 ms statt 80 ms). Seitenleiste, Reiter und Gold
+   schweben nie mit: im Kopf kommen Foto und Text, die Reiterleiste steht; die Leiste der drei Karten (#reiter) und die Fussleiste stehen. */
+/* Kurze Wege (Oberchat 05.12.2026, Robert 22:59: «wie weit unten diese Buttons sind, die da reinfliegen … viel zu weit»): jedes Stück startet 20–24 px unter seinem Platz,
+   Seiten der Vorschau 24 px, Seitenkopf von Anleitung und Prüfseite 32 px. Dauer, Staffel, Zoom und Reihenfolge (oben zuerst) bleiben. */
+/* ersetzt durch einflug.css / einflug.js (Bewegungsvorgabe, Oberchat 06.12.2026) */
+
+/* ---------- Schmaler Rechner ---------- */
+@media (max-width:1280px){
+  .cgl .wki h2{font-size:104px}
+  .cgl .wof.c6{grid-template-columns:repeat(3,1fr)}
+  .cgl .wof .o2b{height:110px}
+}
+@media (max-width:1180px){
+  .cg-lay{grid-template-columns:280px minmax(0,1fr)}
+  .cgl .arbeit{grid-template-columns:minmax(0,1fr)}
+  .cgl .vorschau{position:relative;top:0;height:76vh}
+  .cgl .liste-k{order:-1}
+  .cgl .mkarten{grid-template-columns:repeat(3,1fr);gap:12px}
+  .cgl .mkarte{min-height:440px}
+  .cgl .rr.r2{grid-template-columns:1fr}
+  .cgl .wkopf .wkb{width:46%}
+  .cgl .wki{max-width:62%}
+}
+/* ---------- Handy und Tablet: Seitenleiste als Schublade, Kopfzeile oben ---------- */
+@media (max-width:900px){
+  :root{--leiste:84px}
+  .cg-lay{display:block;padding:0 12px 16px}
+  .haupt{gap:14px}
+  .cg-oben{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 10px 10px 16px;border-radius:0 0 22px 22px;
+    background:linear-gradient(170deg,#1e1c13,#12110a 60%,#0f0e08)!important;border:1px solid rgba(230,209,174,.3);border-top:0;box-shadow:0 20px 40px -30px rgba(0,0,0,.9)}
+  .cg-oben .cg-wm{width:54px;flex:none}
+  .cg-oben .mono{flex:1;min-width:0;font-size:12.5px;letter-spacing:.12em;line-height:1.3}
+  .cg-oben .wk{height:40px;padding:0 14px;font-size:13px;flex:none}
+  .cg-oben .wk--rund{width:40px;padding:0}
+  .cgl .rail{position:fixed;z-index:50;left:10px;top:10px;bottom:10px;width:min(300px,calc(100vw - 20px));max-height:none;transform:translateX(calc(-100% - 20px));transition:transform .5s cubic-bezier(.32,.72,0,1)}
+  html.wo-rand-auf .cgl .rail{transform:none}
+  /* Schublade nie länger als der Bildschirm (Oberchat 05.12.2026, wie Edit website b9a9f954): oben 10, unten 10 px Abstand, Inhalt scrollt in sich */
+  .cgl .rail{top:10px!important;bottom:10px!important;height:auto!important;max-height:calc(100dvh - 20px)!important;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+  html.wo-rand-auf body.cgl::before{background:rgba(9,8,4,.55);z-index:45;pointer-events:auto}
+  .cgl .wkopf{min-height:0}
+  .cgl .wkopf .wkb{position:relative;width:100%;height:210px;border-radius:22px 22px 0 0;-webkit-mask-image:none;mask-image:none}
+  .cgl .wki{max-width:none;padding:24px 22px 24px}
+  .cgl .wki h2{font-size:64px;margin:12px 0 12px}
+  .cgl .wki p,.cgl .wkopf.klein .wki p{font-size:16px}
+  .cgl .wkopf.klein .wkb{height:170px}
+  .cgl .wkopf .wki{max-width:none}
+  .cgl .tabs{margin:0 14px 14px;border-radius:22px}
+  .cgl .tab{padding:9px 14px;font-size:13px}
+  .cgl .wkst{margin-top:20px}
+  .cgl .wkopf .meta{gap:10px 18px}
+  .cgl .wof.c6{grid-template-columns:repeat(2,1fr);gap:10px}
+  .cgl .mkarten{grid-template-columns:1fr}
+  .cgl .mkarte{min-height:470px}
+  .cgl .stitel h3{font-size:26px}
+  .cgl .mow,.cgl .mtf,.cgl .wve,.cgl .wab2{padding:20px 18px}
+  .cgl .mow .vk{flex-direction:column}
+  .cgl .mowb{gap:14px;padding:16px}
+  .cgl .mowb .papier,.cgl .mowb .hdy{height:220px}
+  .cgl .mtfb{min-height:220px}
+  .cgl .flow{flex-wrap:wrap;row-gap:8px}
+  .cgl .ver{flex-wrap:wrap}
+  .cgl .reiter.r3t{gap:4px;padding:6px}
+  .cgl .reiter .rt{flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;padding:6px}
+  .cgl .reiter .rt img{width:100%;height:46px}
+  .rt__m{position:absolute;top:10px;right:10px;font-size:12.5px;padding:2px 7px}
+  .cgl .liste-k{padding:18px 14px 14px}
+  .cgl .liste-k>.vk{flex-wrap:wrap}
+  .cgl .sekt{margin:14px -14px 6px;padding:10px 14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .cgl .sekt::-webkit-scrollbar{display:none}
+  .cgl .sekt button{flex:none}
+  .cgl #liste .r{flex-wrap:wrap;gap:6px 10px}
+  .cgl .r__t{flex:1 1 60%}
+  .cgl .r__k{flex:1 1 100%;justify-content:flex-end}
+  .cgl .vorschau{height:72vh;min-height:440px;padding:16px 14px}
+  .cgl .vorschau__k{flex-wrap:wrap}
+  .cgl .leiste{bottom:10px;gap:12px;padding:10px 10px 10px 18px;min-height:64px}
+  .cgl .leiste .wr{gap:6px}
+  .cgl .leiste .wr .wk{height:42px;padding:0 13px}
+  .cgl .meldung{bottom:calc(var(--leiste) + 14px)}
+  .cgl .fenster__k{padding:30px 20px 22px;border-radius:24px}
+  .cgl .fenster h2{font-size:28px}
+  .cgl.gst-offen .cg-lay{padding-right:12px}
+  .cgl .gst{left:10px;right:10px;width:auto;top:auto;bottom:calc(var(--leiste) + 18px);max-height:52vh}
+}
+@media (max-width:560px){
+  .cgl .wki h2{font-size:56px}
+  .cgl .leiste .wr .wk:not(.gold) span{display:none}
+  .cgl .leiste .wleist__t small,.cgl .leiste .wleist__m{display:none}
+  .cgl .wkst .wk{height:42px;padding:0 15px;font-size:13.5px}
+  .cgl .vsf2 #v-zahl{flex-basis:100%;order:5}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Zeilen: Name und Beschreibung haben die ganze Breite; die Werkzeuge erscheinen beim Darüberfahren und an der gewählten Zeile rechts über dem Preis
+   (Verhalten des Werkzeugs seit Schlössli 20.10.2026), am Touchgerät und am Handy stehen sie immer darunter. «Add item» an der Rubrik nur als Zeichen. */
+.cgl #liste .r{position:relative}
+.cgl .r__t{flex:1 1 0;min-width:0}
+/* Abnahme 28.11.2026: die Werkzeuge lagen an der gewählten Zeile über Name, Beschreibung und Preis («BEER BATTERED CATCH O…», «PITA PO…», Liste 414 px breit).
+   Sie stehen jetzt an der gewählten Zeile unter dem Text (wie am Handy); an den übrigen Zeilen sind sie unsichtbar und nehmen keinen Klick. */
+@media (hover:hover) and (min-width:901px){
+  .cgl #liste .r{flex-wrap:wrap}
+  .cgl #liste .r .r__k{position:absolute;right:8px;bottom:6px;opacity:0;pointer-events:none}
+  .cgl #liste .r.gewaehlt .r__k,.cgl #liste .r:focus-within .r__k{position:static;flex:1 1 100%;justify-content:flex-end;margin-top:2px;opacity:1;pointer-events:auto}
+}
+@media (hover:none),(max-width:900px){.cgl #liste .r{flex-wrap:wrap}.cgl .r__k{flex:1 1 100%;justify-content:flex-end}}
+.cgl .r__k .wo-kn{width:28px;height:28px;padding:0;justify-content:center;gap:0}
+.cgl .r__k .wo-kn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cgl .r__k .wo-kn i{order:0}
+.cgl .rail .zustand{height:auto;font:inherit;letter-spacing:0;text-transform:none;box-shadow:none}
+/* Bildchen in Fenstern (früher tafel.css): Fassungen, Vergleich, Rubrik wählen */
+.cgl .verlauf__b{flex:none;width:58px;height:42px;margin-right:14px;border-radius:10px;background:rgba(250,241,227,.06) center/cover no-repeat}
+.cgl .verlauf__z>div:first-of-type{flex:1}
+.cgl .vgl__b{float:left;width:44px;height:44px;margin:0 12px 4px 0;border-radius:10px;background:rgba(250,241,227,.06) center/cover no-repeat}
+.cgl .g-wahl button{display:inline-flex;align-items:center;gap:12px;padding:4px 18px 4px 4px}
+.cgl .g-b{flex:none;width:40px;height:40px;border-radius:50%;background:rgba(250,241,227,.06) center/cover no-repeat}
+.cgl .kopf__zurueck{flex-wrap:nowrap!important}
+.cgl .wki h2{line-height:1.06}   /* «Coffee & juices» bricht zweizeilig: Zeilen dürfen sich nicht berühren (Prüfpunkt 21) */
+.cgl .kopf__modus{flex:none;gap:2px}
+.cgl .kopf__modus button{padding:9px 16px;border-radius:999px;font-size:13.5px;color:var(--tx2);cursor:pointer}
+.cgl .kopf__modus button[aria-pressed="true"]{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c}
+/* Blätter in den Kartenkacheln: Schatten mit Luft zur Kante (Prüfpunkt 39) */
+.cgl .mkbl{top:30px}
+.cgl .blatt{filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+.cgl .mkbl.n2 .blatt{height:200px}
+/* Robert 03.12.2026: «die Karten auf jeden Fall deutlich grösser … dass man die noch ein bisschen besser lesen kann» (vorher 250 / 200 px hoch) */
+.cgl .mkarte{min-height:720px}
+.cgl .mkbl{height:440px}
+.cgl .mkbl .blatt{height:440px}
+.cgl .mkbl.n2{align-items:center}
+.cgl .mkbl.n2 .blatt{height:290px}
+.cgl .mkbl.n2 .b0{transform:rotate(-4deg) translateX(64px)}
+.cgl .mkbl.n2 .b1{transform:rotate(4deg) translateX(-64px) translateY(8px)}
+@media (max-width:1280px){.cgl .mkarte{min-height:680px}.cgl .mkbl,.cgl .mkbl .blatt{height:400px}.cgl .mkbl.n2 .blatt{height:260px}}
+@media (max-width:1180px){.cgl .mkarte{min-height:620px}.cgl .mkbl,.cgl .mkbl .blatt{height:350px}.cgl .mkbl.n2 .blatt{height:220px}}
+@media (max-width:900px){.cgl .mkarte{min-height:720px}.cgl .mkbl,.cgl .mkbl .blatt{height:440px}.cgl .mkbl.n2 .blatt{height:290px}}
+/* Robert 28.11.2026: «Am Handy nur Simple»: unter 768 px kein Schalter Simple / Advanced (carte.js HANDY) */
+@media (max-width:767px){.cgl .seg.modus{display:none}}
+/* Gemeinsamer Punkt G1 (28.11.2026): Mono-Beschriftungen, Zähler, Pillen, Links und Knöpfe mindestens 13 px (vorher 12,5 px) */
+html body.cgl .stitel .mono,html body.cgl .pill2,html body.cgl .link,html body.cgl .ver i,html body.cgl .vsf2 .mono,html body.cgl .r__t small,html body.cgl .r__t .mark,
+html body.cgl .rt__m,html body.cgl .teil__k b.mono,html body.cgl .teil__k span.mono,html body.cgl .chip,html body.cgl #liste .r--klein .r__t b,html body.cgl .quit a,html body.cgl .quit button,html body.cgl .cg-oben .mono{font-size:13px}
+html body.cgl .wki .kopf__zurueck,html body.cgl .mkchips span,html body.cgl .wleist__m,html body.cgl .haupt .mono,html body.cgl #fenster .mono{font-size:13px}
+html body.cgl .r__t .mark{width:21px;height:21px}
+/* Gemeinsamer Punkt G6 (28.11.2026): Handy im Abschnitt «Menu and website» mit ausgeschriebener Breite (Safari rechnet aspect-ratio allein mit der Höhe nicht immer) */
+.cgl .mowb .hdy{width:calc(300px * 640 / 1122);flex:none}
+@media (max-width:900px){.cgl .mowb .hdy{width:calc(220px * 640 / 1122)}}
+/* ZURUECK.md Regel 3 (Oberchat 06.12.2026, Vorlage Brand book 69f0d8a8): «To the top» ohne Pille über dem Inhalt. Ab 1200 px letzte Zeile unten in der festen Leiste,
+   in der Schrift der Einträge, mit Pfeil nach oben, unten angeheftet und deckend in der Leistenfarbe; darunter (Schublade) in der Kopfleiste neben dem Menüknopf.
+   Erscheint wie bisher erst nach dem Scrollen (carte.js [data-hoch]). */
+.cgl .rail .r-hoch{display:flex;align-items:center;gap:12px;width:100%;margin-top:4px;padding:10px;border:0;border-radius:13px;background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer;transition:background-color .3s}
+.cgl .rail .r-hoch[hidden]{display:none}
+.cgl .rail .r-hoch:hover{background:rgba(250,241,227,.06)}
+.cgl .rail .r-hoch .ico{color:var(--gold1)}
+.cgl .rail .r-hoch b{display:block;font-weight:500;font-size:14px;color:var(--tx);white-space:nowrap}
+@media (min-width:901px){.cgl .rail .r-hoch{position:sticky;bottom:0;z-index:2;background:#100f09;box-shadow:0 -14px 14px -6px #100f09,0 9px 0 0 #100f09}.cgl .rail .r-hoch:hover{background:#1d1b13}}
+/* 901–1199 px (Abstand oben wie der Rand des Rasters, Prüfpunkt 46: dieselbe Stelle wie in den anderen Werkzeugen): die Leiste läuft sonst mit der Seite weg und «To the top» wäre nach dem Scrollen nicht zu sehen; sie bleibt dort wie ab 1200 px im Fenster stehen und scrollt für sich */
+@media (min-width:901px) and (max-width:1199px){
+  .cgl:not(.anl) .rail{position:sticky;top:clamp(20px,2.4vw,44px);max-height:calc(100dvh - 2 * clamp(20px,2.4vw,44px));overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+  .cgl:not(.anl) .rail::-webkit-scrollbar{display:none}
+}
+@media (min-width:1200px){
+  .cgl .rail .r-hoch{position:sticky;bottom:0;z-index:2;background:#100f09;box-shadow:0 -14px 14px -6px #100f09,0 9px 0 0 #100f09}
+  .cgl .rail .r-hoch:hover{background:#1d1b13}
+  html.cg-leiste-zu .cgl .rail .r-hoch{width:52px;height:52px;padding:0;justify-content:center;align-self:center}
+  html.cg-leiste-zu .cgl .rail .r-hoch>span{display:none}
+}
+.cgl .cg-oben .cg-hoch{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;cursor:pointer}
+.cgl .cg-oben .cg-hoch.cg-aus{visibility:hidden;pointer-events:none}   /* Platz bleibt frei: die Kopfleiste ändert ihre Höhe nie, nichts springt */
+@media (max-width:900px){.cgl .rail .r-hoch{display:none!important}}
+@media (max-width:520px){.cgl .cg-oben .cg-hoch{width:40px;padding:0;justify-content:center}.cgl .cg-oben .cg-hoch>span{display:none}}
+/* ---- Robert 03.12.2026 (alle neun Werkzeuge gleich, Muster Edit website): Seitenleiste einklappbar. Knopf ‹/› an der rechten Kante auf Höhe der Wortmarke;
+   eingeklappt 88 px, nur die Symbole der Werkzeuge und des Fussblocks; der Inhalt rechts nimmt die Breite ein. Übergang 250 ms. Unter 1200 px wie bisher (Knopf weg). ---- */
+.cgl .leiste-kn{display:none}
+@media (min-width:1200px){
+ .cgl .cg-lay{transition:grid-template-columns .25s ease}
+ html.cg-leiste-zu body.cgl .cg-lay{grid-template-columns:88px minmax(0,1fr)}
+ /* Knopf wie in der internen Zentrale (Robert 05.12.2026, zentrale.css .m-leiste__klapp): in der Leiste rechts neben der Wortmarke, rund 30 px ohne Rand und Schatten,
+    Weiss 7 % / 14 %, Linienpfeil 14 px in Papierton 76 % / voll; eingeklappt mittig oben. Schild «Collapse» / «Open» rechts daneben beim Darüberfahren. */
+ .cgl .rail .marke{display:grid;grid-template-columns:30px minmax(0,1fr) 30px;align-items:center;row-gap:12px}
+ .cgl .rail .marke>a{grid-column:2;grid-row:1;justify-self:center}
+ .cgl .rail .marke>.mono{grid-column:1/-1;grid-row:2;justify-self:center}
+ .cgl .rail .leiste-kn{grid-column:3;grid-row:1;display:grid;place-items:center;position:relative;width:30px;height:30px;padding:0;border:0;border-radius:50%;box-shadow:none;cursor:pointer;
+  color:color-mix(in srgb,var(--tx) 76%,transparent);background:color-mix(in srgb,white 7%,transparent);transition:background-color .25s,color .25s}
+ .cgl .rail .leiste-kn .ico{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+ .cgl .rail .leiste-kn:hover{color:var(--tx);background:color-mix(in srgb,white 14%,transparent)}
+ .cgl .rail .leiste-kn::after{content:attr(data-tip);position:absolute;left:calc(100% + 14px);top:50%;transform:translate(-4px,-50%);white-space:nowrap;padding:6px 10px;border-radius:9px;background:#17150d;border:1px solid rgba(230,209,174,.35);color:var(--tx);font:500 13px/1.3 var(--sans);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:7}
+ .cgl .rail .leiste-kn:hover::after,.cgl .rail .leiste-kn:focus-visible::after{opacity:1;transform:translate(0,-50%)}
+ html.cg-leiste-zu .cgl .rail .marke{display:flex;justify-content:center;padding:0 0 14px}
+ html.cg-leiste-zu .cgl .rail .marke>a,html.cg-leiste-zu .cgl .rail .marke>.mono{display:none}
+ html.cg-leiste-zu .cgl .rail .rk,html.cg-leiste-zu .cgl .rail .rhaus,
+ html.cg-leiste-zu .cgl .rail nav a>span,html.cg-leiste-zu .cgl .rail nav a>kbd,html.cg-leiste-zu .cgl .rail nav span.wo-aus>span,html.cg-leiste-zu .cgl .rail nav span.wo-aus>kbd,
+ html.cg-leiste-zu .cgl .rail .rfuss a>span,html.cg-leiste-zu .cgl .rail .rfuss span.wo-aus>span{display:none}
+ html.cg-leiste-zu .cgl .rail.lack6 .s6rahmen{padding:20px 6px 12px}
+ html.cg-leiste-zu .cgl .rail nav,html.cg-leiste-zu .cgl .rail .rfuss{align-items:center;gap:6px}
+ html.cg-leiste-zu .cgl .rail nav a,html.cg-leiste-zu .cgl .rail nav span.wo-aus,html.cg-leiste-zu .cgl .rail .rfuss a,html.cg-leiste-zu .cgl .rail .rfuss span.wo-aus{width:52px;height:52px;padding:0;justify-content:center;border-radius:15px}
+ html.cg-leiste-zu .cgl .rail nav .ico,html.cg-leiste-zu .cgl .rail .rfuss .ico{width:20px;height:20px}
+ html.cg-leiste-zu .cgl .rail em{position:absolute;top:-4px;right:-6px;margin:0}
+ html.cg-leiste-zu .cgl .rail .rfuss{margin-top:14px;padding-top:12px}
+}
+@media (min-width:1200px) and (prefers-reduced-motion:reduce){.cgl .cg-lay{transition:none}}
+/* Robert 05.12.2026: «Kannst du die ganzen Leisten bitte irgendwie weiß machen oder beige, creme?» Abschnitts-Leisten der Liste in Creme mit dunkler Schrift;
+   das Zeichen & steht ohne eigenen Kasten auf der Leiste (Fotos der Rubriken bleiben). */
+.cgl #liste .r--rubrik{background:#f5ead8;border-color:rgba(230,209,174,.6)}
+.cgl #liste .r--rubrik:hover{background:#f9f1e3}
+.cgl #liste .r--rubrik.gewaehlt{background:#f9f1e3;border-color:var(--gold1)}
+.cgl #liste .r--rubrik .r__t b{color:#1f1c10}
+.cgl #liste .r--rubrik .r__t span,.cgl #liste .r--rubrik .r__t small,.cgl #liste .r--rubrik .r__p{color:rgba(31,28,16,.62)}
+.cgl #liste .r--rubrik .r__b{background-color:transparent}
+.cgl #liste .r--rubrik .r__k .rund{color:rgba(31,28,16,.6)}
+.cgl #liste .r--rubrik .r__k .rund:hover{color:#1f1c10;background:rgba(31,28,16,.08)}
+.cgl #liste .r--rubrik .r__k .rund.gefahr:hover{color:#a68747}
+.cgl #liste .r--rubrik.aus .r__t b{text-decoration-color:rgba(31,28,16,.5)}
+/* Reiter-Leiste im Kopf: deckend genau dort, wo das Foto hinter ihr liegt (Robert 05.12.2026, Berichtigung: der Rundung des Fotos folgend). Die Fläche liegt im Foto
+   (.wkb::after), Lage und Rundung der Leiste misst carte.js (--cg-lx/ly/lw/lh/lr), die Maske des Fotos beschneidet sie. Die Leiste selbst bleibt, wie sie war. */
+.cgl .wkopf .wkb::after{content:"";position:absolute;display:none;left:var(--cg-lx,0);top:var(--cg-ly,0);width:var(--cg-lw,0);height:var(--cg-lh,0);border-radius:var(--cg-lr,0);background:#100f09}
+/* Robert 05.12.2026: zwei Karten statt drei (Drinks mit Coffee & juices als Vorder- und Rückseite, Kitchen). TIDE (13.12.2026): drei Karten (KINILAW, MARISMA, ARVE), drei Spalten. */
+.cgl .mkarten{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cgl .mkbl.n2 .blatt{height:380px}
+.cgl .mk2 .mkbl.n2 .blatt{height:440px}
+.cgl .mk2 .mkbl.n2 .b0{transform:rotate(-3deg) translateX(-14px)}
+.cgl .mk2 .mkbl.n2 .b1{transform:rotate(3deg) translateX(14px) translateY(8px)}
+@media (max-width:1280px){.cgl .mkbl.n2 .blatt{height:330px}.cgl .mk2 .mkbl.n2 .blatt{height:400px}}
+@media (max-width:1180px){.cgl .mkarten{grid-template-columns:repeat(3,minmax(0,1fr))}.cgl .mkbl.n2 .blatt{height:290px}.cgl .mk2 .mkbl.n2 .blatt{height:350px}}
+@media (max-width:900px){.cgl .mkarten{grid-template-columns:minmax(0,1fr)}.cgl .mkbl.n2 .blatt{height:290px}.cgl .mk2 .mkbl.n2 .blatt{height:400px}}
+@media (max-width:900px){.cgl .mk2 .mkbl.n2 .b0{transform:rotate(-4deg) translateX(30px)}.cgl .mk2 .mkbl.n2 .b1{transform:rotate(4deg) translateX(-30px) translateY(8px)}}
+/* Robert 05.12.2026: Block «At a glance» in der Übersicht (Preise je Karte, Zeichen R und V, zuletzt geändert, Preise auf TravelGO) */
+.cgl .ug3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}   /* TIDE: drei Karten wie die Vorlage */
+.cgl .ugk{padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.cgl .ugk b{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;color:var(--tx);margin-top:6px}
+.cgl .ugk i{font-style:normal;font-family:var(--mono);font-size:14px;color:var(--gold1)}
+.cgl .ugz{padding:22px 24px;display:flex;flex-direction:column;gap:16px}
+.cgl .ugzr{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;align-items:start;padding-top:16px;border-top:1px solid var(--li)}
+.cgl .ugzk{display:flex;gap:14px;align-items:flex-start}.cgl .ugzk b{display:block;font-weight:500;font-size:16px;color:var(--tx)}.cgl .ugzk span{display:block;font-size:14px;line-height:1.45;color:var(--tx2);margin-top:4px}
+.cgl .ugm{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--gold1);color:var(--gold1);font:500 15px/1 var(--mono);text-decoration:none}
+.cgl .ugzc{display:flex;flex-wrap:wrap;gap:8px}.cgl .ugzc span{padding:7px 12px;border-radius:999px;font:400 13px/1.2 var(--mono);letter-spacing:.04em;color:var(--tx);background:rgba(250,241,227,.06);border:1px solid var(--li)}
+.cgl .ug2{align-items:stretch}
+.cgl .ugl{padding:22px 24px;display:flex;flex-direction:column}
+.cgl .ugl ul{list-style:none;margin:14px 0 6px;padding:0;display:flex;flex-direction:column;flex:1}
+.cgl .ugl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:11px 0;border-top:1px solid var(--li);font-size:14px;color:var(--tx2)}
+.cgl .ugl li .mono{font-size:13px;color:var(--gold1)}.cgl .ugl li b{font-weight:500;color:var(--tx)}.cgl .ugl li em{font-style:normal;grid-column:2/4}.cgl .ugl li i{font-style:normal;grid-column:2/4;font-size:13px;color:var(--tx3)}
+.cgl .ugl li:not(:has(.mono)) em{grid-column:auto}
+.cgl .ugt li{grid-template-columns:minmax(0,1fr) auto auto}.cgl .ugt li em{grid-column:auto;font-size:13px;color:var(--tx3)}.cgl .ugt li span{font-family:var(--mono);font-size:14px;color:var(--tx);white-space:nowrap}.cgl .ugt li span i{color:var(--gold1);font-style:normal}
+.cgl .ugs{font-size:14px;line-height:1.5;color:var(--tx2);margin-top:10px}
+.cgl .ugl .link{align-self:flex-start;margin-top:10px}
+@media (max-width:900px){.cgl .ug3,.cgl .ugzr{grid-template-columns:minmax(0,1fr)}.cgl .ugzr{gap:12px}.cgl .ugt li{grid-template-columns:minmax(0,1fr) auto}.cgl .ugt li em{grid-column:1/-1;order:3}}
+/* zuletzt geändert: eine Zeile je Änderung (Zeit, Karte, was, wer), damit beide Tafeln gleich viel Inhalt haben */
+.cgl .ugl ul:not(.ugt) li{grid-template-columns:118px auto minmax(0,1fr) auto;gap:12px}
+.cgl .ugl ul:not(.ugt) li em,.cgl .ugl ul:not(.ugt) li i{grid-column:auto}
+.cgl .ugl ul:not(.ugt) li em{min-width:0}
+@media (max-width:900px){.cgl .ugl ul:not(.ugt) li{grid-template-columns:auto minmax(0,1fr)}.cgl .ugl ul:not(.ugt) li em,.cgl .ugl ul:not(.ugt) li i{grid-column:1/-1}.cgl .ugl ul:not(.ugt) li em{white-space:normal}}
+/* zuletzt geändert: zwei Zeilen je Änderung (Zeit, Karte, wer / was), damit nichts über sein Feld ragt (Prüfpunkt 37) */
+.cgl .ugl ul:not(.ugt) li{grid-template-columns:118px minmax(0,1fr) auto;gap:2px 12px}
+.cgl .ugl ul:not(.ugt) li .mono{grid-row:1}.cgl .ugl ul:not(.ugt) li b{grid-row:1;grid-column:2}.cgl .ugl ul:not(.ugt) li i{grid-row:1;grid-column:3;text-align:right}
+.cgl .ugl ul:not(.ugt) li em{grid-row:2;grid-column:2/4}
+@media (max-width:900px){.cgl .ugl ul:not(.ugt) li{grid-template-columns:auto minmax(0,1fr)}.cgl .ugl ul:not(.ugt) li i{grid-row:3;grid-column:1/-1;text-align:left}.cgl .ugl ul:not(.ugt) li em{grid-column:1/-1}}
+/* Hinzufügen im Fenster eines Eintrags (Robert 05.12.2026): Name und Preis einer neuen Zeile nebeneinander */
+.dazu2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}
+@media (max-width:600px){.dazu2{grid-template-columns:minmax(0,1fr)}}
+/* Robert 05.12.2026: Reiter der Karten «grösser, mittiger … ateliermäßig» (wie die Bildkacheln im Atelier von Tasty Studios): Foto als Fläche, Name gross und mittig */
+.cgl .reiter.r3t{gap:10px;padding:10px}
+.cgl .reiter .rt{position:relative;isolation:isolate;overflow:hidden;height:128px;justify-content:center;align-items:center;padding:0 16px;border-radius:16px;color:#f6eddf}
+.cgl .reiter .rt img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;border-radius:0;filter:brightness(.45) saturate(1.05);transition:filter .4s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.cgl .reiter .rt::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,14,8,.05),rgba(15,14,8,.45))}
+.cgl .reiter .rt span{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05;text-align:center;color:#f6eddf}
+.cgl .reiter .rt:not(.an):hover{background:none}.cgl .reiter .rt:hover img{filter:brightness(.6) saturate(1.05);transform:scale(1.04)}
+.cgl .reiter .rt.an{background:none;box-shadow:inset 0 0 0 1.5px var(--gold1)}.cgl .reiter .rt.an img{filter:brightness(.62) saturate(1.05)}
+.cgl .reiter .rt .rt__m{position:absolute;top:10px;right:10px}
+@media (max-width:900px){.cgl .reiter .rt{height:88px;flex-direction:row;align-items:center;padding:0 8px}.cgl .reiter .rt img{width:100%;height:100%}.cgl .reiter .rt span{font-size:17px}}
+/* Heller Spalt an der Fotokante beim Überfahren (Oberchat 06.12.2026, Robert «so ein heller Spalt»): Weg, Skalierung und Dauer bleiben.
+   Fotoreiter: das Foto reicht 1 px über jeden Rand (vom Reiter abgeschnitten), der helle Grund des Reiters scheint beim Zurückskalieren nie an der Kante durch.
+   Übersichtskarten: das Foto mit seinem Verlauf wird als eigene Ebene gezeichnet, beim Anheben liegt seine Unterkante nie zwischen zwei Bildpunkten mit ungedeckter Fotozeile. */
+.cgl .reiter .rt img{inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px)}
+.cgl .o2b{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* Robert 05.12.2026: «wenn ich über die Karten gehe … dass sie … nach außen gehen oder nach vorne kommen … mehr 3D-Luxus-Effekt»: die Blätter fächern sich auf und kommen nach vorn */
+.cgl .mkbl{perspective:1100px}
+.cgl .mkbl .blatt{filter:none;box-shadow:0 8px 10px -2px rgba(0,0,0,.55);transition:transform .8s cubic-bezier(.16,1,.3,1),box-shadow .8s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover){
+ .cgl .mkarte:hover .mkbl .blatt{box-shadow:0 20px 22px -4px rgba(0,0,0,.6)}
+ .cgl .mkarte.mk2:hover .mkbl.n2 .b0{transform:rotate(-6deg) translateX(-34px) translateY(-4px) rotateY(10deg) scale(1.05)}
+ .cgl .mkarte.mk2:hover .mkbl.n2 .b1{transform:rotate(6deg) translateX(34px) translateY(2px) rotateY(-10deg) scale(1.05)}
+ .cgl .mkarte:not(.mk2):hover .mkbl.n2 .b0{transform:rotate(-7deg) translateX(54px) translateY(-14px) rotateY(10deg) scale(1.04)}
+ .cgl .mkarte:not(.mk2):hover .mkbl.n2 .b1{transform:rotate(7deg) translateX(-54px) translateY(-6px) rotateY(-10deg) scale(1.04)}
+ .cgl .mkarte:hover .mkbl.n1 .b0{transform:rotate(-1deg) translateY(-12px) rotateX(6deg) scale(1.05)}
+}
+@media (prefers-reduced-motion:reduce){.cgl .mkbl .blatt{transition:none}}
+/* Fenster eines Gerichts: «Where it shows» unter der Vorschau (Robert 05.12.2026) */
+.cgl .stellen{margin-top:16px;padding:16px 18px;border-radius:16px;background:rgba(250,241,227,.04);border:1px solid var(--li)}
+.cgl .stellen .mono{margin:0 0 10px;color:var(--gold1)}
+.cgl .stellen ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.cgl .stellen li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--li);font-size:14px;color:var(--tx2)}
+.cgl .stellen li .mi{width:16px;height:16px;color:var(--gold1)}.cgl .stellen li b{font-weight:500;color:var(--tx)}.cgl .stellen li span{margin-left:auto}
+.cgl .stellen__s{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:var(--tx2)}
+/* Sweep 05.12.2026 (Kacheln allein in einer Reihe): bei 901–1180 px brach die Reiter-Leiste im Kopf um, «Earlier versions» stand allein. Engere Reiter, eine Reihe. */
+@media (min-width:901px) and (max-width:1180px){.cgl .wkopf .tabs{flex-wrap:nowrap;gap:2px}.cgl .wkopf .tab{padding:10px 11px;font-size:13.5px}}
+@media (min-width:901px) and (max-width:989px){.cgl .wkopf .tabs{flex-wrap:wrap;align-self:stretch}.cgl .wkopf .tab{flex:1 1 calc(33.33% - 4px);text-align:center}}
+/* Kartenansicht: alle Punkte der Leiste (Robert 05.12.2026). Overview, Before / after, Earlier versions als schmale Kacheln neben den drei Fotokacheln. */
+.cgl .reiter.r3t{grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,2fr)) repeat(2,minmax(0,1fr))}
+.cgl .reiter .rt--klein{flex-direction:column;gap:10px;padding:0 10px;background:rgba(250,241,227,.05);box-shadow:inset 0 0 0 1px var(--li);color:var(--tx2)}
+.cgl .reiter .rt--klein::after{display:none}
+.cgl .reiter .rt--klein .ico{width:22px;height:22px;color:var(--gold1)}
+.cgl .reiter .rt--klein span{font-family:var(--sans);font-size:15px;line-height:1.25;color:var(--tx)}
+.cgl .reiter .rt--klein:hover{background:rgba(250,241,227,.1)}
+@media (max-width:1180px){.cgl .reiter.r3t{grid-template-columns:repeat(6,minmax(0,1fr))}.cgl .reiter .rt{grid-column:span 2}.cgl .reiter .rt--klein{order:1;height:64px;flex-direction:row}}
+@media (max-width:900px){.cgl .reiter .rt--klein{height:56px;gap:6px}.cgl .reiter .rt--klein span{font-size:13px}}
+/* At a glance mit Miniaturfotos und Diagrammen (Robert 05.12.2026) */
+.cgl .ugkk{display:flex;align-items:center;gap:14px}
+.cgl .ugf{flex:none;width:58px;height:58px;border-radius:14px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(248,236,217,.2)}
+.cgl .ugk b{font-size:30px;margin-top:4px}
+.cgl .ugbars{display:flex;align-items:flex-end;gap:2px;height:72px;margin-top:18px;padding:0 2px;border-bottom:1px solid var(--li2)}
+.cgl .ugbars i{flex:1 1 0;min-width:1px;border-radius:2px 2px 0 0;background:linear-gradient(180deg,var(--gold1),rgba(146,125,80,.55))}
+.cgl .ugax{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font:400 13px/1.2 var(--mono);color:var(--tx3)}
+.cgl .ugzring{position:relative;flex:none;width:56px;height:56px;display:grid;place-items:center}
+.cgl .ugzring .ugm{position:absolute;inset:11px;width:auto;height:auto;border:0}
+.cgl .ugring{position:absolute;inset:0;transform:rotate(-90deg)}
+.cgl .ugr0{fill:none;stroke:rgba(250,241,227,.1);stroke-width:4}
+.cgl .ugr1{fill:none;stroke:var(--gold1);stroke-width:4;stroke-linecap:round}
+.cgl .ugzc span{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px}
+.cgl .ugzc span i{flex:none;width:24px;height:24px;border-radius:50%;background-size:cover;background-position:center}
+.cgl .ugtage{margin:16px 0 4px}
+.cgl .ugtb{display:flex;align-items:flex-end;gap:5px;height:56px;border-bottom:1px solid var(--li2)}
+.cgl .ugtb i{flex:1 1 0;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--gold1),rgba(146,125,80,.5))}
+.cgl .ugtb i.leer{background:rgba(250,241,227,.12)}
+.cgl .ugli{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background-size:cover;background-position:center;color:#f6eddf;box-shadow:inset 0 0 0 1px rgba(248,236,217,.2)}
+.cgl .ugli .ico{width:15px;height:15px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+.cgl .ugl ul:not(.ugt) li{grid-template-columns:30px 112px minmax(0,1fr) auto}
+.cgl .ugl ul:not(.ugt) li .ugli{grid-row:1/3}
+.cgl .ugl ul:not(.ugt) li .mono{grid-column:2;grid-row:1}.cgl .ugl ul:not(.ugt) li b{grid-column:3;grid-row:1}.cgl .ugl ul:not(.ugt) li i{grid-column:4;grid-row:1}
+.cgl .ugl ul:not(.ugt) li em{grid-column:2/5;grid-row:2}
+.cgl .ugtg{display:flex;align-items:baseline;gap:12px;margin-top:14px}
+.cgl .ugtg b{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1;color:var(--gold1)}
+.cgl .ugtg span{font-size:14px;line-height:1.45;color:var(--tx2)}
+.cgl .uglg{display:flex;gap:16px;margin-top:12px;font-size:13px;color:var(--tx3)}
+.cgl .uglg span{display:inline-flex;align-items:center;gap:6px}.cgl .uglg i{width:14px;height:6px;border-radius:3px;background:rgba(246,237,223,.55)}.cgl .uglg i.tg{background:var(--gold1)}
+.cgl .ugt li{grid-template-columns:30px minmax(0,1fr) minmax(70px,120px) auto;align-items:center}
+.cgl .ugpb{display:flex;flex-direction:column;gap:3px}
+.cgl .ugpb i{display:block;height:5px;border-radius:3px;background:rgba(246,237,223,.55)}.cgl .ugpb i.tg{background:var(--gold1)}
+.cgl .ugpz{font-family:var(--mono);font-size:14px;color:var(--tx);white-space:nowrap}.cgl .ugpz i{color:var(--gold1);font-style:normal}
+@media (max-width:900px){
+  .cgl .ugl ul:not(.ugt) li{grid-template-columns:30px minmax(0,1fr)}
+  .cgl .ugl ul:not(.ugt) li .mono,.cgl .ugl ul:not(.ugt) li b,.cgl .ugl ul:not(.ugt) li em,.cgl .ugl ul:not(.ugt) li i{grid-column:2;grid-row:auto}
+  .cgl .ugl ul:not(.ugt) li .ugli{grid-row:1/5}
+  .cgl .ugt li{grid-template-columns:30px minmax(0,1fr) auto}.cgl .ugt li .ugpb{grid-column:2/4;order:3}
+}
+.cgl .ugtg b{white-space:nowrap;flex:none}
+.cgl .ugl ul:not(.ugt) li{grid-template-columns:30px 150px minmax(0,1fr) auto}
+.cgl .ugl ul:not(.ugt) li .mono{white-space:nowrap}
+@media (max-width:900px){.cgl .ugl ul:not(.ugt) li{grid-template-columns:30px minmax(0,1fr)}}
+.cgl .vorschau__z .punkte-s{margin-right:10px;font-size:13.5px;color:var(--tx2)}
+.cgl .ugk .ugspan{display:block;margin-top:14px;font-style:normal;font-family:var(--mono);font-size:14px;color:var(--gold1)}
+/* «Signs on the menu» im Stil des Ateliers (Robert 05.12.2026) */
+.cgl .ugz{gap:0}
+.cgl .ugzg{padding:26px 0 8px;border-top:1px solid var(--li)}
+.cgl .ugz>.mono+.ugzg{margin-top:14px}
+.cgl .ugzh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;margin-bottom:20px}
+.cgl .ugm2{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold1);color:var(--gold1);font:400 24px/1 var(--serif)}
+.cgl .ugzt h5{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1;color:var(--tx)}
+.cgl .ugzt p{margin-top:6px;font-size:14px;line-height:1.5;color:var(--tx2)}
+.cgl .ugzn{text-align:right}.cgl .ugzn b{display:block;font-family:var(--serif);font-weight:400;font-size:38px;line-height:1;color:var(--tx)}.cgl .ugzn span{font:400 13px/1.3 var(--mono);color:var(--tx3)}
+.cgl .ugzl{list-style:none;margin:0;padding:0;columns:3 240px;column-gap:28px}
+.cgl .ugzl li{break-inside:avoid;display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--li)}
+.cgl .ugzf{flex:none;width:64px;height:48px;border-radius:10px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(248,236,217,.15)}
+.cgl .ugzx{min-width:0}.cgl .ugzx b{display:block;font-weight:500;font-size:15px;line-height:1.3;color:var(--tx)}.cgl .ugzx i{display:block;margin-top:3px;font-style:normal;font-size:13px;color:var(--tx3)}
+@media (max-width:900px){.cgl .ugzh{grid-template-columns:auto minmax(0,1fr);gap:14px}.cgl .ugzn{grid-column:1/-1;text-align:left;display:flex;align-items:baseline;gap:8px}.cgl .ugzn b{font-size:30px}.cgl .ugzl{columns:1}}
+/* «Recently changed» nach Tagen, mit Foto des Gerichts (Robert 05.12.2026) */
+.cgl .ugkopf{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cgl .ugbspm{padding:5px 10px;border-radius:999px;border:1px solid rgba(230,209,174,.4);font:400 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold1)}
+.cgl .ugl ul.ugcl{margin:12px 0 6px}
+.cgl .ugl ul.ugcl li.ugday{display:block;padding:14px 0 6px;border-top:0;font:400 13px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold1)}
+.cgl .ugl ul.ugcl li.ugc{display:grid;grid-template-columns:52px 44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--li)}
+.cgl .ugl ul.ugcl li.ugc .mono{grid-row:auto;grid-column:auto;font-size:13px;color:var(--tx3);white-space:nowrap}
+.cgl .ugcf{width:44px;height:44px;border-radius:10px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(248,236,217,.15)}
+.cgl .ugct{min-width:0}.cgl .ugct b{display:block;font-weight:500;font-size:15px;color:var(--tx)}.cgl .ugct em{display:block;margin-top:3px;font-style:normal;font-size:13.5px;color:var(--tx2)}
+.cgl .ugl ul.ugcl li.ugc i{grid-row:auto;grid-column:auto;font-style:normal;font-size:13px;color:var(--tx3);text-align:right}
+@media (max-width:900px){.cgl .ugl ul.ugcl li.ugc{grid-template-columns:44px 44px minmax(0,1fr)}.cgl .ugl ul.ugcl li.ugc i{grid-column:3;text-align:left}}
+.cgl .ugzl{columns:var(--sp,3)}
+.cgl .ugz>.mono+.ugzg{margin-top:4px;padding-top:18px;border-top:0}
+.cgl .ugzt p{margin:6px 0 0}
+.cgl .ug2{grid-template-columns:minmax(0,1fr)}
+@media (max-width:900px){.cgl .ugzl{columns:1}}
+@media (max-width:900px){.cgl .ugl ul.ugcl li.ugc{grid-template-columns:58px 40px minmax(0,1fr);gap:10px}.cgl .ugl ul.ugcl li.ugc .ugcf{width:40px;height:40px}.cgl .ugl ul.ugcl li.ugc .mono{letter-spacing:.06em}}
+
+/* «Where it shows» mit Ausschnitt je Stelle (Robert 05.12.2026): Zeile als Knopf, darunter die Schublade */
+.cgl .stellen li.stz{display:block;padding:0}
+.cgl .stellen .stz__k{appearance:none;border:0;background:none;font:inherit;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:9px 0;cursor:pointer;font-size:14px;color:var(--tx2);text-align:left}
+.cgl .stellen .stz__k:hover b{color:var(--gold1)}
+.cgl .stellen .stz__p{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s ease}
+.cgl .stellen .stz--auf .stz__p{transform:rotate(180deg)}
+.cgl .stellen .stz__s{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
+.cgl .stellen .stz--auf .stz__s{grid-template-rows:1fr}
+.cgl .stellen .stz__i{overflow:hidden;min-height:0}
+.cgl .stellen .stb{position:relative;height:210px;margin:2px 0 12px;border-radius:12px;overflow:hidden;background:#f3e8d7;box-shadow:inset 0 0 0 1px rgba(248,236,217,.18)}
+.cgl .stellen .stb iframe{position:absolute;left:0;top:0;border:0;pointer-events:none;transform-origin:0 0;opacity:0;transition:opacity .3s ease}
+.cgl .stellen .stb.bereit iframe{opacity:1}
+@media (prefers-reduced-motion:reduce){.cgl .stellen .stz__s,.cgl .stellen .stz__p,.cgl .stellen .stb iframe{transition:none}}
+
+/* Verschwindende Leisten (Oberchat 05.12.2026) */
+.cgl .leiste,.cgl .sekt{transition:transform .25s ease,opacity .25s ease}
+.cgl .leiste.cg-weg{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
+.cgl .sekt.cg-weg{transform:translateY(-100%);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.cgl .leiste.cg-weg,.cgl .sekt.cg-weg{transform:none}}
+/* «← Back to <Werkzeug>» in der Kennzeile über dem Titel (Oberchat 06.12.2026, Vorlage Brand book editor wechsel/ZURUECK.md): rechtsbündig, Schrift und Grösse der
+   Kennzeile, Pfeil links; passt er nicht daneben, steht er in der zweiten Zeile, wieder rechtsbündig. Keine Fläche, nichts Festes. */
+.cgl .wkopf .cg-kenn{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:24px;row-gap:6px}
+.cgl .wkopf .cg-kenn>.mono{min-width:0}
+.cgl .wkopf .cg-zurueck{margin-left:auto;padding:0;border:0;background:none;cursor:pointer;white-space:nowrap;transition:color .3s}
+.cgl .wkopf .cg-zurueck:hover{color:var(--tx)}
+.cgl .wkopf .cg-zurueck[hidden]{display:none}
+
+.cgl .vgl__z--bsp{opacity:.8}
+.cgl .vgl__z--bsp .mono{color:var(--gold1)}
+.cgl .vgl__z--bsp > .mono{display:block}.cgl .vgl__z--bsp > .mono small{display:block;margin-top:6px}
+
+/* Signs on the menu nach Rubrik (Robert 05.12.2026) */
+.cgl .ugrb{list-style:none;margin:0;padding:0}
+.cgl .ugrb li{display:grid;grid-template-columns:96px minmax(150px,240px) minmax(0,1fr);align-items:center;gap:20px;padding:14px 0;border-top:1px solid var(--li)}
+.cgl .ugrbf{width:96px;height:72px;border-radius:12px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(248,236,217,.15)}
+.cgl .ugrbk b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.15;color:var(--tx)}
+.cgl .ugrbk i{display:block;margin-top:5px;font-style:normal;font:400 13px/1.3 var(--mono);color:var(--tx3)}
+.cgl .ugrbn{display:flex;flex-wrap:wrap;gap:8px}
+.cgl .ugrbn span{padding:7px 13px;border-radius:999px;border:1px solid var(--li);font-size:14px;line-height:1.3;color:var(--tx2)}
+@media (max-width:900px){.cgl .ugrb li{grid-template-columns:72px minmax(0,1fr);gap:14px}.cgl .ugrbf{width:72px;height:56px}.cgl .ugrbn{grid-column:1/-1}}
+
+/* Knopfleisten als Mulden ohne Kasten (Oberchat 05.12.2026, umgesetzt wie Print & feed f7993232 / Sticker editor 63bbfb0c): kein gemeinsamer Rahmen,
+   jeder Reiter eine eigene eingeprägte Mulde, der gewählte trägt den erhabenen Goldknopf (Kreuzschraffur), der wie ein Tropfen zum neuen Reiter zieht (carte.js). */
+.cgl .cg-mulde{position:relative;isolation:isolate;background:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;gap:6px!important}
+.cgl .cg-mulde>button,.cgl .cg-mulde>a{position:relative;z-index:1;border-color:transparent!important;
+  background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.2)),var(--mulde-grund,transparent)!important;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06)!important;transition:background .2s,color .2s}
+.cgl .sekt.cg-mulde{--mulde-grund:#211e13}
+@media (hover:hover){.cgl .cg-mulde>button:not(.an):not([aria-pressed="true"]):hover,.cgl .cg-mulde>a:not(.an):hover{background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.14)),var(--mulde-grund,transparent)!important;color:var(--tx)!important}}
+.cgl .cg-mulde>.cg-knopf{position:absolute;z-index:2;left:0;top:0;width:0;height:0;border-radius:999px;pointer-events:none;opacity:0;
+  background:repeating-linear-gradient(45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),linear-gradient(150deg,var(--gold1),var(--gold2));
+  box-shadow:0 2px 4px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5);transition:opacity .2s;will-change:transform,width,height}
+.cgl .cg-mulde--bereit>.an,.cgl .cg-mulde--bereit>[aria-pressed="true"],.cgl .cg-mulde--bereit>[aria-current="true"],.cgl .cg-mulde--bereit>[aria-selected="true"]{background:transparent!important;box-shadow:none!important;border-color:transparent!important;color:#1a180c!important;z-index:3}
+
+/* Signs dichter (Robert 05.12.2026: «nach wie vor viel zu viel Platz … viel zu viel Leerraum»): Rubriken nebeneinander in fester Spaltenzahl (4 = 2+2, 3 = 3, ab 5 = 3),
+   Foto, Name und Anzahl in einer Zeile, Gerichte darunter; Kopf je Zeichen in einer Zeile, kleinere Abstände. */
+.cgl .ugz .ugzg{padding:16px 0 4px}
+.cgl .ugz>.mono+.ugzg{padding-top:12px}
+.cgl .ugz .ugzh{gap:14px;margin-bottom:10px}
+.cgl .ugz .ugm2{width:40px;height:40px;font-size:19px}
+.cgl .ugz .ugzt{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:16px;row-gap:2px}
+.cgl .ugz .ugzt h5{font-size:22px}
+.cgl .ugz .ugzt p{margin:0;font-size:14px}
+.cgl .ugz .ugzn{display:flex;align-items:baseline;gap:8px}.cgl .ugz .ugzn b{display:inline;font-size:28px}
+.cgl .ugrb{display:grid;grid-template-columns:repeat(var(--sp,2),minmax(0,1fr));column-gap:28px}
+.cgl .ugrb li{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:14px;row-gap:8px;align-items:start;padding:12px 0}
+.cgl .ugrbf{grid-row:1/3;width:64px;height:52px;border-radius:10px}
+.cgl .ugrbk{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cgl .ugrbk b{display:inline;font-size:19px}.cgl .ugrbk i{display:inline;margin:0}
+.cgl .ugrbn{grid-column:2;gap:6px}
+.cgl .ugrbn span{padding:5px 11px;font-size:13.5px}
+@media (max-width:900px){.cgl .ugrb{grid-template-columns:minmax(0,1fr)}.cgl .ugrb li{grid-template-columns:56px minmax(0,1fr)}.cgl .ugrbf{width:56px;height:46px}.cgl .ugrbn{grid-column:1/-1}.cgl .ugz .ugzh{grid-template-columns:auto minmax(0,1fr)}}
+.cgl .ugz .ugzg{padding:12px 0 0}.cgl .ugz .ugzh{margin-bottom:6px}
+
+/* Kopffoto ganz, mit runder Kante unten, 20 px (Handy 14 px) über den Reitern (Oberchat 05.12.2026, Vorlage Sticker editor 63bbfb0c; carte.js setzt --cg-fb) */
+.cgl .wkopf.cg-foto-ab .wkb{top:0!important;bottom:var(--cg-fb,0)!important;height:auto!important;border-radius:0 22px 0 0;
+  -webkit-mask-image:radial-gradient(85% 75% at 100% 25%,#000000 99.3%,transparent 100%)!important;mask-image:radial-gradient(85% 75% at 100% 25%,#000000 99.3%,transparent 100%)!important}
+.cgl .wkopf.cg-foto-ab::after{bottom:var(--cg-fb,0);-webkit-mask-image:radial-gradient(85% 75% at 100% 25%,#000000 99.3%,transparent 100%);mask-image:radial-gradient(85% 75% at 100% 25%,#000000 99.3%,transparent 100%);border-radius:0 22px 0 0}
+
+/* Dichter (Robert 05.12.2026: «viel zu viel Leerraum … bei Signs on the Menu … super unübersichtlich»):
+   Signs als ein Raster nach Rubrik (Zeichen an jedem Gericht), Recently changed und Prices on TravelGO in zwei Spalten, alles linksbündig. */
+.cgl .ugwl{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}
+.cgl .ugwlz{display:flex;align-items:center;flex-wrap:wrap;column-gap:12px;row-gap:4px}
+.cgl .ugwlz .ugm2{width:34px;height:34px;font-size:17px}
+.cgl .ugwlz b{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.1;color:var(--tx)}
+.cgl .ugwlz i{font:400 13px/1.3 var(--mono);font-style:normal;color:var(--gold1)}
+.cgl .ugwlz span{font-size:14px;line-height:1.4;color:var(--tx2)}
+.cgl .ugws{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--sp,3),minmax(0,1fr));column-gap:28px}
+.cgl .ugws li{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:14px;row-gap:8px;align-items:start;align-content:start;padding:14px 0 6px;border-top:1px solid var(--li)}
+.cgl .ugws .ugrbf{grid-row:1/3;width:56px;height:46px;border-radius:10px}
+.cgl .ugwk b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.15;color:var(--tx)}
+.cgl .ugwk i{display:block;margin-top:2px;font:400 13px/1.3 var(--mono);font-style:normal;color:var(--tx3)}
+.cgl .ugwg{display:flex;flex-direction:column;gap:5px}
+.cgl .ugwg span{font-size:14px;line-height:1.4;color:var(--tx2)}
+.cgl .ugwg em{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:8px;border-radius:50%;border:1px solid var(--gold1);font:normal 400 13px/1 var(--serif);color:var(--gold1);vertical-align:1px}
+.cgl .ugl ul.ugw2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px;flex:none}
+.cgl .ugl ul.ugcl.ugw2 li.ugc{grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0}
+.cgl .ugl ul.ugcl.ugw2 li.ugc .ugcf{width:48px;height:48px}
+.cgl .ugl ul.ugcl.ugw2 li.ugc .ugct i{display:block;margin-top:4px;font-style:normal;font-size:13px;line-height:1.35;color:var(--tx3);text-align:left}
+.cgl .ugl ul.ugcl.ugw2 li.ugc .ugct i .mono{display:inline;white-space:nowrap;font-size:13px;color:var(--gold1);letter-spacing:.04em}
+.cgl .ugl ul.ugt.ugw2 li{grid-template-columns:40px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:14px;row-gap:7px;align-items:center;padding:12px 0}
+.cgl .ugl ul.ugt.ugw2 li .ugli{grid-row:1/3;grid-column:1;width:40px;height:40px;border-radius:10px}
+.cgl .ugl ul.ugt.ugw2 li b{grid-column:2;grid-row:1;min-width:0}
+.cgl .ugl ul.ugt.ugw2 li .ugpz{grid-column:3;grid-row:1}
+.cgl .ugl ul.ugt.ugw2 li .ugpb{grid-column:2/4;grid-row:2;order:0}
+@media (max-width:900px){.cgl .ugws,.cgl .ugl ul.ugw2{grid-template-columns:minmax(0,1fr)}}
+/* Prices on TravelGO als Säulen (Robert 05.12.2026) */
+.cgl .ugl ul.ugbc{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));column-gap:18px;margin:18px 0 6px;padding:0;flex:none}
+.cgl .ugl ul.ugbc li{display:flex;flex-direction:column;gap:12px;padding:0;border:0;align-items:stretch}
+.cgl .ugbb{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:6px;height:220px;padding-top:26px;border-bottom:1px solid var(--li2,rgba(248,236,217,.28))}
+.cgl .ugbb>span{position:relative;flex:1 1 0;max-width:40px;border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,rgba(246,237,223,.62),rgba(246,237,223,.38))}
+.cgl .ugbb>.ugbt{background:linear-gradient(180deg,var(--gold1),var(--gold2))}
+.cgl .ugbb>span i{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);font:400 13px/1.2 var(--mono);font-style:normal;color:var(--tx2);white-space:nowrap;text-align:center}
+.cgl .ugbb>.ugbt i{color:var(--gold1)}
+.cgl .ugbk{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.cgl .ugl ul.ugbc .ugli{width:40px;height:40px;border-radius:10px}
+.cgl .ugl ul.ugbc li b{font-weight:500;font-size:13.5px;line-height:1.3;color:var(--tx)}
+@media (max-width:900px){.cgl .ugl ul.ugbc{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:10px;row-gap:22px}.cgl .ugbb{height:150px;gap:4px}.cgl .ugbb>span i{font-size:13px}}
+
+/* Signs on the menu, Fassung 7 der Wahlseite (Robert 05.12.2026): Anteil als Balken je Rubrik */
+.cgl .ugz .sgl{display:flex;align-items:center;flex-wrap:wrap;column-gap:12px;row-gap:4px}
+.cgl .ugz .sgl .ugm2{width:34px;height:34px;font-size:17px}
+.cgl .ugz .sgl b{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.1;color:var(--tx)}
+.cgl .ugz .sgl i{font:400 13px/1.3 var(--mono);font-style:normal;color:var(--gold1)}
+.cgl .ugz .sgl span{font-size:14px;line-height:1.4;color:var(--tx2)}
+.cgl .sg7{padding:16px 0 6px}.cgl .sg7+.sg7{border-top:1px solid var(--li);margin-top:10px}
+.cgl .sg7a{height:8px;margin:12px 0 6px;border-radius:4px;background:rgba(250,241,227,.08);overflow:hidden}.cgl .sg7a span{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold1))}
+.cgl .sg7 ul{list-style:none;margin:6px 0 0;padding:0}
+.cgl .sg7 li{display:grid;grid-template-columns:150px minmax(120px,260px) 30px minmax(0,1fr);gap:14px;align-items:center;padding:8px 0;border-top:1px solid var(--li)}
+.cgl .sg7 li b{font-family:var(--serif);font-weight:400;font-size:17px;color:var(--tx)}
+.cgl .sg7b{height:14px;border-radius:4px;background:rgba(250,241,227,.06)}.cgl .sg7b span{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--gold2),var(--gold1))}
+.cgl .sg7 li i{font:400 14px/1 var(--mono);font-style:normal;color:var(--gold1)}
+.cgl .sg7 li em{font-style:normal;font-size:14px;line-height:1.4;color:var(--tx2)}
+.cgl .ugz .sg7:first-of-type{padding-top:12px}
+@media (max-width:900px){.cgl .sg7 li{grid-template-columns:minmax(0,1fr) 30px;gap:6px 12px}.cgl .sg7 li .sg7b{grid-column:1/-1;grid-row:2}.cgl .sg7 li em{grid-column:1/-1}}
+
+/* Prices on TravelGO, Fassung 6 der Wahlseite (Robert 05.12.2026): Unterschied von einer Mittellinie aus (aus wahl-tg.css) */
+.cgl .tg6k{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,1fr) 100px;column-gap:16px;margin-top:16px;font:400 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tx3)}
+.cgl .tg6k span:first-child{grid-column:2;text-align:right;padding-right:4px}
+.cgl .tg6k span:last-child{grid-column:3;padding-left:4px;color:var(--gold1)}
+.cgl .tg6{margin:8px 0 8px}
+.cgl .tg6z{display:grid;grid-template-columns:230px minmax(0,1fr) 100px;gap:16px;align-items:center;padding:7px 0;border-top:1px solid var(--li)}
+.cgl .tg6z b{font-weight:500;font-size:14.5px;color:var(--tx)}
+.cgl .tg6l{position:relative;height:16px}
+.cgl .tg6l::before{content:"";position:absolute;left:50%;top:-8px;bottom:-8px;width:1px;background:var(--li2,rgba(248,236,217,.3))}
+.cgl .tg6n,.cgl .tg6p{position:absolute;top:0;height:16px;border-radius:4px}
+.cgl .tg6n{right:50%;background:linear-gradient(270deg,rgba(246,237,223,.6),rgba(246,237,223,.35))}
+.cgl .tg6p{left:50%;background:linear-gradient(90deg,var(--gold2),var(--gold1))}
+.cgl .tg6z em{font:400 14px/1 var(--mono);font-style:normal;color:var(--tx);text-align:right}
+@media (max-width:900px){.cgl .tg6k{display:none}.cgl .tg6z{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.cgl .tg6l{grid-column:1/-1;grid-row:2}}
+/* Naht an der Fotounterkante in WebKit (Oberchat 07.12.2026): Während die Übersichtskarte beim Überfahren steigt oder zurückgeht, steht sie zwischen zwei
+   Bildpunkten. Foto und Verlauf (::after) enden dann auf derselben angeschnittenen Zeile, und das Foto scheint dort hell durch. Nur für die 0,5 s der Bewegung
+   reicht der Verlauf 1 px tiefer, mit gleicher Verteilung auf dem Foto; die angeschnittene Fotozeile liegt so ganz unter dem Verlauf. In Ruhe pixelgleich wie vorher;
+   Weg, Skalierung und Dauer der Bewegung unverändert. Zwei gleiche Abläufe mit verschiedenem Namen, damit er beim Überfahren und beim Verlassen neu beginnt. */
+@keyframes o2naht-an{from,to{bottom:-1px;background:linear-gradient(180deg,rgba(13,12,6,0) calc((100% - 1px) * .4),rgba(21,19,11,.85) calc(100% - 1px),rgba(21,19,11,.85))}}
+@keyframes o2naht-ab{from,to{bottom:-1px;background:linear-gradient(180deg,rgba(13,12,6,0) calc((100% - 1px) * .4),rgba(21,19,11,.85) calc(100% - 1px),rgba(21,19,11,.85))}}
+.cgl .o2b::after{animation:o2naht-ab .5s}
+.cgl .o2:hover .o2b::after{animation-name:o2naht-an}
+/* Nachprüfung 08.12.2026, reception-N7 (alle-119): seit die Leiste seitlich nicht mehr schiebt, schnitt sie das Namensschild des Einklapp-Knopfs ab.
+   Beim Zeigen steht das Schild fest im Fenster an seiner gewohnten Stelle neben dem Knopf; es ragt so nicht in die Leiste und macht sie nicht breiter. */
+html .cgl .rail .leiste-kn:is(:hover,:focus-visible)::after{position:fixed;inset:auto;justify-self:start;align-self:start;margin:15px 0 0 44px;transform:translateY(-50%)}
+.cgl .ugk .ugbspm{align-self:flex-start;justify-self:start;width:max-content;margin-top:10px}   /* KINILAW: Beispielpreise als kleines Schild unter der Spanne */
+/* TIDE (13.12.2026): drei Karten. Reiterleiste Übersicht, KINILAW, MARISMA, ARVE, Fassungen ohne leere Spalte; schmaler die drei Karten in einer Reihe, darunter
+   Übersicht und Fassungen je halb (Leerraum-Regel) */
+.cgl .reiter.r3t{grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,2fr)) minmax(0,1fr)}
+@media (max-width:1180px){.cgl .reiter.r3t{grid-template-columns:repeat(6,minmax(0,1fr))}.cgl .reiter .rt{grid-column:span 2}.cgl .reiter .rt--klein{grid-column:span 3}}
+@media (max-width:560px){
+  .cgl .wkopf .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-self:stretch}
+  .cgl .wkopf .tabs .tab{text-align:center;grid-column:span 2;min-width:0;padding-inline:6px}
+  .cgl .wkopf .tabs .tab:nth-last-child(-n+2){grid-column:span 3}
+  .cgl:has(.leiste.entwurf){--leiste:112px}
+  .cgl .leiste.entwurf{flex-wrap:wrap;gap:6px;border-radius:22px}
+  .cgl .leiste.entwurf .wleist__t,.cgl .leiste.entwurf .wr{flex:1 1 100%}
+  .cgl .leiste.entwurf .wr .wk:not(.gold){width:42px;padding:0;justify-content:center}
+  .cgl .leiste.entwurf .wr .wk.gold{flex:1 1 auto;padding-inline:12px;justify-content:center}
+}
+/* KINILAW 11.12.2026: «Zuletzt geändert» steht allein über die ganze Breite (kein TravelGO). Die Spalte darf nicht breiter als die Seite werden, und der Kopf
+   der Tafel (Titel, «Beispieldaten», «Beispiele entfernen», deutsch länger) bricht am Handy um, statt seitlich überzulaufen (390 px: 119 px über den Rand). */
+.cgl #ueber > .rr{grid-template-columns:minmax(0,1fr)}
+.cgl .ugkopf{flex-wrap:wrap;row-gap:8px}
+@media (max-width:520px){.cgl .cg-oben .cg-kurz{font-size:13px;letter-spacing:.02em}}
+
+/* KINILAW (12.12.2026, Codex): die Rubrik-Knöpfe der Karten brechen um, wenn die Zeile am Handy nicht reicht */
+html body.cgl .mkchips{flex-wrap:wrap}
+html body.cgl .mkchips span{white-space:normal;max-width:100%}
+/* TIDE: fünf Reiter im Kopf zwischen 901 und 989 px als drei und zwei, beide Reihen voll (Regel der Vorlage, flex 1 1 33 %) */
+/* KINILAW (12.12.2026, Codex): lange Preisangaben brechen an den Abständen um (Betrag und Währung bleiben über das feste Leerzeichen zusammen) */
+html body.cgl .r__p{white-space:normal;max-width:45%;text-align:right}
+
+/* TIDE (Fehlerjagd 13.12.2026): die neun Farben im Gestalten stehen in einer Reihe (vorher 7 + 2, eine halb leere Reihe) */
+.cgl.lc .gst .gst-farben{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;justify-items:center}
+.cgl.lc .gst .gst-farben button{width:100%;max-width:28px;height:auto;aspect-ratio:1}
+/* Meldungen mit Knöpfen: der Satz behält seine Breite (vorher zwei Wörter je Zeile neben «Rückgängig» und «Vorher, nachher»), die Knöpfe rücken darunter */
+@media (min-width:561px){.cgl .quit{flex-wrap:wrap}.cgl .quit>div{flex:1 1 220px!important}.cgl .quit:has(> :nth-child(3))>div{flex-basis:100%!important}.cgl .quit:has(> :nth-child(3))>:nth-child(2){margin-left:auto}}   /* sag() setzt flex:1 im style-Attribut, darum !important; Handy: carte.css (Satz über die ganze Breite) */
+
+/* TIDE Titelgrösse (Robert 15.12.2026): ein Mass für den Haupttitel aller Werkzeuge, 100 px bei 1440, im selben Verhältnis bei anderen Breiten, nie unter 52 px (390). */
+/* Ohne !important: titelPasst() in carte.js verkleinert nur, wenn ein Wort nicht in die Spalte passt oder ans Kopffoto stösst. */
+body.cgl #kopf .wki h2{font-size:max(52px, 6.9444vw)}

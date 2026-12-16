@@ -1,0 +1,34 @@
+/* «To the top» je langem Bereich (Oberchat 06.12.2026, Robert in Safari, Menus → Drinks: «… da ist auch kein To-the-Top-Button … ganz oben rechts … Bei allen
+   Sachen, überall in allen Tools»). Knopf wie in der Kopfleiste (#oben .cg-hoch): goldener Pfeil nach oben, «To the top» in einer Zeile, 14 px, 500, Textfarbe.
+   Eigener Platz, nie über Inhalt oder einem anderen Knopf (wechsel/ZURUECK.md Regel 1, Prüfpunkt 47). Ablauf in oben.js. */
+.cg-oben-kn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(248,236,217,.18);
+  background:rgba(250,241,227,.06);color:var(--tx,#f6eddf);font:500 14px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:normal;white-space:nowrap;cursor:pointer;
+  transition:background-color .3s,border-color .3s,opacity .25s ease,visibility 0s}
+.cg-oben-kn:hover{background:rgba(250,241,227,.12);border-color:rgba(230,209,174,.38)}
+.cg-oben-kn .ico{width:17px;height:17px;flex:none;fill:none;stroke:var(--gold1,#e6d1ae);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cg-oben-kn.cg-oben-aus{visibility:hidden;opacity:0;pointer-events:none;transition:opacity .25s ease,visibility 0s .25s}   /* Platz bleibt frei: nichts springt */
+@media (max-width:520px){.cg-oben-kn{width:40px;height:40px;padding:0}.cg-oben-kn>span{display:none}}   /* am Handy nur der Pfeil, wie in der Kopfleiste */
+
+/* Seite: Kopfleiste, die beim Scrollen oben stehen bleibt (deckend, wie die Kopfleiste am Handy). Sie liegt über der Spalte rechts neben einer stehenden Vorschau,
+   sonst über dem ganzen Inhalt; links die Kennzeile des Bereichs. Ab 400 px gescrollt, vorher nicht da. */
+.cg-hochleiste{position:fixed;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box;padding:10px 10px 10px 22px;
+  border-radius:0 0 22px 22px;border:1px solid rgba(248,236,217,.14);border-top:0;background-color:#15130c;background-image:linear-gradient(170deg,#1e1c13,#12110a 60%,#0f0e08);
+  box-shadow:inset 0 -1px 0 rgba(0,0,0,.3),0 20px 40px -30px rgba(0,0,0,.9);
+  transform:translateY(-8px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .25s ease,opacity .25s ease,visibility 0s .25s}
+.cg-hochleiste.da{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .25s ease,opacity .25s ease,visibility 0s}
+.cg-hochleiste__t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 13px/1.3 "DM Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3,rgba(246,237,223,.62))}
+@media (prefers-reduced-motion:reduce){.cg-hochleiste,.cg-hochleiste.da{transform:none}}
+
+/* Vorschau (Rahmen): in ihrer stehenden Kopfzeile zwischen Titel und Umschalter; der Titel bricht dort um, der Platz bleibt immer frei */
+.cgl .vorschau__k #v-titel{display:block;flex:1 1 auto}   /* Zeichen und Titel fliessen als eine Zeile und brechen gemeinsam um */
+.cgl .vorschau__k #v-titel>.ico{margin-right:10px;vertical-align:-2px}
+.cgl .vorschau__k .vsk__oben{margin-left:auto;height:40px}   /* so hoch wie der Umschalter daneben: die Kopfzeile behält ihre Höhe */
+
+/* Listen in Fenstern (z. B. «All 49»): in der Kopfzeile des Fensters links neben «Close» */
+.cgl .fenster__k.mit-oben h2{padding-right:200px}
+.cgl .fenster__k .fenster__oben{position:absolute;top:20px;right:74px;z-index:1}
+@media (max-width:520px){.cgl .fenster__k.mit-oben h2{padding-right:104px}.cgl .fenster__k .fenster__oben{right:66px}}
+
+/* carte-F70, F71: die gemeinsame Schicht verschiebt jeden Knopf .cg-oben-kn beim Runterscrollen nach oben. Der Knopf der Kopfleiste gleitet mit seiner Leiste (oben.js),
+   der Knopf der Vorschau und der Knopf in Fenstern bleiben in ihrer Kopfzeile (vorher stand der Knopf der Vorschau 104 px darüber, über der Kachel «Drinks»). */
+.cg-hochleiste .cg-oben-kn,.cgl .vorschau__k .vsk__oben,.cgl .fenster__k .fenster__oben{translate:none!important}

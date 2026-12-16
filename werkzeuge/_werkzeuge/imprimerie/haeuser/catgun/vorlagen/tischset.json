@@ -1,0 +1,132 @@
+{
+"art": "tischset",
+"format": "a3q",
+"vorlagen": [
+{
+"id": "tischset-001",
+"titel": "Tischset · KINILAW",
+"bereich": "KINILAW",
+"vorlage": "karte",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Philippinisch",
+"titel": "KINILAW",
+"liste": [
+{
+"name": "CLOUD 9",
+"detail": "Tuba",
+"preis": ""
+},
+{
+"name": "JACKING HORSE",
+"detail": "Sinuglaw",
+"preis": ""
+},
+{
+"name": "ÖVELGÖNNE",
+"detail": "Gata",
+"preis": ""
+},
+{
+"name": "LANDUNGSBRÜCKEN",
+"detail": "Kilawen",
+"preis": ""
+},
+{
+"name": "ROCK ISLAND",
+"detail": "Puso",
+"preis": ""
+},
+{
+"name": "TUASON",
+"detail": "Kurat",
+"preis": ""
+}
+],
+"fuss": ""
+}
+},
+{
+"id": "tischset-002",
+"titel": "Tischset · Ebbe und Flut",
+"bereich": "Das Haus",
+"vorlage": "geteilt",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b31",
+"ueber": "53°33′ N · 10°00′ E",
+"titel": "Ebbe und Flut",
+"text": "Die Elbe in Hamburg steigt und fällt zweimal am Tag um rund 3,6 Meter.",
+"aktion": "Övelgönne · Hamburg"
+}
+},
+{
+"id": "tischset-003",
+"titel": "Tischset · Am Ufer",
+"bereich": "Das Haus",
+"vorlage": "karte",
+"ton": "creme",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Anreise und Umgebung",
+"titel": "Am Ufer der Elbe",
+"liste": [
+{
+"name": "Landungsbrücken",
+"detail": "Hier legt die HADAG-Fähre 62 ab.",
+"preis": ""
+},
+{
+"name": "Anleger Neumühlen",
+"detail": "Die Fähre 62 legt hier an, Bus 112 hält ebenfalls in Neumühlen.",
+"preis": ""
+},
+{
+"name": "Museumshafen Oevelgönne",
+"detail": "Am Anleger Neumühlen liegt der Museumshafen mit historischen Schiffen.",
+"preis": ""
+},
+{
+"name": "Lotsenhäuser",
+"detail": "Am Fussweg Övelgönne stehen Häuser, in denen lange Lotsen und Kapitäne wohnten.",
+"preis": ""
+},
+{
+"name": "Himmelsleiter",
+"detail": "Eine Treppe mit 126 Stufen führt vom Strand den Geesthang hinauf zur Elbchaussee.",
+"preis": ""
+},
+{
+"name": "Burchardkai",
+"detail": "Am anderen Ufer liegt der Containerterminal Burchardkai mit 30 Containerbrücken.",
+"preis": ""
+}
+],
+"fuss": ""
+}
+}
+]
+}

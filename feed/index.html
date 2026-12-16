@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script src="ts-sicher.js?v=1"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TIDE · Instagram-Feed</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#25210F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23474020'/%3E%3Cpath d='M7 19c3-3 6-3 9 0s6 3 9 0' stroke='%23F7EEE0' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Marcellus';font-weight:100 900;font-display:block;src:url('fonts/Marcellus.woff2') format('woff2')}
+@font-face{font-family:'Jost';font-weight:300 600;font-display:block;src:url('fonts/Jost.woff2') format('woff2')}
+@font-face{font-family:'DM Mono';font-weight:400;font-display:block;src:url('fonts/DMMono-normal-400.woff2') format('woff2')}
+:root{--nacht:#25210F;--gold:#D9C7B0;--papier:#F7EEE0;--e1:cubic-bezier(.16,1,.3,1);--e2:cubic-bezier(.32,.72,0,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--nacht);color:#fff;font-family:'Jost',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--nacht) url('../tapete-haus.png') 50% 0/220px auto;min-height:100vh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.stage{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;gap:clamp(40px,7vw,110px);padding:56px 24px}
+.aside{max-width:430px}
+.aside>*{opacity:0;transform:translateY(34px);animation:auf 1.2s var(--e1) forwards}
+.aside>*:nth-child(2){animation-delay:.1s}.aside>*:nth-child(3){animation-delay:.2s}.aside>*:nth-child(4){animation-delay:.3s}.aside>*:nth-child(5){animation-delay:.4s}.aside>*:nth-child(6){animation-delay:.5s}.aside>*:nth-child(7){animation-delay:.6s}
+@keyframes auf{to{opacity:1;transform:none}}
+.aside .ce{width:200px;height:auto;color:var(--gold);margin-bottom:30px;display:block}.aside .ce svg{width:100%;height:auto;display:block}
+.aside .kap{display:flex;align-items:center;gap:16px;font-family:'Marcellus',Georgia,serif;color:var(--gold);font-size:1.08rem;margin-bottom:22px}
+.aside .kap i{width:64px;height:1px;background:currentColor;opacity:.75}
+.aside h1{font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:clamp(2.8rem,4.6vw,4.3rem);line-height:1.06;margin-bottom:26px}
+.aside h1 em{font-style:normal;color:var(--gold);display:block}
+.aside p{font-size:1.1rem;line-height:1.66;color:rgba(255,255,255,.82)}
+.aside p+p{margin-top:14px}
+.aside dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin-top:30px;padding-top:24px;border-top:1px solid rgba(217,199,176,.3);font-size:.98rem}
+.aside dt{font-family:'DM Mono',monospace;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding-top:3px}
+.aside dd{color:rgba(255,255,255,.82);line-height:1.5}
+.kn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:14px;height:54px;padding:0 8px 0 26px;border-radius:999px;margin-top:32px;font-family:'DM Mono',monospace;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:#25210F;
+  background:linear-gradient(180deg,#FBF6EC,#EDE1CC 46%,#D9C7B0);box-shadow:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -3px 0 rgba(99,81,47,.38),0 16px 26px -14px rgba(0,0,0,.6);transition:transform .55s var(--e2)}
+.kn:hover{transform:translateY(-2px)}.kn:active{transform:translateY(1px) scale(.985)}
+.kn i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#474020,#17140A);color:#FBF6EC;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 3px 6px rgba(0,0,0,.35)}
+.kn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.2}
+.devwrap{position:relative;flex:none;opacity:0;transform:translateY(90px) rotate(3deg);animation:geraet 1.5s var(--e1) .25s forwards}
+@keyframes geraet{to{opacity:1;transform:none}}
+.device{width:402px;height:874px;border-radius:62px;background:#000;padding:12px;position:relative;box-shadow:0 0 0 2px #2c2e36,0 0 0 9px #0a0c12,0 0 0 10px rgba(217,199,176,.35),0 60px 90px -30px rgba(0,0,0,.85)}
+.screen{width:100%;height:100%;border-radius:50px;overflow:hidden;background:#000;position:relative;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;border-radius:20px;background:#000;z-index:30}
+.status{height:54px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 8px 36px;font-size:16px;font-weight:600;flex:none;position:relative;z-index:25;background:#000}
+.status .ic{display:flex;gap:6px;align-items:center}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
+.scroll::-webkit-scrollbar{display:none}
+.top{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 10px;position:sticky;top:0;background:#000;z-index:20;min-height:48px}
+.top .u{display:flex;align-items:center;gap:6px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.top .r{display:flex;gap:22px;margin-left:auto}
+.head{display:flex;align-items:center;gap:22px;padding:4px 16px 10px}
+.avr{width:86px;height:86px;border-radius:50%;padding:2px;background:conic-gradient(#948055,#F7EEE0,#63512F,#D9C7B0,#948055);flex:none}
+.avr img{width:100%;height:100%;border-radius:50%;border:3px solid #000;display:block;object-fit:cover}
+.nums{display:flex;flex:1;flex-direction:column;gap:6px}
+.nums .nm{font-size:17px;font-weight:600}
+.nums b{font-size:15px;font-weight:700}
+.nums span{font-size:14px;color:#e8e8e8}
+.bio{padding:0 16px;font-size:14px;line-height:1.38}
+.bio .n{font-weight:600}.bio .cat{color:#a8a8a8}.bio .l{color:#e0f1ff;font-weight:600}
+.btns{display:flex;gap:6px;padding:12px 16px 4px}
+.btns div{flex:1;background:#262626;border-radius:9px;text-align:center;font-size:14px;font-weight:600;padding:8px 0}
+.btns div.p{background:#0095f6}
+.hl{display:flex;gap:14px;padding:14px 16px 12px;overflow-x:auto;scrollbar-width:none}
+.hl::-webkit-scrollbar{display:none}
+.h{text-align:center;font-size:13px;flex:none;min-width:68px;white-space:nowrap}
+.h i{display:block;width:66px;height:66px;border-radius:50%;border:1px solid #3a3a3a;padding:3px;margin:0 auto 6px}
+.h i img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.tabs{display:flex;border-bottom:1px solid #262626;position:sticky;top:48px;background:#000;z-index:19}
+.tabs div{flex:1;display:flex;justify-content:center;padding:11px 0;color:#8e8e8e}
+.tabs div.on{color:#fff;box-shadow:inset 0 -1.5px 0 #fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.t{aspect-ratio:3/4;overflow:hidden;background:#2D2813;position:relative;cursor:pointer;padding:0;display:block;width:100%}
+.t img{width:100%;height:100%;object-fit:cover;display:block}
+.t .nr{position:absolute;left:6px;bottom:6px;font:600 13px/1 -apple-system,system-ui,sans-serif;background:rgba(0,0,0,.55);padding:3px 5px;border-radius:4px}
+.nav{height:82px;flex:none;display:flex;justify-content:space-around;align-items:flex-start;padding-top:12px;border-top:1px solid #1d1d1d;background:#000}
+.nav .me{width:26px;height:26px;border-radius:50%;border:2px solid #fff;overflow:hidden}
+.nav .me img{width:100%;height:100%;object-fit:cover;display:block}
+.post{position:absolute;inset:0;background:#000;z-index:40;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .5s var(--e2);visibility:hidden}
+.post.on{transform:none;visibility:visible}
+.post .bar{height:54px;flex:none}
+.post .ph{display:flex;align-items:center;gap:10px;padding:8px 14px}
+.post .ph b{font-size:14px}
+.post .ph .mini{width:32px;height:32px;border-radius:50%;overflow:hidden;border:1px solid #333}
+.post .ph .mini img{width:100%;height:100%;object-fit:cover;display:block}
+.post .ph .back{margin-right:6px;font-size:24px;line-height:1;padding:4px 8px 6px 0}
+.post .ph .wer{display:flex;flex-direction:column;line-height:1.2}
+.post .body{flex:1;overflow-y:auto;scrollbar-width:none}
+.post .body::-webkit-scrollbar{display:none}
+.post .img{width:100%;aspect-ratio:4/5;display:block;object-fit:cover;background:#2D2813}
+.post .act{display:flex;gap:16px;padding:10px 14px 4px}
+.post .act span{margin-left:auto}
+.post .cap{padding:6px 14px 18px;font-size:14px;line-height:1.42}
+.post .cap b{font-weight:600}
+.post .cap span{white-space:pre-line}
+.post .nx{display:flex;justify-content:space-between;padding:0 14px 22px;font-size:13px;color:#a8a8a8}
+.post .nx button{padding:6px 0}
+@media (max-width:1000px){.stage{gap:44px}.aside{max-width:340px}}
+@media (max-width:820px){
+  body{background:#000}
+  .stage{padding:0;gap:0;min-height:100svh;display:block}
+  .aside{display:none}
+  .devwrap{animation:none;opacity:1;transform:none}
+  .device{width:100vw;height:100svh;border-radius:0;padding:0;box-shadow:none}
+  .screen{border-radius:0}.island{display:none}.status{height:14px}.status>*{display:none!important}.post .bar{height:14px}
+  .zurueck{display:flex}
+}
+.zurueck{display:none;position:fixed;z-index:60;right:14px;bottom:96px;height:44px;padding:0 18px;border-radius:999px;align-items:center;font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#25210F;background:linear-gradient(180deg,#FBF6EC,#D9C7B0);box-shadow:0 10px 20px -8px rgba(0,0,0,.8)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.aside>*,.devwrap{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="aside">
+    <div class="ce"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3300 1062" role="img" aria-label="TIDE Boutique Hotel Hamburg"><g transform="translate(0.000000,1062.000000) scale(0.100000,-0.100000)"
+fill="currentColor" stroke="none">
+<path d="M626 10022 c-4 -6 -10 -884 -7 -960 2 -26 23 2 56 72 18 39 53 95 78
+125 46 55 169 158 216 183 14 7 46 24 71 38 112 64 362 154 560 203 414 102
+900 150 1519 149 260 -1 286 -3 302 -19 17 -17 18 -134 19 -2503 1 -1557 -3
+-2571 -9 -2715 -26 -578 -108 -832 -301 -930 -27 -14 -50 -29 -50 -33 0 -4
+342 -7 760 -7 502 0 759 3 757 10 -2 6 -23 20 -48 33 -184 97 -251 288 -291
+832 -19 261 -23 5279 -4 5305 14 19 26 20 423 20 237 -1 460 -6 533 -13 69 -6
+175 -16 235 -22 451 -41 846 -144 1183 -307 171 -82 312 -222 381 -375 17 -38
+34 -68 40 -68 11 0 9 959 -2 978 -9 14 -6412 18 -6421 4z"/>
+<path d="M10585 10020 c-3 -5 11 -20 32 -33 94 -60 150 -152 190 -312 66 -269
+72 -511 73 -2710 0 -1858 -5 -2260 -35 -2480 -8 -55 -10 -103 -7 -107 7 -7
+274 72 362 107 19 7 91 34 160 60 69 26 172 66 230 89 l105 41 -2 60 c0 33 -5
+220 -10 415 -16 612 -7 3833 11 4095 16 228 36 380 63 475 33 120 109 245 167
+277 55 30 5 33 -664 33 -419 0 -671 -4 -675 -10z"/>
+<path d="M16000 10021 c-11 -8 -9 -12 13 -20 16 -6 36 -11 45 -11 36 -1 105
+-42 161 -95 98 -93 139 -205 177 -480 14 -103 17 -263 21 -1145 4 -741 8
+-1027 16 -1032 6 -4 26 2 44 13 48 30 61 37 418 217 l330 167 6 1045 c3 575 9
+1057 13 1072 13 44 24 47 202 63 387 35 469 38 929 39 459 1 646 -7 860 -34
+593 -77 816 -126 1265 -277 280 -94 548 -217 790 -364 63 -39 124 -75 135 -82
+299 -179 694 -535 896 -807 119 -161 230 -324 269 -395 18 -33 36 -65 41 -70
+11 -15 109 -212 109 -220 0 -4 13 -36 30 -71 52 -113 160 -449 193 -599 49
+-224 73 -531 58 -720 -7 -77 -16 -156 -21 -175 -5 -19 -11 -60 -15 -90 -30
+-253 -147 -607 -268 -807 -102 -171 -296 -395 -452 -522 -74 -61 -244 -166
+-357 -222 -111 -55 -84 -62 104 -29 261 46 419 96 627 199 443 220 743 530
+978 1011 62 126 105 268 157 520 78 378 26 923 -129 1335 -15 39 -30 81 -34
+95 -5 14 -23 57 -41 95 -18 39 -49 109 -70 157 -64 146 -254 442 -407 633
+-181 227 -481 509 -715 673 -185 130 -304 210 -363 242 -72 40 -432 220 -440
+220 -4 0 -30 11 -58 24 -129 60 -462 177 -612 216 -38 10 -115 30 -170 45
+-280 73 -745 146 -1140 177 -191 15 -3572 23 -3595 9z"/>
+<path d="M26645 10020 c-23 -9 -22 -10 69 -35 133 -37 237 -149 289 -310 28
+-85 46 -214 64 -461 28 -369 27 -4407 0 -4768 -37 -485 -115 -687 -302 -776
+-64 -30 -88 -50 -63 -50 7 0 1140 0 2518 0 1982 0 2507 3 2517 13 6 6 37 71
+69 142 31 72 108 243 170 382 63 139 114 254 114 257 0 3 38 88 84 188 46 101
+96 215 111 253 15 39 45 105 66 147 66 132 49 142 -33 20 -245 -368 -759 -757
+-1261 -957 -276 -110 -617 -193 -957 -235 -422 -51 -1044 -63 -1575 -31 -575
+36 -567 34 -611 161 -18 53 -19 107 -19 1617 0 1563 0 1563 25 1588 33 33 96
+49 415 109 198 37 348 49 605 49 334 -1 522 -27 819 -115 147 -43 288 -141
+341 -237 49 -89 50 -85 50 352 0 422 0 427 -41 406 -29 -15 -190 -47 -319 -63
+-69 -9 -174 -23 -235 -31 -60 -8 -137 -17 -170 -20 -33 -3 -98 -10 -145 -15
+-47 -5 -157 -16 -245 -25 -160 -16 -336 -38 -450 -55 -33 -5 -136 -19 -230
+-30 -93 -12 -204 -27 -245 -35 -135 -24 -149 -25 -166 -8 -15 15 -16 112 -11
+1117 5 1140 7 1190 46 1229 27 27 621 60 1066 60 701 -1 1093 -46 1530 -174
+207 -61 281 -87 394 -141 68 -32 125 -58 127 -58 9 0 186 -108 244 -148 83
+-58 187 -158 259 -247 38 -48 57 -65 59 -53 2 9 -18 85 -43 170 -26 84 -64
+212 -85 283 -21 72 -59 193 -83 270 -24 77 -50 165 -57 195 -7 30 -17 61 -23
+68 -11 14 -4647 17 -4682 2z"/>
+<path d="M19293 7809 c-510 -29 -1062 -174 -1683 -440 -151 -65 -302 -131
+-335 -147 -33 -16 -107 -51 -165 -77 -58 -27 -127 -61 -155 -75 -27 -15 -90
+-49 -140 -75 -311 -165 -720 -402 -1205 -700 -342 -210 -979 -595 -984 -595
+-2 0 -71 -40 -153 -88 -81 -49 -170 -101 -198 -117 -27 -15 -111 -62 -185
+-105 -181 -103 -247 -140 -465 -255 -49 -26 -94 -51 -100 -55 -41 -32 -823
+-413 -1035 -505 -125 -54 -203 -88 -285 -125 -82 -37 -358 -149 -600 -243
+-622 -242 -1447 -459 -2048 -537 -88 -11 -182 -26 -210 -32 l-52 -12 45 -7
+c55 -9 717 7 855 20 600 58 943 128 1497 306 396 127 789 276 1092 414 33 16
+113 51 176 79 218 95 468 216 765 370 231 120 407 213 420 222 6 4 66 36 135
+70 69 35 208 113 310 173 102 60 232 137 290 172 58 34 137 79 175 100 75 41
+157 88 405 232 85 50 199 116 252 147 277 159 1020 567 1120 614 37 17 136 65
+220 105 179 87 286 137 292 137 3 0 43 18 89 39 83 39 224 99 302 128 22 9 49
+19 60 24 242 104 922 293 1215 337 222 34 283 40 552 58 243 17 268 17 475 0
+120 -9 259 -23 308 -31 50 -8 112 -17 138 -20 72 -10 379 -89 482 -125 50 -17
+128 -44 175 -60 230 -77 549 -225 640 -295 84 -65 119 -87 132 -82 24 8 -306
+324 -452 433 -616 458 -1351 670 -2167 623z"/>
+<path d="M20045 7139 c-140 -13 -412 -86 -590 -157 -511 -203 -908 -592 -1054
+-1031 -78 -237 -100 -535 -52 -726 84 -339 226 -569 515 -834 259 -237 704
+-469 1146 -596 263 -76 686 -144 1024 -165 350 -22 2916 -16 2865 7 -27 12
+-187 38 -453 74 -474 63 -1335 228 -1851 354 -354 87 -747 217 -982 326 -46
+21 -106 48 -135 61 -158 66 -487 277 -632 404 -162 141 -334 348 -408 489
+-143 275 -185 620 -109 909 41 155 90 258 183 381 158 209 331 343 553 428 22
+8 58 22 80 30 22 8 48 18 58 21 9 3 17 12 17 21 0 17 -37 18 -175 4z"/>
+<path d="M4143 1525 c-109 -30 -202 -97 -252 -181 -69 -117 -60 -299 22 -427
+99 -154 332 -202 519 -106 176 90 237 382 117 563 -82 123 -265 191 -406 151z
+m186 -60 c167 -59 242 -305 152 -500 -63 -135 -233 -191 -373 -122 -185 91
+-223 377 -73 555 61 73 193 103 294 67z"/>
+<path d="M8513 1525 c-135 -37 -235 -125 -273 -241 -29 -86 -25 -218 10 -309
+47 -124 187 -215 330 -215 53 0 62 -3 106 -41 63 -52 159 -106 205 -114 27 -5
+47 -1 78 14 39 20 56 50 29 51 -84 3 -113 11 -175 47 -81 47 -87 61 -34 91 59
+34 136 125 161 192 32 85 32 215 1 298 -42 113 -136 193 -266 227 -71 18 -104
+18 -172 0z m179 -62 c65 -25 111 -66 141 -125 96 -190 24 -456 -139 -512 -279
+-95 -487 232 -332 520 57 106 216 162 330 117z"/>
+<path d="M14262 1530 c-121 -25 -239 -115 -283 -215 -31 -70 -38 -219 -15
+-299 38 -129 124 -209 259 -241 259 -61 472 88 485 340 6 104 -8 167 -53 244
+-75 127 -246 202 -393 171z m183 -74 c112 -52 169 -159 169 -316 0 -143 -49
+-237 -153 -293 -234 -128 -485 121 -405 401 21 73 37 103 77 148 72 83 208
+109 312 60z"/>
+<path d="M25016 1518 c-9 -12 -16 -26 -16 -31 0 -5 -35 -79 -77 -165 -42 -86
+-98 -209 -123 -272 -26 -62 -52 -116 -59 -118 -7 -2 -33 42 -62 105 -95 202
+-109 233 -109 237 0 3 -18 43 -40 90 -22 47 -40 88 -40 91 0 4 -7 22 -16 41
+-16 33 -54 48 -68 26 -3 -5 -12 -91 -21 -193 -14 -162 -41 -395 -61 -517 -5
+-35 -4 -41 16 -47 35 -11 43 8 56 132 7 65 17 159 23 208 6 50 11 115 11 146
+0 31 3 59 6 62 9 9 44 -11 44 -25 0 -6 16 -47 36 -92 19 -44 39 -90 44 -101 4
+-11 35 -78 68 -150 33 -71 63 -140 66 -152 16 -51 52 -30 79 47 19 55 114 284
+164 398 48 109 65 108 75 -3 4 -44 12 -129 18 -190 6 -60 14 -145 17 -188 5
+-71 8 -79 30 -88 32 -12 39 -11 56 5 12 13 13 27 1 98 -7 46 -20 157 -28 248
+-9 91 -21 217 -27 280 -14 140 -29 167 -63 118z"/>
+<path d="M29610 1533 c-213 -23 -360 -184 -360 -394 0 -304 316 -469 633 -331
+l47 21 2 126 c1 69 2 133 2 143 1 15 -12 18 -94 22 -111 6 -132 3 -128 -19 2
+-12 18 -17 60 -21 31 -3 60 -9 65 -13 4 -5 7 -50 5 -100 -4 -110 -17 -128
+-109 -147 -281 -59 -478 235 -340 506 52 102 135 149 262 149 89 0 152 -27
+194 -82 20 -27 21 -28 36 -9 8 11 15 30 15 42 0 59 -167 120 -290 107z"/>
+<path d="M2765 1519 c-3 -8 -4 -181 -3 -384 l3 -370 165 3 c187 4 221 10 277
+51 115 84 105 269 -19 332 -45 23 -47 33 -13 55 44 29 65 75 65 142 0 55 -3
+65 -32 98 -57 65 -101 78 -280 82 -127 3 -159 1 -163 -9z m324 -64 c36 -18 61
+-71 61 -129 0 -40 -5 -52 -38 -87 -37 -40 -37 -40 -134 -46 -131 -8 -128 -11
+-128 142 0 67 3 125 7 128 13 14 203 7 232 -8z m11 -335 c60 -31 84 -72 84
+-145 0 -110 -50 -146 -207 -153 -132 -6 -127 -12 -127 163 0 78 3 145 7 148 3
+4 51 7 105 7 79 0 107 -4 138 -20z"/>
+<path d="M5218 1517 c-19 -19 -19 -533 0 -595 18 -58 87 -127 144 -143 23 -7
+84 -13 133 -13 79 -1 97 2 148 27 115 57 129 111 125 482 -3 250 -3 250 -28
+250 -25 0 -25 0 -30 -290 -5 -302 -8 -321 -52 -362 -54 -51 -176 -70 -249 -39
+-41 17 -94 71 -108 109 -7 17 -11 129 -11 288 0 160 -4 268 -10 280 -12 22
+-43 25 -62 6z"/>
+<path d="M6440 1520 c-89 -5 -95 -6 -98 -27 -3 -23 -2 -23 111 -23 80 0 118
+-4 125 -12 6 -8 9 -129 7 -333 -1 -176 2 -328 7 -337 14 -29 76 -24 84 5 3 13
+3 166 0 340 -5 269 -3 317 9 327 10 9 48 11 121 9 93 -4 108 -2 118 13 7 11 7
+21 1 26 -12 11 -353 20 -485 12z"/>
+<path d="M7527 1518 c-16 -12 -17 -44 -15 -383 l3 -370 40 0 40 0 3 373 c2
+372 2 372 -24 382 -31 12 -27 12 -47 -2z"/>
+<path d="M9601 1516 c-9 -10 -10 -89 -6 -296 6 -305 10 -331 65 -389 59 -61
+202 -87 313 -57 85 24 137 61 167 121 25 50 25 51 25 334 0 250 -2 285 -16
+294 -9 6 -24 7 -33 4 -14 -6 -16 -33 -16 -243 0 -280 -9 -351 -53 -401 -45
+-52 -82 -67 -162 -67 -85 -1 -125 19 -170 83 -30 43 -30 43 -33 324 -2 179 -7
+286 -14 294 -14 17 -53 17 -67 -1z"/>
+<path d="M10829 1519 c-7 -4 -11 -130 -11 -374 0 -391 0 -392 47 -380 11 2
+109 5 218 5 198 0 198 0 195 28 -3 27 -3 27 -183 27 l-180 0 -3 139 c-2 98 1
+143 10 153 10 12 36 14 140 11 131 -3 157 3 145 36 -5 13 -31 16 -149 18
+l-143 3 -6 130 c-5 111 -3 132 10 143 12 11 55 13 186 10 170 -3 170 -3 173
+20 2 12 -3 24 -10 27 -21 7 -428 11 -439 4z"/>
+<path d="M13251 1516 c-8 -9 -11 -64 -10 -166 0 -83 -2 -154 -5 -157 -3 -3
+-94 -5 -203 -4 -155 0 -200 4 -208 14 -6 8 -11 79 -13 158 -2 79 -7 148 -11
+152 -5 5 -21 7 -37 5 -29 -3 -29 -3 -32 -375 l-2 -373 40 0 c25 0 40 5 41 13
+0 6 0 81 -1 165 -1 107 2 157 10 168 16 19 404 21 416 2 4 -6 6 -85 5 -174 -2
+-163 -2 -163 23 -170 64 -16 61 -37 64 370 2 289 -1 371 -10 378 -20 12 -54 9
+-67 -6z"/>
+<path d="M16483 1522 c-45 -2 -72 -7 -75 -15 -1 -7 -2 -175 0 -374 l2 -362
+214 -3 c248 -3 248 -3 244 25 -3 21 -8 22 -188 27 l-185 5 -3 139 c-2 94 1
+143 9 152 9 11 37 13 131 10 142 -5 158 -2 158 29 0 32 -8 33 -147 27 -160 -6
+-154 -12 -152 142 1 67 6 127 11 134 8 9 56 12 180 12 144 0 170 2 175 16 3 8
+2 19 -3 24 -10 9 -250 17 -371 12z"/>
+<path d="M21872 1518 c-9 -9 -12 -106 -12 -374 0 -397 0 -396 57 -377 28 10
+28 10 33 184 l5 174 199 3 c144 2 202 -1 213 -10 12 -9 14 -42 13 -167 -1 -86
+-1 -162 -1 -168 1 -14 81 -19 81 -5 0 4 2 126 4 272 2 146 1 311 -2 367 -5
+101 -5 101 -33 105 -51 8 -54 1 -52 -159 1 -81 -2 -154 -7 -162 -11 -19 -396
+-27 -418 -9 -11 10 -13 43 -11 167 3 146 3 155 -16 162 -29 11 -40 10 -53 -3z"/>
+<path d="M23383 1518 c-11 -14 -43 -83 -43 -91 0 -3 -21 -50 -46 -104 -26 -54
+-69 -154 -96 -223 -28 -69 -70 -167 -94 -219 -46 -98 -46 -119 -1 -107 20 5
+31 22 58 88 55 139 36 128 224 128 185 0 179 3 215 -90 46 -121 54 -130 105
+-130 37 0 37 11 1 96 -182 432 -250 595 -263 627 -16 38 -42 48 -60 25z m47
+-220 c18 -46 48 -116 67 -156 24 -53 31 -77 24 -86 -14 -16 -266 -22 -276 -6
+-10 16 126 330 143 330 5 0 23 -37 42 -82z"/>
+<path d="M25802 1515 c-3 -5 -7 -172 -9 -372 -2 -335 -1 -363 15 -371 9 -5 94
+-5 187 -2 182 7 221 17 272 72 46 49 67 149 44 210 -12 32 -60 79 -93 90 -37
+13 -35 22 12 75 47 53 57 94 40 163 -16 66 -70 115 -144 129 -70 14 -316 19
+-324 6z m303 -59 c88 -37 99 -163 21 -236 -26 -23 -34 -25 -134 -25 l-107 0
+-3 124 c-2 82 1 128 9 137 16 19 168 19 214 0z m34 -346 c86 -48 109 -157 49
+-226 -46 -53 -81 -64 -197 -64 -81 0 -100 3 -105 16 -9 22 -7 267 2 280 13 20
+36 24 122 21 69 -2 94 -8 129 -27z"/>
+<path d="M26958 1519 c-17 -9 -18 -34 -18 -292 0 -276 1 -283 24 -333 41 -89
+129 -134 262 -134 123 0 214 45 254 125 25 49 25 54 28 342 4 291 4 291 -18
+298 -12 4 -26 3 -30 -2 -5 -4 -10 -134 -12 -288 -3 -305 -4 -310 -65 -367 -39
+-37 -73 -48 -148 -48 -100 0 -146 26 -188 105 -20 38 -21 52 -20 305 1 146 -1
+270 -5 276 -11 17 -45 24 -64 13z"/>
+<path d="M28179 1519 c-9 -5 -13 -240 -10 -592 1 -171 3 -176 56 -163 25 6 25
+6 25 164 0 110 4 162 12 170 13 13 66 16 92 6 14 -5 113 -136 190 -251 15 -23
+36 -49 47 -59 21 -19 126 -36 135 -23 2 4 -17 29 -43 56 -47 47 -205 257 -211
+280 -2 6 19 19 47 28 84 27 131 95 131 186 0 84 -43 146 -126 181 -30 12 -329
+28 -345 17z m296 -63 c95 -40 99 -211 6 -273 -29 -20 -47 -23 -123 -23 -86 0
+-89 1 -98 26 -11 28 -14 267 -3 277 13 13 183 7 218 -7z"/>
+<path d="M15210 1495 c0 -25 0 -25 119 -25 85 0 122 -4 128 -12 4 -7 8 -47 8
+-88 2 -536 4 -598 25 -605 10 -3 28 -1 40 5 20 10 20 19 20 350 0 394 -19 348
+145 353 93 2 100 3 100 22 0 19 -8 20 -292 23 -293 2 -293 2 -293 -23z"/>
+<path d="M17520 1503 c1 -10 -1 -177 -4 -370 -3 -247 -1 -355 6 -359 18 -11
+429 -7 440 4 6 6 8 18 5 26 -5 14 -31 16 -176 16 -154 0 -171 2 -180 18 -5 10
+-10 154 -10 340 0 178 -3 327 -6 333 -12 18 -75 11 -75 -8z"/>
+<path d="M19902 1180 c-44 -41 -11 -120 50 -120 31 0 68 41 68 75 0 54 -77 83
+-118 45z"/>
+</g>
+</svg></div>
+    <p class="kap"><i></i><span>Instagram</span></p>
+    <h1>Der Feed <em>zum Scrollen.</em></h1>
+    <p>Vorschlag für den Auftritt von TIDE: 30 Beiträge mit den Bildern der Website, von der Fähre am Anleger bis zu den Steghäusern bei Nacht.</p>
+    <p>Die Texte sind die Bildbeschreibungen der Website. Stand 16.12.2026, nicht veröffentlicht.</p>
+    <dl>
+      <dt>Beiträge</dt><dd>30 Einzelbilder, neuester oben links</dd>
+      <dt>Bilder</dt><dd>Die Bilder der Website von TIDE</dd>
+      <dt>Konto</dt><dd>tide.hamburg, Name des Kontos als Vorschlag</dd>
+    </dl>
+    <a class="kn" href="../index.html#feed">Zur Werkbank<i><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></a>
+  </div>
+  <div class="devwrap"><div class="device" id="device"><div class="screen">
+    <div class="island"></div>
+    <div class="status"><span>9:41</span><span class="ic">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="19" height="8" rx="2" fill="#fff"/><rect x="24" y="4" width="1.6" height="4" rx=".8" fill="#fff" opacity=".5"/></svg></span></div>
+    <div class="scroll" id="scroll">
+      <div class="top"><div class="u">tide.hamburg <svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1.5 6 6.5l5-5" stroke="#fff" stroke-width="1.8" fill="none"/></svg></div><div class="r"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></div></div>
+      <div class="head">
+        <div class="avr"><img src="medien/avatar.png" alt="Profilbild: das Zeichen von TIDE" decoding="sync"></div>
+        <div class="nums"><div class="nm">tide.hamburg</div><div><b>30</b> <span>Beiträge</span></div></div>
+      </div>
+      <div class="bio"><div class="n">TIDE · Boutique Hotel · Hamburg</div><div class="cat">Hotel</div><div>32 Zimmer am Elbstrand von Övelgönne, jedes mit Blick auf die Elbe, ein Steg aus Teak mit vier Steghäusern und der Bar unter Reet, drei Restaurants.</div><div class="l">tastyrob123.github.io/tide</div></div>
+      <div class="btns"><div class="p">Folgen</div><div>Nachricht</div><div>Kontakt</div></div>
+      <div class="hl"><div class="h"><i><img src="medien/hl/h-0.jpg" alt="" decoding="sync"></i>Zimmer</div><div class="h"><i><img src="medien/hl/h-1.jpg" alt="" decoding="sync"></i>Restaurants</div><div class="h"><i><img src="medien/hl/h-2.jpg" alt="" decoding="sync"></i>Bar</div><div class="h"><i><img src="medien/hl/h-3.jpg" alt="" decoding="sync"></i>Spa</div><div class="h"><i><img src="medien/hl/h-4.jpg" alt="" decoding="sync"></i>Anreise</div></div>
+      <div class="tabs"><div class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></div><div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M9 3l3 5M15 3l3 5"/><path d="m10.5 11.5 4 2.5-4 2.5z" fill="currentColor"/></svg></div><div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19a6 6 0 0 1 11 0"/></svg></div></div>
+      <div class="grid" id="grid"><button class="t" type="button" data-i="0" style="--i:0" aria-label="Beitrag 30 öffnen"><img src="medien/klein/steghaeuser-nacht.jpg" alt="" decoding=sync><span class="nr">30</span></button><button class="t" type="button" data-i="1" style="--i:1" aria-label="Beitrag 29 öffnen"><img src="medien/klein/strandterrasse.jpg" alt="" decoding=sync><span class="nr">29</span></button><button class="t" type="button" data-i="2" style="--i:2" aria-label="Beitrag 28 öffnen"><img src="medien/klein/aussenbad.jpg" alt="" decoding=sync><span class="nr">28</span></button><button class="t" type="button" data-i="3" style="--i:3" aria-label="Beitrag 27 öffnen"><img src="medien/klein/lotsensuite.jpg" alt="" decoding=sync><span class="nr">27</span></button><button class="t" type="button" data-i="4" style="--i:4" aria-label="Beitrag 26 öffnen"><img src="medien/klein/garten.jpg" alt="" decoding=sync><span class="nr">26</span></button><button class="t" type="button" data-i="5" style="--i:5" aria-label="Beitrag 25 öffnen"><img src="medien/klein/bar-innen.jpg" alt="" decoding=sync><span class="nr">25</span></button><button class="t" type="button" data-i="6" style="--i:6" aria-label="Beitrag 24 öffnen"><img src="medien/klein/steghaus-schlafen.jpg" alt="" decoding=sync><span class="nr">24</span></button><button class="t" type="button" data-i="7" style="--i:7" aria-label="Beitrag 23 öffnen"><img src="medien/klein/fruehstueck.jpg" alt="" decoding=sync><span class="nr">23</span></button><button class="t" type="button" data-i="8" style="--i:8" aria-label="Beitrag 22 öffnen"><img src="medien/klein/lotsenhaeuser.jpg" alt="" decoding=sync><span class="nr">22</span></button><button class="t" type="button" data-i="9" style="--i:9" aria-label="Beitrag 21 öffnen"><img src="medien/klein/a-kaesewagen.jpg" alt="" loading=lazy><span class="nr">21</span></button><button class="t" type="button" data-i="10" style="--i:10" aria-label="Beitrag 20 öffnen"><img src="medien/klein/sauna-steg.jpg" alt="" loading=lazy><span class="nr">20</span></button><button class="t" type="button" data-i="11" style="--i:11" aria-label="Beitrag 19 öffnen"><img src="medien/klein/capiz.jpg" alt="" loading=lazy><span class="nr">19</span></button><button class="t" type="button" data-i="12" style="--i:12" aria-label="Beitrag 18 öffnen"><img src="medien/klein/yoga.jpg" alt="" loading=lazy><span class="nr">18</span></button><button class="t" type="button" data-i="13" style="--i:13" aria-label="Beitrag 17 öffnen"><img src="medien/klein/kd-k01.jpg" alt="" loading=lazy><span class="nr">17</span></button><button class="t" type="button" data-i="14" style="--i:14" aria-label="Beitrag 16 öffnen"><img src="medien/klein/steghaus-glas.jpg" alt="" loading=lazy><span class="nr">16</span></button><button class="t" type="button" data-i="15" style="--i:15" aria-label="Beitrag 15 öffnen"><img src="medien/klein/lounge.jpg" alt="" loading=lazy><span class="nr">15</span></button><button class="t" type="button" data-i="16" style="--i:16" aria-label="Beitrag 14 öffnen"><img src="medien/klein/museumshafen.jpg" alt="" loading=lazy><span class="nr">14</span></button><button class="t" type="button" data-i="17" style="--i:17" aria-label="Beitrag 13 öffnen"><img src="medien/klein/m-barra.jpg" alt="" loading=lazy><span class="nr">13</span></button><button class="t" type="button" data-i="18" style="--i:18" aria-label="Beitrag 12 öffnen"><img src="medien/klein/strandzimmer.jpg" alt="" loading=lazy><span class="nr">12</span></button><button class="t" type="button" data-i="19" style="--i:19" aria-label="Beitrag 11 öffnen"><img src="medien/klein/spa-becken.jpg" alt="" loading=lazy><span class="nr">11</span></button><button class="t" type="button" data-i="20" style="--i:20" aria-label="Beitrag 10 öffnen"><img src="medien/klein/bar-steg.jpg" alt="" loading=lazy><span class="nr">10</span></button><button class="t" type="button" data-i="21" style="--i:21" aria-label="Beitrag 9 öffnen"><img src="medien/klein/treppe.jpg" alt="" loading=lazy><span class="nr">09</span></button><button class="t" type="button" data-i="22" style="--i:22" aria-label="Beitrag 8 öffnen"><img src="medien/klein/strand-morgen.jpg" alt="" loading=lazy><span class="nr">08</span></button><button class="t" type="button" data-i="23" style="--i:23" aria-label="Beitrag 7 öffnen"><img src="medien/klein/k-terrasse.jpg" alt="" loading=lazy><span class="nr">07</span></button><button class="t" type="button" data-i="24" style="--i:24" aria-label="Beitrag 6 öffnen"><img src="medien/klein/elbzimmer.jpg" alt="" loading=lazy><span class="nr">06</span></button><button class="t" type="button" data-i="25" style="--i:25" aria-label="Beitrag 5 öffnen"><img src="medien/klein/willkommen.jpg" alt="" loading=lazy><span class="nr">05</span></button><button class="t" type="button" data-i="26" style="--i:26" aria-label="Beitrag 4 öffnen"><img src="medien/klein/empfang.jpg" alt="" loading=lazy><span class="nr">04</span></button><button class="t" type="button" data-i="27" style="--i:27" aria-label="Beitrag 3 öffnen"><img src="medien/klein/eingang.jpg" alt="" loading=lazy><span class="nr">03</span></button><button class="t" type="button" data-i="28" style="--i:28" aria-label="Beitrag 2 öffnen"><img src="medien/klein/luftbild.jpg" alt="" loading=lazy><span class="nr">02</span></button><button class="t" type="button" data-i="29" style="--i:29" aria-label="Beitrag 1 öffnen"><img src="medien/klein/faehre.jpg" alt="" loading=lazy><span class="nr">01</span></button></div>
+    </div>
+    <div class="nav"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M3.5 10.5 12 3.5l8.5 7V20.5h-5.5v-6h-6v6H3.5z"/></svg><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M9 3l3 5M15 3l3 5"/><path d="m10.5 11.5 4 2.5-4 2.5z" fill="currentColor"/></svg><div class="me"><img src="medien/avatar.png" alt=""></div></div>
+    <div class="post" id="post" aria-hidden="true">
+      <div class="bar"></div>
+      <div class="ph"><button class="back" type="button" id="zu" aria-label="Zurück zum Profil">‹</button><div class="mini"><img src="medien/avatar.png" alt=""></div><div class="wer"><b>tide.hamburg</b></div></div>
+      <div class="body"><img class="img" id="pimg" alt=""><div class="act"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 20.5s-7.5-4.6-7.5-10a4.2 4.2 0 0 1 7.5-2.6 4.2 4.2 0 0 1 7.5 2.6c0 5.4-7.5 10-7.5 10z"/></svg><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></svg><span><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg></span></div>
+        <div class="cap"><b>tide.hamburg</b> <span id="pcap"></span></div>
+        <div class="nx"><button type="button" id="vor">‹ Vorheriger</button><span id="pnr"></span><button type="button" id="nach">Nächster ›</button></div></div>
+    </div>
+  </div></div></div>
+</div>
+<a class="zurueck" href="../index.html#feed">Zur Werkbank</a>
+<script>window.BEITRAEGE = [{"nr": 1, "form": "bild", "rahmen": "q", "zweck": "Anreise", "text": "Das Boot legt am Steg vor dem Hotel an.\nSo kommen Sie ins TIDE am Elbstrand von Övelgönne: mit der HADAG-Fähre 62 oder dem Bus 112 bis Neumühlen, dann zu Fuss am Strand.", "medien": [{"t": "bild", "src": "medien/bild/faehre.jpg"}]}, {"nr": 2, "form": "bild", "rahmen": "q", "zweck": "Das Haus", "text": "Luftbild: TIDE am Strand, der Steg mit den Steghäusern, gegenüber der Containerterminal.\n32 Zimmer am Elbstrand von Övelgönne, jedes mit Blick auf die Elbe, ein Steg aus Teak mit vier Steghäusern und der Bar unter Reet, drei Restaurants.", "medien": [{"t": "bild", "src": "medien/bild/luftbild.jpg"}]}, {"nr": 3, "form": "bild", "rahmen": "q", "zweck": "Anreise", "text": "Der Eingang von der Landseite: ein Bogen aus Kalkputz, Holztür, Olivenbäume.", "medien": [{"t": "bild", "src": "medien/bild/eingang.jpg"}]}, {"nr": 4, "form": "bild", "rahmen": "q", "zweck": "Das Haus", "text": "Empfang mit Tresen aus Naturstein unter einem Bogenfenster zur Elbe.", "medien": [{"t": "bild", "src": "medien/bild/empfang.jpg"}]}, {"nr": 5, "form": "bild", "rahmen": "h", "zweck": "Das Haus", "text": "Ein Glas mit frischem Saft und ein gerolltes Tuch auf Stein zur Begrüssung.", "medien": [{"t": "bild", "src": "medien/bild/willkommen.jpg"}]}, {"nr": 6, "form": "bild", "rahmen": "q", "zweck": "Zimmer", "text": "Elbzimmer am Abend, die Wanne steht am Glas, draussen der Hafen.\n32 Zimmer in vier Arten am Elbstrand von Övelgönne: Elbzimmer, Strandzimmer, Steghaus und Lotsensuite.", "medien": [{"t": "bild", "src": "medien/bild/elbzimmer.jpg"}]}, {"nr": 7, "form": "bild", "rahmen": "q", "zweck": "Restaurant KINILAW", "text": "Tische von KINILAW unter den Arkaden und auf dem Sand, dahinter die Elbe.\nDrei Restaurants im TIDE am Elbstrand: KINILAW (philippinisch), MARISMA (spanisch) und ARVE (Schweiz).", "medien": [{"t": "bild", "src": "medien/bild/k-terrasse.jpg"}]}, {"nr": 8, "form": "bild", "rahmen": "q", "zweck": "Der Strand", "text": "Der Strand am Morgen, Liegen auf dem Sand, gegenüber die Kräne im Dunst.", "medien": [{"t": "bild", "src": "medien/bild/strand-morgen.jpg"}]}, {"nr": 9, "form": "bild", "rahmen": "q", "zweck": "Das Haus", "text": "Halle mit geschwungener Treppe aus Kalkstein, Olivenbaum im Tonkrug, durch die Bögen die Elbe.", "medien": [{"t": "bild", "src": "medien/bild/treppe.jpg"}]}, {"nr": 10, "form": "bild", "rahmen": "q", "zweck": "Die Bar", "text": "Die Bar unter Reet am Ende des Stegs zur blauen Stunde.\nDie Bar am Ende des Stegs unter Reet: 24 Plätze am Tresen aus Teak, Getränke mit Calamansi, Kokoswasser und Tuba, geöffnet von 16 Uhr bis Mitternacht.", "medien": [{"t": "bild", "src": "medien/bild/bar-steg.jpg"}]}, {"nr": 11, "form": "bild", "rahmen": "q", "zweck": "Spa", "text": "Spa-Becken unter einem Gewölbe aus Kalkputz, runde Oberlichter, Liegen an beiden Seiten.\nDas Spa im TIDE am Elbstrand: Becken unter dem Gewölbe aus Kalkputz, Sauna am Steg mit Glas zur Elbe, Aussenbad, Bäder aus Naturstein.", "medien": [{"t": "bild", "src": "medien/bild/spa-becken.jpg"}]}, {"nr": 12, "form": "bild", "rahmen": "q", "zweck": "Zimmer", "text": "Strandzimmer mit offener Glastür auf die Terrasse und den Sand.", "medien": [{"t": "bild", "src": "medien/bild/strandzimmer.jpg"}]}, {"nr": 13, "form": "bild", "rahmen": "q", "zweck": "Restaurant MARISMA", "text": "Die lange Theke von MARISMA, Jamón am Ständer, grüne Fliesen unter den Bögen.", "medien": [{"t": "bild", "src": "medien/bild/m-barra.jpg"}]}, {"nr": 14, "form": "bild", "rahmen": "q", "zweck": "Övelgönne", "text": "Historische Segelschiffe im Museumshafen Oevelgönne.", "medien": [{"t": "bild", "src": "medien/bild/museumshafen.jpg"}]}, {"nr": 15, "form": "bild", "rahmen": "q", "zweck": "Das Haus", "text": "Lounge am Tag, raumhohes Glas zur Elbe, Rattanleuchten.", "medien": [{"t": "bild", "src": "medien/bild/lounge.jpg"}]}, {"nr": 16, "form": "bild", "rahmen": "q", "zweck": "Zimmer: Steghaus", "text": "Wohnraum im Steghaus mit Glasboden über dem Wasser.", "medien": [{"t": "bild", "src": "medien/bild/steghaus-glas.jpg"}]}, {"nr": 17, "form": "bild", "rahmen": "h", "zweck": "Restaurant KINILAW", "text": "CLOUD 9, roher Fisch im Sud, in weiter Steinzeugschale.", "medien": [{"t": "bild", "src": "medien/bild/kd-k01.jpg"}]}, {"nr": 18, "form": "bild", "rahmen": "q", "zweck": "Am Steg", "text": "Matten auf den Planken des Stegs am Morgen, die Elbe im Dunst.", "medien": [{"t": "bild", "src": "medien/bild/yoga.jpg"}]}, {"nr": 19, "form": "bild", "rahmen": "h", "zweck": "Zimmer", "text": "Schiebeläden aus Capiz-Muschel im Gegenlicht.", "medien": [{"t": "bild", "src": "medien/bild/capiz.jpg"}]}, {"nr": 20, "form": "bild", "rahmen": "q", "zweck": "Spa", "text": "Sauna am Steg: Glasfront zur Elbe, vor der Scheibe fahren die Schiffe zum Hafen.", "medien": [{"t": "bild", "src": "medien/bild/sauna-steg.jpg"}]}, {"nr": 21, "form": "bild", "rahmen": "q", "zweck": "Restaurant ARVE", "text": "Der Käsewagen mit Gruyère und Tête de Moine.", "medien": [{"t": "bild", "src": "medien/bild/a-kaesewagen.jpg"}]}, {"nr": 22, "form": "bild", "rahmen": "q", "zweck": "Övelgönne", "text": "Die Lotsenhäuser am Fussweg Övelgönne.", "medien": [{"t": "bild", "src": "medien/bild/lotsenhaeuser.jpg"}]}, {"nr": 23, "form": "bild", "rahmen": "q", "zweck": "Frühstück", "text": "Frühstück auf der Strandterrasse: Franzbrötchen, Kaffee, Obst, auf der Elbe ein Schiff.", "medien": [{"t": "bild", "src": "medien/bild/fruehstueck.jpg"}]}, {"nr": 24, "form": "bild", "rahmen": "q", "zweck": "Zimmer: Steghaus", "text": "Schlafen unter dem Dachstuhl aus Reet, ein rundes Fenster zur Elbe.", "medien": [{"t": "bild", "src": "medien/bild/steghaus-schlafen.jpg"}]}, {"nr": 25, "form": "bild", "rahmen": "q", "zweck": "Die Bar", "text": "Die Bar innen: Tresen aus Teak, Rattanleuchten, die Glaswand zur Elbe offen.", "medien": [{"t": "bild", "src": "medien/bild/bar-innen.jpg"}]}, {"nr": 26, "form": "bild", "rahmen": "q", "zweck": "Övelgönne", "text": "Der Weg durch den Garten am Hang über der Elbe.", "medien": [{"t": "bild", "src": "medien/bild/garten.jpg"}]}, {"nr": 27, "form": "bild", "rahmen": "q", "zweck": "Zimmer: Lotsensuite", "text": "Wohnraum der Lotsensuite mit Fernglas am Fenster.", "medien": [{"t": "bild", "src": "medien/bild/lotsensuite.jpg"}]}, {"nr": 28, "form": "bild", "rahmen": "q", "zweck": "Spa", "text": "Aussenbad: Steinwanne und Olivenbaum unter Segeltuch.", "medien": [{"t": "bild", "src": "medien/bild/aussenbad.jpg"}]}, {"nr": 29, "form": "bild", "rahmen": "q", "zweck": "Der Strand", "text": "Die Strandterrasse am Abend, Laternen im Sand, gegenüber die Containerbrücken.", "medien": [{"t": "bild", "src": "medien/bild/strandterrasse.jpg"}]}, {"nr": 30, "form": "bild", "rahmen": "q", "zweck": "Die Steghäuser", "text": "Die Steghäuser bei Nacht, Licht hinter den Bögen, dazwischen der Steg aus Teak.", "medien": [{"t": "bild", "src": "medien/bild/steghaeuser-nacht.jpg"}]}];</script>
+<script src="../besuch.js" defer></script>
+<script>
+(function () {
+  var B = ["medien/bild/steghaeuser-nacht.jpg", "medien/bild/strandterrasse.jpg", "medien/bild/aussenbad.jpg", "medien/bild/lotsensuite.jpg", "medien/bild/garten.jpg", "medien/bild/bar-innen.jpg", "medien/bild/steghaus-schlafen.jpg", "medien/bild/fruehstueck.jpg", "medien/bild/lotsenhaeuser.jpg", "medien/bild/a-kaesewagen.jpg", "medien/bild/sauna-steg.jpg", "medien/bild/capiz.jpg", "medien/bild/yoga.jpg", "medien/bild/kd-k01.jpg", "medien/bild/steghaus-glas.jpg", "medien/bild/lounge.jpg", "medien/bild/museumshafen.jpg", "medien/bild/m-barra.jpg", "medien/bild/strandzimmer.jpg", "medien/bild/spa-becken.jpg", "medien/bild/bar-steg.jpg", "medien/bild/treppe.jpg", "medien/bild/strand-morgen.jpg", "medien/bild/k-terrasse.jpg", "medien/bild/elbzimmer.jpg", "medien/bild/willkommen.jpg", "medien/bild/empfang.jpg", "medien/bild/eingang.jpg", "medien/bild/luftbild.jpg", "medien/bild/faehre.jpg"], D = ["Die Steghäuser bei Nacht, Licht hinter den Bögen, dazwischen der Steg aus Teak.", "Die Strandterrasse am Abend, Laternen im Sand, gegenüber die Containerbrücken.", "Aussenbad: Steinwanne und Olivenbaum unter Segeltuch.", "Wohnraum der Lotsensuite mit Fernglas am Fenster.", "Der Weg durch den Garten am Hang über der Elbe.", "Die Bar innen: Tresen aus Teak, Rattanleuchten, die Glaswand zur Elbe offen.", "Schlafen unter dem Dachstuhl aus Reet, ein rundes Fenster zur Elbe.", "Frühstück auf der Strandterrasse: Franzbrötchen, Kaffee, Obst, auf der Elbe ein Schiff.", "Die Lotsenhäuser am Fussweg Övelgönne.", "Der Käsewagen mit Gruyère und Tête de Moine.", "Sauna am Steg: Glasfront zur Elbe, vor der Scheibe fahren die Schiffe zum Hafen.", "Schiebeläden aus Capiz-Muschel im Gegenlicht.", "Matten auf den Planken des Stegs am Morgen, die Elbe im Dunst.", "CLOUD 9, roher Fisch im Sud, in weiter Steinzeugschale.", "Wohnraum im Steghaus mit Glasboden über dem Wasser.", "Lounge am Tag, raumhohes Glas zur Elbe, Rattanleuchten.", "Historische Segelschiffe im Museumshafen Oevelgönne.", "Die lange Theke von MARISMA, Jamón am Ständer, grüne Fliesen unter den Bögen.", "Strandzimmer mit offener Glastür auf die Terrasse und den Sand.", "Spa-Becken unter einem Gewölbe aus Kalkputz, runde Oberlichter, Liegen an beiden Seiten.\nDas Spa im TIDE am Elbstrand: Becken unter dem Gewölbe aus Kalkputz, Sauna am Steg mit Glas zur Elbe, Aussenbad, Bäder aus Naturstein.", "Die Bar unter Reet am Ende des Stegs zur blauen Stunde.\nDie Bar am Ende des Stegs unter Reet: 24 Plätze am Tresen aus Teak, Getränke mit Calamansi, Kokoswasser und Tuba, geöffnet von 16 Uhr bis Mitternacht.", "Halle mit geschwungener Treppe aus Kalkstein, Olivenbaum im Tonkrug, durch die Bögen die Elbe.", "Der Strand am Morgen, Liegen auf dem Sand, gegenüber die Kräne im Dunst.", "Tische von KINILAW unter den Arkaden und auf dem Sand, dahinter die Elbe.\nDrei Restaurants im TIDE am Elbstrand: KINILAW (philippinisch), MARISMA (spanisch) und ARVE (Schweiz).", "Elbzimmer am Abend, die Wanne steht am Glas, draussen der Hafen.\n32 Zimmer in vier Arten am Elbstrand von Övelgönne: Elbzimmer, Strandzimmer, Steghaus und Lotsensuite.", "Ein Glas mit frischem Saft und ein gerolltes Tuch auf Stein zur Begrüssung.", "Empfang mit Tresen aus Naturstein unter einem Bogenfenster zur Elbe.", "Der Eingang von der Landseite: ein Bogen aus Kalkputz, Holztür, Olivenbäume.", "Luftbild: TIDE am Strand, der Steg mit den Steghäusern, gegenüber der Containerterminal.\n32 Zimmer am Elbstrand von Övelgönne, jedes mit Blick auf die Elbe, ein Steg aus Teak mit vier Steghäusern und der Bar unter Reet, drei Restaurants.", "Das Boot legt am Steg vor dem Hotel an.\nSo kommen Sie ins TIDE am Elbstrand von Övelgönne: mit der HADAG-Fähre 62 oder dem Bus 112 bis Neumühlen, dann zu Fuss am Strand."], Z = [30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
+      post = document.getElementById('post'), img = document.getElementById('pimg'), cap = document.getElementById('pcap'), nr = document.getElementById('pnr'), n = 0;
+  function zeig(i) { n = (i + D.length) % D.length; img.src = B[n]; cap.textContent = D[n]; nr.textContent = 'Beitrag ' + Z[n] + ' / ' + D.length; post.classList.add('on'); post.setAttribute('aria-hidden', 'false'); post.querySelector('.body').scrollTop = 0; }
+  function zu() { post.classList.remove('on'); post.setAttribute('aria-hidden', 'true'); }
+  document.getElementById('grid').addEventListener('click', function (e) { var t = e.target.closest('.t'); if (t) zeig(+t.dataset.i); });
+  document.getElementById('zu').addEventListener('click', zu);
+  document.getElementById('vor').addEventListener('click', function () { zeig(n - 1); });
+  document.getElementById('nach').addEventListener('click', function () { zeig(n + 1); });
+  document.addEventListener('keydown', function (e) { if (!post.classList.contains('on')) return; if (e.key === 'Escape') zu(); if (e.key === 'ArrowRight') zeig(n + 1); if (e.key === 'ArrowLeft') zeig(n - 1); });
+})();
+</script>
+</body>
+</html>

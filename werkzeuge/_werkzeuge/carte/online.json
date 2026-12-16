@@ -1,0 +1,9 @@
+{
+ "name": "Menus & price lists",
+ "hinweis": "TIDE, Karten & Preise: der Online-Teil ist noch nicht gebaut und nichts ist hochgeladen (Auftrag: nichts online). Online läuft er später auf denselben Wegen /tide-werkbank/werkzeuge/_werkzeuge/carte/api/... wie lokal. Diese Datei nennt dem Control panel nur den Stand-Weg und den Prüfweg.",
+ "stand": "/tide-werkbank/werkzeuge/_werkzeuge/carte/api/status",
+ "pruefung": {
+  "weg": "/tide-werkbank/werkzeuge/_werkzeuge/carte/",
+  "kurz": false
+ }
+}

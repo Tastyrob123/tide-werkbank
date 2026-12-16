@@ -1,0 +1,185 @@
+/* ARVE-Runde 61–75 (Präfix wa-), Formen FA01–FA15. Diese Datei steht per @import vor restaurants.css,
+   darum beginnt jede Regel mit .wr (höhere Gewichtung als die wr-Grundregeln). Bewegung nur transform, clip-path, Deckkraft von Flächen. */
+
+.wr .wa p+p{margin-top:14px}
+.wr .wa .wr-t p{max-width:34em}
+
+/* FA01 Panorama mit Tafel */
+.wr.wr-FA01{padding-top:0}
+.wr .wa-01-pano{position:relative;height:clamp(420px,46vw,700px);overflow:hidden;background:var(--f)}
+.wr .wa-01-pano img{position:absolute;top:0;left:0;width:108%;max-width:none;height:100%;object-fit:cover;transform:translate3d(0,0,0);transition:transform 9s cubic-bezier(.33,0,.2,1) .2s}
+.wr .wa-01-pano.wr-an img{transform:translate3d(-7.4%,0,0)}
+.wr .wa-01-tafel{position:relative;z-index:2;margin-top:calc(-1*clamp(100px,9vw,150px));background:var(--kalk);border-radius:var(--r1);padding:clamp(30px,3.4vw,56px);
+  display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,3vw,56px);align-items:start;box-shadow:0 34px 70px -44px rgba(37,33,15,.5)}
+.wr .wa-01-tafel .wr-kn{margin-top:24px}
+@media (max-width:900px){.wr .wa-01-pano{height:72vw}.wr .wa-01-tafel{margin-top:-56px;grid-template-columns:minmax(0,1fr);gap:16px;padding:30px 24px 32px}}
+
+/* FA02 Gedruckte Menükarte */
+.wr.wr-FA02{min-height:clamp(780px,100vh,1000px);display:flex;align-items:center}
+.wr .wa-02-bg{position:absolute;inset:0;margin:0;overflow:hidden;background:var(--f)}
+.wr .wa-02-bg img{width:100%;height:100%;object-fit:cover}
+.wr .wa-02-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 50%,rgba(20,17,6,.5),rgba(20,17,6,.2));pointer-events:none}
+.wr .wa-02-w{position:relative;z-index:2;width:100%;display:flex;justify-content:center}
+.wr .wa-02-karte{position:relative;width:min(100%,660px);background:#fbf6ec;color:var(--kiefer);border-radius:var(--r2);padding:clamp(48px,4.8vw,76px) clamp(32px,3.8vw,64px);text-align:center;box-shadow:0 44px 90px -40px rgba(0,0,0,.75)}
+.wr .wa-02-karte::before{content:"";position:absolute;inset:12px;border:1px solid rgba(148,128,85,.4);border-radius:12px;pointer-events:none}
+.wr.dunkel .wa-02-karte .t1{color:var(--kiefer)}
+.wr.dunkel .wa-02-karte .ak{color:var(--olivholz)}
+.wr .wa-02-karte .t1{font-size:clamp(44px,4.4vw,68px)}
+.wr .wa-02-wort{margin:20px auto 0;max-width:24em;font-size:17px;line-height:1.55;color:var(--olive)}
+.wr .wa-02-teile{list-style:none;margin:0;padding:0}
+.wr .wa-02-teile li{font:400 clamp(20px,1.65vw,25px)/1.3 var(--titel);letter-spacing:.02em;color:var(--kiefer)}
+.wr .wa-02-teile li+li{margin-top:14px}
+.wr .wa-02-karte .wr-kn{justify-content:center;margin-top:8px}
+@media (max-width:900px){.wr.wr-FA02{min-height:0;display:block}.wr .wa-02-karte{padding:44px 26px}}
+
+/* FA03 Vier Teile Kante an Kante */
+.wr .wa-03-kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:end;margin-bottom:clamp(30px,3.4vw,52px)}
+.wr .wa-03-reihe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.wr .wa-03-e{margin:0}
+.wr .wa-03-b{position:relative;height:clamp(420px,38vw,600px);overflow:hidden}
+.wr .wa-03-e:first-child .wa-03-b{border-radius:var(--r1) 0 0 var(--r1)}
+.wr .wa-03-e:last-child .wa-03-b{border-radius:0 var(--r1) var(--r1) 0}
+.wr .wa-03-b img{width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transform:scale(1.1);transition:clip-path 1.6s var(--ek),transform 3s var(--e1);transition-delay:calc(var(--k)*240ms)}
+.wr .wa-03-reihe.wr-an .wa-03-b img{clip-path:inset(0 0 0 0);transform:none}
+.wr .wa-03-cap{margin:18px 0 0;padding:18px clamp(14px,1.8vw,30px) 0 0;border-top:1px solid rgba(37,33,15,.2);font:400 clamp(19px,1.5vw,24px)/1.3 var(--titel);color:var(--kiefer)}
+.wr .wa-03-kn{display:flex;justify-content:flex-end;margin-top:clamp(28px,3vw,44px)}
+.wr .wa-03-kn .wr-kn{margin-top:0}
+@media (max-width:900px){.wr .wa-03-kopf{grid-template-columns:minmax(0,1fr);gap:14px}
+  .wr .wa-03-reihe{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+  .wr .wa-03-b,.wr .wa-03-e:first-child .wa-03-b,.wr .wa-03-e:last-child .wa-03-b{height:auto;aspect-ratio:4/5;border-radius:var(--r3)}
+  .wr .wa-03-e:nth-child(n+3){margin-top:22px}
+  .wr .wa-03-cap{margin-top:12px;padding:12px 0 0;font-size:19px}.wr .wa-03-kn{justify-content:flex-start}}
+
+/* FA04 Name aus Arvenholz */
+.wr .wa-04-h{text-align:center;font:400 clamp(84px,15.5vw,250px)/.92 var(--titel);letter-spacing:.01em;color:var(--kalk)}
+.wr .wa-04-holz{background-size:56% auto;background-repeat:repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.wr .wa-04-h .z+.z{font-size:.3em;margin-top:.15em}
+.wr .wa-04-reihe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:center;margin-top:clamp(44px,4.6vw,76px)}
+.wr .wa-04-b{aspect-ratio:4/5}
+.wr .wa-04-t{text-align:center}
+.wr .wa-04-t p{max-width:30em;margin-left:auto;margin-right:auto}
+.wr .wa-04-t .wr-kn{justify-content:center}
+@media (max-width:900px){.wr .wa-04-h{font-size:clamp(84px,27vw,150px)}.wr .wa-04-reihe{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.wr .wa-04-t{grid-column:1/-1;order:-1}}
+
+/* FA05 Fenster zum Hafen */
+.wr .wa-05{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,96px);align-items:center}
+.wr .wa-05-fenster{position:relative}
+.wr .wa-05-laibung{position:relative;padding:clamp(14px,1.5vw,22px);background:linear-gradient(180deg,#f2e8d9,#e2d2bb);border-radius:var(--r1);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(37,33,15,.08)}
+.wr .wa-05-laibung::after{content:"";position:absolute;inset:clamp(14px,1.5vw,22px);border-radius:var(--r2);box-shadow:inset 0 18px 26px -14px rgba(0,0,0,.5),inset 10px 0 20px -14px rgba(0,0,0,.35);pointer-events:none;z-index:4}
+.wr .wa-05-b{aspect-ratio:4/3.7;border-radius:var(--r2)}
+.wr .wa-05-bank{position:relative;z-index:2;height:clamp(16px,1.4vw,22px);margin:-4px calc(-1*clamp(14px,1.6vw,26px)) 0;background:linear-gradient(180deg,#f6eee2,#d9c7af);border-radius:6px 6px var(--r3) var(--r3);box-shadow:0 20px 28px -16px rgba(37,33,15,.5)}
+@media (max-width:900px){.wr .wa-05{grid-template-columns:minmax(0,1fr)}.wr .wa-05-b{aspect-ratio:4/4.2}.wr .wa-05-bank{margin:-4px -10px 0}}
+
+/* FA06 Sätze und Bildstreifen */
+.wr .wa-06{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(30px,5vw,96px);align-items:start}
+.wr .wa-06{align-items:stretch}
+.wr .wa-06-kopf{display:flex;flex-direction:column}
+.wr .wa-06-kopf p{max-width:24em}
+.wr .wa-06-tuer{flex:1 1 auto;min-height:260px;margin-top:clamp(30px,3.4vw,52px);border-radius:var(--r2)}
+.wr .wa-06-satz{margin:0;font:400 clamp(26px,2.6vw,42px)/1.2 var(--titel);color:var(--kiefer)}
+.wr .wa-06-streifen{height:clamp(100px,9vw,150px);border-radius:var(--r3);margin:clamp(16px,1.6vw,24px) 0 clamp(30px,3vw,48px)}
+.wr .wa-06-zeilen>:last-child{margin-bottom:0}
+@media (max-width:900px){.wr .wa-06{grid-template-columns:minmax(0,1fr);gap:40px}.wr .wa-06-streifen{height:110px}.wr .wa-06-tuer{display:none}}
+
+/* FA07 Text mitten in der Bildwand */
+.wr .wa-07-wand{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:clamp(200px,17vw,270px) auto clamp(200px,17vw,270px);gap:clamp(10px,1vw,14px)}
+.wr .wa-07-f{position:relative;overflow:hidden;border-radius:var(--r3)}
+.wr .wa-07-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transform:scale(1.12);transition:clip-path 1.5s var(--ek),transform 3s var(--e1);transition-delay:calc(var(--k)*260ms + 150ms)}
+.wr .wa-07-wand.wr-an .wa-07-f img{clip-path:inset(0 0 0 0);transform:none}
+.wr .wa-07-tafel{display:flex;flex-direction:column;justify-content:center;background:var(--kalk);border-radius:var(--r2);padding:clamp(30px,3.2vw,54px)}
+@media (max-width:900px){.wr .wa-07-wand{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}.wr .wa-07-tafel{grid-column:1/-1;order:-1;padding:30px 24px 32px}.wr .wa-07-f{aspect-ratio:1/1}}
+
+/* FA08 Der Abend von oben nach unten */
+.wr .wa-08-lauf{position:relative;max-width:1080px;margin:0 auto}
+.wr .wa-08-linie{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(37,33,15,.28);transform:scaleY(0);transform-origin:50% 0;transition:transform 3.2s var(--e1) .2s}
+.wr .wa-08-lauf.wr-an .wa-08-linie{transform:none}
+.wr .wa-08-st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,7vw,120px);align-items:center}
+.wr .wa-08-st+.wa-08-st{margin-top:calc(-1*clamp(40px,6.4vw,96px))}
+.wr .wa-08-b{aspect-ratio:16/10;border-radius:var(--r2)}
+.wr .wa-08-s0 .wa-08-b{grid-column:1;grid-row:1}.wr .wa-08-s0 .wa-08-cap{grid-column:2;grid-row:1}
+.wr .wa-08-s1 .wa-08-b{grid-column:2;grid-row:1}.wr .wa-08-s1 .wa-08-cap{grid-column:1;grid-row:1;justify-self:end;text-align:right}
+.wr .wa-08-cap{margin:0;max-width:15em;font:400 clamp(24px,2.2vw,34px)/1.22 var(--titel);color:var(--kiefer)}
+@media (max-width:900px){.wr .wa-08-linie{left:0}.wr .wa-08-st,.wr .wa-08-st+.wa-08-st{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:0;padding-left:22px}
+  .wr .wa-08-st+.wa-08-st{margin-top:34px}
+  .wr .wa-08-s0 .wa-08-b,.wr .wa-08-s1 .wa-08-b,.wr .wa-08-s0 .wa-08-cap,.wr .wa-08-s1 .wa-08-cap{grid-column:1;grid-row:auto;justify-self:start;text-align:left}.wr .wa-08-cap{font-size:24px}}
+
+/* FA09 Käsewagen gross */
+.wr .wa-09-bild{position:relative;overflow:hidden;border-radius:var(--r1);aspect-ratio:16/8;background:var(--f)}
+.wr .wa-09-bild img{width:100%;height:100%;object-fit:cover}
+.wr .wa-09-bild::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(14,12,4,.6),rgba(14,12,4,0) 48%)}
+.wr .wa-09-zeile{position:absolute;left:clamp(26px,3.4vw,60px);right:34%;bottom:clamp(24px,3.2vw,52px);z-index:2;margin:0;font:400 clamp(30px,3.6vw,58px)/1.1 var(--titel);color:var(--kalk)}
+.wr .wa-09-unten{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:clamp(24px,4vw,72px);align-items:end;margin-top:clamp(34px,3.6vw,56px)}
+.wr .wa-09-unten .wr-kn{margin-top:0;justify-content:flex-end}
+@media (max-width:1100px){.wr .wa-09-unten{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.wr .wa-09-unten .wr-kn{grid-column:2;justify-content:flex-start}}
+@media (max-width:900px){.wr .wa-09-bild{aspect-ratio:4/4.3}.wr .wa-09-zeile{right:24px;font-size:28px}.wr .wa-09-unten{grid-template-columns:minmax(0,1fr);gap:16px}.wr .wa-09-unten .wr-kn{grid-column:1;margin-top:10px}}
+
+/* FA10 Bildpaar mit Versatz */
+.wr .wa-10{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3.5fr) minmax(0,3.5fr);gap:clamp(16px,1.8vw,28px);align-items:start}
+.wr .wa-10-t{align-self:center;padding-right:clamp(10px,3vw,60px)}
+.wr .wa-10-a{margin:0}
+.wr .wa-10-b{aspect-ratio:4/5.3;border-radius:var(--r2)}
+.wr .wa-10-b2{margin-top:clamp(80px,9vw,150px)}
+.wr .wa-10-cap{margin-top:16px;font:400 clamp(20px,1.7vw,26px)/1.3 var(--titel);color:var(--kiefer)}
+@media (max-width:900px){.wr .wa-10{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wr .wa-10-t{grid-column:1/-1;padding:0 0 22px}.wr .wa-10-b2{margin-top:56px}.wr .wa-10-cap{font-size:19px}}
+
+/* FA11 Diagonale */
+.wr .wa-11{position:relative;aspect-ratio:1.62/1}
+.wr .wa-11-b{position:absolute;width:40%;aspect-ratio:3/2;border-radius:var(--r2)}
+.wr .wa-11-b1{left:0;top:0}
+.wr .wa-11-b2{left:30%;top:50%;transform:translateY(-50%);z-index:2}
+.wr .wa-11-b3{right:0;bottom:0;z-index:3}
+.wr .wa-11-b2,.wr .wa-11-b3{box-shadow:0 30px 60px -36px rgba(20,17,6,.6)}
+.wr .wa-11-t1{position:absolute;left:44%;right:0;top:0}
+.wr .wa-11-t1 .z{display:inline-block;margin-right:.28em}
+.wr .wa-11-t1 p{max-width:30em}
+.wr .wa-11-t2{position:absolute;left:0;width:56%;bottom:0}
+.wr .wa-11-t2 p{max-width:30em}
+@media (max-width:900px){.wr .wa-11{aspect-ratio:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+  .wr .wa-11-b,.wr .wa-11-t1,.wr .wa-11-t2{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;width:auto}
+  .wr .wa-11-t1{order:-1;margin-bottom:26px}.wr .wa-11-t1 .z{display:block}
+  .wr .wa-11-b1{width:78%}.wr .wa-11-b2{width:78%;justify-self:center;margin-top:-34px}.wr .wa-11-b3{width:78%;justify-self:end;margin-top:-34px}
+  .wr .wa-11-t2{margin-top:30px}}
+
+/* FA12 Reihen wie im Fotobuch */
+.wr .wa-12-reihe{display:grid;gap:clamp(10px,1.1vw,16px)}
+.wr .wa-12-o{height:clamp(440px,36vw,540px)}
+.wr .wa-12-u{height:clamp(230px,19.5vw,290px);margin-top:clamp(10px,1.1vw,16px)}
+.wr .wa-12-b{height:100%;aspect-ratio:auto}
+.wr .wa-12-t{align-self:end;padding:0 clamp(10px,2vw,36px) 4px 0}
+@media (max-width:900px){.wr .wa-12-reihe{grid-template-columns:repeat(2,minmax(0,1fr))!important;height:auto!important}
+  .wr .wa-12-b{height:auto;aspect-ratio:4/5}.wr .wa-12-t{grid-column:1/-1;padding:0 0 18px}}
+
+/* FA13 Holztür und Satz */
+.wr .wa-13{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(30px,5vw,96px);align-items:stretch}
+.wr .wa-13-tuer{min-height:clamp(560px,50vw,780px);border-radius:var(--r1)}
+.wr .wa-13-r{display:flex;flex-direction:column;justify-content:center}
+.wr .wa-13-wort{margin:clamp(20px,2.2vw,34px) 0 0;max-width:19em;font:400 clamp(26px,2.6vw,42px)/1.26 var(--titel);color:var(--kiefer)}
+.wr .wa-13-unten{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,2.6vw,44px);align-items:center;margin-top:clamp(30px,3.4vw,52px);padding-top:clamp(26px,3vw,44px);border-top:1px solid rgba(37,33,15,.18)}
+.wr .wa-13-b{aspect-ratio:4/3}
+.wr .wa-13-unten .wr-kn{margin-top:22px}
+@media (max-width:900px){.wr .wa-13{grid-template-columns:minmax(0,1fr)}.wr .wa-13-tuer{min-height:0;aspect-ratio:4/4.4}.wr .wa-13-unten{grid-template-columns:minmax(0,1fr)}}
+
+/* FA14 Titel um das Bild */
+.wr .wa-14-kopf{position:relative;--F:clamp(64px,11.5vw,190px);--bh:clamp(300px,34vw,540px);--g:clamp(14px,1.4vw,24px)}
+.wr .wa-14-h{position:relative;z-index:2;font:400 var(--F)/1 var(--titel);letter-spacing:-.01em;color:var(--kiefer)}
+.wr .wa-14-h .z+.z{text-align:right;margin-top:calc(var(--bh) + 2*var(--g))}
+.wr .wa-14-b{position:absolute;left:9%;right:9%;top:calc(var(--F) + var(--g));height:var(--bh);border-radius:var(--r1);z-index:1}
+.wr .wa-14-wort{position:absolute;left:9%;width:34%;bottom:.2em;font-size:var(--F);z-index:2}
+.wr .wa-14-wort p{font-size:18px;max-width:26em}
+.wr .wa-14-unten{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,90px);align-items:end;margin-top:clamp(30px,3.4vw,52px);padding:clamp(24px,2.6vw,38px) 9% 0;border-top:1px solid rgba(37,33,15,.16)}
+.wr .wa-14-unten p{max-width:36em}
+.wr .wa-14-unten .wr-kn{margin-top:0;justify-content:flex-end}
+@media (max-width:900px){.wr .wa-14-kopf{--F:clamp(54px,17vw,110px);--bh:76vw}.wr .wa-14-b{left:0;right:0}.wr .wa-14-wort{position:static;width:auto;font-size:inherit;margin-top:24px}.wr .wa-14-unten{grid-template-columns:minmax(0,1fr);gap:4px;padding:18px 0 0}.wr .wa-14-unten .wr-kn{justify-content:flex-start;margin-top:26px}}
+
+/* FA15 Bild an der Holzwand */
+.wr.wr-FA15{padding:clamp(96px,10vw,170px) 0}
+.wr .wa-15-holz{position:absolute;inset:0;background-size:175% auto;background-repeat:no-repeat}
+.wr .wa-15-holz::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 60% at 70% 42%,rgba(40,30,14,.42),rgba(26,20,8,.8) 75%),linear-gradient(0deg,rgba(26,20,8,.75),rgba(26,20,8,0) 30%),linear-gradient(90deg,rgba(26,20,8,.35),rgba(26,20,8,0))}
+.wr .wa-15{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,96px);align-items:center}
+.wr .wa-15-bild{border-radius:var(--r1);box-shadow:0 50px 90px -40px rgba(0,0,0,.85)}
+.wr .wa-15-b{aspect-ratio:4/3;border-radius:var(--r1)}
+@media (max-width:900px){.wr .wa-15-holz{background-size:auto 200%}.wr .wa-15{grid-template-columns:minmax(0,1fr)}}
+
+@media (prefers-reduced-motion:reduce){
+  .wr .wa-01-pano img,.wr .wa-08-linie{transform:none!important;transition:none!important}
+  .wr .wa-03-b img,.wr .wa-07-f img{clip-path:none!important;transform:none!important;transition:none!important}}

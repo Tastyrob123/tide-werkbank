@@ -1,0 +1,966 @@
+{
+ "_hinweis": "Angaben des Hauses für das Control panel (maison-F42, 09.12.2026). Gelesen von bau.py (Teil «bau», «rundgang») und quelle/dash_bau.py (Teil «dash», «dash_haus»). Name, Ort und Ansprechperson stehen in der gemeinsamen Hausdatei _werkzeuge/_haus/haus.json, Telefon und Zeiten in website/bau.py, Namen der Werkzeuge in oberflaeche/kleid/catgun.js. Werte unverändert aus dem Code übernommen. Für ein zweites Haus nur diese Datei ändern.",
+ "rundgang": [
+  {
+   "ziel": [
+    ".m-f5__titel",
+    "#oben"
+   ],
+   "oben": true,
+   "titel": "Das ist die Zentrale des Hauses",
+   "text": "Hier öffnen Sie die Werkzeuge des TIDE Boutique Hotel Hamburg."
+  },
+  {
+   "ziel": [
+    ".hz-z:first-child a",
+    ".hz-tafel"
+   ],
+   "titel": "Ein Fenster je Werkzeug",
+   "text": "Unter dem Namen des Werkzeugs steht der aktuelle Stand. Die Tasten 1 bis 8 öffnen die Werkzeuge."
+  },
+  {
+   "ziel": [
+    ".hz-z:last-child a",
+    ".hz-tafel"
+   ],
+   "titel": "Besucherbuch",
+   "text": "Das letzte Fenster zeigt die Besuche der Website. Mit einem Klick öffnen Sie das Besucherbuch."
+  },
+  {
+   "ziel": [
+    ".m-insel",
+    ".m-oben"
+   ],
+   "oben": true,
+   "titel": "Zurück zur Zentrale",
+   "text": "Über die Seitenleiste eines Werkzeugs kommen Sie zurück zur Zentrale."
+  },
+  {
+   "ziel": [
+    "#bureau .m-saal__kopf",
+    "#bureau"
+   ],
+   "nur_mit_saelen": true,
+   "titel": "Each tool shows itself",
+   "text": "Further down, each tool shows what it does for {name}, with pictures from the tool itself."
+  }
+ ],
+ "bau": {
+  "ARCHIV": [
+   "b24",
+   "b22",
+   "b16",
+   "b19",
+   "b28",
+   "b36"
+  ],
+  "FENSTER": {
+   "bureau": [
+    "h-haus",
+    "42% 50%",
+    "50% 55%"
+   ],
+   "carte": [
+    "h-sud",
+    "50% 50%",
+    "50% 55%"
+   ],
+   "reception": [
+    "h-steg",
+    "50% 50%",
+    "50% 55%"
+   ],
+   "livre": [
+    "h-willkommen",
+    "50% 50%",
+    "50% 55%"
+   ],
+   "markenbuch-editor": [
+    "h-kopfteil",
+    "50% 50%",
+    "50% 55%"
+   ],
+   "sticker": [
+    "h-calamansi",
+    "50% 50%",
+    "50% 55%"
+   ],
+   "imprimerie": [
+    "h-cava",
+    "50% 50%",
+    "50% 55%"
+   ],
+   "registre": [
+    "h-luftbild",
+    "50% 50%",
+    "50% 55%"
+   ]
+  },
+  "BAU": {
+   "bureau": [
+    "b24",
+    0.5
+   ],
+   "carte": [
+    "b23",
+    0.55
+   ],
+   "reception": [
+    "b08",
+    0.4
+   ],
+   "livre": [
+    "b22",
+    0.55
+   ],
+   "markenbuch-editor": [
+    "b16",
+    0.5
+   ],
+   "sticker": [
+    "b36",
+    0.5
+   ],
+   "imprimerie": [
+    "b19",
+    0.55
+   ],
+   "registre": [
+    "b29",
+    0.6
+   ]
+  },
+  "AUS_ALT": {
+   "bureau-vorher": "Ihre Website, Startseite vor und nach der Änderung",
+   "carte-seite": "Karten & Preise, die Karte des Restaurants KINILAW",
+   "carte-preise": "TIDE-Website, die Gerichte des Restaurants KINILAW",
+   "reception-chat": "The chat on the website: «Ask us»",
+   "reception-anfrage": "Guests: a question from a guest (example)",
+   "editor-werkzeug": "Brand book editor: colours, fonts, photos, lines, logo & elements",
+   "editor-farben": "Brand book editor: the print colours of the house",
+   "sticker-reihe": "Sticker editor: four stickers of the house",
+   "imprimerie-aushang": "Print & feed: three notices for the house",
+   "registre-kurve": "Visitors: visits per day (test data)",
+   "registre-laender": "Visitors: countries of the visits (test data)"
+  },
+  "SCHIRM_ALT": {
+   "bureau-lap": "Edit website: the home page with its texts on the left and the page as guests see it",
+   "bureau-tel": "The website of the house on a phone",
+   "carte-ipad": "Menus & price lists: the kitchen menu",
+   "carte-tel": "The menu on the website, on a phone",
+   "reception-tel": "Guests: guests who want a reply",
+   "livre-lap": "Brand book: all photos of the house",
+   "editor-tel": "Brand book editor: the fonts of the house",
+   "sticker-lap": "Sticker editor: all stickers of the house",
+   "imprimerie-ipad": "Print & feed: posts for the Instagram feed",
+   "registre-tel": "Visitors: how often guests call or look up the way (test data)",
+   "registre-lap": "Visitors: where guests come from (test data)",
+   "bureau-tel2": "Die Zimmerseite der TIDE-Website auf einem Handy",
+   "reception-lap": "Anfragen-Postfach, Ihre Antworten",
+   "reception-tel2": "Guests: what guests want to know",
+   "livre-tel2": "Brand book: the style guide",
+   "editor-lap": "Brand book editor: the lines of the house",
+   "sticker-tel": "Sticker editor on a phone",
+   "imprimerie-lap": "Print & feed: notices in the house"
+  },
+  "STK_ALT": {
+   "kaertchen-vorn": "business card with the wordmark",
+   "sticker-wortmarke": "sticker with the wordmark",
+   "postkarten-vorn-raum": "postcard with the room of the house",
+   "untersetzer-brekky-vorn": "coaster Good mornings start here",
+   "aufsteller4-curry": "table card Curry House",
+   "kreidetafel3-burgers": "chalkboard Burgers",
+   "sticker2-see-you": "See you at The Cat & Gun!",
+   "aufsteller-wifi": "table card Wi-Fi",
+   "bewertung-google": "card for a review on Google",
+   "kappe-kappe": "cap with the ampersand",
+   "shirt-vorn": "T-shirt with the ampersand",
+   "pins-et": "pin with the ampersand",
+   "servietten-schwarz": "black napkin with the wordmark",
+   "sticker4-the-green-glow": "Super Juices, The Green Glow",
+   "stempel-holz": "wooden stamp",
+   "untersetzer-pool-vorn": "coaster with the ampersand",
+   "sticker5-stay-cool": "Stay cool, Siargao",
+   "sticker3-matcha": "Mmmatcha, hot or iced",
+   "sticker9-flat-white": "Flat White, hot or iced",
+   "sticker8-pilsner": "On tap: Pilsner",
+   "sticker11-sonntag": "Sundays are better when the whole neighbourhood comes together",
+   "sticker7-garten": "Backyard",
+   "pins-acht": "pin with the eight ball",
+   "plakate-pool": "poster Pool table",
+   "kundenstopper2-juices": "A-board Super Juices",
+   "ig-posts-post-morgen": "post Good mornings start here",
+   "bierdeckel-vorn": "beer mat with the wordmark",
+   "flyer-vorn-garten": "flyer with the backyard",
+   "sticker2-zeiten": "Good mornings start here, 7AM–10PM daily",
+   "untersetzer-drei-vorn": "coaster 3 years of good times"
+  },
+  "ALT": {
+   "bureau": "the overview with all parts of the website",
+   "carte": "the dishes on the left, the menu as printed on the right",
+   "reception": "the inbox with the questions of guests",
+   "livre": "the photos of the house",
+   "markenbuch-editor": "colours, fonts, logo files and photos",
+   "sticker": "a sticker with the logo",
+   "imprimerie": "the templates of the house",
+   "registre": "visits per day, where guests come from and the pages they open"
+  },
+  "FENSTER_ALT": {
+   "bureau": "The house on the Elbe beach at the blue hour",
+   "carte": "In the restaurant KINILAW the broth is poured over the fish",
+   "reception": "Two guests walk along the jetty to the bar",
+   "livre": "A welcome drink on the stone window sill",
+   "markenbuch-editor": "The stone headboard in an Elbe room",
+   "sticker": "A calamansi drink in front of the harbour",
+   "imprimerie": "Two glasses of cava at MARISMA",
+   "registre": "The house from above, with the jetty and the Elbe"
+  },
+  "KOORD": [
+   "Hamburg 53°33′ N 10°00′ E",
+   "General Luna 9°47′ N 126°09′ E",
+   "Fuerteventura 28°20′ N 14°01′ W"
+  ]
+ },
+ "dash_haus": {
+  "guides_zahl": 7,
+  "hintergrund": "hg-stein",
+  "online_bild": [
+   "bar-steg",
+   "The bar at the end of the jetty under a thatched roof"
+  ],
+  "schriften": [
+   [
+    "Marcellus",
+    "Titles",
+    "'Gloock'"
+   ],
+   [
+    "Jost",
+    "Running text",
+    "'Instrument Sans'"
+   ],
+   [
+    "Jost 500",
+    "Labels and numbers",
+    "'Instrument Sans';font-weight:500"
+   ]
+  ],
+  "rhaus": [
+   [
+    "pin",
+    "Övelgönne, am Elbstrand"
+   ],
+   [
+    "boot",
+    "Fähre 62 bis Neumühlen/Övelgönne"
+   ]
+  ]
+ },
+ "dash": {
+  "WAIT": [
+   {
+    "ico": "chat",
+    "tool": "Guests",
+    "wo": "Inbox",
+    "n": "3",
+    "t": "Three guests wait for a reply",
+    "s": "They left a contact on the website. Write the reply, copy it, send it by phone, message or Instagram.",
+    "b": "Reply",
+    "foto": "strand-morgen",
+    "farbe": "rot"
+   },
+   {
+    "ico": "frage",
+    "tool": "Guests",
+    "wo": "Questions",
+    "n": "6",
+    "t": "Six questions the chat could not answer",
+    "s": "Write one answer each. After «Publish» the chat gives it to every guest.",
+    "b": "Answer",
+    "foto": "steinbad",
+    "farbe": "kupfer"
+   },
+   {
+    "ico": "sticker",
+    "tool": "Sticker editor",
+    "wo": "Draft",
+    "n": "1",
+    "t": "A sticker draft is not published",
+    "s": "«Publish» makes the print files. Print & feed reads them from there.",
+    "b": "Open draft",
+    "foto": "kopfteil",
+    "farbe": "kupfer"
+   }
+  ],
+  "LIVE_MENUS": [
+   "KINILAW",
+   "MARISMA",
+   "ARVE"
+  ],
+  "PAGES": [
+   "Startseite",
+   "Zimmer",
+   "Restaurants",
+   "Bar am Steg",
+   "Spa",
+   "Anreise",
+   "Kontakt"
+  ],
+  "OFTEN": [
+   [
+    "megafon",
+    "Notice for guests",
+    "Edit website",
+    "A line on top of every page, with dates"
+   ],
+   [
+    "uhr",
+    "Phone, address & hours",
+    "Edit website",
+    "Change once, new on every page"
+   ],
+   [
+    "menu",
+    "Change a price",
+    "Menus & price lists",
+    "Printed menu and website together"
+   ],
+   [
+    "insta",
+    "Instagram post",
+    "Print & feed",
+    "From a template of the house"
+   ],
+   [
+    "foto",
+    "Photo for a story",
+    "Brand book",
+    "1080 × 1920, crop by hand"
+   ],
+   [
+    "chat",
+    "Answer for every guest",
+    "Guests",
+    "The chat says it after «Publish»"
+   ]
+  ],
+  "TOOLS": [
+   [
+    "1",
+    "Edit website",
+    "Website",
+    "Published 23 Nov 2026",
+    "web",
+    ""
+   ],
+   [
+    "2",
+    "Menus & price lists",
+    "Menus",
+    "3 menus, all published",
+    "menu",
+    ""
+   ],
+   [
+    "3",
+    "Guests",
+    "Guests",
+    "3 inquiries · 6 questions",
+    "chat",
+    "3"
+   ],
+   [
+    "4",
+    "Brand book",
+    "Brand book",
+    "36 photos · 20 files",
+    "buch",
+    ""
+   ],
+   [
+    "5",
+    "Brand book editor",
+    "Brand editor",
+    "37 colours · 36 photos",
+    "palette",
+    ""
+   ],
+   [
+    "6",
+    "Sticker editor",
+    "Stickers",
+    "A draft is waiting",
+    "sticker",
+    "1"
+   ],
+   [
+    "7",
+    "Print & feed",
+    "Print & feed",
+    "55 templates in 15 kinds",
+    "druck",
+    ""
+   ],
+   [
+    "8",
+    "Visitors",
+    "Visitors",
+    "Today 0 visits · 0 pages",
+    "besuch",
+    ""
+   ]
+  ],
+  "PIECES": [],
+  "COLOURS": [
+   [
+    "#F7EEE0",
+    "Kalk"
+   ],
+   [
+    "#D9C7B0",
+    "Stein"
+   ],
+   [
+    "#948055",
+    "Olivenholz"
+   ],
+   [
+    "#63512F",
+    "Olive"
+   ],
+   [
+    "#474020",
+    "Olivbaum"
+   ],
+   [
+    "#25210F",
+    "Kiefer"
+   ]
+  ],
+  "VIDEOS": [
+   [
+    "w/flur-800.webp",
+    "A1",
+    "The control panel"
+   ],
+   [
+    "w/steghaus-glas-800.webp",
+    "A2",
+    "Save, check, publish, go back"
+   ],
+   [
+    "w/treppe-800.webp",
+    "A3",
+    "One brand for all tools"
+   ],
+   [
+    "w/garten-800.webp",
+    "B",
+    "Edit website"
+   ]
+  ],
+  "DATUM": "",
+  "OFFEN": "",
+  "ORT": "Övelgönne, Hamburg",
+  "AUFGABEN": [
+   {
+    "nr": "1",
+    "n": "3",
+    "ico": "chat",
+    "foto": "strand-morgen",
+    "tool": "Guests",
+    "wo": "Inbox",
+    "farbe": "rot",
+    "t": "Three guests wait for a reply",
+    "s": "They left a contact on the website. Reply by phone, message or Instagram.",
+    "fl": [
+     [
+      "chat",
+      "Read"
+     ],
+     [
+      "nachricht",
+      "Write"
+     ],
+     [
+      "insta",
+      "Send"
+     ]
+    ],
+    "b": "Reply now",
+    "wann": "Today"
+   },
+   {
+    "nr": "2",
+    "n": "6",
+    "ico": "frage",
+    "foto": "steinbad",
+    "tool": "Guests",
+    "wo": "Questions",
+    "farbe": "kupfer",
+    "t": "Six questions the chat could not answer",
+    "s": "Answer each once. After «Publish» the chat tells every guest who asks.",
+    "fl": [
+     [
+      "frage",
+      "Answer"
+     ],
+     [
+      "check",
+      "Publish"
+     ],
+     [
+      "alle",
+      "Every guest"
+     ]
+    ],
+    "b": "Answer",
+    "wann": "Fewer inquiries"
+   },
+   {
+    "nr": "3",
+    "n": "1",
+    "ico": "sticker",
+    "foto": "kopfteil",
+    "tool": "Sticker editor",
+    "wo": "Draft",
+    "farbe": "kupfer",
+    "t": "A sticker draft is waiting",
+    "s": "«Publish» makes the print files. Print & feed reads them from there.",
+    "fl": [
+     [
+      "sticker",
+      "Draft"
+     ],
+     [
+      "check",
+      "Publish"
+     ],
+     [
+      "datei",
+      "Print file"
+     ]
+    ],
+    "b": "Open draft",
+    "wann": "When you have time"
+   }
+  ],
+  "MENUS": [
+   [
+    "KINILAW",
+    "teller",
+    "k-gastraum"
+   ],
+   [
+    "MARISMA",
+    "teller",
+    "m-barra"
+   ],
+   [
+    "ARVE",
+    "teller",
+    "a-stube"
+   ]
+  ],
+  "WEISS": [
+   [
+    "uhr",
+    "Opening hours"
+   ],
+   [
+    "tel",
+    "Phone"
+   ],
+   [
+    "menu",
+    "Menu"
+   ],
+   [
+    "kalender",
+    "Events"
+   ]
+  ],
+  "QUELLEN": [
+   [
+    "insta",
+    "Instagram"
+   ],
+   [
+    "google",
+    "Google"
+   ],
+   [
+    "pin",
+    "Google Maps"
+   ],
+   [
+    "fb",
+    "Facebook"
+   ],
+   [
+    "web",
+    "Direkt"
+   ]
+  ],
+  "OFT2": [
+   [
+    "megafon",
+    "Notice for guests",
+    "Edit website",
+    "luftbild"
+   ],
+   [
+    "uhr",
+    "Phone, address &amp; hours",
+    "Edit website",
+    "eingang"
+   ],
+   [
+    "menu",
+    "Change a price",
+    "Menus &amp; price lists",
+    "calamansi"
+   ],
+   [
+    "insta",
+    "Instagram post",
+    "Print &amp; feed",
+    "strandterrasse"
+   ],
+   [
+    "foto",
+    "Photo for a story",
+    "Brand book",
+    "fruehstueck"
+   ],
+   [
+    "chat",
+    "Answer for every guest",
+    "Guests",
+    "lotsensuite"
+   ]
+  ],
+  "GUIDES": "",
+  "AUF_D": [
+   {
+    "k": "reception",
+    "sk": "d-anf",
+    "leer": "No guest is waiting for a reply",
+    "neutral": "Guests waiting for a reply"
+   },
+   {
+    "k": "reception",
+    "sk": "d-fragen",
+    "leer": "The chat could answer every question",
+    "neutral": "Questions the chat could not answer"
+   },
+   {
+    "k": "sticker",
+    "sk": "d-sticker",
+    "leer": "No sticker draft is open",
+    "neutral": "Sticker drafts"
+   }
+  ],
+  "SEITEN": [
+   [
+    "index",
+    "Startseite"
+   ],
+   [
+    "zimmer",
+    "Zimmer"
+   ],
+   [
+    "restaurants",
+    "Restaurants"
+   ],
+   [
+    "bar",
+    "Bar am Steg"
+   ],
+   [
+    "spa",
+    "Spa"
+   ],
+   [
+    "anreise",
+    "Anreise"
+   ],
+   [
+    "kontakt",
+    "Kontakt"
+   ]
+  ],
+  "BSP_TAGE": [
+   130,
+   149,
+   138,
+   167,
+   184,
+   218,
+   203,
+   121,
+   144,
+   155,
+   174,
+   193,
+   230,
+   212
+  ],
+  "BSP_QUELLEN": [
+   [
+    "google",
+    "Google",
+    38
+   ],
+   [
+    "insta",
+    "Instagram",
+    24
+   ],
+   [
+    "pin",
+    "Google Maps",
+    16
+   ],
+   [
+    "web",
+    "Booking.com",
+    12
+   ],
+   [
+    "web",
+    "Tripadvisor",
+    10
+   ]
+  ],
+  "BSP_GERAET": [
+   [
+    "Phone",
+    61
+   ],
+   [
+    "Computer",
+    32
+   ],
+   [
+    "Tablet",
+    7
+   ]
+  ],
+  "BSP_Q2": [
+   [
+    "google",
+    "Google",
+    38
+   ],
+   [
+    "insta",
+    "Instagram",
+    24
+   ],
+   [
+    "maps",
+    "Google Maps",
+    16
+   ],
+   [
+    "booking",
+    "Booking.com",
+    12
+   ],
+   [
+    "trip",
+    "Tripadvisor",
+    10
+   ]
+  ],
+  "BSP_SEITEN": [
+   [
+    "Zimmer",
+    34
+   ],
+   [
+    "Startseite",
+    24
+   ],
+   [
+    "Restaurants",
+    15
+   ],
+   [
+    "Bar am Steg",
+    12
+   ],
+   [
+    "Spa",
+    9
+   ],
+   [
+    "Anreise",
+    6
+   ]
+  ],
+  "SEITE_BILD": {
+   "Startseite": "index",
+   "Zimmer": "zimmer",
+   "Restaurants": "restaurants",
+   "Bar am Steg": "bar",
+   "Spa": "spa",
+   "Anreise": "anreise",
+   "Kontakt": "kontakt"
+  },
+  "BEREICHE_D": [
+   [
+    "haus",
+    "Website &amp; Karten",
+    "Ihre Website · Karten &amp; Preise",
+    "bureau"
+   ],
+   [
+    "gaeste-steg",
+    "Gäste",
+    "Anfragen-Postfach · Besucherbuch",
+    "reception"
+   ],
+   [
+    "empfang",
+    "Marke &amp; Druck",
+    "Marke · Sticker · Druck",
+    "livre"
+   ]
+  ],
+  "OFT_Q18": [
+   [
+    "megafon",
+    "Notice for guests",
+    "Edit website",
+    "luftbild",
+    "bureau"
+   ],
+   [
+    "uhr",
+    "Phone, address &amp; hours",
+    "Edit website",
+    "eingang",
+    "bureau"
+   ],
+   [
+    "menu",
+    "Change a price",
+    "Menus &amp; price lists",
+    "calamansi",
+    "carte"
+   ],
+   [
+    "insta",
+    "Instagram post",
+    "Print &amp; feed",
+    "strandterrasse",
+    "imprimerie"
+   ],
+   [
+    "foto",
+    "Photo for a story",
+    "Brand book",
+    "fruehstueck",
+    "livre"
+   ],
+   [
+    "chat",
+    "Answer for every guest",
+    "Guests",
+    "lotsensuite",
+    "reception"
+   ]
+  ],
+  "STELLE_Q18": {
+   "Notice for guests": "?aufgabe=hinweis",
+   "Phone, address &amp; hours": "?aufgabe=angaben",
+   "Change a price": "#prices",
+   "Instagram post": "?art=instagram",
+   "Photo for a story": "#bilder",
+   "Answer for every guest": "#gefragt"
+  },
+  "POS_Q18": {},
+  "ONLINE": {
+   "google": {
+    "vorher": 1204,
+    "heute": null,
+    "wert": "4,8",
+    "satz": "reviews"
+   },
+   "insta": {
+    "vorher": 18300,
+    "heute": null,
+    "wert": "18’300",
+    "satz": "Followers"
+   }
+  },
+  "ONLINE_SEIT": "",
+  "ONLINE_TAG": "",
+  "BEREICHE_LEISTE": [
+   "Three areas",
+   "Quick changes",
+   "Live for guests right now",
+   "Needs you",
+   "Make something"
+  ],
+  "SEITEN_DATEI": [
+   [
+    "index",
+    "Startseite"
+   ],
+   [
+    "zimmer",
+    "Zimmer"
+   ],
+   [
+    "restaurants",
+    "Restaurants"
+   ],
+   [
+    "bar",
+    "Bar am Steg"
+   ],
+   [
+    "spa",
+    "Spa"
+   ],
+   [
+    "anreise",
+    "Anreise"
+   ],
+   [
+    "kontakt",
+    "Kontakt"
+   ]
+  ],
+  "FREI": [],
+  "NEEDS_FOTO": [
+   "strand-morgen-800.webp",
+   "steinbad-800.webp",
+   "kopfteil-800.webp"
+  ],
+  "NEEDS_AUS": [
+   "aus-reception-anfrage-860.webp",
+   "aus-reception-chat-860.webp",
+   "aus-sticker-reihe-860.webp"
+  ]
+ },
+ "_hinweis_kinilaw": "KINILAW (11.12.2026): Inhalte für KINILAW aus dem abgenommenen KINILAW-Kontrollpanel (~/Cloud-Haeuser/kinilaw-werkzeuge: bau.py «Alle acht», werk/bilder.py, OFFEN.md). Fotos in quelle/dash/w und quelle/kinilaw/foto (quelle/kinilaw_bilder.py). Öffnungszeiten, Telefon und Zahlen sind Beispielwerte (OFFEN-KINILAW.md); Adressen sind nicht belegt.",
+ "website": {
+  "_hinweis": "TIDE: kein website/bau.py. Telefon, Zeiten und Adresse sind nicht belegt (OFFEN-TIDE.md), darum leer.",
+  "TEL": "",
+  "TEL_T": "",
+  "IG": "",
+  "STRASSE": "",
+  "GEMEINDE": "",
+  "INSEL": "",
+  "ORT": "Övelgönne, Hamburg",
+  "ADRESSE": "",
+  "OFFEN": "",
+  "SLOGAN": ""
+ },
+ "_hinweis_tide": "TIDE (13.12.2026): Inhalte und Bildwahl wie in der TIDE-Zentrale (_Zentrale-Luxushotel/universal/bau.py, HAUS, WERKZEUGE, HELD_ALLE, KOORD), Fotos aus der TIDE-Website (quelle/tide_bilder.py). Zahlen von Google, Instagram und Bewertungen sind Beispielzahlen der Zentrale. Öffnungszeiten, Telefon und Adresse sind nicht belegt (OFFEN-TIDE.md) und stehen nirgends."
+}

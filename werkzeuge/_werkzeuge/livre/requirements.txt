@@ -1,0 +1,2 @@
+# Lokaler Server des Brand book (server.py, livre.py, bau.py). Nur api/bild und bau.py brauchen Pillow; geprüft mit Python 3.14 und Pillow 12.2.0.
+Pillow>=10

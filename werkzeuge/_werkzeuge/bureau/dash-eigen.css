@@ -1,0 +1,1010 @@
+/* dash-eigen.css · Anbindung der Vorlage an die Teile von Edit website (Robert 24.11.2026). Wird von dash_bau.py hinter die Bausteine der Vorlage gehängt.
+   Farben nur aus der Vorlage (runde2/stil.css: Rauchglas, Gold #e6d1ae → #927d50, Text #f6eddf) und dem Control panel (maison/dash.css). */
+
+/* ---- Grundwerte: Schriften des Hauses, Töne des Rauchglases ---- */
+.dx-root,body.wsp{--serif:'Gloock',Georgia,serif;--sans:'CatGun Sans',system-ui,sans-serif;--mono:'CatGun Mono',ui-monospace,monospace;
+ --tx:#f6eddf;--tx2:rgba(246,237,223,.7);--tx3:rgba(246,237,223,.56);--li:rgba(248,236,217,.1);--li2:rgba(248,236,217,.18);--akz:var(--gold1);--feld:rgba(0,0,0,.22);
+ /* Werte des Kleids, mit denen die Arbeitsfläche, die Fenster und die Formulare zeichnen (bureau.css-Brücke): dunkel wie das Glas */
+ --wo-papier:#1c1a11;--wo-papier2:#262316;--wo-blatt:#211e13;--wo-weiss:#262317;--wo-tinte:#f6eddf;--wo-leise:rgba(246,237,223,.7);
+ --wo-linie:rgba(248,236,217,.12);--wo-linie-d:rgba(230,209,174,.3);--wo-akzent:#e6d1ae;--wo-g1:#e6d1ae;--wo-g2:#c9ad7f;--wo-g3:#927d50;--wo-gold:#e6d1ae;
+ --wo-nacht:#1e1c13;--wo-nacht2:#2c291a;--wo-tief:#0f0e08;
+ --blatt:#211e13;--grund:#1c1a11;--zwei:rgba(230,209,174,.1);--tinte:#f6eddf;--klein:rgba(246,237,223,.62);--metall:#e6d1ae;--strich:#e6d1ae;--akzent:#e6d1ae;
+ --linie-h:rgba(248,236,217,.12);--linie-d:rgba(230,209,174,.28);--dunkel:#0f0e08;--dunkel2:#1e1c13;
+ --platte-h:linear-gradient(165deg,rgba(249,238,221,.12),rgba(249,238,221,.035) 45%,rgba(19,17,9,.22));
+ --platte-h-s:inset 0 1px 0 rgba(249,240,226,.2),inset 0 0 0 1px rgba(248,236,217,.14),inset 0 -1px 0 rgba(0,0,0,.3);
+ --platte-d:linear-gradient(170deg,#1e1c13,#13120b 60%,#100f09);--platte-d-s:inset 0 0 0 1px rgba(230,209,174,.22);
+ --kuhle-h:rgba(0,0,0,.22);--kuhle-h-s:inset 0 0 0 1px rgba(248,236,217,.18);
+ --kuhle-d:rgba(0,0,0,.3);--kuhle-d-s:inset 0 0 0 1px rgba(248,236,217,.14);
+ --kn-h:linear-gradient(150deg,#e6d1ae,#927d50);--kn-h-s:0 10px 24px -14px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.35);
+ --kn-d:rgba(250,241,227,.06);--kn-d-s:inset 0 0 0 1px rgba(248,236,217,.18);
+ --ws-leise:rgba(246,237,223,.62);--ws-leise-h:rgba(246,237,223,.66)}
+html[data-wo-haus]{background:#12110a}
+body.ws.wo-app.dx-root{background:transparent;color:var(--tx);font-family:var(--sans)}
+.dx-root .dx-bg{position:fixed;inset:-60px;z-index:-2;background:#12110a url(/tide-werkbank/werkzeuge/assets/bild/b24-1800.webp) center/cover;pointer-events:none}
+body.dx-root::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+.dx-root ::selection{background:rgba(230,209,174,.35)}
+
+/* ---- Ordnung: Seitenleiste links, Raum rechts, Leiste unter dem Raum (Fassung 1) ---- */
+.ws.wo-app.dx-root{display:grid;grid-template-columns:280px minmax(0,1fr);grid-template-areas:"rand raum" "rand leiste";column-gap:22px;row-gap:22px;
+ max-width:1528px;margin:0 auto;padding:clamp(20px,2.4vw,44px) clamp(16px,2.4vw,44px) 28px;align-items:start;min-height:100vh}
+.dx-root .wo-kopf{display:none}
+.dx-root .ws-oben{display:none}   /* Kopfzeile nur bei 900 px und schmaler (Handy-Block) */
+.dx-root .wo-raum{grid-area:raum;margin:0;min-width:0;padding-bottom:max(96px,calc(var(--dx-leiste,88px) - 34px))}   /* Luft über der festen Leiste (mit Reihenabstand 22 und Rand 28 unten mindestens Leiste + 16 px); die Seitenleiste links liegt nie unter ihr */
+.dx-root .wo-raum > * + *{margin-top:18px}
+/* Oberchat 06.12.2026 (Pages und Notice im DOM): gebaute Ansichten liegen versteckt in #ws-mitte bereit (website.js › PARK). Das erste Stück der gezeigten
+   Ansicht steht auch hinter versteckten Stücken an seinem Platz wie als erstes Kind. */
+.wo-raum > [data-ws-park]{display:none!important}
+.dx-root .wo-raum > [data-ws-park] + :not([data-ws-park]),.wo-raum > [data-ws-park] + :not([data-ws-park]){margin-top:0}
+.dx-root .wo-raum > .dx-stitel{margin-top:40px}
+
+/* ---- Seitenleiste wie im Control panel ---- */
+.dx-root .wo-rand.dx-rail{grid-area:rand;position:relative;top:auto;display:flex;padding:8px;align-self:start}
+/* Robert 06.12.2026 (LEISTE-FEST.md, Kopie aus Visitors leiste.css): «… ich sehe es nicht mehr in der Seitenleiste, weil ich wieder hochgedrückt werde.» Ab 1200 px steht die
+   Leiste fest im Fenster, oben auf der Höhe des Inhalts, unten 28 px über dem Fensterrand, und scrollt für sich (Scrollbalken unsichtbar). Ein Klick in der Leiste bewegt sie nie;
+   beim Werkzeugwechsel hält die Schicht am Tor ihre Lage (scrollTop). Ihre Spalte im Raster bleibt frei. «To the top» bleibt unten in der Leiste stehen. */
+@media (min-width:1200px){
+  .dx-root .wo-rand.dx-rail{position:fixed;align-self:stretch;top:clamp(20px,2.4vw,44px);bottom:28px;left:max(clamp(16px,2.4vw,44px),calc(50% - 764px + clamp(16px,2.4vw,44px)));width:280px;max-height:none;
+    overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+  html.dx-leiste-zu .dx-root .wo-rand.dx-rail{width:88px}
+  .dx-root .wo-rand.dx-rail::-webkit-scrollbar{display:none}
+  .dx-root .wo-rand.dx-rail>.dx-s6rahmen{flex:1 0 auto}
+  /* Fund bureau-F07 (Prüfung 07.12.2026, Korrekturliste alle-102): unter «To the top» schaute im Rand der Leiste (8 px) der nächste Eintrag hervor.
+     Ein Schatten in der Farbe der Zeile deckt diesen Streifen bis an die Unterkante des Rahmens; die Zeile selbst bleibt, wo sie war. */
+  .dx-root .wo-rand.dx-rail .dx-hoch{position:sticky;bottom:0;z-index:2;background:#13120b;box-shadow:0 8px 0 #13120b;border-radius:13px 13px 0 0}
+  .dx-root .wo-rand.dx-rail .dx-hoch:hover{background:#242114;box-shadow:0 8px 0 #242114}
+}
+/* Inhalt kürzer als die Seitenleiste (Robert 05.12.2026, «zu großer Leerraum»): website.js › randDeckel setzt die Höhe des Inhalts, die Leiste rollt in sich */
+@media (min-width:901px){.dx-root .wo-rand.dx-rail.ws-rand-kurz{overflow:hidden}.dx-root .wo-rand.dx-rail.ws-rand-kurz>.dx-s6rahmen{min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(230,209,174,.3) transparent}}   /* fährt mit (Robert 27.11.2026): top setzt website.js › mitfahren */
+.dx-root .dx-rail a{color:inherit;text-decoration:none}
+.dx-root .dx-rail *{box-sizing:border-box}
+.dx-root .dx-rail .dx-marke a{display:block}
+.dx-root .dx-rail .dx-marke img{display:block}
+.dx-root .dx-rail nav{display:flex;flex-direction:column;gap:2px}
+.dx-root .dx-rail nav a:not(.dx-jetzt):hover,.dx-root .dx-rail .dx-rfuss a:hover{background:rgba(250,241,227,.06)}
+.dx-root .dx-rail .dx-rfuss{display:flex;flex-direction:column;gap:2px}
+.dx-root .dx-rail .dx-rfuss .dx-ico{color:var(--gold1)}
+.dx-root .dx-rmenue{display:none}
+.dx-root #ws-rand > .wo-rand__kopf{display:none!important}   /* Wege aus dem (verborgenen) Kopf: stehen schon in der Seitenleiste */
+.dx-root .dx-rail .dx-rhaus{padding:16px 10px 2px;margin-top:14px}
+
+/* ---- Kopfkarte ---- */
+.dx-root .dx-wkopf{margin:0}
+.dx-root .dx-wkopf *{box-sizing:border-box}
+.dx-root .dx-wki{container-type:inline-size}
+.dx-root .dx-wki .dx-h{font-family:var(--serif);font-weight:400;font-size:min(124px,15cqi);line-height:1.06;margin:18px 0 18px;letter-spacing:-.02em;color:var(--tx)}
+.dx-root .dx-wki .dx-h.dx-lang{font-size:min(84px,11.5cqi);line-height:1.06}
+.dx-root .dx-wki p{margin:0}
+.dx-root .dx-wkopf.dx-klein .dx-wki{padding-bottom:30px}
+.dx-root .dx-wkopf.dx-klein .dx-wki .dx-h{font-size:min(112px,15cqi)}
+.dx-root .dx-wkopf.dx-klein .dx-wki .dx-h.dx-lang{font-size:min(76px,11.5cqi)}
+.dx-root .dx-wkst:empty{display:none}
+.dx-root .dx-tabs{flex-wrap:wrap}
+.dx-root .dx-tab{border:0;background:none;font:inherit;font-size:14px;cursor:pointer;color:var(--tx2)}
+.dx-root .dx-tab:hover{color:var(--tx)}
+.dx-root .dx-tab.dx-an{color:#1a180c;background:linear-gradient(150deg,var(--gold1),var(--gold2));font-weight:500}
+.dx-root .dx-pt.dx-gold{width:8px;height:8px;border-radius:50%;background:var(--gold1);box-shadow:0 0 0 4px rgba(230,209,174,.2);flex:none}
+
+/* ---- Knöpfe der Vorlage (.wk) als Knöpfe und Links ---- */
+.dx-root .dx-wk{font-family:var(--sans);cursor:pointer;text-decoration:none;line-height:1}
+.dx-root .dx-wk__i{display:grid;place-items:center}
+.dx-root .dx-wk:hover:not([disabled]){border-color:rgba(230,209,174,.45)}
+.dx-root .dx-wk.dx-gold:hover:not([disabled]){filter:brightness(1.06)}
+.dx-root .dx-wk[disabled]{opacity:.42;cursor:default}
+.dx-root .dx-wk[hidden]{display:none}
+.dx-root .dx-wk.dx-wartet{border-color:rgba(230,209,174,.6);background:rgba(230,209,174,.16)}
+.dx-root .dx-link{border:0;background:none;cursor:pointer;padding:0}
+.dx-root .dx-link:hover{color:var(--gold1)}
+.dx-root .dx-wkst .kn,.dx-root .dx-wkst .ws-taste{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--li2);background:rgba(250,241,227,.06);
+ font:500 14.5px/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--tx);box-shadow:none;cursor:pointer}
+.dx-root .dx-wkst .kn i{display:none}
+.dx-root .dx-wkst .kn.ws-kn-metall{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c;border:0}
+.dx-root .dx-wkst .kn[disabled]{opacity:.42}
+
+/* ---- Karten der Übersicht als Knöpfe ---- */
+.dx-root .dx-o2,.dx-root .dx-sk{font:inherit;text-align:left;cursor:pointer;color:var(--tx);width:100%}
+.dx-root .dx-sk{color:#f6eddf}
+.dx-root .dx-o2b,.dx-root .dx-skb,.dx-root .dx-o2 b,.dx-root .dx-o2 i,.dx-root .dx-skt b,.dx-root .dx-skt i{display:block}
+.dx-root .dx-o2b{transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.dx-root .dx-o2:hover,.dx-root .dx-sk:hover{border-color:rgba(230,209,174,.35)}
+.dx-root .dx-skb{transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.dx-root .dx-sk:hover .dx-skb{transform:scale(1.04)}
+/* Zoom 07.12.2026: das Foto der Karte ist ein Bild (.dx-zb) statt Hintergrund; der Verlauf liegt im zoomenden Teil wie vorher (schweben.css). Aussehen gleich. */
+.dx-root .dx-o2b::after{content:none}
+.dx-root .dx-zb{position:absolute;inset:0;display:block}
+.dx-root .dx-zb img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.dx-root .dx-o2b .dx-zb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,6,0) 40%,rgba(21,19,11,.85))}
+.dx-root .dx-o2i .dx-ico{width:19px;height:19px}
+.dx-root .dx-ski .dx-ico{width:19px;height:19px}
+.dx-root .dx-wsk.dx-c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dx-root .dx-wof.dx-c6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.dx-root .dx-wdt,.dx-root .dx-wno,.dx-root .dx-wve,.dx-root .dx-wab2{margin:0}
+.dx-root .dx-wdt *,.dx-root .dx-wno *,.dx-root .dx-wve *,.dx-root .dx-wab2 *{box-sizing:border-box}
+.dx-root .dx-dl,.dx-root .dx-wdt h4,.dx-root .dx-wno h4,.dx-root .dx-wve h4,.dx-root .dx-wab2 h4{margin-left:0;margin-right:0;padding:0}
+.dx-root .dx-dl li{list-style:none}
+.dx-root .dx-dfuss{padding-top:14px}
+.dx-root .dx-seg span.dx-an{background:rgba(250,241,227,.12);color:var(--tx);box-shadow:inset 0 0 0 1px var(--li2)}
+.dx-root .dx-feld2.dx-voll{color:var(--tx)}
+.dx-root .dx-r{display:grid;gap:18px}
+.dx-root .dx-r.dx-r2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dx-root .dx-hin,.dx-root .dx-wve p,.dx-root .dx-wab2 p{margin-bottom:0}
+
+/* ---- Seite: Reiter, Vorschau links, Abschnitte rechts (Fassung 17) ---- */
+.dx-root .dx-reiter{margin-top:18px}
+.dx-root .dx-rt{border:0;background:none;font:inherit;cursor:pointer;text-align:left;min-width:0}
+.dx-root .dx-rt span{min-width:0;line-height:1.25;overflow-wrap:break-word}
+.dx-root .dx-rt:hover:not(.dx-an){background:rgba(250,241,227,.05)}
+.dx-root .ws-arbeit.dx-arbeit{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px}
+.dx-root .ws-vorschau.dx-wfl{position:sticky;top:20px;gap:14px}
+.dx-root .ws-vorschau.dx-wfl .ws-vorschau__k{align-self:stretch;justify-content:space-between;padding:0;background:none;box-shadow:none;border-radius:0;color:var(--tx3)}
+.dx-root .ws-vorschau__k .ws-mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--tx3)}
+.dx-root .ws-vorschau__k a{color:var(--tx2)}
+.dx-root .dx-flbar{border:1px solid var(--li2);border-bottom:1px solid var(--li);border-radius:14px 14px 0 0;margin-bottom:-14px}
+.dx-root .dx-wfl .ws-rahmen{border-radius:0 0 14px 14px;box-shadow:0 0 0 1px var(--li2);height:calc(100dvh - 300px);min-height:460px}
+.dx-root .dx-wfl .ws-rahmen--handy{border-radius:14px}
+.dx-root .ws-stellen.dx-wab{position:sticky;top:20px;max-height:calc(100dvh - 140px);overflow-y:auto;padding:24px 22px 18px;display:block}
+/* bureau-N01 (Nachprüfung 08.12.2026, Folge von F13): Die Liste rechts schliesst mit der Tafel der Vorschau ab. Ihre eigene Höhe zählt für die Reihe nicht (contain:size),
+   die Reihe richtet sich nach der Vorschau (Rahmen 1440 × 900), die Liste füllt sie und rollt in sich. Unter der Vorschau bleibt nichts leer. */
+@media (min-width:1181px){.dx-root .ws-arbeit.dx-arbeit > .ws-stellen.dx-wab{contain:size;align-self:stretch;height:auto}}
+.dx-root .dx-suchfeld{margin:16px 0 8px}
+.dx-root .dx-suchfeld input{height:50px;border-radius:14px;background:var(--feld);box-shadow:none;border:1px solid var(--li2);color:var(--tx);font-size:14.5px;padding-left:46px}
+.dx-root .dx-suchfeld input::placeholder{color:var(--tx3)}
+.dx-root .dx-suchfeld svg{left:16px;top:15px;width:19px;height:19px;color:var(--gold1);stroke:currentColor;fill:none;stroke-width:1.5}
+.dx-root #ws-gruppen .ws-gr{margin:8px 0 0;border-radius:16px;background:rgba(250,241,227,.04);box-shadow:inset 0 0 0 1px var(--li)}
+.dx-root #ws-gruppen .ws-gr[open]{background:rgba(250,241,227,.07)}
+.dx-root #ws-gruppen .ws-gr:not([open]) > :not(summary){display:none}
+.dx-root #ws-gruppen .ws-gr > summary.dx-abz{display:flex;align-items:center;gap:14px;padding:11px 12px 11px 11px;margin:0;border:0;background:none;flex-wrap:nowrap}
+.dx-root #ws-gruppen .ws-gr > summary.dx-abz::after{display:none}
+.dx-root .dx-abz img,.dx-root .dx-abz__o{width:84px;height:58px;object-fit:cover;border-radius:10px;flex:none}
+.dx-root .dx-abz__o{display:grid;place-items:center;background:rgba(230,209,174,.1);border:1px solid rgba(230,209,174,.22);color:var(--gold1)}
+.dx-root .dx-abz > div{flex:1;min-width:0}
+.dx-root #ws-gruppen .dx-abz b{display:block;font:500 14.5px/1.3 var(--sans);white-space:normal;text-decoration:none;color:var(--tx)}
+.dx-root #ws-gruppen .ws-ist-aus .dx-abz b{text-decoration:line-through;color:var(--tx2)}
+.dx-root #ws-gruppen .dx-abz small{display:block;margin-top:3px;font:400 12.5px/1.35 var(--sans);letter-spacing:0;text-transform:none;color:var(--tx3);white-space:normal}
+.dx-root .dx-aug,.dx-root .dx-pr{color:var(--tx2);display:grid;place-items:center}
+.dx-root .dx-aug .dx-ico,.dx-root .dx-pr .dx-ico{width:17px;height:17px}
+.dx-root .ws-gr[open] > .dx-abz .dx-pr{transform:rotate(180deg)}
+.dx-root .ws-gr--zu > summary.dx-abz{color:var(--tx)}
+.dx-root .ws-st{border-top:1px solid var(--li);color:var(--tx)}
+.dx-root .ws-st small{color:var(--tx3)}
+.dx-root .ws-st:hover:not([disabled]){background:rgba(250,241,227,.05)}
+.dx-root .ws-st.ws-geaendert,.dx-root .ws-st.ws-offen,.dx-root .ws-st[aria-pressed="true"]{background:rgba(230,209,174,.1)}
+.dx-root .dx-abf{display:flex;align-items:center;gap:10px;padding-top:14px;font-size:13px;color:var(--tx2)}
+
+.dx-root .dx-flbar a{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx2);text-decoration:none}
+.dx-root .dx-flbar a:hover{color:var(--gold1)}
+.dx-root .ws-wahl2{display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--feld);border:1px solid var(--li2);box-shadow:none}
+.dx-root .ws-wahl2 button{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:0;background:none;box-shadow:none;font:400 13.5px/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--tx2);cursor:pointer}
+.dx-root .ws-wahl2 button[aria-pressed="true"],.dx-root .ws-wahl2 button[aria-checked="true"],.dx-root .ws-wahl2 button.ws-an{background:rgba(250,241,227,.12);color:var(--tx);box-shadow:inset 0 0 0 1px var(--li2)}
+
+.dx-root .dx-flbar span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dx-root .dx-flbar a{white-space:nowrap;flex:none}
+
+/* ---- Leiste unten (Fassung 1) ---- */
+.dx-root .wo-leiste.dx-wleist{position:fixed;bottom:16px;left:calc(max(0px,(100vw - 1528px) / 2) + clamp(16px,2.4vw,44px) + 302px);right:calc(max(0px,(100vw - 1528px) / 2) + clamp(16px,2.4vw,44px));z-index:25;margin:0;border-radius:999px;min-height:0;
+ padding:12px 12px 12px 26px;gap:22px;background:linear-gradient(165deg,rgba(42,39,24,.82),rgba(23,21,12,.86));backdrop-filter:blur(30px) saturate(1.35);-webkit-backdrop-filter:blur(30px) saturate(1.35);
+ border:1px solid rgba(248,236,217,.14);box-shadow:inset 0 1px 0 rgba(249,240,226,.2),0 30px 60px -30px rgba(0,0,0,.9);color:var(--tx)}
+.dx-root .dx-wleist__t{display:flex;align-items:center;gap:22px;min-width:0;flex:1}
+.dx-root .dx-wleist__t b{font-family:var(--sans);font-weight:400;font-size:14.5px;color:var(--tx);white-space:nowrap}
+.dx-root .dx-wleist__t small{font-family:var(--mono);font-size:12.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--tx3);min-width:0}
+.dx-root .dx-wleist .dx-wr{flex:none}
+.dx-root .ws-quittung-ort{left:auto;right:auto}
+
+/* ---- Andere Ansichten: Platten, Karten, Formulare im Glas ---- */
+.dx-root .platte{backdrop-filter:blur(30px) saturate(1.35);-webkit-backdrop-filter:blur(30px) saturate(1.35);border-radius:22px}
+.dx-root .ws-karte h2,.dx-root .ws-karte__kopf b{color:var(--tx)}
+.dx-root .ws-mono{color:var(--tx3)}
+.dx-root input,.dx-root textarea,.dx-root select{color:var(--tx)}
+.dx-root input::placeholder,.dx-root textarea::placeholder{color:rgba(246,237,223,.4)}
+.dx-root .ws-zw{color:var(--tx)}
+.dx-root .ws-zw em{color:var(--gold1)}
+
+.dx-root .feld > label,.dx-root .feld > span{font-family:var(--mono);font-size:12.5px;letter-spacing:.15em;color:var(--tx3)}
+.dx-root .ws-zl__wert{font-family:var(--sans);font-size:15px;font-weight:400;color:var(--tx)}
+.dx-root [data-ws-form="hinweis"]{max-width:none!important}
+.dx-root .ws-wahl2{display:inline-flex;width:max-content;max-width:100%;flex-wrap:wrap}
+.dx-root .ws-taste{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--li2);background:rgba(250,241,227,.06);box-shadow:none;
+ font:500 13.5px/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--tx);text-box:normal;padding-block:0}
+.dx-root .ws-taste:hover:not([disabled]){border-color:rgba(230,209,174,.45)}
+.dx-root .ws-link{color:var(--tx);text-decoration-color:rgba(230,209,174,.6)}
+
+/* ---- Rundgang im Glas ---- */
+.dx-root .rdg-karte,.dx-root .rdg-schild{background:linear-gradient(170deg,#1e1c13,#12110a 60%,#0f0e08);color:var(--tx);box-shadow:inset 0 0 0 1px rgba(230,209,174,.35),0 30px 60px -24px rgba(0,0,0,.9)}
+.dx-root .rdg-karte h3{color:var(--tx)}
+.dx-root .rdg-karte p{color:var(--tx2)}
+.dx-root .rdg-schild__t b{color:var(--tx)}   /* Robert 03.12.2026: «Short tour» war dunkel auf dunklem Schild unsichtbar, «Edit website» sass dadurch allein oben */
+
+/* ---- Anleitung (Guide) im selben Glas ---- */
+body.an.dx-root{background:transparent;color:var(--tx)}
+.dx-root .an-kopf{background:rgba(15,14,8,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(230,209,174,.22)}
+.dx-root .an-auftakt h1,.dx-root .an-text h2{color:var(--tx)}
+.dx-root .an-auftakt h1 em,.dx-root .an-zier,.dx-root .an-nr{color:var(--gold1)}
+.dx-root .an-satz{color:var(--tx2)}
+.dx-root .an-schritt{border-top:1px solid rgba(230,209,174,.22)}
+.dx-root .an-text{background:linear-gradient(165deg,rgba(249,238,221,.12),rgba(249,238,221,.035) 45%,rgba(19,17,9,.22));backdrop-filter:blur(30px) saturate(1.35);-webkit-backdrop-filter:blur(30px) saturate(1.35);
+ border-radius:22px;box-shadow:inset 0 1px 0 rgba(249,240,226,.2),inset 0 0 0 1px rgba(248,236,217,.14)}
+.dx-root .an-text p{color:var(--tx2)}
+.dx-root .an-schritt figure{border-radius:22px;box-shadow:0 0 0 1px rgba(248,236,217,.14),0 30px 60px -30px rgba(0,0,0,.9)}
+.dx-root .an-weg{color:var(--tx);background:rgba(250,241,227,.06);box-shadow:inset 0 0 0 1px var(--li2);border-radius:999px;font:500 14.5px/1 var(--sans);letter-spacing:0;text-transform:none}
+.dx-root .an-fuss{background:rgba(15,14,8,.8);color:var(--tx3)}
+
+/* ---- Rechner mittlerer Breite ---- */
+@media (max-width:1360px){
+ .dx-root .dx-wof.dx-c6{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dx-root .dx-wof .dx-o2b{height:118px}
+ .dx-root .dx-wki .dx-h{font-size:min(104px,15cqi)}
+ .dx-root .dx-wki{max-width:min(640px,58%)}
+ .dx-root .dx-rt{gap:8px;font-size:13.5px}
+ .dx-root .dx-rt img{width:34px;height:28px}
+}
+@media (max-width:1180px){
+ .dx-root .ws-arbeit.dx-arbeit{grid-template-columns:minmax(0,1fr)}
+ .dx-root .ws-vorschau.dx-wfl,.dx-root .ws-stellen.dx-wab{position:static;max-height:none}
+ .dx-root .dx-reiter{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dx-root .dx-wsk.dx-c3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dx-root .dx-r.dx-r2{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---- Handy ---- */
+@media (max-width:900px){
+ .ws.wo-app.dx-root{display:block;padding:12px 12px max(150px,calc(var(--dx-leiste,112px) + 16px))}
+ .dx-root .wo-raum{padding-bottom:0}
+ /* Robert 05.12.2026: Seitenleiste wie in Menus (carte-look.css 285–297): Kopfzeile oben, Leiste als Schublade (left 10, top 10, Breite min(300px, 100vw - 20px)), Inhalt unverändert */
+ .dx-root .ws-oben{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;margin:-12px -12px 14px;padding:10px 10px 10px 16px;border-radius:0 0 22px 22px;
+   background:linear-gradient(170deg,#1e1c13,#12110a 60%,#0f0e08);border:1px solid rgba(230,209,174,.3);border-top:0;box-shadow:0 20px 40px -30px rgba(0,0,0,.9)}
+ .dx-root .ws-oben__wm{width:54px;flex:none;display:block}
+ .dx-root .ws-oben .dx-mono{flex:1;min-width:0;font-size:13px;letter-spacing:.12em;line-height:1.3;text-transform:uppercase;color:var(--tx3)}
+ .dx-root .ws-oben .dx-wk{height:40px;padding:0 14px;font-size:13px;flex:none}
+ .dx-root .ws-oben .dx-wk.ws-oben__rund{width:40px;padding:0;justify-content:center}
+ .dx-root .wo-rand.dx-rail{position:fixed;z-index:50;left:10px;top:10px;bottom:10px;width:min(300px,calc(100vw - 20px));max-height:none;margin:0;align-self:stretch;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+   transform:translateX(calc(-100% - 20px));transition:transform .5s cubic-bezier(.32,.72,0,1)}
+ html.wo-rand-auf .dx-root .wo-rand.dx-rail{transform:none}
+ html.wo-rand-auf body.dx-root::after{content:"";position:fixed;inset:0;z-index:45;background:rgba(9,8,4,.55)}
+ .dx-root .wo-raum > .dx-stitel{margin-top:30px}
+ .dx-root .dx-wkopf,.dx-root .dx-wkopf.dx-klein{min-height:0}
+ .dx-root .dx-wkb,.dx-root .dx-wkopf::after{position:relative;display:block;width:100%;height:220px;border-radius:22px 22px 0 0;-webkit-mask-image:radial-gradient(160% 140% at 50% 0%,#000000 60%,transparent 60.3%);mask-image:radial-gradient(160% 140% at 50% 0%,#000000 60%,transparent 60.3%)}
+ .dx-root .dx-wkopf::after{display:none}
+ .dx-root .dx-wki{padding:22px 20px 18px;max-width:none}
+ .dx-root .dx-wki .dx-h,.dx-root .dx-wkopf.dx-klein .dx-wki .dx-h{font-size:min(64px,17cqi);margin:12px 0 12px}
+ .dx-root .dx-wki .dx-h.dx-lang,.dx-root .dx-wkopf.dx-klein .dx-wki .dx-h.dx-lang{font-size:min(42px,12cqi)}
+ .dx-root .dx-wki p{font-size:17px}
+ .dx-root .dx-wkst{margin-top:20px}
+ .dx-root .dx-wkst .dx-wk{flex:1 1 auto;justify-content:center}
+ .dx-root .dx-tabs{margin:0 12px 14px;border-radius:22px;align-self:stretch}
+ .dx-root .dx-tab{padding:10px 14px}
+ .dx-root .dx-wof.dx-c6{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .dx-root .dx-wof .dx-o2b{height:96px}
+ .dx-root .dx-wsk.dx-c3{grid-template-columns:minmax(0,1fr)}
+ .dx-root .dx-sk{min-height:240px}
+ .dx-root .dx-stitel h3{font-size:28px}
+ .dx-root .dx-reiter{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dx-root .dx-dl li{flex-wrap:wrap}
+ .dx-root .dx-dl li > .dx-mono{flex-basis:100%;padding-left:54px}
+ .dx-root .dx-dat{grid-template-columns:minmax(0,1fr)}
+ .dx-root .dx-flow{flex-wrap:wrap}
+ .dx-root .dx-ver{flex-wrap:wrap}
+ .dx-root .wo-leiste.dx-wleist{position:fixed;left:10px;right:10px;bottom:10px;margin-top:0;border-radius:24px;padding:12px;flex-direction:column;align-items:stretch;gap:10px}
+ .dx-root .dx-wleist__t{flex-wrap:wrap;gap:4px 14px}
+ .dx-root .dx-wleist__t small{display:none}
+ .dx-root .dx-wleist .dx-wr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,.9fr);gap:6px;margin:0}
+ .dx-root .dx-wleist .dx-wk{justify-content:center;padding:0 4px;gap:6px;font-size:13px;height:44px;min-width:0}
+ .dx-root .dx-wleist .dx-wk__i{display:none}
+ .dx-root .dx-wleist .dx-wk span{overflow:hidden;text-overflow:ellipsis}
+ .dx-root .ws-stellen.dx-wab{padding:20px 16px 16px}
+ .dx-root .dx-wfl .ws-rahmen{height:min(70dvh,620px);min-height:380px}
+ .dx-root .dx-flbar span{display:none}
+}
+.dx-root .an-text .an-nr{color:var(--gold1)}
+.dx-root .rdg-karte .rdg-los,.dx-root .rdg-schild .rdg-los{color:var(--tx);background:rgba(250,241,227,.08);box-shadow:inset 0 0 0 1px rgba(230,209,174,.38)}
+.dx-root .rdg-karte .rdg-weg b{background:rgba(248,236,217,.18)}
+.dx-root .dx-rail nav a i,.dx-root .dx-rail .dx-rfuss a i{font-size:13px}   /* Untertitel in der Leiste: Schrift mindestens 13 px (Projektregel), 28.11.2026 */
+
+/* ---- Abnahme 28.11.2026: Hauptknopf der Fenster («Save», «Publish now», «Restore as draft», «Yes, discard», «Save my entry») ----
+   .kn--d schreibt in der Farbe des Blatts (welt.css). Im dunklen Glas ist das Blatt dunkel: die Schrift stand dunkel auf dunkel und war nicht zu lesen. */
+.dx-root .kn.kn--d{color:var(--tx)}
+/* Meldungen und Quittungen («Saved», «It is online», «Undone», Fehlertexte): die fette Hauptzeile erbte dieselbe dunkle Blattfarbe und stand dunkel auf der dunklen Platte. */
+.dx-root .ws-quit{color:var(--tx)}
+/* Leiste der Seite «The tool does not start»: Titel und Knopf standen in der dunklen Farbe des Kleids auf der dunklen Leiste. */
+.dx-root .wo-leiste{color:var(--tx)}
+.dx-root .wo-leiste .ws-speichern[disabled]{color:var(--tx3)}
+
+/* ---- Oberchat G1 (28.11.2026): Schrift mindestens 13 px. Diese Beschriftungen standen mit 12,5 px aus den Bausteinen der Vorlage:
+   Mono-Zeilen der Karten und Köpfe, «Tools · keys 1–8», Werte in «Phone, address & hours» auf der Overview, «Where exactly?» / «Edit»,
+   die kleine Zeile der Leiste, die Zeilen unter den Abschnitten, die Feldtitel der Formulare. ---- */
+.dx-root .dx-mono,.dx-root .dx-rk,.dx-root .dx-rk span,.dx-root .dx-dl i,.dx-root .dx-link,.dx-root .dx-wleist__t small,.dx-root .dx-abz small,
+.dx-root .ws-mono,.dx-root .feld>label,.dx-root .feld>span{font-size:13px}
+.dx-root .dx-ver i,.dx-root .ws-vorschau__k .ws-mono,.dx-root #ws-gruppen .dx-abz small{font-size:13px}
+
+/* ---- Robert 03.12.2026: «Phone, address & hours» und «Times» mit Bildern, Symbolen und Bewegung.
+   Öffnungszeiten: Bildband (Morgen | Abend) mit grosser Zeit, Tagesbalken mit Sonne und Mond, darunter die zwei Felder. Telefon, Adresse und
+   die übrigen Zeiten: Bild links, Feld rechts, alle Karten untereinander (gleich gebaut, keine Karte neben einer mit anderem Inhalt). ---- */
+.dx-root .ws-std,.dx-root .ws-angk{padding:0;max-width:none;margin-left:0;margin-right:0;width:100%;box-sizing:border-box;overflow:hidden}   /* Einflug: schweben.js (.ws-karte) */
+.dx-root .ws-std__bild{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.dx-root .ws-std__h{position:relative;height:clamp(240px,26vw,340px);overflow:hidden}
+.dx-root .ws-std__b,.dx-root .ws-angk__b{position:absolute;inset:0;background:#1e1c13}
+.dx-root .ws-std__b img,.dx-root .ws-angk__b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.dx-root .ws-std__h:hover img,.dx-root .ws-angk:hover .ws-angk__b img{transform:scale(1.04)}
+.dx-root .ws-std__b::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,14,8,.92),rgba(15,14,8,.35) 55%,rgba(15,14,8,.1))}
+.dx-root .ws-std__h--zu .ws-std__b::after{background:linear-gradient(to top,rgba(15,14,7,.94),rgba(15,14,7,.45) 55%,rgba(15,14,7,.15))}
+.dx-root .ws-std__h + .ws-std__h{border-left:1px solid rgba(248,236,217,.14)}
+.dx-root .ws-std__t{position:absolute;left:0;right:0;bottom:0;padding:0 30px 26px}
+.dx-root .ws-std__wort{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold1)}
+.dx-root .ws-std__wort .dx-ico{width:20px;height:20px}
+.dx-root .ws-std__zeit{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(64px,8.4vw,128px);line-height:1;letter-spacing:-.02em;color:var(--tx);margin-top:10px;overflow-wrap:anywhere}
+.dx-root .ws-std__zeit.ws-neu{animation:ws-neu .55s cubic-bezier(.2,.7,.2,1)}
+.dx-root .ws-tag{grid-column:1/-1;position:relative;height:74px;margin:0 30px}
+.dx-root .ws-tag[hidden]{display:none}
+.dx-root .ws-tag__bahn,.dx-root .ws-tag__auf{position:absolute;top:24px;height:6px;border-radius:6px}
+.dx-root .ws-tag__bahn{left:0;right:0;background:rgba(248,236,217,.1)}
+.dx-root .ws-tag__auf{background:linear-gradient(90deg,#e6d1ae,#c9ad7f 60%,#6b8c5a);transition:left .8s cubic-bezier(.2,.7,.2,1),width .8s cubic-bezier(.2,.7,.2,1);transform-origin:left;animation:ws-band 2.2s .55s cubic-bezier(.45,.05,.25,1) both}   /* Robert 06.12.2026: füllt sich langsam von links nach rechts, erst wenn die Ansicht steht */
+.dx-root .ws-tag__m{position:absolute;top:13px;width:28px;height:28px;margin-left:-14px;border-radius:50%;display:grid;place-items:center;background:#1c1a11;box-shadow:inset 0 0 0 1px rgba(230,209,174,.6);color:var(--gold1);transition:left .8s cubic-bezier(.2,.7,.2,1)}
+.dx-root .ws-tag__m .dx-ico{width:15px;height:15px}
+.dx-root .ws-tag__h{position:absolute;top:44px;transform:translateX(-50%);font-family:var(--mono);font-size:13px;color:var(--tx3);white-space:nowrap}
+.dx-root .ws-tag__h:nth-of-type(3){transform:none}
+.dx-root .ws-tag__h:last-child{transform:translateX(-100%)}
+.dx-root .ws-std__felder{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:6px 30px 0}
+.dx-root .ws-std__felder .ws-ang__zeile{border:0;padding:0}
+.dx-root .ws-std__fuss{padding:20px 30px 28px;display:grid;gap:10px}
+.dx-root .ws-std__wirk{display:flex;align-items:flex-start;gap:12px;margin:0;font-size:16px;line-height:1.5;color:var(--tx2)}
+.dx-root .ws-std__wirk .dx-ico{width:20px;height:20px;flex:none;margin-top:2px;color:var(--gold1)}
+.dx-root .ws-std__wirk b{color:var(--gold1);font-weight:500}
+.dx-root .ws-wg__d summary{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--tx2);list-style:none}
+.dx-root .ws-wg__d summary::-webkit-details-marker{display:none}
+.dx-root .ws-wg__d summary .dx-ico{width:16px;height:16px;color:var(--gold1)}
+.dx-root .ws-wg__d[open] .ws-wg{animation:ws-auf .5s cubic-bezier(.2,.7,.2,1) both}
+.dx-root .ws-wg{display:grid;gap:0;margin-top:14px;padding:6px 20px;border-radius:16px;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(248,236,217,.1)}
+.dx-root .ws-wg__s{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:baseline;padding:12px 0;border-top:1px solid rgba(248,236,217,.08)}
+.dx-root .ws-wg__s:first-child{border-top:0}
+.dx-root .ws-wg__s .ws-mono{text-align:right}
+.dx-root .ws-wg__s .ws-mono{color:var(--gold1);letter-spacing:.14em;text-transform:uppercase}
+.dx-root .ws-wg__s p{margin:0;font-size:15px;line-height:1.5;color:var(--tx2)}
+.dx-root .ws-wg mark{background:rgba(230,209,174,.16);color:var(--gold1);border-radius:4px;padding:0 3px}
+.dx-root .ws-angl,.dx-root .ws-zt{display:grid;gap:16px}
+.dx-root .ws-angk{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);position:relative}
+.dx-root .ws-angk__b{position:relative;inset:auto;min-height:190px}
+.dx-root .ws-angk__b::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,14,8,0) 55%,rgba(15,14,8,.45))}
+.dx-root .ws-angk__z{position:absolute;left:18px;top:18px;z-index:1;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--gold1);
+ background:rgba(21,19,11,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(230,209,174,.45)}
+.dx-root .ws-angk__z .dx-ico{width:20px;height:20px}
+.dx-root .ws-angk__t,.dx-root .ws-zk > .ws-zl{padding:26px 30px;border:0;align-content:center}
+.dx-root .ws-zk > .ws-zl{align-items:center}
+.dx-root .ws-zk > .ws-zl > .ws-mono{color:var(--gold1);letter-spacing:.14em;text-transform:uppercase}
+@keyframes ws-auf{from{opacity:0;transform:translateY(12.6px)}to{opacity:1;transform:none}}   /* Robert 05.12.2026: Wege 30 % kürzer */
+@keyframes ws-band{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ws-band-y{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+/* Robert 06.12.2026 (Wiederkehr): Balken der Zeiten und die Zeitleiste füllen sich bei jedem Eintritt ins Bild neu; bis dahin leer (auftritt.js setzt html.fd-wk und .da) */
+html.fd-wk .dx-root .ws-tag__auf:not(.da){animation:none;transform:scaleX(0)}
+html.fd-wk .dx-root .ws-vl:not(.da)::before{animation:none;transform:scaleY(0)}
+/* «Effekte zurück» (Robert 05.12.2026): Linien wie b9a9f954, nur in 0,8 s statt 1,4 und 1,6 s */
+@keyframes ws-neu{from{opacity:.2;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media (max-width:760px){
+ .dx-root .ws-std__bild,.dx-root .ws-std__felder{grid-template-columns:1fr}
+ .dx-root .ws-std__h + .ws-std__h{border-left:0;border-top:1px solid rgba(248,236,217,.14)}
+ .dx-root .ws-std__h{height:210px}
+ .dx-root .ws-std__t{padding:0 20px 20px}
+ .dx-root .ws-tag{margin:0 20px}
+ .dx-root .ws-tag__h:not(:nth-of-type(3)):not(:last-child){display:none}
+ .dx-root .ws-std__felder{padding:6px 20px 0}
+ .dx-root .ws-std__fuss{padding:18px 20px 22px}
+ .dx-root .ws-angk{grid-template-columns:1fr}
+ .dx-root .ws-wg__s{grid-template-columns:1fr}
+ .dx-root .ws-wg__s .ws-mono{text-align:left}
+ .dx-root .ws-angk__b{min-height:170px}
+ .dx-root .ws-angk__t,.dx-root .ws-zk > .ws-zl{padding:20px}}
+@media (prefers-reduced-motion:reduce){.dx-root .ws-tag__auf,.dx-root .ws-std__zeit.ws-neu,.dx-root .ws-wg{animation:none}}
+
+/* ---- Robert 03.12.2026: «Notice for guests» mit Live-Vorschau. Formular links, die Startseite rechts, beide gleich hoch (die Vorschau füllt die Höhe des Formulars).
+   Unter 1200 px untereinander, die Vorschau zuerst. ---- */
+.dx-root .ws-hl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:stretch}
+.dx-root .ws-hl > .ws-karte{max-width:none;margin:0;width:100%;box-sizing:border-box}
+.dx-root .ws-hl > .ws-vorschau.dx-wfl{position:relative;top:auto;display:flex;flex-direction:column;min-width:0}
+.dx-root .ws-hl > .ws-vorschau .ws-rahmen{flex:1 1 auto;height:auto;min-height:240px}
+.dx-root .ws-hl__k{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.dx-root .ws-hl__k > .ws-mono{display:flex;align-items:center;gap:8px}
+.dx-root .ws-hl__k > .ws-mono .dx-ico{width:16px;height:16px;color:var(--gold1)}
+.dx-root .ws-hl__lage{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 12px;border-radius:99px;font-size:14px;line-height:1.3;color:var(--tx2);background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px rgba(248,236,217,.12)}
+.dx-root .ws-hl__lage::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tx3);flex:none}
+.dx-root .ws-hl__lage--an::before{background:#7fbf8a;box-shadow:0 0 0 4px rgba(127,191,138,.18);animation:ws-puls 2s ease-in-out infinite}
+.dx-root .ws-hl__lage--bald::before{background:var(--gold1)}
+@keyframes ws-puls{50%{box-shadow:0 0 0 7px rgba(127,191,138,0)}}
+@media (max-width:1199px){.dx-root .ws-hl{grid-template-columns:1fr}.dx-root .ws-hl > .ws-vorschau{order:-1}.dx-root .ws-hl > .ws-vorschau .ws-rahmen{min-height:360px;height:min(56dvh,520px);flex:none}}
+@media (prefers-reduced-motion:reduce){.dx-root .ws-hl__lage--an::before{animation:none}}
+.dx-root .ws-hl__band{flex:1 0 100%;border-radius:12px;overflow:hidden}
+.dx-root .ws-hl__band[hidden]{display:none}
+.dx-root .ws-hl__band .ws-hinweis{padding:14px 20px;text-align:center;background:#16150e;color:#f7f1e8;font-size:15px;line-height:1.5;box-shadow:inset 0 0 0 1px rgba(248,236,217,.14);border-radius:12px}
+.dx-root .ws-hl__band p{margin:0}
+.dx-root .ws-hl__band a{color:inherit;font:inherit;text-transform:none;letter-spacing:normal;text-decoration:underline;text-underline-offset:3px}
+
+/* ---- Robert 03.12.2026: «Earlier versions» mit Beispielen, übersichtlich. Drei Schritte, Zeitleiste (goldene Linie, Punkte), Karten mit Foto links,
+   Beispiele gedämpft und beschriftet, Log als Liste mit Symbolen. Alle Karten gleich gebaut, untereinander. ---- */
+.dx-root .ws-vl__schritte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dx-root .ws-vl__schritt{position:relative;display:grid;align-content:start;gap:10px;padding:24px 26px 26px;border-radius:22px;overflow:hidden}
+.dx-root .ws-vl__nr{position:absolute;right:18px;top:6px;font-family:var(--serif);font-size:84px;line-height:1;color:rgba(230,209,174,.12);pointer-events:none}
+.dx-root .ws-vl__ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--gold1);background:rgba(230,209,174,.08);box-shadow:inset 0 0 0 1px rgba(230,209,174,.4)}
+.dx-root .ws-vl__ic .dx-ico{width:20px;height:20px}
+.dx-root .ws-vl__schritt b{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;color:var(--tx);padding-right:56px}
+.dx-root .ws-vl__schritt p{margin:0;font-size:15px;line-height:1.5;color:var(--tx2)}
+.dx-root .ws-vl{position:relative;display:grid;gap:16px;padding-left:38px}
+.dx-root .ws-vl::before{content:"";position:absolute;left:11px;top:30px;bottom:30px;width:2px;border-radius:2px;background:linear-gradient(to bottom,#e6d1ae,rgba(230,209,174,.15));transform-origin:top;animation:ws-band-y 1.4s .1s cubic-bezier(.16,1,.3,1) both}   /* Tempo 06.12.2026: Farbe füllt sich in 1,4 s; FLUESSIG.md Punkt 3: die senkrechte Linie füllt sich von oben nach unten (scaleY, vorher scaleX auf 2 px Breite) */
+.dx-root .ws-vl__z{position:relative}
+.dx-root .ws-vl__p{position:absolute;left:-38px;top:34px;width:24px;height:24px;border-radius:50%;background:#1c1a11;box-shadow:inset 0 0 0 2px rgba(230,209,174,.55)}
+.dx-root .ws-vl__z--jetzt .ws-vl__p{background:radial-gradient(circle,#e6d1ae 0 5px,#1c1a11 6px);box-shadow:inset 0 0 0 2px #e6d1ae,0 0 0 6px rgba(230,209,174,.12)}
+.dx-root .ws-vl__z--bsp .ws-vl__p{box-shadow:inset 0 0 0 2px rgba(230,209,174,.25)}
+.dx-root .ws-vl__k{display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr);padding:0;max-width:none;margin:0;width:100%;box-sizing:border-box;overflow:hidden}
+.dx-root .ws-vl__b{position:relative;min-height:170px;background:#1e1c13}
+.dx-root .ws-vl__b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.dx-root .ws-vl__k:hover .ws-vl__b img{transform:scale(1.04)}
+.dx-root .ws-vl__z--bsp .ws-vl__b img{filter:grayscale(.65) brightness(.6)}
+.dx-root .ws-vl__z--bsp .ws-vl__k{box-shadow:var(--platte-h-s),0 0 0 1px rgba(230,209,174,.08)}
+.dx-root .ws-vl__t{display:grid;align-content:center;gap:12px;padding:24px 30px}
+.dx-root .ws-vl__kopf{display:grid;gap:8px}
+.dx-root .ws-vl__kopf h3{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.4vw,34px);line-height:1.1;color:var(--tx)}
+.dx-root .ws-vl__marke{justify-self:start;display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold1)}
+.dx-root .ws-vl__marke--an::before{content:"";width:8px;height:8px;border-radius:50%;background:#7fbf8a;box-shadow:0 0 0 4px rgba(127,191,138,.18);animation:ws-puls 2s ease-in-out infinite}
+.dx-root .ws-vl__marke--bsp{padding:4px 10px;border-radius:99px;color:var(--tx2);box-shadow:inset 0 0 0 1px rgba(248,236,217,.22)}
+.dx-root .ws-vl__t > p{margin:0;font-size:15px;line-height:1.55;color:var(--tx2);max-width:72ch}
+.dx-root .ws-vl__chips{display:flex;flex-wrap:wrap;gap:8px}
+.dx-root .ws-vl__chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;font-size:14px;color:var(--tx2);background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px rgba(248,236,217,.12)}
+.dx-root .ws-vl__chip .dx-ico{width:15px;height:15px;color:var(--gold1)}
+.dx-root .ws-vl__kn{gap:10px;padding:0}
+.dx-root .ws-vl__kn .ws-taste{display:inline-flex;align-items:center;gap:8px}
+.dx-root .ws-vl__kn .dx-ico{width:16px;height:16px}
+.dx-root .ws-vl__diff{display:grid;gap:10px;padding:14px 18px;border-radius:14px;background:rgba(0,0,0,.22)}
+.dx-root .ws-vl__dz p{margin:4px 0 0;display:grid;gap:2px;font-size:15px}
+.dx-root .ws-vl__heute{color:var(--tx)}
+.dx-root .ws-vl__dann{color:var(--tx3)}
+.dx-root .ws-vl__logk{max-width:none;margin:0;width:100%;box-sizing:border-box}
+.dx-root .ws-vl__log{display:grid}
+.dx-root .ws-vl__lz{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 16px;padding:14px 0;border-top:1px solid rgba(248,236,217,.08)}
+.dx-root .ws-vl__lz:first-child{border-top:0}
+.dx-root .ws-vl__lic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--gold1);box-shadow:inset 0 0 0 1px rgba(230,209,174,.35)}
+.dx-root .ws-vl__lic .dx-ico{width:16px;height:16px}
+.dx-root .ws-vl__lz b{font-weight:500;color:var(--tx)}
+.dx-root .ws-vl__lz p{grid-column:2/-1;margin:0;color:var(--tx2)}
+@media (max-width:900px){.dx-root .ws-vl__schritte{grid-template-columns:1fr}}
+@media (max-width:760px){
+ .dx-root .ws-vl{padding-left:28px}.dx-root .ws-vl::before{left:7px}.dx-root .ws-vl__p{left:-28px;width:18px;height:18px}
+ .dx-root .ws-vl__k{grid-template-columns:1fr}.dx-root .ws-vl__b{min-height:150px}.dx-root .ws-vl__t{padding:20px}
+ .dx-root .ws-vl__lz{grid-template-columns:auto minmax(0,1fr)}.dx-root .ws-vl__lz .ws-mono{grid-column:2}}
+@media (prefers-reduced-motion:reduce){.dx-root .ws-vl::before,.dx-root .ws-vl__marke--an::before{animation:none}}
+
+.dx-root .dx-wkb::after{content:"";position:absolute;left:var(--ld-x,0);top:var(--ld-y,0);width:var(--ld-w,0);height:var(--ld-h,0);border-radius:var(--ld-r,0);background:#16140d;pointer-events:none}
+/* Robert 05.12.2026: «mit dem Bild erst … mit der Rundung des Bildes durch die jeweilige Balkengeschichte». Die Leiste selbst bleibt wie in der Vorlage
+   (rgba .45, Blur). Unter ihr liegt im Foto (.dx-wkb) eine deckende Fläche in Lage, Grösse und Rundung der Leiste; die Maske des Fotos (Bogen) beschneidet sie,
+   so ist die Leiste genau dort deckend, wo das Foto hinter ihr liegt. Die Lage misst website.js › leisteFoto() bei jeder Grösse, jedem Bereich, beim Ein- und Ausklappen. */
+/* Robert 03.12.2026: «Opens daily» über dem Foto war nicht lesbar. Die Zeile steht auf einer dunklen Tafel. */
+.dx-root .ws-std__wort{width:max-content;max-width:100%;box-sizing:border-box;padding:8px 16px 8px 12px;border-radius:99px;background:rgba(15,14,8,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(230,209,174,.3)}
+/* Robert 03.12.2026: «Da ist die Schrift zu nah an der Kachel dran. Sowas darf grundsätzlich nicht passieren.» Unter jeder Abschnittsüberschrift (Kreis mit Symbol,
+   Titel, Mono-Zeile) steht die nächste Kachel mit Luft, überall in Edit website. */
+.dx-root .wo-raum > .dx-stitel + *{margin-top:32px}
+.dx-root .dx-stitel{margin-bottom:0}
+/* Robert 03.12.2026: «Show on page» in «Times» öffnet die Seite in der Karte, eine Wahl je Stelle */
+.dx-root .ws-zk__vs{grid-column:1/-1;display:grid;gap:14px;padding:0 30px 28px}
+.dx-root .ws-zk__vs[hidden]{display:none}
+.dx-root .ws-zk__wahl{display:flex;flex-wrap:wrap;gap:8px}
+.dx-root .ws-zk__ort{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:0;border-radius:99px;font:inherit;font-size:14px;cursor:pointer;color:var(--tx2);background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px rgba(248,236,217,.14);transition:background .3s,color .3s}
+.dx-root .ws-zk__ort .dx-ico{width:15px;height:15px;color:var(--gold1)}
+.dx-root .ws-zk__ort[aria-pressed="true"]{color:#1c1a11;background:linear-gradient(150deg,#e6d1ae,#927d50)}
+.dx-root .ws-zk__ort[aria-pressed="true"] .dx-ico{color:#1c1a11}
+.dx-root .ws-zk__vs > .ws-vorschau.dx-wfl{position:relative;top:auto}
+.dx-root .ws-zk__vs .ws-rahmen{height:min(56dvh,480px);min-height:320px}
+.dx-root .ws-zk__vs .ws-vorschau__k .ws-mono{display:flex;align-items:center;gap:8px}
+.dx-root .ws-zk__vs .ws-vorschau__k .dx-ico{width:16px;height:16px;color:var(--gold1)}
+@media (max-width:760px){.dx-root .ws-zk__vs{padding:0 16px 20px}}
+/* Robert 03.12.2026: fertige Hinweise unter «Notice for guests», acht gleich gebaute Kacheln (4 + 4, unter 1200 px 2 je Reihe, am Handy 1) */
+.dx-root .ws-hv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (min-width:1400px){.dx-root .ws-hv{grid-template-columns:repeat(4,minmax(0,1fr))}}   /* vier je Reihe erst, wenn der Satz Platz hat (Prüfpunkt 20 bei 1280) */
+.dx-root .ws-hv__k{display:grid;grid-template-rows:auto auto 1fr auto;align-content:start;gap:10px;padding:22px 22px 20px;border:0;border-radius:22px;text-align:left;font:inherit;color:var(--tx);cursor:pointer;
+ background:var(--platte-h);box-shadow:var(--platte-h-s);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.dx-root .ws-hv__k:hover{transform:translateY(-4px);box-shadow:var(--platte-h-s),0 0 0 1px rgba(230,209,174,.45),0 24px 40px -24px rgba(0,0,0,.9)}
+.dx-root .ws-hv__ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--gold1);background:rgba(230,209,174,.08);box-shadow:inset 0 0 0 1px rgba(230,209,174,.4)}
+.dx-root .ws-hv__ic .dx-ico{width:19px;height:19px}
+.dx-root .ws-hv__k b{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.15}
+.dx-root .ws-hv__satz{font-size:15px;line-height:1.5;color:var(--tx2)}
+.dx-root .ws-hv__los{display:inline-flex;align-items:center;gap:8px;margin-top:4px;font-size:14px;color:var(--gold1)}
+.dx-root .ws-hv__los .dx-ico{width:15px;height:15px;transition:transform .4s}
+.dx-root .ws-hv__k:hover .ws-hv__los .dx-ico{transform:translateX(4px)}
+@media (max-width:620px){.dx-root .ws-hv{grid-template-columns:1fr}}
+
+/* ---- Robert 03.12.2026 (alle neun Werkzeuge gleich): Seitenleiste einklappbar. Knopf ‹/› an der rechten Kante auf Höhe der Wortmarke; eingeklappt 88 px,
+   nur die Symbole der Werkzeuge und des Fussblocks; der Inhalt rechts nimmt die Breite ein. Übergang 250 ms. Unter 1200 px wie bisher (Knopf weg). ---- */
+.dx-root .dx-leiste-kn{display:none}
+.dx-root .dx-marke__z{display:none}
+@media (min-width:1200px){
+ /* Fund bureau-F10 (Prüfung 07.12.2026, Korrekturliste alle-099): kein Übergang mehr über die Spaltenbreite (der ganze Inhalt wurde 250 ms lang in jedem Bild
+    neu umbrochen). Die Spalte springt einmal, der Inhalt gleitet dieselben 250 ms per transform an seinen Platz (website.js › leisteSetzen). */
+ html.dx-flip,html.dx-flip body{overflow-x:clip}
+ html.dx-leiste-zu .ws.wo-app.dx-root{grid-template-columns:88px minmax(0,1fr)}
+ /* Robert 05.12.2026: Knopf wie in der internen Zentrale (zentrale.css 455–482): in der Leiste neben der Wortmarke, rund 30 px, ohne Rand und Schatten,
+    Fläche Weiss 7 % (darüber 14 %), Linienpfeil 14 px in Papierton 76 % (darüber voll), Namensschild rechts daneben. */
+ .dx-root .dx-marke__reihe{display:flex;align-items:center;justify-content:center;gap:8px;position:relative;width:100%}
+ .dx-root .dx-leiste-kn{display:grid;place-items:center;position:absolute;right:4px;top:calc(50% - 15px);transform:none;flex:none;width:30px;height:30px;padding:0;border:0;border-radius:50%;cursor:pointer;
+  color:rgba(246,237,223,.76);background:color-mix(in srgb,white 7%,transparent);box-shadow:none}
+ .dx-root .dx-leiste-kn .dx-ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+ .dx-root .dx-leiste-kn::after{content:attr(data-name);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);z-index:20;padding:6px 11px;border-radius:9px;white-space:nowrap;
+  font:500 13px/1 var(--sans);color:#f6eddf;background:#1c1a11;box-shadow:inset 0 0 0 1px rgba(230,209,174,.3);opacity:0;pointer-events:none;transition:opacity .15s}
+ @media (hover:hover){.dx-root .dx-leiste-kn:hover{color:#f6eddf;background:color-mix(in srgb,white 14%,transparent)}.dx-root .dx-leiste-kn:hover::after{opacity:1}}
+ .dx-root .dx-leiste-kn:focus-visible::after{opacity:1}
+ .dx-root .dx-leiste-kn:not(:hover):not(:focus-visible)::after{display:none}   /* alle-119: das Namensschild des Einklapp-Knopfs gibt es nur beim Zeigen; in Ruhe ragt es nicht über die Leiste, die Leiste lässt sich nicht seitlich schieben */
+ .dx-root .wo-rand.dx-rail{z-index:30}   /* das Namensschild liegt über dem Inhalt rechts, nicht darunter */
+ html.dx-leiste-zu .dx-rail .dx-marke{display:flex;padding:0 0 14px;gap:0}
+ html.dx-leiste-zu .dx-rail .dx-marke img,html.dx-leiste-zu .dx-rail .dx-marke > .dx-mono,html.dx-leiste-zu .dx-rail .dx-rmenue{display:none}
+ html.dx-leiste-zu .dx-rail .dx-marke__reihe{flex-direction:column;gap:12px}
+ html.dx-leiste-zu .dx-rail .dx-marke__z{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#f6eddf;box-shadow:inset 0 0 0 1px rgba(246,237,223,.6)}
+ html.dx-leiste-zu .dx-rail .dx-marke__z .wo-zeichen{width:20px;display:block}
+ html.dx-leiste-zu .dx-root .dx-leiste-kn{position:relative;right:auto;top:auto;transform:none}
+ html.dx-leiste-zu .dx-rail .dx-rk,html.dx-leiste-zu .dx-rail .dx-rhaus,
+ html.dx-leiste-zu .dx-rail nav a > span,html.dx-leiste-zu .dx-rail nav a > kbd,html.dx-leiste-zu .dx-rail .dx-rfuss a > span{display:none}
+ html.dx-leiste-zu .dx-rail.dx-lack6 .dx-s6rahmen{padding:16px 6px 12px}
+ html.dx-leiste-zu .dx-rail nav,html.dx-leiste-zu .dx-rail .dx-rfuss{align-items:center;gap:6px}
+ html.dx-leiste-zu .dx-rail nav a,html.dx-leiste-zu .dx-rail .dx-rfuss a{width:52px;height:52px;padding:0;justify-content:center;border-radius:15px}
+ html.dx-leiste-zu .dx-rail nav a .dx-ico,html.dx-leiste-zu .dx-rail .dx-rfuss a .dx-ico{width:20px;height:20px}
+ html.dx-leiste-zu .dx-rail em{position:absolute;top:-4px;right:-6px;margin:0}
+ html.dx-leiste-zu .dx-rail .dx-rfuss{margin-top:14px;padding-top:12px}
+}
+@media (min-width:1200px) and (prefers-reduced-motion:reduce){.ws.wo-app.dx-root{transition:none}}
+/* Robert 05.12.2026: dieselbe Uhrzeit an anderen Stellen, im Textfeld mit Haken je Stelle */
+.dx-root .ws-gw{display:grid;gap:0;margin-top:14px;padding:6px 16px;border-radius:14px;background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px rgba(230,209,174,.25)}
+.dx-root .ws-gw[hidden]{display:none}
+.dx-root .ws-gw__kopf{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:14px;line-height:1.5;color:var(--tx)}
+.dx-root .ws-gw__kopf .dx-ico{width:17px;height:17px;flex:none;margin-top:2px;color:var(--gold1)}
+.dx-root .ws-gw__z{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid rgba(248,236,217,.08);cursor:pointer}
+.dx-root .ws-gw__z input{width:18px;height:18px;margin:3px 0 0;accent-color:#e6d1ae}
+.dx-root .ws-gw__t{display:grid;gap:3px;font-size:14px;line-height:1.45;color:var(--tx2);min-width:0;overflow-wrap:anywhere}
+.dx-root .ws-gw__t .ws-mono{color:var(--gold1);letter-spacing:.12em;text-transform:uppercase}
+.dx-root .ws-gw__z--zu{cursor:default;opacity:.7}
+.dx-root .ws-gw mark{background:rgba(230,209,174,.18);color:var(--gold1);border-radius:4px;padding:0 3px}
+/* Robert 05.12.2026: «Times» je Uhrzeit eine Karte; ohne Foto keine leere Bildfläche */
+.dx-root .ws-zk--ohne{grid-template-columns:1fr}
+.dx-root .ws-zt__kopf{grid-column:1/-1;display:grid;gap:6px}
+.dx-root .ws-zt__name{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,30px);line-height:1.1;color:var(--tx)}
+.dx-root .ws-zt__kopf .ws-mono{color:var(--gold1);letter-spacing:.14em;text-transform:uppercase}
+/* Robert 05.12.2026: Fenster «Change the dish» mit allen Stellen */
+.dx-root .ws-gf__orte{display:grid;gap:6px;margin-top:6px;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px rgba(230,209,174,.25)}
+.dx-root .ws-gf__n{margin:0 0 4px;font-size:15px;color:var(--tx)}
+.dx-root .ws-gf__n b{color:var(--gold1);font-weight:500}
+.dx-root .ws-gf__ort{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--tx2)}
+.dx-root .ws-gf__ort .dx-ico{width:17px;height:17px;flex:none;color:var(--gold1)}
+.dx-root .ws-gf__ort--nicht{opacity:.6}
+/* Robert 05.12.2026: fertige Hinweise schöner – Foto oben mit Symbol, Satz als Band wie auf der Website, Lücken golden */
+.dx-root .ws-hv__k{display:grid;grid-template-rows:auto 1fr;gap:0;padding:0;overflow:hidden;align-content:stretch}
+/* Robert 06.12.2026 (über den Oberchat): «Da zwischen den Bildern … so ein Spalt, so ein heller». Beim Anheben der Kachel lag die Abdunklung (::after) einen halben
+   Bildpunkt neben dem gezoomten Foto, an der Unterkante leuchtete eine Reihe unabgedunkeltes Foto auf. Die Abdunklung liegt jetzt im Foto selbst (Maske über dem
+   gleichen dunklen Grund rgb 20,15,12): Foto × (1−a) + Grund × a, Farbe wie vorher, nur ohne Naht. Anheben, Zoom und Dauer bleiben. */
+/* Robert 06.12.2026 (über den Oberchat): «immer noch so ein kleines Flackern an der Kante unten links». Das gezoomte Foto (eigene Ebene) wurde an der Unterkante
+   einen Bruchteil eines Bildpunkts anders abgeschnitten als sein dunkler Grund; dort schien der hellere Kartengrund durch, an der Ecke über dem Kartenrand am hellsten.
+   clip-path schneidet Foto und Grund mit derselben Kante zu. Zoom, Anheben und Dauer bleiben. */
+.dx-root .ws-hv__b{position:relative;display:block;height:136px;overflow:hidden;clip-path:inset(0);background:rgb(18,18,14)}
+/* Robert 07.12.2026 (über den Oberchat): «Da ist immer noch so ein kleines Flackern an der Kante unten links.» Zwei Ursachen, beide behoben, Zoom, Anheben und Dauer bleiben:
+   1. Das Foto war unten durchsichtig (Maske) und ragte beim Zoomen einen Bruchteil eines Bildpunkts über seinen dunklen Grund hinaus; dort schien der hellere Kartengrund
+      durch, als helle Linie an der Fotokante. Jetzt zoomen Foto und Abdunklung als eine deckende Fläche (.ws-hv__z): Foto × (1−a) + Grund × a wie vorher, Farbe gleich,
+      aber am Rand nichts Durchsichtiges mehr. Die Abdunklung reicht 2 px über das Foto hinaus (abgeschnitten), sonst blieb beim hellen Foto
+      «Holiday hours» an Zwischenlagen eine unabgedunkelte Reihe an der Kante.
+   2. Der helle Kartenrand lag unter dem Foto: in Ruhe nur neben dem Kartenkörper zu sehen, beim Überfahren mit dem goldenen Ring auch neben dem Foto. Jetzt liegt der Rand
+      über Foto und Körper (::after), in Ruhe und beim Überfahren gleich; der goldene Ring blendet weich dazu wie bisher. */
+.dx-root .ws-hv__z{position:absolute;inset:0;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.dx-root .ws-hv__z::after{content:"";position:absolute;inset:-2px;background:linear-gradient(to top,rgba(21,19,11,.85),rgba(21,19,11,.1) 65%)}
+.dx-root .ws-hv__b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dx-root .ws-hv__k:hover .ws-hv__z{transform:scale(1.06)}
+.dx-root .ws-hv__k{position:relative}
+.dx-root .ws-hv__k::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;box-shadow:var(--platte-h-s);pointer-events:none}
+.dx-root .ws-hv__k{box-shadow:0 0 0 1px rgba(230,209,174,0),0 24px 40px -24px rgba(0,0,0,0)}   /* Kanten nur noch einmal, in ::after; die Karte trägt nur den goldenen Ring und den Schatten beim Überfahren */
+.dx-root .ws-hv__k:hover{box-shadow:0 0 0 1px rgba(230,209,174,.45),0 24px 40px -24px rgba(0,0,0,.9)}
+.dx-root .ws-hv__b .ws-hv__ic{position:absolute;left:16px;bottom:-1px;z-index:1;transform:translateY(0);background:rgba(21,19,11,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);bottom:14px}
+.dx-root .ws-hv__t{display:grid;grid-template-rows:auto 1fr auto;gap:12px;padding:18px 20px 20px}
+.dx-root .ws-hv__band{display:block;align-self:start;padding:11px 14px;border-radius:12px;font-size:14px;line-height:1.5;color:#f7f1e8;background:#16140d;box-shadow:inset 0 0 0 1px rgba(248,236,217,.12)}
+.dx-root .ws-hv__band em{font-style:normal;color:var(--gold1);background:rgba(230,209,174,.14);border-radius:5px;padding:0 4px}
+.dx-root .ws-hv__satz{display:none}
+/* Robert 05.12.2026: weitere Zeiten, Telefonnummern, Adressen hinzufügen (neue Zeile auf «Visit») */
+.dx-root .ws-zs{max-width:none;margin:0;width:100%;box-sizing:border-box;padding:24px 28px;display:grid;gap:14px}
+.dx-root .ws-zs__kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+.dx-root .ws-zs__kopf b{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,30px);line-height:1.1;color:var(--tx)}
+.dx-root .ws-zs__kopf .ws-mono{color:var(--gold1);letter-spacing:.14em;text-transform:uppercase}
+.dx-root .ws-zs__liste{display:grid;gap:10px}
+.dx-root .ws-zs__nichts{margin:0}
+.dx-root .ws-zs__z{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.6fr) auto;gap:10px;align-items:center}
+.dx-root .ws-zs__ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--gold1);box-shadow:inset 0 0 0 1px rgba(230,209,174,.4)}
+.dx-root .ws-zs__ic .dx-ico{width:18px;height:18px}
+.dx-root .ws-zs__z input{width:100%;box-sizing:border-box;font-size:16px}
+.dx-root .ws-zs__weg{width:40px;height:40px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--tx2);background:rgba(250,241,227,.06)}
+.dx-root .ws-zs__weg svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.6}
+.dx-root .ws-zs__weg:hover{color:#f6eddf;background:rgba(250,241,227,.14)}
+.dx-root .ws-zs__kn{display:flex;flex-wrap:wrap;gap:10px}
+.dx-root .ws-zs__dazu{display:inline-flex;align-items:center;gap:8px}
+.dx-root .ws-zs__dazu .dx-ico{width:16px;height:16px;color:var(--gold1)}
+@media (max-width:760px){.dx-root .ws-zs{padding:20px}.dx-root .ws-zs__z{grid-template-columns:auto minmax(0,1fr) auto}.dx-root .ws-zs__z input:nth-of-type(2){grid-column:2/3}}
+.dx-root .ws-zs__z input{border:0;border-radius:14px;padding:13px 16px;background:rgba(0,0,0,.22);color:var(--tx);font-family:var(--sans);box-shadow:inset 0 0 0 1px rgba(248,236,217,.18);outline:none}
+.dx-root .ws-zs__z input::placeholder{color:var(--tx3)}
+.dx-root .ws-zs__z input:focus{box-shadow:inset 0 0 0 1.5px rgba(230,209,174,.7)}
+/* Robert 05.12.2026 (über den Oberchat): Links hinzufügen; Karten wie diese anlegen oder entfernen */
+.dx-root .ws-zs__z--link{grid-template-columns:auto minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.4fr) auto}
+.dx-root .ws-zs__z .ws-zs__ziel{font-family:var(--mono);font-size:14px}
+.dx-root .ws-kk{display:grid;gap:10px;margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(230,209,174,.25)}
+.dx-root .ws-kk__kopf{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:14px;line-height:1.5;color:var(--tx)}
+.dx-root .ws-kk__kopf .dx-ico{width:16px;height:16px;flex:none;margin-top:3px;color:var(--gold1)}
+.dx-root .ws-kk__z{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding:8px 0;border-top:1px solid rgba(248,236,217,.08);font-size:14px;color:var(--tx2)}
+.dx-root .ws-kk__z > span{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+.dx-root .ws-kk__kn{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.dx-root .ws-kp__fotos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-height:260px;overflow:auto;padding:2px}
+.dx-root .ws-kp__foto{padding:0;border:0;border-radius:10px;overflow:hidden;cursor:pointer;aspect-ratio:1;background:#1e1c13;box-shadow:inset 0 0 0 1px rgba(248,236,217,.1)}
+.dx-root .ws-kp__foto img{display:block;width:100%;height:100%;object-fit:cover}
+.dx-root .ws-kp__foto[aria-pressed="true"]{box-shadow:0 0 0 3px #e6d1ae}
+@media (max-width:760px){.dx-root .ws-zs__z--link{grid-template-columns:auto minmax(0,1fr) auto}.dx-root .ws-zs__z--link input{grid-column:2/3}.dx-root .ws-kp__fotos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Robert 05.12.2026 (über den Oberchat): eigenes Foto aus der Auswahl nehmen */
+.dx-root .ws-fwahl__weg{position:absolute;padding:0;border:0;top:6px;right:6px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#f6eddf;background:rgba(21,19,11,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(248,236,217,.25);cursor:pointer}
+.dx-root .ws-fwahl__weg svg{width:12px;height:12px;stroke:currentColor;stroke-width:1.8}
+.dx-root .ws-fwahl__weg:hover{background:#927d50}
+/* Robert 05.12.2026: «On every page» übersichtlich – eine Karte, je Angabe eine Zeile */
+.dx-root .dx-ue__k{padding:8px 26px}
+.dx-root .dx-ue{display:grid}
+.dx-root .dx-ue__z{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:18px;padding:18px 4px;border:0;border-top:1px solid rgba(248,236,217,.08);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .25s}
+.dx-root .dx-ue__z:first-child{border-top:0}
+.dx-root .dx-ue__z:hover{background:rgba(250,241,227,.04)}
+.dx-root .dx-ue__ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--gold1);background:rgba(230,209,174,.07);box-shadow:inset 0 0 0 1px rgba(230,209,174,.38)}
+.dx-root .dx-ue__ic .dx-ico{width:20px;height:20px}
+.dx-root .dx-ue__t{display:grid;gap:3px;min-width:0}
+.dx-root .dx-ue__t i{font-style:normal;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx3)}
+.dx-root .dx-ue__t b{font-weight:400;font-size:19px;line-height:1.35;color:var(--tx);overflow-wrap:anywhere}
+.dx-root .dx-ue__wo{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold1);white-space:nowrap}
+.dx-root .dx-ue__z--aus .dx-ue__t b{color:var(--tx2)}
+.dx-root .dx-ue__z--an .dx-ue__ic{background:linear-gradient(150deg,#e6d1ae,#927d50);color:#1c1a11;box-shadow:none}
+.dx-root .dx-ue__los{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--tx2)}
+.dx-root .dx-ue__los .dx-mi{width:16px;height:16px;transition:transform .3s}
+.dx-root .dx-ue__z:hover .dx-ue__los{color:var(--gold1)}
+.dx-root .dx-ue__z:hover .dx-ue__los .dx-mi{transform:translateX(4px)}
+@media (max-width:760px){.dx-root .dx-ue__k{padding:4px 16px}.dx-root .dx-ue__z{grid-template-columns:auto minmax(0,1fr) auto;gap:12px}.dx-root .dx-ue__wo{grid-column:2/3;white-space:normal}.dx-root .dx-ue__los span{display:none}}
+/* Robert 05.12.2026: mehrere Hinweise */
+.dx-root .ws-hm__liste{display:grid;gap:12px}
+.dx-root .ws-hm__k{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start}
+.dx-root .ws-hm__f{display:grid;gap:8px}
+.dx-root .ws-hm__drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dx-root .ws-hm textarea,.dx-root .ws-hm input{width:100%;box-sizing:border-box;border:0;border-radius:14px;padding:12px 16px;background:rgba(0,0,0,.22);color:var(--tx);font:inherit;font-size:15px;box-shadow:inset 0 0 0 1px rgba(248,236,217,.18);outline:none;resize:vertical}
+.dx-root .ws-hm textarea:focus,.dx-root .ws-hm input:focus{box-shadow:inset 0 0 0 1.5px rgba(230,209,174,.7)}
+.dx-root .ws-hm textarea::placeholder,.dx-root .ws-hm input::placeholder{color:var(--tx3)}
+@media (max-width:760px){.dx-root .ws-hm__drei{grid-template-columns:1fr}}
+/* Robert 05.12.2026: Öffnungszeiten je Wochentag */
+.dx-root .ws-wo{margin:6px 30px 0;padding:14px 18px;border-radius:14px;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(230,209,174,.25)}
+.dx-root .ws-wo summary{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:15px;color:var(--tx);list-style:none}
+.dx-root .ws-wo summary::-webkit-details-marker{display:none}
+.dx-root .ws-wo summary .dx-ico{width:17px;height:17px;color:var(--gold1)}
+.dx-root .ws-wo__liste{display:grid;gap:8px;margin-top:14px}
+.dx-root .ws-wo__z{display:grid;grid-template-columns:120px auto minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center}
+.dx-root .ws-wo__z b{font-weight:500;font-size:15px;color:var(--tx)}
+.dx-root .ws-wo__z input{width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:10px 14px;background:rgba(0,0,0,.22);color:var(--tx);font:inherit;font-size:15px;box-shadow:inset 0 0 0 1px rgba(248,236,217,.18);outline:none}
+.dx-root .ws-wo__z input:disabled{opacity:.35}
+.dx-root .ws-wo__satz{margin:12px 0 0;font-size:14px;color:var(--gold1)}
+@media (max-width:760px){
+ .dx-root .ws-wo{margin:6px 20px 0}
+ .dx-root .ws-wo__z{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dx-root .ws-wo__z > :is(b,.ws-wahl2){grid-column:1/-1}
+ .dx-root .ws-wo__z > .ws-wahl2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dx-root .ws-wo__z > .ws-wahl2 button{padding-inline:6px;white-space:normal}
+}
+
+/* Neuer Abschnitt wie dieser (Robert 05.12.2026) */
+.dx-root .ws-ab{display:grid;gap:8px}
+.dx-root .ws-ab__kn{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.dx-root .ws-ab__plaetze{display:grid;grid-template-columns:repeat(var(--ab-s,4),minmax(0,1fr));gap:10px;margin-bottom:10px}
+.dx-root .ws-ab__platz{position:relative;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer;aspect-ratio:4/3;background:#1e1c13;box-shadow:inset 0 0 0 1px rgba(248,236,217,.12)}
+.dx-root .ws-ab__platz img{display:block;width:100%;height:100%;object-fit:cover}
+.dx-root .ws-ab__platz small{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:999px;background:rgba(21,19,12,.78);color:#f6e8d1;font-size:13px}
+.dx-root .ws-ab__platz[aria-pressed="true"]{box-shadow:0 0 0 3px #e6d1ae}
+@media (max-width:760px){.dx-root .ws-ab__plaetze{grid-template-columns:repeat(var(--ab-sh,2),minmax(0,1fr))}}
+.dx-root .ws-sl__kn{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-left:auto}
+
+/* Log nach Tagen (Robert 05.12.2026) */
+.dx-root .ws-lg{display:grid}
+.dx-root .ws-lg__tag{margin:22px 0 4px;font:400 13px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold1)}
+.dx-root .ws-lg__tag:first-child{margin-top:0}
+.dx-root .ws-lg__z{border-top:1px solid rgba(248,236,217,.08)}
+.dx-root div.ws-lg__z, .dx-root .ws-lg__z > summary{display:grid;grid-template-columns:118px 132px minmax(0,1fr) auto;align-items:center;gap:6px 16px;padding:12px 0}
+.dx-root .ws-lg__z > summary{cursor:pointer;list-style:none}
+.dx-root .ws-lg__z > summary::-webkit-details-marker{display:none}
+.dx-root .ws-lg__uhr{font:400 13px/1.4 var(--mono);color:var(--tx2);white-space:nowrap}
+.dx-root .ws-lg__art{display:inline-flex;align-items:center;gap:8px;justify-self:start;height:30px;padding:0 12px;border-radius:999px;font-size:13px;--lf:#eee0ca;color:var(--lf);background:color-mix(in srgb,var(--lf) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lf) 40%,transparent)}
+.dx-root .ws-lg__art .dx-ico{width:14px;height:14px}
+.dx-root .ws-lg__art--pub{--lf:#e6d1ae}
+.dx-root .ws-lg__art--save{--lf:#eee0ca}
+.dx-root .ws-lg__art--weg{--lf:#e0838a}
+.dx-root .ws-lg__art--back{--lf:#7fbf8a}
+.dx-root .ws-lg__art--start{--lf:#c9ad7f}
+.dx-root .ws-lg__was{display:grid;gap:2px;min-width:0}
+.dx-root .ws-lg__was b{font:500 15px/1.45 var(--sans);letter-spacing:0;color:var(--tx);overflow-wrap:anywhere}
+.dx-root .ws-lg__was small{font-size:13px;color:var(--tx3)}
+.dx-root .ws-lg__mehr{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--gold1);white-space:nowrap}
+.dx-root .ws-lg__mehr .dx-ico{width:14px;height:14px;transition:transform .3s}
+.dx-root .ws-lg__z[open] .ws-lg__mehr .dx-ico{transform:rotate(180deg)}
+.dx-root .ws-lg__det{display:grid;gap:6px;padding:0 0 14px}
+.dx-root .ws-lg__dz{display:grid;grid-template-columns:118px 132px minmax(0,1fr);gap:4px 16px}
+.dx-root .ws-lg__dz > div{grid-column:3}
+.dx-root .ws-lg__dz p{margin:0;font-size:14px;color:var(--tx2);overflow-wrap:anywhere}
+@media (max-width:760px){
+ .dx-root div.ws-lg__z, .dx-root .ws-lg__z > summary{grid-template-columns:auto minmax(0,1fr);gap:6px 12px}
+ .dx-root .ws-lg__was{grid-column:1/-1}
+ .dx-root .ws-lg__mehr{grid-column:1/-1}
+ .dx-root .ws-lg__dz{grid-template-columns:auto minmax(0,1fr)}.dx-root .ws-lg__dz > div{grid-column:2}
+}
+.dx-root .ws-lg__z[open] .ws-lg__kurz{display:none}
+.dx-root .ws-wo:not([open]) > :not(summary){display:none}
+
+/* «To the top» (Oberchat 06.12.2026, ZURUECK.md «Knöpfe liegen nie übereinander», Regel 3; Kopie aus Visitors leiste.css und look.css): nie als Pille über dem Inhalt.
+   Letzte Zeile der Seitenleiste in der Schrift ihrer Einträge, Pfeil nach oben; schmal (Schublade) in der Kopfleiste neben «Control panel». website.js › hochKnopf */
+.dx-root .dx-rail .dx-hoch{display:flex;align-items:center;gap:12px;width:100%;margin-top:auto;padding:10px;border:0;border-radius:13px;background:none;color:var(--tx2);font:inherit;text-align:left;cursor:pointer;position:relative;white-space:nowrap;transition:background-color .3s}
+.dx-root .dx-rail .dx-hoch[hidden],.dx-root .ws-oben .kopf-hoch[hidden]{display:none}
+.dx-root .dx-rail .dx-hoch:hover{background:rgba(250,241,227,.06)}
+.dx-root .dx-rail .dx-hoch:focus-visible{outline:1px solid var(--gold1);outline-offset:2px}
+.dx-root .dx-rail .dx-hoch b{display:block;font-weight:500;font-size:14px;color:var(--tx)}
+.dx-root .dx-rail .dx-hoch .dx-ico{width:18px;height:18px;flex:none;color:var(--gold1);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html.dx-leiste-zu .dx-root .dx-rail .dx-hoch{justify-content:center;padding:12px 0}
+html.dx-leiste-zu .dx-root .dx-rail .dx-hoch>span{display:none}
+@media (max-width:900px){.dx-root .dx-rail .dx-hoch{display:none}}   /* in der Schublade steht er in der Kopfleiste */
+.dx-root .ws-oben .kopf-hoch{white-space:nowrap;cursor:pointer;flex:none}
+.dx-root .ws-oben .kopf-hoch svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (max-width:520px){.dx-root .ws-oben .kopf-hoch{width:40px;padding:0;justify-content:center}.dx-root .ws-oben .kopf-hoch span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.dx-root .dx-tabs.dx-tabs--raster{display:grid;grid-template-columns:repeat(var(--tn,3),auto);justify-content:start;border-radius:22px}
+.dx-root .dx-tabs.dx-tabs--raster .dx-tab{text-align:center}
+/* Robert 05.12.2026: am Seitenende kein Weiterziehen mit Kante oder anderem Ton (Safari), oben wie unten */
+html:has(body.dx-root),body.dx-root{overscroll-behavior:none}
+html:has(body.dx-root){background:#12110a}
+
+/* Werkzeugwechsel ohne dunklen Moment (Robert 05.12.2026: «dass es nicht jedes Mal alles double wird, sondern dass es richtig fließend übergehend lädt»).
+   Vorlage aus Guests (wechsel/uebergang.css), Klassen auf Edit website gestellt: .dx-bg = Hintergrundfoto, #ws-rand = Seitenleiste, .nl-mark = goldene Markierung
+   im gewählten Werkzeug, Inhalt rechts = Überblendung der Seite (520 ms). Greift über das Tor (127.0.0.1:9800, alle Werkzeuge unter einer Adresse), Safari ab 18.2,
+   Chrome ab 126. Kein eigenes Aus- und Einblenden mehr; ohne die Funktion ein normaler Seitenwechsel mit dem Grundton im Kopf. */
+/* Robert 06.12.2026 (über den Oberchat): den Wechsel zwischen den Werkzeugen übernimmt die gemeinsame Schicht am Tor (/tide-werkbank/werkzeuge/_schicht/wechsel.js). Eigene Regeln dafür
+   (@view-transition, nl-leiste, html.auftakt-Pausen) sind entfernt. Geblieben ist das Gold mark.nl-mark im gewählten Eintrag, daran setzt die Schicht an. */
+html body.dx-root .dx-rail.dx-lack6 nav a.dx-jetzt{position:relative;background:none;isolation:isolate}
+html body.dx-root .dx-rail.dx-lack6 nav a.dx-jetzt>.nl-mark{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(150deg,var(--gold1),var(--gold2));color:inherit;padding:0;pointer-events:none}
+/* Wechsel innerhalb von Edit website: die Seitenleiste steht still und live darüber */
+html.nl-wechsel body.dx-root #ws-rand{view-transition-name:nl-rand}
+html.nl-wechsel::view-transition-group(nl-rand){animation:none}
+html.nl-wechsel::view-transition-old(nl-rand){display:none}
+html.nl-wechsel::view-transition-new(nl-rand){animation:none;opacity:1}
+
+/* ================= Reiterwechsel weich, ohne springende Höhen (Robert 05.12.2026: «zwischen den Tabs hin und her zu wechseln, das muss noch viel flüssiger
+   alles sein … diese verschiedenen Höhen … mega nervig»). Vorlage Print & feed (nacht/reiterwechsel.js, nacht.css «Reiterwechsel weich»), 640 ms wie der
+   Goldknopf: der alte Inhalt blendet aus, der neue ein, die Fläche gleitet zur neuen Höhe (oben angeschlagen, nichts gestreckt), die Knopfreihe und die
+   Seitenleiste stehen live darüber. Auslöser in website.js (weich()). ================= */
+html.nl-wechsel::view-transition-group(root){animation-duration:.68s}
+html.nl-wechsel::view-transition-old(root){animation:nl-vt-aus .18s cubic-bezier(.4,0,1,1) both}
+html.nl-wechsel::view-transition-new(root){animation:nl-vt-ein .5s .18s cubic-bezier(.22,1,.36,1) both}
+html.nl-wechsel::view-transition-group(nl-flaeche){animation-duration:.68s;animation-timing-function:cubic-bezier(.32,.72,0,1);overflow:hidden;border-radius:30px}
+html.nl-wechsel::view-transition-image-pair(nl-flaeche){isolation:auto}
+html.nl-wechsel::view-transition-old(nl-flaeche),html.nl-wechsel::view-transition-new(nl-flaeche){height:auto;width:100%;inset:0 auto auto 0;object-fit:none;object-position:top}
+/* alter Titel ist weg, bevor der neue kommt (sonst liegen «Website» und «Times» übereinander) */
+html.nl-wechsel::view-transition-old(nl-flaeche){animation:nl-vt-aus .18s cubic-bezier(.4,0,1,1) both}
+html.nl-wechsel::view-transition-new(nl-flaeche){animation:nl-vt-ein .5s .18s cubic-bezier(.22,1,.36,1) both}
+html.nl-wechsel::view-transition-group(nl-reihe){animation-duration:.68s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+html.nl-wechsel::view-transition-old(nl-reihe){display:none}
+html.nl-wechsel::view-transition-new(nl-reihe){animation:none;opacity:1}
+/* feste Teile unten (Leiste mit Save, «Back to Overview», nach oben) liegen über der wechselnden Fläche, die Leiste steht live */
+html.nl-wechsel body.dx-root #ws-leiste{view-transition-name:nl-unten}
+html.nl-wechsel::view-transition-group(nl-unten){animation:none}
+html.nl-wechsel::view-transition-old(nl-unten){display:none}
+html.nl-wechsel::view-transition-new(nl-unten){animation:none;opacity:1}
+html.nl-wechsel::view-transition{pointer-events:none}   /* Robert 06.12.2026: jeder Klick wirkt sofort, auch mitten im Wechsel (die Überblendung fängt keine Klicks ab) */
+@keyframes nl-vt-aus{to{opacity:0}}
+@keyframes nl-vt-ein{from{opacity:0}}
+/* Die Kopfkarte ist in jedem Reiter gleich hoch: die Reiterleiste bleibt an ihrem Platz (vorher sprang sie je Reiter bis 130 px). Grundmass je Breite,
+   website.js (kopfGleich) hebt es auf die höchste Kopfkarte, die in dieser Breite schon gezeigt wurde. */
+html body.dx-root .dx-wkopf:has(> .dx-tabs){min-height:max(470px,var(--ws-kopf-h,0px))}
+@media (max-width:900px){html body.dx-root .dx-wkopf:has(> .dx-tabs){min-height:max(var(--ws-kopf-grund,0px),var(--ws-kopf-h,0px))}
+  /* am Handy steht das Foto oben: es nimmt die zusätzliche Höhe auf, damit zwischen Text und Reitern kein leerer Streifen entsteht */
+  html body.dx-root .dx-wkopf:has(> .dx-tabs) > .dx-wkb{flex:1 0 auto}
+  html body.dx-root .dx-wkopf:has(> .dx-tabs) > .dx-wki{flex:0 0 auto}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.01s!important}}
+@media (min-width:901px){#ws-rand:empty{min-height:calc(100svh - 44px)}}
+
+/* Untere Leiste beim Runterscrollen weg, beim Hochscrollen zurück; Zurück-Knopf unten links (Robert 05.12.2026) */
+.dx-root #ws-leiste{transition:transform .25s ease,opacity .25s ease}
+.dx-root #ws-leiste.ws-weg:has([data-ws-lage="ruhig"]){transform:translate3d(0,calc(100% + 28px),0)!important}
+.dx-root .ws-zur{position:fixed;z-index:59;left:24px;bottom:104px;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 6px;border:0;border-radius:999px;background:rgba(255,255,255,.07);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(248,236,217,.12);color:var(--tx);font:500 14px/1 var(--sans);cursor:pointer;transition:transform .25s ease,opacity .25s ease,background-color .2s,bottom .25s ease}
+.dx-root .ws-zur[hidden]{display:none}
+.dx-root .ws-zur:hover{background:rgba(255,255,255,.14)}
+.dx-root .ws-zur__i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07)}
+.dx-root .ws-zur__i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dx-root .ws-zur.ws-weg{opacity:0;transform:translate3d(0,11.2px,0);pointer-events:none}
+@media (max-width:760px){.dx-root .ws-zur{padding:0 6px}.dx-root .ws-zur__t{display:none}}
+@media (prefers-reduced-motion:reduce){.dx-root #ws-leiste,.dx-root .ws-zur{transition:opacity .25s ease}}
+.dx-root .ws-lg__bsp{margin-right:10px;vertical-align:2px}
+
+/* Reiter als Mulden, ohne Kasten (Robert 05.12.2026: «… in so einer richtigen 3D-Strukturmulde», «Ja, überall ohne Kasten»; Vorlage Backoffice-Schalter, Print & feed 77af7c76).
+   Jeder Reiter ist eine kleine eingeprägte Mulde, der gewählte ist ein erhabener Goldknopf mit feiner Kreuzschraffur, der als Goldmasse zum neuen fliesst (.ws-gold, goldtropfen.js über website.js › goldGleiter). */
+.dx-root{--ws-schraffur:repeating-linear-gradient(45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px)}
+.dx-root :is(.dx-tabs,.dx-reiter,.ws-wahl2){position:relative;background:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important}
+.dx-root :is(.dx-tabs .dx-tab,.dx-reiter .dx-rt,.ws-wahl2 > button){position:relative;z-index:1;border:0!important;background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.2))!important;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06)!important;transition:background .2s,color .2s}
+.dx-root :is(.dx-tabs .dx-tab,.dx-reiter .dx-rt,.ws-wahl2 > button):hover{background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.14))!important;color:#ffffff}
+.dx-root :is(.dx-tabs .dx-tab.dx-an,.dx-reiter .dx-rt.dx-an,.ws-wahl2 > button[aria-pressed="true"]){z-index:1;color:var(--tx)!important}   /* Robert 06.12.2026: der gewählte Knopf liegt unter dem Gold, das Gold trägt seinen Namen (.ws-gold__t) */
+.dx-root .ws-gold{position:absolute;left:0;top:0;z-index:2;pointer-events:none;border-radius:999px;background:var(--ws-schraffur),linear-gradient(150deg,#e6d1ae,#927d50);
+  box-shadow:0 2px 4px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5);transition:opacity .2s;will-change:transform}   /* Bewegung: goldtropfen.js (Goldmasse, 760 ms) */
+.dx-root .dx-reiter .ws-gold{border-radius:15px}
+.dx-root .ws-gold{overflow:hidden}
+.dx-root .ws-gold__t{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.dx-root .ws-gold .ws-gold__w{position:absolute;display:flex;align-items:center;box-sizing:border-box;margin:0;white-space:nowrap;color:#1e1b0e;background:none;box-shadow:none;text-align:center}
+.dx-root .ws-gold .ws-gold__w svg{color:#1e1b0e}
+@media (prefers-reduced-motion:reduce){.dx-root .ws-gold{transition:opacity .2s}}
+/* ohne Kasten braucht die Leiste keine deckende Fläche: das Foto endet 20 px über der Leiste (am Handy 14 px), Prüfpunkt 45 */
+.dx-root .dx-wkb::after{display:none!important}
+.dx-root .dx-wkb.ws-schnitt{clip-path:inset(0 0 calc(var(--ld-unten,0px) + 20px) 0 round 0 0 24px 24px)}   /* Robert 05.12.2026: das Foto endet 20 px über der Leiste, unten rund */
+@media (max-width:760px){.dx-root .dx-wkb.ws-schnitt{clip-path:inset(0 0 calc(var(--ld-unten,0px) + 14px) 0 round 0 0 18px 18px)}}
+
+.ws-js body:not(.ws-bereit) .ws-zur{opacity:0!important}
+
+/* ---- Robert 05.12.2026 (alle Werkzeuge, Vorlage Menus look/leiste.css 28–34): Bereiche von Edit website links unter «Website»; Linie links, gewählter Bereich mit
+   feinem Rand. Wechsel des gewählten Bereichs mit Übergang 0,3 s; beim Ein- und Ausklappen der Leiste (88 px) schliesst und öffnet sich die Liste fliessend. ---- */
+.dx-root .dx-rail .r-unter{list-style:none;margin:4px 0 6px 34px;padding:0 0 0 10px;border-left:1px solid rgba(230,209,174,.22);display:flex;flex-direction:column;gap:2px;
+  max-height:420px;overflow:hidden;transition:max-height .35s cubic-bezier(.32,.72,0,1),opacity .25s ease,margin .35s cubic-bezier(.32,.72,0,1),visibility 0s}
+.dx-root .dx-rail .r-unter li{margin:0;padding:0}
+.dx-root .dx-rail .r-ur{display:flex;align-items:center;width:100%;min-height:0;padding:9px 12px;border:0;border-radius:15px;background:none;text-align:left;cursor:pointer;font:500 15px/1.3 var(--sans);color:var(--tx2);
+  box-shadow:inset 0 0 0 1px transparent;transition:background-color .3s,color .3s,box-shadow .3s}
+.dx-root .dx-rail .r-ur:hover{background:rgba(250,241,227,.06);color:var(--tx)}
+.dx-root .dx-rail .r-ur.an{color:var(--tx);background:rgba(250,241,227,.07);box-shadow:inset 0 0 0 1px rgba(230,209,174,.32)}
+.dx-root .dx-rail .r-ur:focus-visible{outline:2px solid var(--gold1);outline-offset:2px}
+@media (min-width:1200px){html.dx-leiste-zu .dx-root .dx-rail .r-unter{max-height:0;opacity:0;margin-top:0;margin-bottom:0;visibility:hidden;transition:max-height .25s ease,opacity .15s ease,margin .25s ease,visibility 0s .25s}}
+
+/* «Back to …» in der Kennzeile über dem Titel, rechtsbündig, Schrift und Grösse der Kennzeile, Pfeil links (Robert 06.12.2026, 23:43, gleich in allen Werkzeugen).
+   Keine Fläche, kein position:fixed oder sticky. Passt er nicht neben die Kennzeile, rückt er in die zweite Zeile, wieder rechtsbündig. */
+.dx-root .dx-wki .dx-mono.ws-mit-zur{flex-wrap:wrap;row-gap:10px}
+.dx-root .dx-wki .dx-mono .ws-kenn{display:inline-flex;align-items:center;gap:9px;min-width:0}
+.dx-root .ws-zurk{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;white-space:nowrap;transition:color .2s}
+.dx-root .ws-zurk:hover,.dx-root .ws-zurk:focus-visible{color:var(--tx)}
+.dx-root .ws-zurk__i{display:inline-grid;place-items:center}
+.dx-root .ws-zurk__i svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Flüssig machen (Oberchat 06.12.2026, LEISTUNG.md; Robert: «super wackelig und hakelig»). Der Look bleibt, nur ohne Live-Weichzeichner:
+   Regel 1: Der Hintergrund ist einmal fertig weichgezeichnet gespeichert (dash/hg-b24-glas.webp = b24-1800 mit blur 22 px, saturate 1,1, brightness 0,5; TIDE 13.12.2026: neu aus dem TIDE-Luftbild auf Platz b24), danach ohne filter.
+   Regel 2: Kein backdrop-filter auf der Kopfkarte, den Karten und Tafeln. Hinter ihnen liegt nur der ruhende, schon weiche Hintergrund, die Füllung bleibt dieselbe. */
+.dx-root.dx-t-glas .dx-bg{background-image:url(/tide-werkbank/werkzeuge/_werkzeuge/bureau/dash/hg-b24-glas.webp);filter:none}
+.dx-root.dx-t-glas .dx-p:not(.dx-wleist),.dx-root .platte,.dx-root .an-text{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Regel 9: Die lange Liste unter «Pages» (15 Gruppen, über 850 Elemente) zeichnet nur, was in der Nähe des Bildes liegt; die Höhe einer Gruppe merkt sich der Browser. */
+.dx-root .ws-stellen details.ws-gr{content-visibility:auto;contain-intrinsic-size:auto 80px}
+/* Robert 06.12.2026, 09:34: Sprünge (Anker, Fokus, scrollIntoView) landen über der Speicherleiste, nie darunter */
+html:has(.dx-wleist){scroll-padding-bottom:calc(var(--dx-leiste,88px) + 16px)}
+/* FLUESSIG.md (Robert 06.12.2026): beim Ansichtswechsel gehen nur Text und Inhalt, 160 ms, nur opacity (website.js › weich) */
+.dx-root #ws-mitte .nl-raus{opacity:0!important;transition:opacity .16s cubic-bezier(.4,0,1,1);pointer-events:none}
+/* das alte Kopffoto liegt unter dem neuen, bis dessen Zoom eingeblendet ist: das Foto wird nie schwarz */
+.dx-root .dx-wkb > .fd-alt{position:absolute;inset:0;z-index:0;background-position:inherit;background-size:inherit;background-repeat:inherit;border-radius:inherit;pointer-events:none}
+/* FLUESSIG.md Punkt 4: am Handy liegt oben die feste Kopfzeile (67 px); Sprünge landen darunter, nie dahinter */
+@media (max-width:900px){html:has(.dx-wleist){scroll-padding-top:80px}}
+/* Eigenes Band der Speicherleiste (Oberchat 06.12.2026, Robert: «verdeckt nie eine Überschrift», auch direkt nach dem Sprung): von 16 px über der Leiste
+   bis zum Fensterrand liegt ein Stück des Hintergrunds (gleiche Fläche und gleiches Bild wie .dx-bg, darum ohne Naht). Der Inhalt endet darüber, unter der
+   Leiste läuft kein Text. Links beginnt das Band mit der Leiste (die Seitenleiste bleibt frei); es geht mit der Leiste weg und kommt mit ihr zurück. */
+.dx-root .dx-band{--l:calc(max(0px,(100vw - 1528px) / 2) + clamp(16px,2.4vw,44px) + 302px);position:fixed;inset:0;z-index:24;
+  clip-path:inset(calc(100% - var(--dx-leiste,88px) - 16px) 0 0 var(--l));transition:clip-path .25s ease}
+.dx-root .dx-band > .dx-band__v{position:fixed;inset:0;pointer-events:none}
+.dx-root.dx-t-glas .dx-band > .dx-band__v{background:radial-gradient(110% 70% at 50% 0%,rgba(15,14,8,.1),rgba(15,14,8,.62) 75%),linear-gradient(180deg,rgba(15,14,8,.7),rgba(15,14,8,.15) 18%,rgba(15,14,8,.35) 70%,rgba(15,14,8,.85))}   /* wie .dx-t-glas::before */
+html:has(#ws-leiste.ws-weg [data-ws-lage="ruhig"]) .dx-root .dx-band,html:not(:has(.dx-wleist)) .dx-root .dx-band{clip-path:inset(100% 0 0 var(--l))}
+@media (max-width:900px){.dx-root .dx-band{--l:0px}}
+@media (prefers-reduced-motion:reduce){.dx-root .dx-band{transition:none}}
+
+/* Fotokarten (Oberchat 07.12.2026, nach 93dbe3a2: «sechs Fotos in der Übersicht blenden wieder aus dem Nichts ein … Fotos sind ab dem ersten Bild voll sichtbar und zoomen nur.
+   Rahmen und Text dürfen einblenden … Weg und Dauer des Zooms bleiben gleich»). Muster wie Visitors (registre.css, Karten mit Fotos) und Sticker editor:
+   - Die Karte fährt wie bisher 48 px und von .94 an ihren Platz (1,3 s, gleiche Kurve und Staffel), deckend; das Foto fährt mit ihr.
+   - Das Foto ist ab dem ersten Bild voll da und zoomt nur, 1,15 → 1 in 1,8 s (schweben.css, gleiche Kurve und Staffel). Der Verlauf über dem Foto bleibt beim Foto.
+   - Einblenden und Unschärfe laufen auf Text, Symbolen und Knöpfen der Karte (gleiche Dauer, Kurve, Staffel; ohne Unschärfe, wo die Karte sie nicht hat: sw-scharf).
+   - Der Rahmen (Fläche, Rand, Innenschatten) liegt auf einer eigenen Ebene und blendet über opacity ein, Safari zeichnet dabei nichts neu. In Ruhe sieht er aus wie vorher,
+     auch beim Überfahren. Bei den Karten der Übersicht schneiden dafür Fotofeld und Verlauf ihre Ecken selbst zu (vorher die Karte); der Zoom beim Überfahren der
+     Seitenkarten läuft darum auf dem Foto statt auf dem Fotofeld, gleich gross und gleich schnell.
+   - Zurückgesetzte Karten (ganz aus dem Bild gewesen) warten in ihrer Startlage auf der Seite, von der sie wiederkommen (schweben.js › aus), so springt beim Wiederkommen nichts. */
+@keyframes sw-feder-f{from{translate:0 calc(var(--wk-dir,1)*48px);scale:.94}}
+@keyframes sw-ein{from{opacity:0;filter:blur(8px)}60%{opacity:1;filter:blur(0)}}
+@keyframes sw-ein-s{from{opacity:0}60%{opacity:1}}
+@keyframes sw-bild-z{from{scale:1.05}}
+.dx-root :is(.dx-o2,.dx-sk,.ws-hv__k,.ws-std,.ws-angk,.ws-vl__k)[data-sw]:not(.sw-da){opacity:1}
+.dx-root :is(.dx-o2,.dx-sk,.ws-hv__k,.ws-std,.ws-angk,.ws-vl__k)[data-sw].sw-weg:not(.sw-da){translate:0 calc(var(--wk-dir,1)*48px);scale:.94}
+.dx-root :is(.dx-o2,.dx-sk,.ws-hv__k,.ws-std,.ws-angk,.ws-vl__k)[data-sw].sw-da{animation-name:sw-feder-f}
+/* Foto: deckend, nur Zoom */
+.dx-root :is(.dx-o2,.dx-sk,.ws-hv__k,.ws-std,.ws-angk,.ws-vl__k)[data-sw]:not(.sw-da) :is(img:not(.dx-zb img),.dx-zb){opacity:1}
+.dx-root :is(.dx-o2,.dx-sk,.ws-hv__k,.ws-std,.ws-angk,.ws-vl__k)[data-sw].sw-weg:not(.sw-da) :is(img:not(.dx-zb img),.dx-zb){scale:1.05}
+.dx-root :is(.dx-o2,.dx-sk,.ws-hv__k,.ws-std,.ws-angk,.ws-vl__k)[data-sw].sw-da :is(img:not(.dx-zb img),.dx-zb){animation-name:sw-bild-z}
+/* Text, Symbole, Knöpfe: einblenden (mit Unschärfe, wo die Karte sie hat) */
+.dx-root :is(.dx-o2,.dx-sk,.ws-hv__k,.ws-std,.ws-angk,.ws-vl__k)[data-sw]:not(.sw-da) :is(.dx-o2i,.dx-o2>b,.dx-o2>i,.dx-ski,.dx-skt,.dx-skp,.ws-hv__ic,.ws-hv__t,.ws-std__t,.ws-tag,.ws-std__felder,.ws-std>.ws-wo,.ws-std__fuss,.ws-angk__z,.ws-angk>:not(.ws-angk__b,[data-sw]),.ws-vl__t){opacity:0}
+.dx-root :is(.dx-o2,.dx-sk,.ws-hv__k,.ws-std,.ws-angk,.ws-vl__k)[data-sw].sw-da:not(.sw-ruhig) :is(.dx-o2i,.dx-o2>b,.dx-o2>i,.dx-ski,.dx-skt,.dx-skp,.ws-hv__ic,.ws-hv__t,.ws-std__t,.ws-tag,.ws-std__felder,.ws-std>.ws-wo,.ws-std__fuss,.ws-angk__z,.ws-angk>:not(.ws-angk__b,[data-sw]),.ws-vl__t){animation:sw-ein 1.3s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(min(var(--i,0),7) * 110ms)}
+.dx-root :is(.dx-o2,.dx-sk,.ws-hv__k,.ws-std,.ws-angk,.ws-vl__k)[data-sw].sw-da.sw-scharf:not(.sw-ruhig) :is(.dx-o2i,.dx-o2>b,.dx-o2>i,.dx-ski,.dx-skt,.dx-skp,.ws-hv__ic,.ws-hv__t,.ws-std__t,.ws-tag,.ws-std__felder,.ws-std>.ws-wo,.ws-std__fuss,.ws-angk__z,.ws-angk>:not(.ws-angk__b,[data-sw]),.ws-vl__t){animation-name:sw-ein-s}
+/* Rahmen auf eigener Ebene. Übersicht: Fläche, Rand und Innenschatten wie .dx-t-glas .dx-p (dash.css), Rand beim Überfahren wie bisher */
+.dx-root.dx-t-glas .dx-p:is(.dx-o2,.dx-sk)[data-sw],.dx-root.dx-t-glas .dx-p:is(.dx-o2,.dx-sk)[data-sw]:hover{isolation:isolate;overflow:visible;background:none;border-color:transparent;box-shadow:none}
+.dx-root.dx-t-glas .dx-o2[data-sw]::before,.dx-root.dx-t-glas .dx-sk[data-sw]::after{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(165deg,rgba(249,238,221,.12),rgba(249,238,221,.035) 45%,rgba(19,17,9,.22));border:1px solid rgba(248,236,217,.14);box-shadow:inset 0 1px 0 rgba(249,240,226,.2),inset 0 -1px 0 rgba(0,0,0,.3)}
+.dx-root.dx-t-glas .dx-o2[data-sw]:hover::before,.dx-root.dx-t-glas .dx-sk[data-sw]:hover::after{border-color:rgba(230,209,174,.35)}
+.dx-root.dx-t-glas .dx-o2[data-sw] .dx-o2b{overflow:hidden;border-radius:21px 21px 0 0}
+.dx-root.dx-t-glas .dx-sk[data-sw] .dx-skb,.dx-root.dx-t-glas .dx-sk[data-sw]::before{overflow:hidden;border-radius:21px}
+.dx-root.dx-t-glas .dx-sk[data-sw]:hover .dx-skb{transform:none}
+.dx-root.dx-t-glas .dx-sk[data-sw] .dx-zb{transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.dx-root.dx-t-glas .dx-sk[data-sw]:hover .dx-zb{transform:scale(1.04)}
+/* Karten der Ansichten (Notice for guests, Phone, address & hours, Earlier versions): Fläche und Innenschatten wie .platte */
+.dx-root :is(.ws-hv__k,.ws-std,.ws-angk,.ws-vl__k)[data-sw]{position:relative;isolation:isolate;background:none}
+.dx-root :is(.ws-std,.ws-angk,.ws-vl__k)[data-sw]{box-shadow:none}
+.dx-root .ws-vl__z--bsp .ws-vl__k[data-sw]{box-shadow:0 0 0 1px rgba(230,209,174,.08)}
+.dx-root :is(.ws-hv__k,.ws-std,.ws-angk,.ws-vl__k)[data-sw]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:var(--platte-h);box-shadow:var(--platte-h-s)}
+.dx-root .ws-hv__k[data-sw]::before{box-shadow:none}   /* sein Innenschatten liegt schon über allem (::after, Kante der Kacheln) */
+.dx-root .ws-karte--beispiel[data-sw]::before{box-shadow:var(--platte-h-s),inset 0 0 0 1.5px color-mix(in srgb,var(--strich) 55%,transparent)}
+.dx-root .ws-vl__z--bsp .ws-vl__k[data-sw]::before{box-shadow:var(--platte-h-s)}   /* wie dash.css: in der Beispielreihe ohne den Ring der Beispielkarte */
+/* Rahmen blendet ein (nur opacity) */
+.dx-root :is(.dx-o2,.ws-hv__k,.ws-std,.ws-angk,.ws-vl__k)[data-sw]:not(.sw-da)::before,.dx-root :is(.dx-sk,.ws-hv__k)[data-sw]:not(.sw-da)::after{opacity:0}
+.dx-root :is(.dx-o2,.ws-hv__k,.ws-std,.ws-angk,.ws-vl__k)[data-sw].sw-da:not(.sw-ruhig)::before,.dx-root :is(.dx-sk,.ws-hv__k)[data-sw].sw-da:not(.sw-ruhig)::after{animation:sw-ein-s 1.3s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(min(var(--i,0),7) * 110ms)}
+/* Bleibende Ebene für den Rahmen (wie in Visitors): Safari baut sie nicht erst beim Einflug und zeichnet die Fläche samt Innenschatten nicht neu. Text und Foto ohne
+   bleibende Ebene: damit zeichnete Chrome Foto und Glasfeld in Ruhe um Nuancen anders (gemessen), Safari blieb ohne sie ebenso unter 50 ms. Aussehen gleich. */
+.dx-root :is(.dx-o2,.ws-hv__k,.ws-std,.ws-angk,.ws-vl__k)[data-sw]::before,.dx-root :is(.dx-sk,.ws-hv__k)[data-sw]::after{will-change:opacity}
+@media (prefers-reduced-motion:reduce){
+  .dx-root :is(.dx-o2,.dx-sk,.ws-hv__k,.ws-std,.ws-angk,.ws-vl__k)[data-sw] :is(.dx-o2i,.dx-o2>b,.dx-o2>i,.dx-ski,.dx-skt,.dx-skp,.ws-hv__ic,.ws-hv__t,.ws-std__t,.ws-tag,.ws-std__felder,.ws-std>.ws-wo,.ws-std__fuss,.ws-angk__z,.ws-angk>:not(.ws-angk__b,[data-sw]),.ws-vl__t),
+  .dx-root :is(.dx-o2,.dx-sk,.ws-hv__k,.ws-std,.ws-angk,.ws-vl__k)[data-sw]::before,.dx-root :is(.dx-o2,.dx-sk,.ws-hv__k,.ws-std,.ws-angk,.ws-vl__k)[data-sw]::after{animation:none!important;opacity:1!important;filter:none!important}
+}
+
+/* Liste der Abschnitte unter «Pages» (Oberchat 07.12.2026: «… erscheint kein Vorschaubild mehr aus dem Nichts … Bilder, Zoom und Staffel bleiben»). Die Liste blendete als
+   Ganzes ein, mit ihr die Vorschaubilder darin. Jetzt wie die Fotokarten: Die Liste fährt deckend 48 px und von .94 an ihren Platz (1,3 s, gleiche Kurve und Staffel),
+   die Vorschaubilder sind ab dem ersten Bild da. Kopfzeile, Suchfeld, Namen, Zähler, Symbole und Knöpfe blenden ein (ohne Unschärfe, wie die Liste bisher: sw-scharf).
+   Der Rahmen der Liste fährt mit ihr: Sie scrollt in sich, eine eigene Ebene für den Rahmen würde mitscrollen. */
+.dx-root .ws-stellen[data-sw]:not(.sw-da){opacity:1}
+.dx-root .ws-stellen[data-sw].sw-weg:not(.sw-da){translate:0 calc(var(--wk-dir,1)*48px);scale:.94}
+.dx-root .ws-stellen[data-sw].sw-da{animation-name:sw-feder-f}
+.dx-root .ws-stellen[data-sw]:not(.sw-da) img{opacity:1}
+.dx-root .ws-stellen[data-sw].sw-weg:not(.sw-da) img{scale:1.05}
+.dx-root .ws-stellen[data-sw].sw-da img{animation-name:sw-bild-z}   /* Vorschaubilder: deckend, zoomen wie bisher 1,15 → 1 */
+.dx-root .ws-stellen[data-sw]:not(.sw-da) :is(.ws-stellen>:not(:has(img)),.ws-stellen>:has(img)>:not(:has(img)),.ws-gr>:not(:has(img)),.dx-abz>:not(img)){opacity:0}
+.dx-root .ws-stellen[data-sw].sw-da:not(.sw-ruhig) :is(.ws-stellen>:not(:has(img)),.ws-stellen>:has(img)>:not(:has(img)),.ws-gr>:not(:has(img)),.dx-abz>:not(img)){animation:sw-ein-s 1.3s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(min(var(--i,0),7) * 110ms)}
+.dx-root .ws-stellen[data-sw].sw-da:not(.sw-ruhig):not(.sw-scharf) :is(.ws-stellen>:not(:has(img)),.ws-stellen>:has(img)>:not(:has(img)),.ws-gr>:not(:has(img)),.dx-abz>:not(img)){animation-name:sw-ein}
+@media (prefers-reduced-motion:reduce){.dx-root .ws-stellen[data-sw] :is(.ws-stellen>:not(:has(img)),.ws-stellen>:has(img)>:not(:has(img)),.ws-gr>:not(:has(img)),.dx-abz>:not(img)){animation:none!important;opacity:1!important;filter:none!important}}
+/* Fund bureau-F18 (Prüfung 07.12.2026, Korrekturliste alle-014): die Zahl am Eintrag der Seitenleiste («1» bei Änderungen im Entwurf) stand mit 12,5 px
+   unter der Mindestgrösse; jetzt 13 px, auch in der schmalen Leiste. */
+.dx-root .dx-rail em,.dx-root .dx-rail.dx-schmal em{font-size:13px}
+/* Nachprüfung 08.12.2026, reception-N7 (alle-119): seit die Leiste seitlich nicht mehr schiebt, schnitt sie das Namensschild des Einklapp-Knopfs ab.
+   Beim Zeigen steht das Schild fest im Fenster an seiner gewohnten Stelle neben dem Knopf; es ragt so nicht in die Leiste und macht sie nicht breiter. */
+.dx-root .dx-leiste-kn:is(:hover,:focus-visible)::after{position:fixed;inset:auto;justify-self:start;align-self:start;margin:15px 0 0 40px;transform:translateY(-50%)}
+
+/* ---- KINILAW 11.12.2026: fünf Seiten, zwei Standorte. Nie eine halbe Reihe (CLAUDE.md, Leerraum) ---- */
+.dx-root .dx-wsk.dx-c3.dx-wsk--5{grid-template-columns:repeat(6,minmax(0,1fr))}
+.dx-root .dx-wsk--5>.dx-sk{grid-column:span 2}
+.dx-root .dx-wsk--5>.dx-sk:nth-of-type(n+4){grid-column:span 3}
+.dx-root .dx-reiter.dx-reiter--5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.dx-root .ws-zs--orte .ws-zs__z{grid-template-columns:auto minmax(0,.8fr) minmax(0,1fr) minmax(0,1.5fr) auto}
+.dx-root .ws-zs--orte .ws-zs__z--link{grid-template-columns:auto minmax(0,.8fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.3fr) auto}
+.dx-root .ws-zs__wo{width:100%;box-sizing:border-box;border:0;border-radius:14px;padding:13px 16px;background:rgba(0,0,0,.22);color:var(--tx);font:16px var(--sans);box-shadow:inset 0 0 0 1px rgba(248,236,217,.18);outline:none;cursor:pointer}
+.dx-root .ws-zs__wo:focus{box-shadow:inset 0 0 0 1.5px rgba(230,209,174,.7)}
+.dx-root .ws-zs__wo option{color:#181814}
+@media (max-width:1180px){
+ .dx-root .dx-wsk.dx-c3.dx-wsk--5{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dx-root .dx-wsk--5>.dx-sk,.dx-root .dx-wsk--5>.dx-sk:nth-of-type(n+4){grid-column:auto}
+ .dx-root .dx-wsk--5>.dx-sk:first-of-type{grid-column:1/-1}
+ .dx-root .dx-reiter.dx-reiter--5{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .dx-root .dx-reiter--5>.dx-rt{grid-column:span 2}
+ .dx-root .dx-reiter--5>.dx-rt:nth-of-type(n+4){grid-column:span 3}
+}
+@media (max-width:900px){
+ .dx-root .dx-wsk.dx-c3.dx-wsk--5{grid-template-columns:minmax(0,1fr)}
+ .dx-root .dx-reiter.dx-reiter--5{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dx-root .dx-reiter--5>.dx-rt,.dx-root .dx-reiter--5>.dx-rt:nth-of-type(n+4){grid-column:auto}
+ .dx-root .dx-reiter--5>.dx-rt:first-of-type{grid-column:1/-1}
+}
+@media (max-width:760px){
+ .dx-root .ws-zs--orte .ws-zs__z,.dx-root .ws-zs--orte .ws-zs__z--link{grid-template-columns:auto minmax(0,1fr) auto}
+ .dx-root .ws-zs--orte .ws-zs__z>.ws-zs__ic{grid-column:1;grid-row:1}
+ .dx-root .ws-zs--orte .ws-zs__z>.ws-zs__weg{grid-column:3;grid-row:1}
+ .dx-root .ws-zs--orte .ws-zs__z>:not(.ws-zs__ic):not(.ws-zs__weg){grid-column:2/3}
+}
+
+/* ---- TIDE 13.12.2026: sieben Seiten. Seitenkarten 4+3 (alle Karten gleich gebaut, je mit Foto), am Tablet eine breite und drei Paare, am Handy untereinander.
+   Reiter: eine Reihe mit sieben, am Tablet 4+3, am Handy eine breite und drei Paare. Nie eine halbe Reihe (CLAUDE.md, Leerraum) ---- */
+.dx-root .dx-wsk.dx-c3.dx-wsk--7{grid-template-columns:repeat(12,minmax(0,1fr))}
+.dx-root .dx-wsk--7>.dx-sk{grid-column:span 3}
+.dx-root .dx-wsk--7>.dx-sk:nth-of-type(n+5){grid-column:span 4}
+.dx-root .dx-reiter.dx-reiter--7{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media (max-width:1180px){
+ .dx-root .dx-wsk.dx-c3.dx-wsk--7{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dx-root .dx-wsk--7>.dx-sk,.dx-root .dx-wsk--7>.dx-sk:nth-of-type(n+5){grid-column:auto}
+ .dx-root .dx-wsk--7>.dx-sk:first-of-type{grid-column:1/-1}
+ .dx-root .dx-reiter.dx-reiter--7{grid-template-columns:repeat(12,minmax(0,1fr))}
+ .dx-root .dx-reiter--7>.dx-rt{grid-column:span 3}
+ .dx-root .dx-reiter--7>.dx-rt:nth-of-type(n+5){grid-column:span 4}
+}
+@media (max-width:900px){
+ .dx-root .dx-wsk.dx-c3.dx-wsk--7{grid-template-columns:minmax(0,1fr)}
+ .dx-root .dx-reiter.dx-reiter--7{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dx-root .dx-reiter--7>.dx-rt,.dx-root .dx-reiter--7>.dx-rt:nth-of-type(n+5){grid-column:auto}
+ .dx-root .dx-reiter--7>.dx-rt:first-of-type{grid-column:1/-1}
+}
+
+/* TIDE 13.12.2026: «Mitternacht» (11 Zeichen) in der grossen Uhrzeit. Die Hälfte der Karte ist ihr Rahmen (cqi), nie über den Rand. */
+.dx-root .ws-std__t{container-type:inline-size}
+.dx-root .ws-std__zeit.ws-std__zeit--lang{font-size:clamp(30px,14cqi,128px);overflow-wrap:normal}
+.dx-root .ws-tag__auf{background:linear-gradient(90deg,#C9A15E,#F1DCAA)}   /* TIDE: Goldbalken der Zentrale */

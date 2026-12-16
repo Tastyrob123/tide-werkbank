@@ -1,0 +1,27 @@
+/* Anreise · «Drei Wege zum Strand.»: Bogen links, Fahrkarte rechts */
+.uw__w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,96px);align-items:stretch}
+.uw__bild{min-height:560px;height:100%;border-radius:50% 50% var(--r2) var(--r2)/min(19.5vw,290px) min(19.5vw,290px) var(--r2) var(--r2)}
+.uw__r{display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,3.2vw,52px)}
+.uw__karte{--loch:13px;--grund:var(--grund2);position:relative;list-style:none;margin:0;padding:0;border-radius:var(--r2);
+  background:linear-gradient(180deg,#fdf9f1 0%,#f5ecdb 100%);
+  box-shadow:0 1px 0 #fff inset,0 30px 50px -36px rgba(37,33,15,.5),0 10px 20px -16px rgba(37,33,15,.26)}
+.uw__karte::before{content:'';position:absolute;inset:9px;border:1px solid rgba(99,81,47,.26);border-radius:calc(var(--r2) - 7px);pointer-events:none}
+.uw__weg{position:relative;display:grid;grid-template-columns:clamp(64px,6vw,96px) minmax(0,1fr);gap:clamp(16px,2vw,30px);align-items:start;
+  padding:clamp(26px,2.8vw,40px) clamp(28px,3.4vw,54px) clamp(26px,2.8vw,40px) clamp(24px,2.6vw,40px)}
+/* Perforation zwischen den Wegen, an den Rändern ausgestanzt */
+.uw__weg+.uw__weg::before{content:'';position:absolute;left:calc(var(--loch) + 12px);right:calc(var(--loch) + 12px);top:0;border-top:1.5px dashed rgba(99,81,47,.42);transform-origin:left;transition:transform 1.4s var(--e1) calc(var(--i,0)*140ms + 200ms)}
+.uw__weg+.uw__weg{background:radial-gradient(circle at 0 0,var(--grund) var(--loch),rgba(99,81,47,.3) calc(var(--loch) + .5px),transparent calc(var(--loch) + 1.6px)),radial-gradient(circle at 100% 0,var(--grund) var(--loch),rgba(99,81,47,.3) calc(var(--loch) + .5px),transparent calc(var(--loch) + 1.6px))}
+.uw__weg:not(:last-child)::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 0 100%,var(--grund) var(--loch),rgba(99,81,47,.3) calc(var(--loch) + .5px),transparent calc(var(--loch) + 1.6px)),radial-gradient(circle at 100% 100%,var(--grund) var(--loch),rgba(99,81,47,.3) calc(var(--loch) + .5px),transparent calc(var(--loch) + 1.6px))}
+.uw__nr{font:400 clamp(40px,3.6vw,60px)/1 var(--titel);color:var(--olivholz);text-align:center;padding-top:4px;letter-spacing:.04em}
+.uw__t .klein{display:block;font-size:13px;margin-bottom:10px}
+.uw__t p{margin-top:10px;max-width:34em}
+.uw__weg.sw:not(.da)::before{transform:scaleX(0)}
+@media (max-width:900px){
+  .uw__w{grid-template-columns:minmax(0,1fr)}
+  .uw__bild{min-height:0;height:auto;aspect-ratio:4/3;border-radius:var(--r2)}
+}
+@media (max-width:560px){
+  .uw__weg{grid-template-columns:44px minmax(0,1fr);gap:14px;padding:24px 22px 24px 16px}
+  .uw__nr{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){.uw__weg::before{transform:none!important;transition:none!important}}

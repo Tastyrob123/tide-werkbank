@@ -1,0 +1,19 @@
+/* Menus & price lists · KINILAW — goldene Markierung der Seitenleiste und Reiterwechsel innerhalb von Menus. Den Wechsel in ein anderes Werkzeug (Gold gleitet,
+   Hintergrund und Leiste stehen) macht seit 06.12.2026 die gemeinsame Schicht am Tor (/tide-werkbank/werkzeuge/_schicht/wechsel.js, wechsel.css); eigene Seitenübergangs-Regeln dafür
+   (@view-transition, nl-grund, nl-leiste, nl-markierung, html.auftakt-Pausen) sind entfallen (Oberchat 06.12.2026, Vorlage Brand book editor wechsel/ZURUECK.md). */
+.cgl .rail nav a.jetzt,.rail.lack6 nav a.jetzt{background:none;isolation:isolate}
+.cgl .rail .nl-mark{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(150deg,var(--gold1),var(--gold2));color:inherit;padding:inherit;display:inherit;align-items:inherit;justify-content:inherit;gap:inherit;grid-template-columns:inherit;font:inherit}
+/* Das Gold trägt eine Kopie seiner Schrift, unsichtbar; darüber liegt die echte Schrift. Den Werkzeugwechsel mit dem Gold macht /tide-werkbank/werkzeuge/_schicht/wechsel.js. */
+.cgl .rail .nl-mark>*{visibility:hidden}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.01s!important}}
+
+/* ================= Reiter-, Kachel- und Seitenleistenwechsel (reiterwechsel.js, Oberchat 06.12.2026, Vorlage Brand book look-werkzeug.css .li-weg): der alte Inhalt
+   blendet in 160 ms aus, nur opacity, will-change nur dabei; die Knopfreihe, die Seitenleiste und der Hintergrund stehen. Die neue Ansicht erscheint ein Bild nach dem
+   Bauen, ihre Auftritte laufen dann los (einflug.js). Kein Seitenübergang des Browsers mehr, keine Höhe, die gleitet. ================= */
+.cgl .cg-weg{opacity:0!important;transition:opacity .16s cubic-bezier(.4,0,1,1)!important;will-change:opacity;pointer-events:none}
+.cgl .cg-weg0{opacity:0!important;transition:none!important;pointer-events:none}   /* ausserhalb des Fensters: sofort weg, ohne Ebene (Vorgehen Visitors Schritt 2) */
+/* FLUESSIG.md (06.12.2026): kein dunkles Loch. Im Kopf blendet nur der Text aus, das Foto bleibt; bis die neue Ansicht erscheint, zeigt der neu gebaute Rahmen noch das
+   bisherige Foto (--ef-alt), danach blendet das neue darüber (einflug.css). Die Leiste unten blendet nur ihren Inhalt aus. Klassen an <html> (reiterwechsel.js), weil Kopf
+   und Leiste beim Bau neu geschrieben werden. */
+html.cg-aus-kopf .cgl #kopf > .wki,html.cg-aus-leiste .cgl #leiste > *{opacity:0!important;transition:opacity .16s cubic-bezier(.4,0,1,1)!important;will-change:opacity;pointer-events:none}
+html.cg-aus-kopf .cgl #kopf > .wkb.mit-alt{background-image:var(--ef-alt)!important}

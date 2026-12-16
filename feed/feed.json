@@ -1,0 +1,191 @@
+{
+ "profil": {
+  "name": "tide.hamburg",
+  "titel": "TIDE · Boutique Hotel · Hamburg",
+  "bio": [
+   "32 Zimmer am Elbstrand von Övelgönne, jedes mit Blick auf die Elbe, ein Steg aus Teak mit vier Steghäusern und der Bar unter Reet, drei Restaurants."
+  ]
+ },
+ "posts": [
+  {
+   "n": "01",
+   "bild": "medien/bild/faehre.jpg",
+   "cap": "Das Boot legt am Steg vor dem Hotel an.\nSo kommen Sie ins TIDE am Elbstrand von Övelgönne: mit der HADAG-Fähre 62 oder dem Bus 112 bis Neumühlen, dann zu Fuss am Strand.",
+   "zweck": "Anreise"
+  },
+  {
+   "n": "02",
+   "bild": "medien/bild/luftbild.jpg",
+   "cap": "Luftbild: TIDE am Strand, der Steg mit den Steghäusern, gegenüber der Containerterminal.\n32 Zimmer am Elbstrand von Övelgönne, jedes mit Blick auf die Elbe, ein Steg aus Teak mit vier Steghäusern und der Bar unter Reet, drei Restaurants.",
+   "zweck": "Das Haus"
+  },
+  {
+   "n": "03",
+   "bild": "medien/bild/eingang.jpg",
+   "cap": "Der Eingang von der Landseite: ein Bogen aus Kalkputz, Holztür, Olivenbäume.",
+   "zweck": "Anreise"
+  },
+  {
+   "n": "04",
+   "bild": "medien/bild/empfang.jpg",
+   "cap": "Empfang mit Tresen aus Naturstein unter einem Bogenfenster zur Elbe.",
+   "zweck": "Das Haus"
+  },
+  {
+   "n": "05",
+   "bild": "medien/bild/willkommen.jpg",
+   "cap": "Ein Glas mit frischem Saft und ein gerolltes Tuch auf Stein zur Begrüssung.",
+   "zweck": "Das Haus"
+  },
+  {
+   "n": "06",
+   "bild": "medien/bild/elbzimmer.jpg",
+   "cap": "Elbzimmer am Abend, die Wanne steht am Glas, draussen der Hafen.\n32 Zimmer in vier Arten am Elbstrand von Övelgönne: Elbzimmer, Strandzimmer, Steghaus und Lotsensuite.",
+   "zweck": "Zimmer"
+  },
+  {
+   "n": "07",
+   "bild": "medien/bild/k-terrasse.jpg",
+   "cap": "Tische von KINILAW unter den Arkaden und auf dem Sand, dahinter die Elbe.\nDrei Restaurants im TIDE am Elbstrand: KINILAW (philippinisch), MARISMA (spanisch) und ARVE (Schweiz).",
+   "zweck": "Restaurant KINILAW"
+  },
+  {
+   "n": "08",
+   "bild": "medien/bild/strand-morgen.jpg",
+   "cap": "Der Strand am Morgen, Liegen auf dem Sand, gegenüber die Kräne im Dunst.",
+   "zweck": "Der Strand"
+  },
+  {
+   "n": "09",
+   "bild": "medien/bild/treppe.jpg",
+   "cap": "Halle mit geschwungener Treppe aus Kalkstein, Olivenbaum im Tonkrug, durch die Bögen die Elbe.",
+   "zweck": "Das Haus"
+  },
+  {
+   "n": "10",
+   "bild": "medien/bild/bar-steg.jpg",
+   "cap": "Die Bar unter Reet am Ende des Stegs zur blauen Stunde.\nDie Bar am Ende des Stegs unter Reet: 24 Plätze am Tresen aus Teak, Getränke mit Calamansi, Kokoswasser und Tuba, geöffnet von 16 Uhr bis Mitternacht.",
+   "zweck": "Die Bar"
+  },
+  {
+   "n": "11",
+   "bild": "medien/bild/spa-becken.jpg",
+   "cap": "Spa-Becken unter einem Gewölbe aus Kalkputz, runde Oberlichter, Liegen an beiden Seiten.\nDas Spa im TIDE am Elbstrand: Becken unter dem Gewölbe aus Kalkputz, Sauna am Steg mit Glas zur Elbe, Aussenbad, Bäder aus Naturstein.",
+   "zweck": "Spa"
+  },
+  {
+   "n": "12",
+   "bild": "medien/bild/strandzimmer.jpg",
+   "cap": "Strandzimmer mit offener Glastür auf die Terrasse und den Sand.",
+   "zweck": "Zimmer"
+  },
+  {
+   "n": "13",
+   "bild": "medien/bild/m-barra.jpg",
+   "cap": "Die lange Theke von MARISMA, Jamón am Ständer, grüne Fliesen unter den Bögen.",
+   "zweck": "Restaurant MARISMA"
+  },
+  {
+   "n": "14",
+   "bild": "medien/bild/museumshafen.jpg",
+   "cap": "Historische Segelschiffe im Museumshafen Oevelgönne.",
+   "zweck": "Övelgönne"
+  },
+  {
+   "n": "15",
+   "bild": "medien/bild/lounge.jpg",
+   "cap": "Lounge am Tag, raumhohes Glas zur Elbe, Rattanleuchten.",
+   "zweck": "Das Haus"
+  },
+  {
+   "n": "16",
+   "bild": "medien/bild/steghaus-glas.jpg",
+   "cap": "Wohnraum im Steghaus mit Glasboden über dem Wasser.",
+   "zweck": "Zimmer: Steghaus"
+  },
+  {
+   "n": "17",
+   "bild": "medien/bild/kd-k01.jpg",
+   "cap": "CLOUD 9, roher Fisch im Sud, in weiter Steinzeugschale.",
+   "zweck": "Restaurant KINILAW"
+  },
+  {
+   "n": "18",
+   "bild": "medien/bild/yoga.jpg",
+   "cap": "Matten auf den Planken des Stegs am Morgen, die Elbe im Dunst.",
+   "zweck": "Am Steg"
+  },
+  {
+   "n": "19",
+   "bild": "medien/bild/capiz.jpg",
+   "cap": "Schiebeläden aus Capiz-Muschel im Gegenlicht.",
+   "zweck": "Zimmer"
+  },
+  {
+   "n": "20",
+   "bild": "medien/bild/sauna-steg.jpg",
+   "cap": "Sauna am Steg: Glasfront zur Elbe, vor der Scheibe fahren die Schiffe zum Hafen.",
+   "zweck": "Spa"
+  },
+  {
+   "n": "21",
+   "bild": "medien/bild/a-kaesewagen.jpg",
+   "cap": "Der Käsewagen mit Gruyère und Tête de Moine.",
+   "zweck": "Restaurant ARVE"
+  },
+  {
+   "n": "22",
+   "bild": "medien/bild/lotsenhaeuser.jpg",
+   "cap": "Die Lotsenhäuser am Fussweg Övelgönne.",
+   "zweck": "Övelgönne"
+  },
+  {
+   "n": "23",
+   "bild": "medien/bild/fruehstueck.jpg",
+   "cap": "Frühstück auf der Strandterrasse: Franzbrötchen, Kaffee, Obst, auf der Elbe ein Schiff.",
+   "zweck": "Frühstück"
+  },
+  {
+   "n": "24",
+   "bild": "medien/bild/steghaus-schlafen.jpg",
+   "cap": "Schlafen unter dem Dachstuhl aus Reet, ein rundes Fenster zur Elbe.",
+   "zweck": "Zimmer: Steghaus"
+  },
+  {
+   "n": "25",
+   "bild": "medien/bild/bar-innen.jpg",
+   "cap": "Die Bar innen: Tresen aus Teak, Rattanleuchten, die Glaswand zur Elbe offen.",
+   "zweck": "Die Bar"
+  },
+  {
+   "n": "26",
+   "bild": "medien/bild/garten.jpg",
+   "cap": "Der Weg durch den Garten am Hang über der Elbe.",
+   "zweck": "Övelgönne"
+  },
+  {
+   "n": "27",
+   "bild": "medien/bild/lotsensuite.jpg",
+   "cap": "Wohnraum der Lotsensuite mit Fernglas am Fenster.",
+   "zweck": "Zimmer: Lotsensuite"
+  },
+  {
+   "n": "28",
+   "bild": "medien/bild/aussenbad.jpg",
+   "cap": "Aussenbad: Steinwanne und Olivenbaum unter Segeltuch.",
+   "zweck": "Spa"
+  },
+  {
+   "n": "29",
+   "bild": "medien/bild/strandterrasse.jpg",
+   "cap": "Die Strandterrasse am Abend, Laternen im Sand, gegenüber die Containerbrücken.",
+   "zweck": "Der Strand"
+  },
+  {
+   "n": "30",
+   "bild": "medien/bild/steghaeuser-nacht.jpg",
+   "cap": "Die Steghäuser bei Nacht, Licht hinter den Bögen, dazwischen der Steg aus Teak.",
+   "zweck": "Die Steghäuser"
+  }
+ ]
+}

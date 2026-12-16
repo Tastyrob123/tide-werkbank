@@ -1,0 +1,766 @@
+/* Brand book · TIDE («Logo & Farben», vorher KINILAW) · neuer Look, Teil des Werkzeugs (26.11.2026).
+   look.css trägt die Bausteine des Bereichs-Entwurfs (Klassen dx-). Hier steht nur, was das Werkzeug darüber hinaus braucht:
+   die Seite als Ganzes (Hintergrund fest, Seitenleiste wie im Control panel, dash.css), Knöpfe als echte Knöpfe, die Zustände des Werkzeugs
+   (Foto mit Rahmen, Colour check, leere Treffer, Meldungen, Startfehler), Auftritte wie «All pieces» und die Breiten 1280 bis 390. */
+
+:root{--e1:cubic-bezier(.16,1,.3,1);--feder:cubic-bezier(.28,1.42,.42,1)}
+html{background:#12110a;scroll-behavior:auto}
+/* Kein Gummiband am Seitenanfang und -ende (Robert 05.12.2026: «ganz unten ist diese Kante, wenn ich hochziehe … dass man den Hintergrund also sieht, dass es vorbei ist? Lieber nicht»):
+   Safari zieht die Seite sonst über das Ende hinaus, das feste Foto rutscht mit und der Grund dahinter wird sichtbar. html und body haben denselben Grundton. */
+html,body.dx-root{overscroll-behavior:none}
+body.dx-root{margin:0;min-height:100vh;min-height:100svh;overflow-x:clip;overflow-y:visible;width:auto;
+ padding:clamp(24px,2.4vw,44px) clamp(16px,2.4vw,44px) 28px;background:#12110a;font-size:16px;line-height:1.45}
+/* Hintergrund wie im Control panel: Foto des Hauses weich, darüber das Rauchglas, alles fest hinter der Seite */
+body.dx-root>.dx-bg{position:fixed;inset:-60px;background:url(grund.webp) center/cover}   /* fertig weich gerechnet (index.html, LEISTUNG.md Regel 1) */
+@media (max-width:900px){body.dx-root>.dx-bg{background-image:url(grund-schmal.webp)}}
+body.dx-root::before,body.dx-root::after{position:fixed}
+:where(.dx-root) a{color:inherit;text-decoration:none}
+:where(.dx-root) button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit;padding:0}
+:where(.dx-root) input{font:inherit;color:inherit}
+.dx-root :focus-visible{outline:2px solid var(--gold1);outline-offset:3px}
+.dx-root img{max-width:100%}
+[data-fundus],[data-fundus] svg{stroke:none;stroke-width:0}
+
+/* ---- Aufbau: Seitenleiste links, Ansicht rechts (dash.css .dx-oben2: 280px, Abstand 22px) ---- */
+/* Rahmen wie Menus (.cg-lay max 1528 px samt Rand, Oberchat 05.12.2026): die Leiste steht auf jeder Breite an derselben Stelle */
+.li-lay{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:start;max-width:calc(1528px - 2 * clamp(16px,2.4vw,44px));margin:0 auto}
+.li-haupt{display:flex;flex-direction:column;gap:18px;min-width:0}
+.li-ansicht{display:flex;flex-direction:column;gap:18px;min-width:0}
+.li-ansicht:empty{min-height:70vh}
+#rand.dx-rail{position:relative;top:auto;align-self:start;font-size:15px;line-height:1.55}
+/* Nachprüfung 09.12.2026, livre-N02: die Schublade am Handy (wechsel.css: fest, oben 0, unten 0) wurde mit align-self:start so hoch wie ihr Inhalt (1496 px) und scrollte nicht; offen dehnt sie sich zwischen oben und unten und scrollt selbst (wie gemeinsam-F16 in Guests) */
+@media (max-width:900px){#rand.dx-rail.sch-schub-auf{align-self:stretch!important;max-height:100dvh;overscroll-behavior:contain}}
+/* Robert 06.12.2026 (LEISTE-FEST.md): «… ich sehe es nicht mehr in der Seitenleiste, weil ich wieder hochgedrückt werde.» Ab 1200 px steht die Leiste fest
+   im Fenster, oben auf der Höhe des Inhalts, unten 28 px über dem Fensterrand, und scrollt für sich (Scrollbalken unsichtbar). Ein Klick bewegt sie nie; beim
+   Werkzeugwechsel hält die Schicht am Tor ihre Lage (scrollTop). Ihre Spalte im Raster bleibt frei, rechts beginnt der Inhalt (Vorlage Visitors b14561ad). */
+@media (min-width:1200px){
+ #rand.dx-rail{position:fixed;align-self:stretch;top:clamp(24px,2.4vw,44px);bottom:28px;left:max(clamp(16px,2.4vw,44px),calc(50% - 764px + clamp(16px,2.4vw,44px)));width:280px;
+  overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+ #rand.dx-rail::-webkit-scrollbar{display:none}
+ #rand.dx-rail>.dx-s6rahmen{flex:1 0 auto}
+ .li-lay>.li-haupt{grid-column:2;grid-row:1}
+ .leiste-zu #rand.dx-rail{width:88px}
+}
+.dx-rail.dx-lack6 nav{display:flex;flex-direction:column;gap:0}
+.dx-rail.dx-lack6 nav a{padding:12px}
+.dx-rail nav a:hover,.dx-rail .dx-rfuss a:hover{background:rgba(250,241,227,.06)}
+.dx-rail.dx-lack6 nav a.dx-jetzt:hover{background:linear-gradient(150deg,var(--gold1),var(--gold2))}
+.dx-rail nav a i,.dx-rail .dx-rfuss a i,.dx-rhaus{color:var(--tx2)}
+.dx-rail .dx-rhaus{margin-top:14px;padding:16px 10px 2px}
+.dx-rail .dx-rfuss{margin-top:8px;display:flex;flex-direction:column;gap:0}
+.dx-rail .dx-rfuss .dx-ico{color:var(--gold1)}
+.dx-rail .dx-marke{text-decoration:none}
+/* Seitenleiste einklappen (Robert 03.12.2026, gleich in allen neun Werkzeugen): runder Knopf an der rechten Kante auf Höhe der Wortmarke,
+   eingeklappt 88 px nur mit den Symbolen der Werkzeuge und des Fussblocks, Übergang 250 ms. Unter 1200 px bleibt alles wie vorher. */
+.li-klapp{display:none}
+.li-rkopf{display:flex;align-items:flex-start;border-bottom:1px solid var(--li)}
+.li-rkopf .dx-marke{flex:1;min-width:0;border-bottom:0}
+@media (min-width:1200px) and (hover:hover){#rand .li-klapp:hover{color:#f6eddf;background:color-mix(in srgb,white 14%,transparent)}}
+.li-tip{position:fixed;z-index:60;left:0;top:0;transform:translate(-4px,-50%);opacity:0;pointer-events:none;padding:7px 12px;border-radius:10px;background:#1e1c13;
+ border:1px solid rgba(230,209,174,.35);color:#f6eddf;font-size:14px;line-height:1.2;white-space:nowrap;transition:opacity .15s,transform .15s}
+.li-tip.an{opacity:1;transform:translate(0,-50%)}
+@media (min-width:1200px){
+ /* livre-F06: kein Gleiten der Spalten mehr; Leiste und Inhalt gleiten über transform (livre.js leisteSetze) */
+ /* Knopf wie in der internen Zentrale (Robert 05.12.2026, zentrale.css .m-leiste__klapp): im Kopf der Leiste rechts neben der Wortmarke, rund 30 px,
+    ohne Rand und Schatten, Fläche Weiss 7 % (darüber 14 %), Linienpfeil 14 px in Papierton 76 % (darüber voll). Die Wortmarke bleibt, wo sie war. */
+ #rand .li-rkopf{position:relative}
+ #rand .li-klapp{display:grid;place-items:center;position:absolute;right:0;top:41px;width:30px;height:30px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  color:color-mix(in srgb,#f6eddf 76%,transparent);background:color-mix(in srgb,white 7%,transparent)}
+ #rand .li-klapp .dx-ico{width:14px;height:14px}
+ .leiste-zu #rand .li-rkopf{justify-content:center;padding-bottom:14px;margin-bottom:10px}
+ .leiste-zu #rand .li-klapp{position:static}
+ .leiste-zu .li-lay{grid-template-columns:88px minmax(0,1fr)}
+ .leiste-zu #rand .dx-marke,.leiste-zu #rand .dx-rk,.leiste-zu #rand .dx-rhaus,.leiste-zu #rand nav kbd,.leiste-zu #rand nav a>span,.leiste-zu #rand .dx-rfuss a>span{display:none}
+ .leiste-zu #rand .dx-s6rahmen{padding:14px 0;align-items:center}
+ .leiste-zu #rand nav,.leiste-zu #rand .dx-rfuss{align-items:center;gap:4px}
+ .leiste-zu #rand .dx-rfuss{margin-top:10px;padding-top:12px;border-top:1px solid var(--li)}
+ .leiste-zu #rand nav a,.leiste-zu #rand .dx-rfuss a{width:48px;height:48px;padding:0;justify-content:center;gap:0}
+ .leiste-faehrt #rand .dx-s6rahmen{overflow:hidden}
+ .leiste-faehrt #rand nav a,.leiste-faehrt #rand .dx-rfuss a,.leiste-faehrt #rand .dx-rhaus span,.leiste-faehrt #rand .dx-rk{white-space:nowrap}
+}
+.li-wm{display:block;width:118px;aspect-ratio:621/534;background:#f6eddf;-webkit-mask:url(../../_werkzeuge/livre/_ob/kleid/catgun-wortmarke.svg) center/contain no-repeat;mask:url(../../_werkzeuge/livre/_ob/kleid/catgun-wortmarke.svg) center/contain no-repeat}
+/* Kopf nur ohne Seitenleiste */
+.li-mkopf{display:none;align-items:center;justify-content:space-between;gap:16px;padding:12px 12px 12px 20px;border-radius:24px}
+.li-mkopf .li-wm{width:112px;aspect-ratio:1485/161}
+
+/* ---- Knöpfe und kleine Teile ---- */
+.dx-wk{cursor:pointer;text-decoration:none;transition:border-color .3s,background-color .3s}
+.dx-wk:hover{border-color:rgba(230,209,174,.5)}
+.dx-wk.dx-gold:hover{filter:brightness(1.06)}
+.dx-wk[aria-busy="true"],[data-laeuft]{opacity:.6;pointer-events:none}
+.dx-chip{cursor:pointer;font-family:var(--sans)}
+.dx-chip:hover{border-color:rgba(230,209,174,.45)}
+.li-link{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold1);border-bottom:1px solid rgba(230,209,174,.4);padding-bottom:1px;cursor:pointer}
+.li-link:hover{border-color:var(--gold1)}
+.dx-stitel{margin:14px 2px 0}
+.dx-stitel h3{font-size:32px;line-height:1.05}
+.dx-stitel .dx-snr .dx-ico{width:22px;height:22px}
+.li-stsatz{margin-top:10px;font-size:15px;line-height:1.5;color:var(--tx2);max-width:760px}
+.dx-tabs a{text-decoration:none}
+.dx-tab:not(.dx-an):hover{color:var(--tx)}
+.dx-umsch button{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;font-size:13.5px;color:var(--tx2);cursor:pointer}
+.dx-umsch button[aria-pressed="true"]{background:rgba(250,241,227,.12);color:var(--tx);box-shadow:inset 0 0 0 1px var(--li2)}
+.dx-umsch .dx-ico{width:16px;height:16px}
+
+/* ---- Köpfe: Titel gross (Robert: Hero immer gross), Reiter darunter ---- */
+.li-held{min-height:600px}
+.li-held .dx-tabs{margin-top:34px}
+.li-kopf{min-height:400px}
+.li-kopf .dx-wki{max-width:62%}
+.li-kopf .dx-wki h2{font-size:clamp(64px,7.4vw,124px);line-height:1.08;padding-bottom:.04em}
+.li-kopf .dx-wkst .dx-stp{flex-basis:auto}
+.li-kopf .dx-tabs{margin:0 20px 20px;max-width:calc(100% - 40px);flex-wrap:wrap}
+/* Reiterleiste deckend, wo das Foto hinter ihr liegt (Robert 05.12.2026, Prüfpunkt 45): .li-deck liegt im Foto genau unter der Leiste, mit deren Rundung,
+   und wird vom Foto selbst beschnitten (Rundung, Verlauf, Drehung). Lage setzt livre.js fotokante(). */
+#ansicht .li-kopf .dx-wkb,#ansicht .li-held .dx-hcf{overflow:hidden}
+#ansicht .li-held .dx-hcf{position:relative}
+.li-deck{position:absolute;left:0;top:0;transform-origin:0 0;background:#17150d;pointer-events:none}
+.li-deck[hidden]{display:none}
+.li-pp{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.li-kopf .dx-wki{padding-bottom:30px}
+.li-kopf .dx-wkb{border-radius:0 22px 22px 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000000 30%);mask-image:linear-gradient(90deg,transparent 0,#000000 30%)}
+
+/* ---- Übersicht ---- */
+.dx-bd{text-decoration:none;color:var(--tx)}
+.dx-bdl .li-zfeld,.li-zfeld{display:grid;place-items:center;width:100%;height:100%}
+.li-zfeld img{display:block;width:auto;height:auto;max-width:72%;max-height:78%}
+.dx-bdl .li-zfeld img{max-width:none;width:88px}
+.dx-dkf .li-zfeld img{width:130px;max-width:70%}
+.dx-dkf.li-dkf--et .li-zfeld img{width:70px}
+.dx-drop{transition:background-color .3s,border-color .3s}
+.dx-drop.ueber,.dx-bd:hover .dx-drop{background:rgba(230,209,174,.1);border-color:rgba(230,209,174,.75)}
+.dx-bfk .dx-such{text-decoration:none;cursor:pointer;min-width:0;overflow:hidden}
+.dx-bfk .li-alle{flex:none}
+.dx-mf{display:block;width:100%;height:100%;cursor:pointer;transition:filter .4s}
+.dx-mf:hover{filter:brightness(1.1)}
+.dx-mf{overflow:hidden;padding:0}.dx-mf img{display:block;width:100%;height:100%;object-fit:cover}
+.dx-fk{cursor:pointer;text-align:left;color:var(--tx);padding:0}
+.dx-fk:hover{border-color:rgba(230,209,174,.4)}
+.dx-fkf{display:block;position:relative}
+.dx-fkt b,.dx-fkt span,.dx-fkt em{display:block}
+.dx-fkt b{overflow-wrap:anywhere}
+.dx-fkt em{font-size:13px}
+.dx-dkb span{font-size:13px}
+.li-ok{position:absolute;left:12px;bottom:10px;padding:5px 10px;border-radius:999px;background:rgba(19,17,9,.8);color:var(--gold1);font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.dx-fk.kopiert .li-ok{opacity:1;transform:none}
+.dx-fhin .dx-stp{font-size:14px}
+.dx-dkb button,.dx-dkb a{font-family:var(--mono);font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--li2);color:var(--tx);cursor:pointer;text-decoration:none;white-space:nowrap}
+.dx-dkb button:hover,.dx-dkb a:hover{border-color:rgba(230,209,174,.6);background:rgba(230,209,174,.08)}
+.dx-dkt>div{min-width:0}
+.dx-dkf{overflow:hidden;position:relative}
+.dx-dkf.dx-schrift span{line-height:1.25}
+.li-bleiste .dx-stp{min-width:0}
+
+/* ---- Fotos ---- */
+.dx-bfk{flex-wrap:wrap}
+.dx-bfk .li-suche{flex:1 1 280px;margin:0;cursor:text}
+.li-suche input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;font-size:14.5px;color:var(--tx)}
+.li-suche input::placeholder{color:var(--tx3)}
+.li-suche:focus-within{border-color:rgba(230,209,174,.55)}
+.li-treffer{display:flex;align-items:center;gap:16px;margin-left:auto}
+.li-raster{display:flex;flex-wrap:wrap;gap:8px}
+.li-raster--leer{display:block}
+.li-f{position:relative;display:block;height:var(--kh,240px);border-radius:12px;overflow:hidden;cursor:pointer;padding:0}
+.li-f img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--e1)}
+.li-f:hover img{transform:scale(1.04)}
+.li-f__n{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;font-size:13px;line-height:1.3;color:#f6eddf;background:linear-gradient(180deg,transparent,rgba(13,12,6,.85));opacity:0;transition:opacity .3s}
+.li-f:hover .li-f__n,.li-f:focus-visible .li-f__n{opacity:1}
+.li-ki{position:absolute;top:10px;left:10px;padding:4px 9px;border-radius:999px;background:rgba(19,17,9,.75);color:var(--gold1);font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+.li-leer{padding:60px 20px;text-align:center;font-size:17px;color:var(--tx2);border:1.5px dashed var(--li2);border-radius:14px}
+.li-mehr:not(:empty){display:flex;justify-content:center;margin-top:16px}
+.li-quelle{margin-top:14px;padding-top:14px;border-top:1px solid var(--li)}
+.li-quelle b{font-weight:500;color:var(--tx)}
+
+/* ---- Ein Foto geöffnet ---- */
+.li-streifen{grid-template-columns:repeat(var(--n,8),minmax(0,1fr))}
+.li-streifen .dx-rt{padding:6px;cursor:pointer}
+.li-streifen .dx-rt img{width:100%;height:64px;border-radius:10px;object-fit:cover;display:block}
+.li-streifen .dx-rt:not(.dx-an):hover{background:rgba(250,241,227,.06)}
+.li-det{align-items:stretch}
+.li-bildfeld{flex:1;display:grid;place-items:center;min-height:0;border-radius:14px;background:var(--feld);padding:10px}
+.dx-bbild.li-det__bild{flex:none;position:relative;display:inline-block;overflow:hidden;border-radius:12px;line-height:0;max-width:100%}
+.li-det__bild img{display:block;width:auto;height:auto;max-width:100%;max-height:min(64vh,576px);object-fit:contain;filter:none}
+.li-rahmen{position:absolute;left:0;top:0;border:2px solid var(--gold1);box-shadow:0 0 0 2000px rgba(10,10,6,.5);cursor:grab;z-index:2;touch-action:none}
+.li-rahmen.zieht{cursor:grabbing}
+.li-rahmen--ganz{cursor:default}
+.li-rahmen i{position:absolute;width:14px;height:14px;background:var(--gold1);border-radius:3px}
+.li-rahmen i:nth-child(1){left:-8px;top:-8px}.li-rahmen i:nth-child(2){right:-8px;top:-8px}.li-rahmen i:nth-child(3){left:-8px;bottom:-8px}.li-rahmen i:nth-child(4){right:-8px;bottom:-8px}
+.li-rahmen.blitz{animation:li-blitz .7s ease-out}
+@keyframes li-blitz{0%{border-color:#ffffff}100%{border-color:var(--gold1)}}
+.li-fotot{display:flex;flex-direction:column;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--li)}
+.li-fotot h3{font-size:24px;line-height:1.15;margin-top:6px}
+.li-fotot h3,.li-fotot .li-zus{overflow-wrap:anywhere}
+.li-meta{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:0;margin:2px 0 0;padding-top:14px;border-top:1px solid var(--li);font-size:15px;color:var(--tx)}
+.li-meta>div{min-width:0;display:flex;flex-direction:column;gap:6px}
+.li-meta>div+div{padding-left:18px;border-left:1px solid var(--li)}
+.li-meta>div:first-child{padding-right:18px}
+.li-meta dt{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3)}
+.li-meta dd{margin:0;line-height:1.35;overflow-wrap:anywhere}
+.li-qlink{color:var(--tx);text-decoration:none;cursor:pointer}
+.li-qlink span{border-bottom:1px solid rgba(230,209,174,.45);transition:border-color .3s,color .3s}
+.li-qlink svg{display:inline-block;width:14px;height:14px;margin-left:5px;vertical-align:-1px;color:var(--gold1)}
+.li-qlink:hover span{color:var(--gold1);border-color:var(--gold1)}
+@media (max-width:600px){.li-meta{grid-template-columns:minmax(0,1fr);row-gap:12px}.li-meta>div:first-child{padding-right:0}.li-meta>div+div{padding:12px 0 0;border-left:0;border-top:1px solid var(--li)}}
+.li-hinweis{margin-top:10px;font-size:14px;line-height:1.5;color:var(--tx2)}
+.li-hinweis b{color:var(--tx);font-weight:500}
+.dx-gz{cursor:pointer;transition:background-color .3s,border-color .3s}
+.dx-gz.dx-an .dx-wk{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c;border:0}
+.dx-gz.dx-an .dx-wk .dx-ico{color:#1a180c}
+.dx-gz .dx-wk{height:40px;padding:0 15px;font-size:13.5px;flex:none}
+.dx-gz>div{min-width:0}
+.dx-pzf{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.dx-wab .dx-abf{margin-top:12px;padding-top:0}
+.dx-wab .dx-abf:last-child{margin-top:auto;padding-top:14px}
+.dx-wab .li-abf+.dx-abf{margin-top:10px;padding-top:0}
+
+/* ---- Logo & files ---- */
+.li-zwei{grid-template-columns:repeat(2,minmax(0,1fr))}
+.li-zwei .dx-dkf{height:240px}
+.li-zwei .dx-dkf .li-zfeld img{width:170px}
+.li-zwei .dx-dkf.li-dkf--et .li-zfeld img{width:96px}
+.li-tapete{background-size:46px 46px!important;background-position:0 0!important}
+.li-tapete>img{position:absolute;inset:0;margin:0;width:100%;height:100%;max-width:none;object-fit:none;object-position:0 0}
+.li-tapete--dunkel{border:1px solid var(--li)}
+.li-fg{display:flex;flex-direction:column;gap:14px;margin-top:4px}
+.li-fg__t h4{font-size:24px;line-height:1.1}
+.li-fg__t p{margin-top:4px;font-size:14px;color:var(--tx2)}
+.li-farben{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.li-farben>.dx-fk{flex:none;width:calc((100% - (var(--sp,6) - 1) * 14px) / var(--sp,6))}
+.li-farben .dx-fkf{height:120px}
+.li-schriften{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
+/* Farbleiste in «Logo & files» (Robert 05.12.2026): Felder stossen aneinander, jede Reihe voll breit, Grundtöne und Farben je eine Leiste */
+.li-pal__teil{display:flex;flex-direction:column;gap:8px}
+.li-pal__name{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--tx3);padding-left:4px}
+.li-pal{overflow:hidden;border-radius:22px;padding:0}
+.li-pal__r{display:flex}
+.li-pal__r+.li-pal__r{border-top:1px solid var(--li)}
+.li-fz{flex:1 1 0;min-width:0;display:flex;flex-direction:column;cursor:pointer;text-align:left;color:var(--tx);padding:0;transition:background .2s}
+.li-fz+.li-fz{border-left:1px solid var(--li)}
+.li-fz:hover{background:rgba(250,241,227,.05)}
+.li-fz__f{display:block;position:relative;height:118px}
+.li-fz__t{display:flex;flex-direction:column;gap:3px;padding:12px 14px 14px}
+.li-fz__t b{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.15;overflow-wrap:anywhere}
+.li-fz__t span{font-family:var(--mono);font-size:13px;color:var(--gold1)}
+.li-fz__t em{font-style:normal;font-family:var(--mono);font-size:13px;color:var(--tx3)}
+.li-fz.kopiert .li-ok{opacity:1;transform:none}
+/* Schriften als Liste (Robert 05.12.2026: «übersichtlicher»): je Schrift eine Zeile mit Probe, Name, Satzprobe und Datei */
+.li-sliste{padding:6px 24px;border-radius:22px}
+.li-sz{display:grid;grid-template-columns:76px minmax(0,230px) minmax(0,1fr) auto;align-items:center;gap:24px;padding:20px 0}
+.li-sz+.li-sz{border-top:1px solid var(--li)}
+.li-sz__aa{font-style:normal;font-size:48px;line-height:1;color:var(--gold1)}
+.li-sz__n b{display:block;font-weight:500;font-size:17px}
+.li-sz__n i{display:block;font-style:normal;font-size:14px;color:var(--tx2);margin-top:3px}
+.li-sz__n i.li-sz__w{font-family:var(--mono);font-size:13px;color:var(--tx3)}
+.li-sz__p{font-size:24px;line-height:1.25;overflow-wrap:anywhere}
+@media (max-width:1000px){
+ .li-sz{grid-template-columns:60px minmax(0,1fr) auto;gap:8px 18px}
+ .li-sz__aa{font-size:40px}
+ .li-sz__p{grid-column:2 / -1;grid-row:2;font-size:20px}
+}
+@media (max-width:600px){
+ .li-sliste{padding:4px 18px}
+ .li-sz{grid-template-columns:48px minmax(0,1fr) auto;padding:16px 0}
+ .li-sz__aa{font-size:34px}
+ .li-sz__p{grid-column:1 / -1;font-size:19px}
+ .li-fz__f{height:90px}
+ .li-fz__t{padding:10px 10px 12px}
+ .li-fz__t b{font-size:16px}
+}
+.li-schrift .dx-dkf.dx-schrift{align-items:flex-start;padding:0 22px;gap:8px;text-align:left}
+.li-schrift .dx-dkf em{font-style:normal;font-size:46px;line-height:1;color:var(--gold1)}
+.li-schrift .dx-dkf span{font-size:19px;line-height:1.25;overflow-wrap:anywhere}
+.li-schrift .dx-dkt i{overflow-wrap:anywhere}
+
+/* ---- Colour check ---- */
+.li-feld{padding:12px}
+.li-feld .dx-drop{min-height:320px;padding:34px 24px;text-align:center}
+.li-feld .dx-drop>.dx-ico{width:34px;height:34px}
+.li-feld .dx-drop>span{font-family:var(--serif);font-size:30px;line-height:1.1}
+.li-feld .dx-drop>em{font-size:14px}
+.li-feld.ueber .dx-drop{background:rgba(230,209,174,.12);border-color:rgba(230,209,174,.8)}
+.li-feld__kn{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.li-feld__vor img{display:block;max-height:280px;width:auto;border-radius:12px;margin:0 auto}
+.li-feld__name{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--tx)}
+.li-feld__name b{font-weight:500;font-size:16px;overflow-wrap:anywhere}.li-feld__name small{font-size:13px;color:var(--tx3)}
+.li-bsp{margin-top:8px}
+.li-privat{justify-content:center;margin:10px 0 4px;padding:0}
+.li-lauf{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center;padding:20px}
+.li-lauf__b{position:relative;border-radius:14px;overflow:hidden;line-height:0}
+.li-lauf__b img{width:100%;max-height:420px;object-fit:contain;background:var(--feld)}
+.li-scan{position:absolute;left:0;right:0;top:0;height:30%;background:linear-gradient(180deg,transparent,rgba(230,209,174,.55),transparent);animation:li-scan 2.4s ease-in-out infinite}
+@keyframes li-scan{0%{transform:translateY(-100%)}100%{transform:translateY(340%)}}
+.li-schritte{list-style:none;margin:18px 0 12px;display:grid;gap:14px}
+.li-schritte li{display:flex;align-items:center;gap:14px;font-family:var(--serif);font-size:24px;color:var(--tx3);transition:color .4s}
+.li-schritte i{flex:none;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor}
+.li-schritte li.an{color:var(--tx)}
+.li-schritte li.an i{animation:li-puls 1.1s ease-in-out infinite}
+.li-schritte li.fertig{color:var(--gruen)}
+.li-schritte li.fertig i{background:var(--gruen);box-shadow:none}
+@keyframes li-puls{50%{transform:scale(.7)}}
+.leise{font-size:14px;color:var(--tx2)}
+.li-erg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
+.li-erg__l,.li-erg__r{display:flex;flex-direction:column;gap:18px;min-width:0}
+.li-erg__bild{margin:0;padding:12px;display:flex;flex-direction:column;gap:12px;flex:1}
+.li-erg__bild img{display:block;width:100%;height:auto;object-fit:contain;border-radius:12px;background:var(--feld)}
+.li-erg__bild figcaption{display:flex;flex-direction:column;gap:2px;padding:0 6px 4px}
+.li-erg__bild figcaption b{font-weight:500;overflow-wrap:anywhere}.li-erg__bild figcaption small{font-size:13px;color:var(--tx3)}
+.li-hinweis--bsp{margin:0;padding:18px 22px;display:flex;flex-direction:column;gap:6px}
+.li-hinweis--bsp b.dx-mono{color:var(--gold1)}
+.li-gesamt,.li-erg__farben{padding:22px 24px}
+.li-gesamt__s{font-family:var(--serif);font-size:30px;line-height:1.15;margin-top:10px}
+.li-erg__farben h3{font-size:26px}
+.li-erg__farben .leise{margin-top:4px}
+.li-fband{display:flex;height:22px;border-radius:8px;overflow:hidden;margin:16px 0 0;border:1px solid var(--li2)}
+.li-fband i{display:block;min-width:2px}
+.li-fband__f{display:flex;width:100%;height:100%}
+.li-rahmen-s{margin:12px 0 0;font-size:15px;color:var(--tx)}
+.li-sonder{list-style:none;margin:12px 0 0;display:grid;gap:8px}
+.li-sonder li{padding:12px 14px;border-radius:14px;background:var(--feld);border:1px solid var(--li);font-size:14px;line-height:1.5;color:var(--tx2)}
+.li-erg-liste{display:flex;flex-direction:column;gap:18px;margin-top:18px}
+.li-punkte{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.li-pk{display:flex;align-items:center;gap:18px;padding:16px 18px;border-radius:18px;background:linear-gradient(165deg,rgba(249,238,221,.1),rgba(249,238,221,.03) 45%,rgba(19,17,9,.22));border:1px solid rgba(248,236,217,.14);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-left:3px solid var(--gruen)}
+.li-pk--achten{border-left-color:var(--gold1)}
+.li-pk--passt_nicht{border-left-color:var(--rot)}
+.li-pk__m{display:flex;gap:8px;flex:none}
+.li-pk__f{display:flex;flex-direction:column;gap:5px;width:64px}
+.li-pk__f i{display:block;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.14)}
+.li-pk__f small{font-size:12.5px;color:var(--tx3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li-pk__t{display:flex;flex-direction:column;gap:4px;min-width:0}
+.li-pk__t b{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.2}
+.li-pk__t span{font-size:13.5px;color:var(--tx2)}
+.li-rest{margin:0}
+.li-erg__kn .dx-wr{flex-wrap:wrap;justify-content:flex-end}
+.li-bsp-unten{margin-top:6px}
+#li-bsp-erg:not(:empty){margin-top:-2px}
+#li-pr,#li-bsp-erg{display:flex;flex-direction:column;gap:18px}
+#li-bsp-erg:empty,#li-pr:empty{display:none}
+
+/* ---- Meldung, Startfehler ---- */
+.meldung{position:fixed;z-index:120;left:0;right:0;margin-inline:auto;bottom:28px;display:grid;gap:8px;justify-items:center;pointer-events:none;width:min(560px,calc(100vw - 24px))}   /* 14.12.2026: mittig ohne translate, das Gleiten der Wechsel-Schicht setzt translate per Animation (wie Ihr Markenbuch C1) */
+.quit{display:flex;align-items:center;gap:12px;max-width:100%;padding:8px 8px 8px 16px;border-radius:999px;background:linear-gradient(170deg,#1e1c13,#12110a);border:1px solid rgba(230,209,174,.35);color:#f6eddf;font-size:14px;box-shadow:0 20px 40px -18px rgba(0,0,0,.9);pointer-events:auto;overflow-wrap:anywhere;animation:li-ein .5s var(--e1) both}
+.quit b{font-weight:500}
+.quit__z{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c}
+.quit.fehl .quit__z{background:var(--rot);color:#1a180c}
+.quit__z svg,.quit button svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.quit button{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(250,241,227,.08);color:inherit;cursor:pointer;border:0}
+@keyframes li-ein{from{transform:translate3d(0,24px,0);opacity:0}to{transform:none;opacity:1}}
+.li-tuer{padding:48px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.li-tuer__z img{width:48px;height:48px;filter:invert(1)}
+.li-tuer h1{font-family:var(--serif);font-weight:400;font-size:56px;line-height:1}
+.li-tuer p{font-size:17px;color:var(--tx2)}
+.lade{display:grid;place-items:center;min-height:60vh}
+.lade__r{width:34px;height:34px;border-radius:50%;border:2px solid rgba(230,209,174,.25);border-top-color:var(--gold1);animation:li-dreh 1s linear infinite}
+@keyframes li-dreh{to{transform:rotate(360deg)}}
+.li-noscript{padding:120px 24px;text-align:center;color:#f6eddf}
+#fenster[hidden],#leiste[hidden]{display:none}
+
+/* ---- Auftritte deutlich sichtbar (Robert 06.12.2026 über den Oberchat: «Keep all entrance effects clearly visible … cards float with scale about .94 to 1,
+   photos zoom about 1.08–1.12 to 1 … no mini travel»), dabei nie mehr 100 px wie vor dem 05.12. (Robert 22:59: «viel zu weit»): Tafeln schweben aus 32 px
+   und 0,94, Fotos zoomen von 1,1. Dauer 0,6–0,8 s, Staffel 50 ms. Überlappen wird durch die Reihenfolge verhindert: ein späteres Stück startet später und
+   steht darum immer tiefer als ein früheres, der Platz jedes Stücks steht von Anfang an. Deckend wie bisher (Bilder blenden nie auf). ---- */
+.li .li-held[data-r],.li .li-kopf[data-r]{transform:none}
+
+/* ---- Breiten ---- */
+@media (max-width:1360px){
+ .dx-bheld .dx-ghi h2{font-size:118px}
+ .dx-bfarben{grid-template-columns:repeat(3,1fr)}
+ .li-schriften{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Seitenleiste wie in Menus (Robert 05.12.2026: «Warum ist … die Seitenleiste etwas weiter rechts als die anderen?»): sichtbar bis 901 px, darunter weg */
+@media (max-width:900px){
+ .li-lay{grid-template-columns:minmax(0,1fr)}
+ #rand.dx-rail{display:none}
+ .li-mkopf{display:flex}
+}
+@media (max-width:1000px){
+ .dx-bheld{flex-direction:column;min-height:0}
+ .dx-bheld .dx-hcol{position:relative;width:auto;height:300px;transform:none;padding:10px;order:-1;inset:auto}
+ .dx-bheld .dx-hcf:nth-child(2),.dx-bheld .dx-hcf:nth-child(5),.li .li-held .dx-hcf:nth-child(2),.li .li-held .dx-hcf:nth-child(5){transform:none}
+ .dx-bheld::before{background:linear-gradient(180deg,rgba(19,17,10,0) 0,rgba(19,17,10,.2) 200px,rgba(19,17,10,.96) 320px)}
+ .dx-bheld .dx-ghi{padding:0 28px 26px;max-width:none}
+ .dx-bheld .dx-ghi h2{font-size:96px}
+ .dx-bheld .dx-ghs{font-size:26px}
+ .li-kopf{min-height:0}
+ .li-kopf .dx-wkb{position:relative;width:auto;height:240px;border-radius:22px 22px 0 0;-webkit-mask-image:linear-gradient(180deg,#000000 55%,transparent);mask-image:linear-gradient(180deg,#000000 55%,transparent)}
+ .li-kopf .dx-wki{max-width:none;padding:0 28px 28px;margin-top:-40px}
+ .dx-bdrei{grid-template-columns:1fr}
+ .dx-bdm{grid-template-rows:140px 140px}.dx-bdl{grid-template-rows:120px 120px}.dx-bdc{height:250px}
+ .dx-mosaik{grid-template-columns:repeat(3,1fr)}
+ .dx-bdat{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dx-r-bb,.li-erg,.li-lauf{grid-template-columns:minmax(0,1fr)}
+ .li-punkte{grid-template-columns:minmax(0,1fr)}
+ .dx-wleist{flex-direction:column;align-items:stretch;border-radius:26px;padding:18px}
+ .dx-wleist .dx-wr{margin-left:0;flex-wrap:wrap}
+ .dx-fhin{flex-direction:column;align-items:flex-start;border-radius:22px;padding:16px 18px}
+ .dx-fhin .dx-wr{margin-left:0}
+ .li-fotot{flex-direction:column}
+ .li-meta{max-width:none}
+}
+@media (max-width:600px){
+ body.dx-root{padding:16px 16px 40px}
+ .li-haupt,.li-ansicht{gap:14px}
+ .dx-p{border-radius:20px}
+ .dx-bheld .dx-hcol{height:220px;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px}
+ .dx-bheld .dx-ghi{padding:0 20px 22px}
+ .dx-bheld .dx-ghi h2{font-size:64px;margin:14px 0 14px}
+ .dx-bheld .dx-ghs{font-size:21px}
+ .li-kopf .dx-wkb{height:190px}
+ .li-kopf .dx-wki{padding:0 20px 22px}
+ .li-kopf .dx-wki h2{font-size:58px;margin:12px 0 12px}
+ .li-kopf .dx-wki p{font-size:16px}
+ .dx-tabs{flex-wrap:wrap;border-radius:22px;align-self:stretch}
+ .dx-tab{padding:10px 13px;font-size:13.5px}
+ .dx-wkst{gap:10px}
+ .dx-wkst .dx-stp{flex-basis:100%}
+ .dx-wk{height:44px;padding:0 16px;font-size:14px}
+ .dx-stitel{gap:14px}
+ .dx-stitel .dx-snr{width:44px;height:44px;flex:none}
+ .dx-stitel h3{font-size:26px}
+ .dx-mosaik{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px}
+ .dx-bfarben{grid-template-columns:repeat(2,1fr)}
+ .dx-fkf{height:110px}
+ .dx-bdat,.li-zwei,.li-schriften{grid-template-columns:minmax(0,1fr)}
+ .li-zwei .dx-dkf{height:200px}
+ .dx-bfk{gap:10px}
+ .dx-bfk .dx-such .dx-chip{display:none}
+ .dx-bfk .li-alle{flex:1}
+ .li-treffer{margin-left:0;width:100%;justify-content:space-between}
+ .dx-umsch button{padding:8px 12px;font-size:13px}
+ .li-streifen{grid-template-columns:repeat(var(--n-schmal),minmax(0,1fr))}
+ .li-streifen .dx-rt:not([data-foto-schmal]){display:none}
+ .li-streifen .dx-rt img{height:54px}
+ .dx-vsk{flex-wrap:wrap;gap:6px}
+ .li-det__bild img{max-height:60vh}
+ .dx-gz{gap:10px;padding:12px 10px}
+ .dx-gz .dx-dsym{width:36px;height:36px}
+ .dx-pzf .dx-wk{flex:1 1 100%;justify-content:center}
+ .li-feld .dx-drop{min-height:260px}
+ .li-feld .dx-drop>span{font-size:25px}
+ .li-pk{flex-direction:column;align-items:flex-start;gap:12px}
+ .li-gesamt__s{font-size:24px}
+ .li-schritte li{font-size:20px}
+ .dx-wleist .dx-wr .dx-wk{flex:1 1 calc(50% - 10px);justify-content:center}
+ .li-mkopf{padding:10px 10px 10px 16px}
+ .li-tuer{padding:28px 20px}.li-tuer h1{font-size:40px}
+ .meldung{bottom:16px}
+}
+
+/* Schrift mindestens 13 px (Projektregel, gemeinsamer Punkt G1 vom 28.11.2026, wie die Untertitel der Seitenleiste in 583035d4): Zeile «Tools · keys 1–8»,
+   Beschriftungen in Mono, Zähler, Datei-Knöpfe (SVG, PNG, ZIP, WOFF2), Zeilen unter den Kacheln, Links und kleine Etiketten; vorher 12,5 px */
+.dx-mono,.dx-rail .dx-rk,.dx-rail .dx-rk span,.dx-rail.dx-lack6 .dx-marke .dx-mono,.dx-rhaus,.dx-dkt i,.dx-dkb button,.dx-dkb a,.dx-dkb span,.dx-drop em,.dx-gz i,.dx-fkt em,
+.li-ki,.li-link,.li-meta dt,.li-ok,.li-pk__f small,.li-treffer .dx-mono{font-size:13px!important}
+
+/* ---------- Colours: eigener Bereich (Robert 05.12.2026). Farbgruppen wie in den Markenbüchern KINILAW und TIDE: links Name und Satz der Gruppe,
+   rechts flache Farbfelder mit Name, Einsatz, HEX und RGB, Reihen voll breit (palette()); die Farbe läuft beim Erscheinen von links nach rechts ein. ---------- */
+.li-fgr{display:flex;flex-direction:column;gap:clamp(20px,2vw,28px);padding:clamp(22px,2.2vw,32px);margin-top:16px}
+/* Leerraum-Regel (Prüfpunkt 10, 34d): Name der Gruppe über den Farben, nicht daneben, sonst bleibt unter ihm eine leere Fläche */
+.li-fgr__k{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:end;column-gap:28px;row-gap:4px;padding-bottom:clamp(16px,1.6vw,22px);border-bottom:1px solid var(--li)}
+.li-fgr__k .dx-mono{grid-column:1/-1}.li-fgr__k h3{margin-top:6px!important}.li-fgr__k p{margin-top:0!important;justify-self:end;text-align:right;max-width:52ch}
+@media (max-width:760px){.li-fgr__k{grid-template-columns:minmax(0,1fr)}.li-fgr__k p{justify-self:start;text-align:left}}
+.li-fgr__k .dx-mono{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold1)}
+.li-fgr__k h3{margin-top:10px;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.08}
+.li-fgr__k p{margin-top:10px;font-size:15px;line-height:1.5;color:var(--tx2)}
+.li-fgr__l{display:flex;flex-direction:column;gap:26px;column-gap:16px;min-width:0}
+.li-fgr__l .li-pal__r{display:flex;gap:16px;border:0}
+/* Overview und Logo & files: dieselben Karten mit Mulde wie bei Colours, in ihrer Tafel (Robert 06.12.2026) */
+.li-pal--mulde{overflow:visible;display:flex;flex-direction:column;gap:26px;padding:clamp(22px,2.2vw,32px)}
+.li-pal--mulde .li-pal__r{display:flex;gap:16px;border:0}
+@media (max-width:600px){.li-pal--mulde{padding:18px;gap:22px}.li-pal--mulde .li-pal__r{gap:12px}}
+.li-fk2{flex:1 1 0;min-width:0;display:flex;flex-direction:column;padding:0;border:0;background:none;color:var(--tx);font:inherit;text-align:left;cursor:copy;-webkit-tap-highlight-color:transparent}
+.li-fk2__f{position:relative;display:block;height:clamp(78px,6vw,96px);border-radius:14px;background:rgba(250,241,227,.04);box-shadow:inset 0 0 0 1px var(--li2);overflow:hidden;isolation:isolate;transition:transform .45s var(--e1),box-shadow .45s}
+.li-fk2__f::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--c)}
+.li-fk2.kopiert .li-ok{opacity:1;transform:none}
+.li-fk2>b{margin-top:12px;font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.15;overflow-wrap:anywhere}
+.li-fk2>i{margin-top:4px;font-style:normal;font-size:14px;line-height:1.4;color:var(--tx2);min-height:2.8em;overflow-wrap:anywhere}
+.li-fk2__w{margin-top:auto!important;padding-top:8px}
+.li-fk2__w{display:flex;flex-direction:column;gap:2px;margin-top:8px;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--gold1);font-variant-numeric:tabular-nums}
+.li-fk2__w span{overflow-wrap:anywhere}.li-fk2__w span+span{color:var(--tx3)}
+.li-fk2__w small{font-size:13px;letter-spacing:.1em;color:var(--tx3)}
+@media (hover:hover) and (pointer:fine){.li-fk2:hover .li-fk2__f{transform:translate3d(0,-3px,0);box-shadow:inset 0 0 0 1px var(--li2),0 18px 26px -18px rgba(0,0,0,.7)}.li-fk2__w span:hover{color:var(--tx)}}
+.li-fk2:focus-visible{outline:none}.li-fk2:focus-visible .li-fk2__f{box-shadow:inset 0 0 0 1px var(--gold1),0 0 0 3px rgba(230,209,174,.35)}
+
+@media (max-width:600px){.li-fgr{padding:18px}.li-fgr__k h3{font-size:26px}.li-fgr__l{gap:22px}.li-fgr__l .li-pal__r{gap:12px}}
+
+/* ---------- 05.12.2026, Robert: «dass die Farben sich von links nach rechts auffüllen» (Farbleisten in Übersicht und Logo & files): jedes Feld läuft
+   beim Erscheinen von links nach rechts ein, Feld für Feld in der Reihenfolge der Leiste, wie im Style guide (clip-path inset(0 100% 0 0) → inset(0)). ---------- */
+
+/* ---------- 05.12.2026, Durchsicht schmale und überstehende Kacheln (Safari 390): Reiter standen 3+2+1 («Style guide» allein in der letzten Reihe),
+   die vier Knöpfe unter den Hausfarben (Colours, CSS, JSON, ASE) ragten über den Rand. Jetzt feste Spalten: Reiter 2 × 3, Knöpfe 2 × 2 bzw. 3 nebeneinander. ---------- */
+@media (max-width:600px){
+  .dx-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .dx-tabs .dx-tab{text-align:center;justify-content:center}
+  .dx-fhin .dx-wr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+  .dx-fhin .dx-wr:has(> :nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dx-fhin .dx-wr:has(> :only-child){grid-template-columns:minmax(0,1fr)}
+  .dx-fhin .dx-wr > .dx-chip{justify-content:center;min-width:0}
+}
+
+/* ---------- 05.12.2026, Robert: «was ich jetzt mit den Ergebnissen anfangen soll» — Colour check «What to do now»: drei Schritte, im ersten die Liste
+   Farbe im Entwurf → Farbe des Hauses mit Wert, darunter der Knopf, der die Liste für den Gestalter kopiert. ---------- */
+.li-tun{padding:clamp(20px,2.2vw,30px)}
+.li-tun__s{list-style:none;display:flex;flex-direction:column;gap:0}
+.li-tun__s>li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--li)}
+.li-tun__s>li:first-child{border-top:0;padding-top:0}.li-tun__s>li:last-child{padding-bottom:0}
+.li-tun__n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--li2);font-family:var(--serif);font-size:20px;color:var(--gold1)}
+.li-tun__n svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.li-tun__s b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15}
+.li-tun__s p{margin-top:6px;font-size:15px;line-height:1.5;color:var(--tx2);max-width:72ch}
+.li-tun__l{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.li-tw{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,.8fr);align-items:center;gap:16px;padding:10px 14px;border-radius:16px;background:rgba(0,0,0,.18);border:1px solid var(--li)}
+.li-tw__f{display:flex;align-items:center;gap:12px;min-width:0}
+.li-tw__f i{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.14)}
+.li-tw__f span{display:flex;flex-direction:column;min-width:0}
+.li-tw__f small{font-size:13px;color:var(--tx3)}
+.li-tw__f b.dx-mono{font-family:var(--mono);font-size:14px;line-height:1.3;color:var(--tx);letter-spacing:.04em}
+.li-tw__p{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--gold1)}
+.li-tw__p svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.li-tw__p small{font-size:13px;color:var(--tx3);white-space:nowrap}
+.li-tw em{font-style:normal;font-size:14px;color:var(--tx2);text-align:right}
+.li-tun__kn{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.li-tun__kn .kopiert{outline:2px solid var(--gold1);outline-offset:2px}
+@media (max-width:760px){
+  .li-tun__s>li{grid-template-columns:minmax(0,1fr);gap:12px}
+  .li-tw{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px}
+  .li-tw em{grid-column:1/-1;text-align:left}
+  .li-tw__p small{display:none}
+  .li-tw__f i{width:36px;height:36px}
+  .li-tun__kn>*{flex:1 1 100%;justify-content:center}
+}
+
+/* ---------- 05.12.2026, Robert (Wahl «Foto, Feld bleibt nutzbar»): Kachel «Colour check» in der Übersicht mit einem Foto des Hauses, das Ablegefeld darüber.
+   Ein dunkler Schleier hält Zeichen und Schrift lesbar; beim Darüberfahren und beim Ablegen wird er heller, die gestrichelte Kante goldener. ---------- */
+.dx-drop.li-drop-foto,.dx-bd:hover .dx-drop.li-drop-foto,.dx-drop.li-drop-foto.ueber{background:radial-gradient(ellipse 72% 62% at 50% 50%,rgba(19,17,9,.66),rgba(19,17,9,.1)),var(--bild) center/cover no-repeat;border-color:rgba(246,237,223,.7)}
+.dx-bd:hover .dx-drop.li-drop-foto,.dx-drop.li-drop-foto.ueber{background:radial-gradient(ellipse 72% 62% at 50% 50%,rgba(19,17,9,.5),rgba(19,17,9,0)),var(--bild) center/cover no-repeat;border-color:rgba(230,209,174,.95)}
+.li-drop-foto span{color:#f6eddf;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.li-drop-foto em{color:rgba(246,237,223,.78)}
+
+/* ---------- Werkzeugwechsel ohne dunklen Moment (Robert 05.12.2026: «Wenn ich in der Seitenleiste … zwischen den Sachen wechsle, dann wird der Bildschirm dunkel
+   und die Ladeanimationen sind alle sehr ruckelig»; Vorlage Guests wechsel/uebergang.css). Kein eigenes Aus- und Einblenden mehr: der Inhalt rechts wartet ohne
+   Blende, bis die Bilder im ersten Bild da sind (index.html, html ohne li-da), Grund, Foto und Seitenleiste stehen schon im ersten Bild.
+   Über das Tor (127.0.0.1:9800, alle Werkzeuge unter einer Adresse) geht der Wechsel als Seitenübergang: Grund und Leiste stehen still, das Gold gleitet zum
+   neuen Eintrag (560 ms), der Inhalt geht in einer Überblendung (520 ms) über; wartet die neue Seite noch auf ihre Bilder, bleibt der alte Inhalt so lange stehen. ---------- */
+.dx-rail.dx-lack6 nav a.dx-jetzt,.dx-rail.dx-lack6 nav a.dx-jetzt:hover{background:none;isolation:isolate;position:relative}
+/* Gold der Seitenleiste (Robert 05.12.2026, 22:45: «Die Animationen hier sind immer noch richtig scheiße bei Übergang»; Goldblock ohne Namen über «Overview»):
+   bis die Vorlage von Visitors kommt, gehört das Gold zur Leiste und fliegt nicht als eigenes Bild über sie; Name, Nummer und Zeichen stehen immer darüber */
+#rand .nl-mark{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(150deg,var(--gold1),var(--gold2));color:inherit;padding:0}
+/* Reiterwechsel (livre.js gehe/wechsle/kopfMass, Robert 06.12.2026 in Safari): der alte Inhalt blendet in 160 ms aus, die Reiterleiste bleibt stehen; erst dann
+   kommt die neue Ansicht. Jeder Kopf ist so hoch wie der höchste (--li-kopfh), die Reiter stehen unten im Kopf, darum in jeder Ansicht an derselben Stelle.
+   Am Rechner bekommt der Text die freie Höhe ober- und unterhalb, das Foto füllt den Kopf; am Handy wird das Foto höher. */
+.li-weg{opacity:0!important;transition:opacity .16s cubic-bezier(.4,0,1,1)!important;pointer-events:none}
+/* FLUESSIG.md Punkt 1: was beim Umschalten ausserhalb des Bildes liegt, ist sofort weg (keine Ebene für Unsichtbares). Das alte Kopffoto liegt als Abbild unter
+   dem neuen Kopf-Inhalt (über dem Rahmen des Kopfs) und geht, während das neue Foto mit seinem Auftritt darüber einblendet: nie ein dunkles Loch. */
+.li-weg-sofort{opacity:0!important;transition:none!important;pointer-events:none}
+.li-kreuz{position:relative;isolation:isolate}
+.li-altfoto{z-index:-1;pointer-events:none;transition:opacity .9s cubic-bezier(.4,0,.2,1) .25s}
+.li-altfoto>i{position:absolute}
+.li-altfoto--weg{opacity:0!important}
+#ansicht>.li-kopf,#ansicht>.li-held{min-height:var(--li-kopfh,0px)}
+#ansicht>.li-kopf>.dx-wki{margin-top:auto;margin-bottom:auto}
+#ansicht>.li-held .dx-ghi>.dx-tabs{margin-top:auto;margin-left:var(--li-tabdx,0px);margin-bottom:var(--li-tabdu,0px);width:var(--li-tabw,auto);max-width:none;align-self:flex-start}
+#ansicht>.li-held .dx-ghi>.dx-wkst{margin-bottom:34px}
+@media (max-width:1000px){
+ #ansicht>.li-held .dx-hcol,#ansicht>.li-kopf>.dx-wkb{flex-grow:1}
+ #ansicht>.li-kopf>.dx-wki,.li-mass>.li-kopf>.dx-wki{margin-top:0;margin-bottom:0}   /* Firefox-Durchgang 10.12.2026: das Mass (kopfMass) rechnete mit -40 px und kam 4 px zu klein, die Reiter in Colours standen 4 px tiefer */
+}
+/* Seitenleiste vor ihrem Inhalt schon in voller Höhe (beim allerersten Laden, bevor das Skript sie füllt), statt eines schmalen Streifens */
+@media (min-width:1181px){#rand:empty{min-height:calc(100vh - 2 * clamp(24px,2.4vw,44px));min-height:calc(100svh - 2 * clamp(24px,2.4vw,44px))}}
+
+
+/* ---------- 05.12.2026, Robert: Reiterleiste als eingeprägte Mulde, aktiver Reiter erhaben wie der Knopf im haptischen Schalter des Backoffice
+   (Backoffice-App app.css .tagnacht__bahn/.tagnacht__knopf, Nacht-Fassung). Die deckende Ebene im Foto (.li-deck) bleibt darunter. ---------- */
+body.li .dx-tabs{background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.2));border-color:transparent;box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06)}
+body.li .dx-tab{position:relative;z-index:1;transition:color .25s}
+body.li .dx-tab:not(.dx-an):hover{color:var(--tx);background:rgba(255,255,255,.04)}
+body.li .dx-tab.dx-an,body.li .li-zug{background:repeating-linear-gradient(45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),linear-gradient(150deg,var(--gold1),var(--gold2));box-shadow:0 2px 4px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+body.li .dx-tabs.li-mitzug .dx-tab.dx-an{background:none;box-shadow:none}
+body.li .li-zug{position:absolute;left:0;top:0;z-index:0;border-radius:999px;pointer-events:none;will-change:transform}
+@media (max-width:600px){body.li .li-zug{border-radius:999px}}
+
+/* ---------- 05.12.2026, Robert: «bei den Farben auch so … in so einer Mulde … immer ein Farbblock oben und dann die Sachen da drunter … mittig. Und die füllen sich
+   dann von links nach rechts auf.» Jede Farbe im Bereich Colours liegt in einer eingeprägten Mulde wie die Reiterleiste; das Farbfeld oben ist leer eingesenkt und
+   füllt sich beim Erscheinen von links nach rechts (Einlaufen wie bisher), Name, Einsatz und Werte stehen mittig darunter. ---------- */
+.li-fk2{padding:10px 10px 16px;border-radius:20px;align-items:center;text-align:center;background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.2));box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06)}
+.li-fk2__f{width:100%;border-radius:13px;background:rgba(0,0,0,.28);box-shadow:inset 0 2px 4px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.06)}
+.li-fk2__f::before{box-shadow:0 2px 4px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.08)}
+.li-fk2>b{margin-top:14px}
+.li-fk2>i{text-align:center}
+.li-fk2__w{align-items:center}
+@media (hover:hover) and (pointer:fine){.li-fk2:hover .li-fk2__f{box-shadow:inset 0 2px 4px rgba(0,0,0,.55),0 16px 24px -18px rgba(0,0,0,.8)}}
+.li-fk2:focus-visible{box-shadow:inset 0 2px 5px rgba(0,0,0,.6),0 0 0 2px var(--gold1)}
+@media (max-width:600px){.li-fk2{padding:8px 8px 14px}.li-fk2__w{gap:6px}.li-fk2__w span{display:flex;flex-direction:column;align-items:center;line-height:1.35}.li-fk2__w small{display:block}}
+
+/* ---------- 05.12.2026, Robert: Reiterleiste ohne Kasten («Aber bitte nicht mit diesem schwarzen Kasten-Hintergrund noch zusätzlich … überall ohne Kasten»,
+   Vorlage Print & feed 77af7c76): jeder Reiter ist selbst eine kleine eingeprägte Mulde, der gewählte bleibt der erhabene Goldknopf, der federnd gleitet.
+   Ohne Kasten endet das Foto an der Oberkante der Leiste (fotokante(), Prüfpunkt 45), die deckende Ebene entfällt. ---------- */
+body.li .dx-tabs{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.li .dx-tab:not(.dx-an){background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.2));box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06)}
+body.li .dx-tab:not(.dx-an):hover{background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.14));color:var(--tx)}
+body.li .li-zug{z-index:2}
+body.li .dx-tab.dx-an{z-index:3}
+body.li .li-deck{display:none!important}
+
+/* Freistehende Knöpfe: Material der Mulde wieder entfernt (Robert 05.12.2026: «das beißt sich so sehr»), sie sind wie vorher. */
+
+/* ---------- 05.12.2026, Seitenleiste bis 901 px wie in Menus: neben der Leiste passen die sechs Reiter unter 1060 px nicht in eine Reihe.
+   Dort stehen sie 3 × 2 in festen Spalten (volle Reihen), wie am Handy 2 × 3. ---------- */
+@media (min-width:901px) and (max-width:1060px){
+  .dx-tabs,.dx-ghi .dx-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-self:stretch}
+  .dx-tabs .dx-tab{text-align:center;justify-content:center}
+}
+
+/* ---------- 05.12.2026, Bereiche unter «Brand book» in der Seitenleiste (Robert: «bei allem was aufklappt»), Masse aus Menus look/leiste.css .r-unter/.r-ur.
+   Auf- und Zuklappen über die Zeilenhöhe (0fr → 1fr) im Takt der Leiste, nichts springt; der gewählte Bereich wechselt mit weichem Übergang. ---------- */
+#rand .li-unter{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .25s var(--e1),opacity .25s var(--e1)}
+#rand .li-unter>.r-unter{min-height:0;overflow:hidden}
+/* Safari (Robert 06.12.2026, Bild: Bereiche lagen über «Brand book editor», «Stickers», «Print & feed»): kein Stück der Seitenleiste schrumpft unter seinen Inhalt;
+   ist sie höher als das Fenster, scrollt sie (#rand overflow auto). Das Zuklappen geht weiter über grid-template-rows 0fr. */
+#rand .dx-s6rahmen>*,#rand nav>*,#rand .li-unter{flex-shrink:0}
+#rand .r-unter{list-style:none;margin:4px 0 6px 34px;padding:0 0 0 10px;border-left:1px solid rgba(230,209,174,.22);display:flex;flex-direction:column;gap:2px}
+#rand .r-ur{display:flex;align-items:center;width:100%;min-height:0;padding:9px 12px;border:0;border-radius:15px;background:none;text-align:left;cursor:pointer;font:500 15px/1.3 var(--sans);color:var(--tx2);transition:background-color .3s,color .3s,box-shadow .3s}
+#rand .r-ur:hover{background:rgba(250,241,227,.06);color:var(--tx)}
+#rand .r-ur.an{color:var(--tx);background:rgba(250,241,227,.07);box-shadow:inset 0 0 0 1px rgba(230,209,174,.32)}
+@media (min-width:1200px){.leiste-zu #rand .li-unter{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .25s var(--e1),opacity .2s var(--e1),visibility 0s .25s}}
+@media (prefers-reduced-motion:reduce){#rand .li-unter,#rand .r-ur{transition:none}}
+#rand .r-unter{transition:margin .25s var(--e1)}
+@media (min-width:1200px){.leiste-zu #rand .r-unter{margin-top:0;margin-bottom:0}}
+
+/* Umschalter der Fotos mit dem Goldknopf (goldtropfen.js, EINBAU.md «Was weg muss»): keine Spur auf der Leiste, jeder Knopf seine eigene Mulde wie die Reiter,
+   der gewählte Knopf ohne eigenen Hintergrund, nur dunkle Schrift auf dem Gold; Schichten Knöpfe 1, Gold 2, gewählter Knopf 3 */
+body.li .li-wahl{position:relative;background:none;border:0;padding:0;box-shadow:none}
+body.li .li-wahl>button{position:relative;z-index:1;transition:color .25s;background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.2));box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06)}
+body.li .li-wahl>button:not([aria-pressed="true"]):hover{background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.14));color:var(--tx)}
+body.li .li-wahl>button[aria-pressed="true"]{z-index:3;background:transparent;box-shadow:none;color:#1a180c}
+body.li .li-wahl>button[aria-pressed="true"] .dx-ico{color:#1a180c;stroke:#1a180c}
+body.li .li-wahl>.li-zug{z-index:2}
+
+/* Beschriftung im Gold (livre.js goldSchrift, Robert 06.12.2026: «never an empty gold slab»): die dunkle Abschrift liegt im Goldknopf und wird mit ihm
+   beschnitten; der gewählte Knopf selbst hat helle Schrift und seine Mulde wie die anderen und liegt unter dem Gold (Schichten: Knöpfe 1, Gold 2). */
+body.li .li-zug{overflow:hidden}
+body.li .li-zs{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;font-style:normal}
+body.li .li-zs>span{position:absolute;display:flex;align-items:center;justify-content:center;white-space:nowrap;color:#1a180c;font-style:normal}
+body.li .li-zs .dx-ico{color:#1a180c;stroke:#1a180c}
+body.li .dx-tabs.li-mitzug .dx-tab.dx-an{z-index:1;color:var(--tx2);background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.2));box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06)}
+body.li .li-wahl.li-mitzug>button[aria-pressed="true"]{z-index:1;color:var(--tx2);background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.2));box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06)}
+body.li .li-wahl.li-mitzug>button[aria-pressed="true"] .dx-ico{color:currentColor;stroke:currentColor}
+
+/* Knöpfe liegen nie übereinander (Robert 06.12.2026, Prüfpunkt 47).
+   Seitenleiste: der Link umfasst nur die Wortmarke (Vorlage Menus .rail .marke>a), der Ort steht darunter ausserhalb, so liegt der Einklapp-Knopf neben keinem Link. */
+.li-rkopf .dx-marke>.li-marke-a{display:block;text-decoration:none;line-height:0}
+/* «← Back to …» rechts in der Kennzeile (livre.js zk(), Vorlage Visitors): gleiche Schrift und Grösse, im Fluss; wird es eng (Handy), rückt er in die nächste Zeile */
+#ansicht .li-held .dx-ghi>.dx-mono,#ansicht .li-kopf .dx-wki>.dx-mono,.li-mass .dx-mono{flex-wrap:wrap;row-gap:6px}
+.li-zk{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--gold1);cursor:pointer;white-space:nowrap}
+.li-zk[hidden]{display:none}
+.li-zk svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.li-zk:hover span{text-decoration:underline;text-underline-offset:3px}
+.li-zk:focus-visible{outline:2px solid var(--gold1);outline-offset:3px;border-radius:4px}
+
+/* ---------- Auftritte nach TEMPO.md (Oberchat 06.12.2026, nach Robert: «Diese ganzen Effekte … das passiert alles zu schnell»), Wiederkehr beim Scrollen
+   (livre.js auftritte, wiederkehr.js). Kurve cubic-bezier(.16,1,.3,1), Staffel 110 ms (--i bis 7), Richtung --wk-dir. Nur translate, scale, opacity, filter;
+   der Platz ist vom ersten Bild an reserviert.
+   Tafeln und Kacheln 48 px, .94, blur(8px) bis 60 %, 1,3 s · Fotos zoomen im Rahmen 1,15 → 1 und blenden ein, 1,8 s, kein clip-path · Titel rollen Wort für
+   Wort aus der Maske, 105 %, 1,4 s, 110 ms je Zeile, 45 ms je Wort · Zeile, Satz, Knöpfe der Kopfkarte 32 px, 1,3 s ab 100 ms · Zwischentitel-Zeichen 32 px,
+   .96, 1,3 s · Farbfelder füllen sich von links, 1,4 s. ---------- */
+.li{--wk-e:cubic-bezier(.16,1,.3,1)}
+[data-fd-t] .fd-w{display:inline-block;overflow:hidden;vertical-align:top;margin:-.12em -.06em -.18em}
+[data-fd-t] .fd-w>span{display:inline-block;padding:.12em .06em .18em}
+@keyframes wk-karte{from{opacity:0;translate:0 calc(var(--wk-dir,1) * 48px);scale:.94}}
+@keyframes wk-karte-b{0%{opacity:0;translate:0 calc(var(--wk-dir,1) * 48px);scale:.94;filter:blur(8px)}60%{filter:blur(0)}100%{filter:blur(0)}}
+@keyframes wk-klein{from{opacity:0;translate:0 calc(var(--wk-dir,1) * 32px)}}
+@keyframes wk-zwt{from{opacity:0;translate:0 calc(var(--wk-dir,1) * 32px);scale:.96}}
+@keyframes wk-bild{from{scale:1.05}}
+/* Karten mit Foto (Fotos nie aus dem Nichts, Oberchat 06.12.2026): die Karte steigt mit Weg, Mass und Dauer wie wk-karte; Einblenden und Unschärfe wie
+   wk-karte/wk-karte-b laufen auf ihren Teilen ohne Foto (wk-teil, wk-teil-b), das Foto zoomt nur (wk-bild) */
+@keyframes wk-foto{from{translate:0 calc(var(--wk-dir,1) * 48px);scale:.94}}
+@keyframes wk-foto-b{from{translate:0 calc(var(--wk-dir,1) * 48px);scale:.94}}
+@keyframes wk-teil{from{opacity:0}}
+@keyframes wk-teil-b{0%{opacity:0;filter:blur(8px)}60%{filter:blur(0)}100%{filter:blur(0)}}
+@keyframes wk-roll{from{translate:0 calc(var(--wk-dir,1) * 105%)}}
+@keyframes wk-fuell{from{scale:0 1}}
+@media (prefers-reduced-motion:no-preference){
+ .li .wk:not(.da){opacity:0}
+ /* Fotos ab dem ersten Bild sichtbar: Karten mit Foto und Kopffotos stehen vor dem Auftritt deckend an ihrem Platz, das Foto auf 1,15. Der Auftritt beginnt,
+    sobald das erste Pixel im Bild ist; die Karte setzt dann am Rand auf ihre Startlage und steigt von dort wie bisher. */
+ .li .wk.wk-foto:not(.da),.li [data-fd-z].wk:not(.da){opacity:1}
+ .li [data-r].wk.wk-foto:not(.da)>.wk-teil{opacity:0}
+ .li [data-fd-z].wk:not(.da),.li .wk.wk-foto:not(.da) :is(.li-f>img,.dx-mf>img,.dx-rt>img,.dx-bdm img,.li-erg__bild>img,.li-det__bild>img,.li-feld__vor>img,.li-lauf__b>img){scale:1.05}
+ .li [data-r].wk.da:not(.steht){animation:wk-karte 1.3s var(--wk-e) calc(var(--i,0) * 110ms) both}
+ .li [data-r].wk.da.wk-b:not(.steht){animation-name:wk-karte-b}
+ .li [data-r].wk.wk-foto.da:not(.steht){animation-name:wk-foto}
+ .li [data-r].wk.wk-foto.da:not(.steht)>.wk-teil{animation:wk-teil 1.3s var(--wk-e) calc(var(--i,0) * 110ms) both}
+ .li [data-r].wk.wk-foto.da.wk-b:not(.steht)>.wk-teil{animation-name:wk-teil-b}
+ .li [data-r].wk.wk-foto.da.wk-b:not(.steht){animation-name:wk-foto-b}
+ .li [data-fd-a].wk.da:not(.steht){animation:wk-klein 1.3s var(--wk-e) calc(var(--i,0) * 110ms) both}
+ .li [data-fd-k].wk.da:not(.steht){animation:wk-zwt 1.3s var(--wk-e) calc(var(--i,0) * 110ms) both}
+ .li [data-fd-z].wk.da:not(.steht){animation:wk-bild .9s var(--wk-e) calc(var(--i,0) * 110ms) both}
+ /* Prüfung 07.12.2026, livre-F31: der Beschnitt über den Reitern läuft als CSS-Animation mit dem Zoom mit (Werte --kz0, --kz1 einmal gemessen in kanteIn) */
+ .li [data-fd-z].wk.da.li-kz:not(.steht){animation:wk-bild .9s var(--wk-e) calc(var(--i,0) * 110ms) both,wk-kante .9s var(--wk-e) calc(var(--i,0) * 110ms) both}
+ .li [data-fd-t].wk.da:not(.steht) .fd-w>span{animation:wk-roll 1.4s var(--wk-e) calc(var(--i,0) * 110ms + var(--z,0) * 110ms + var(--w,0) * 45ms) both}
+ /* Fotos in Tafeln, Kacheln und Zeilen: spielen mit dem nächsten Stück, das sie trägt */
+ .li .wk.da:not(.steht) :is(.li-f>img,.dx-mf>img,.dx-rt>img,.dx-bdm img,.li-erg__bild>img,.li-det__bild>img,.li-feld__vor>img,.li-lauf__b>img):not(.wk:not(.da) *,.steht *){animation:wk-bild .9s var(--wk-e) calc(var(--i,0) * 110ms) both}
+ /* Farbfelder füllen sich von links nach rechts (Robert 05.12.2026), nach TEMPO.md nur mit transform */
+ .li .li-pal.wk.da:not(.steht) .li-fz__f,.li .li-pal.wk.da:not(.steht) .li-fk2__f::before,.li .dx-fk.wk.da:not(.steht) .dx-fkf,.li .li-fgr.wk.da:not(.steht) .li-fk2__f::before{transform-origin:left center;animation:wk-fuell 1.4s var(--wk-e) calc(var(--i,0) * 110ms) both}
+ /* Anteilsband im Colour check (FLUESSIG.md Punkt 3): füllt sich von 0 auf seine Breite, nur transform, bei jedem Eintritt wieder */
+ .li .li-erg__farben.wk.da:not(.steht) .li-fband__f{transform-origin:left center;animation:wk-fuell 1.4s var(--wk-e) calc(var(--i,0) * 110ms) both}
+}
+@media print{.li .wk{opacity:1!important;animation:none!important}.li .wk *{animation:none!important}}
+
+/* ---------- To the top (Oberchat 06.12.2026, ZURUECK.md «Knöpfe liegen nie übereinander», Vorlage Visitors b14561ad) ----------
+   Letzte Zeile der Seitenleiste, in der Schrift ihrer Einträge (wie der Fussblock), Pfeil nach oben; erscheint ab 400 px gescrollt (livre.js hochSieh).
+   Unter 901 px (ohne Seitenleiste) in der Kopfleiste neben dem Knopf zum Control panel; die Kopfleiste bleibt dafür oben stehen, gefüllt im Grundton. */
+.dx-rail .li-hoch{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border:0;border-radius:13px;background:none;color:var(--tx2);font:inherit;text-align:left;cursor:pointer;position:relative;white-space:nowrap;transition:background-color .3s}
+/* Fester Platz (ZURUECK.md Punkt 3, Oberchat 06.12.2026): ab 1200 px letzte Zeile der festen Leiste, unten angeheftet. Die Leiste ist höher als das Fenster und
+   scrollt für sich; die Zeile bleibt am unteren Rand sichtbar, deckend in der Leistenfarbe, damit Einträge darunter nicht durchscheinen. */
+.dx-rail .li-hoch{margin-top:auto}
+@media (min-width:1200px){#rand .li-hoch{position:sticky;bottom:0;z-index:2;background:#100f09;box-shadow:0 -14px 14px -6px #100f09,0 9px 0 0 #100f09}#rand .li-hoch:hover{background:#1d1b13}}
+.dx-rail .li-hoch[hidden]{visibility:hidden;pointer-events:none}   /* Platz bleibt: die Leiste ändert ihre Höhe nie, ein Klick verschiebt sie nicht */
+.dx-rail .li-hoch:hover{background:rgba(250,241,227,.06)}
+.dx-rail .li-hoch:focus-visible{outline:1px solid var(--gold1);outline-offset:2px}
+.dx-rail .li-hoch .dx-ico{color:var(--gold1)}
+@media (min-width:1200px){
+ .leiste-zu #rand .li-hoch{width:48px;height:48px;padding:0;justify-content:center;gap:0}
+ .leiste-zu #rand .li-hoch>span{display:none}
+}
+.li-mkopf__r{display:flex;align-items:center;gap:10px;flex:none}
+.li-mkopf__hoch{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(230,209,174,.35);background:rgba(250,241,227,.05);color:var(--tx);font:500 14px/1 var(--sans);white-space:nowrap;cursor:pointer}
+.li-mkopf__hoch[hidden]{display:none}
+.li-mkopf__hoch .dx-ico{width:16px;height:16px;color:var(--gold1)}
+@media (max-width:900px){.dx-t-glas #kopf.li-mkopf{position:sticky;top:8px;z-index:30;background:linear-gradient(165deg,#2e2a18,#1e1b10 45%,#14120a)}}
+@media (max-width:520px){.li-mkopf__hoch{padding:0 13px}.li-mkopf__hoch span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+
+/* ---------- Flüssig (Oberchat 06.12.2026, LEISTUNG.md): kein Live-Weichzeichner. Der Hintergrund ist schon als weiches Bild gerechnet (index.html, grund.webp),
+   die Tafeln tragen keinen backdrop-filter mehr: dahinter liegt ohnehin der weiche, ruhende Hintergrund, die halb deckende Füllung bleibt (Bildschirmfotos vorher
+   und nachher verglichen). ---------- */
+.dx-t-glas .dx-bg{filter:none}
+.dx-t-glas .dx-p,.dx-knopf.dx-hell,.dx-pill,.dx-aufsym,.dx-aufwo,.dx-mki,.dx-ski,.dx-ghlabel,.dx-tabs,.li-pk{-webkit-backdrop-filter:none;backdrop-filter:none}
+.li-fgr__l .li-pal__r>.li-fk2,.li-pal--mulde .li-pal__r>.li-fk2{flex:1 1 0;min-width:0}
+/* Schmale Tafeln stapeln Quelle und Grösse. In breiteren Tafeln haben beide Spalten Platz, auch bei langen Herkunftsangaben. */
+.li-fotot{container-type:inline-size}
+@container (max-width:390px){.li-meta{grid-template-columns:minmax(0,1fr);row-gap:12px}.li-meta>div:first-child{padding-right:0}.li-meta>div+div{padding:12px 0 0;border-left:0;border-top:1px solid var(--li)}}
+@keyframes wk-kante{from{clip-path:var(--kz0)}to{clip-path:var(--kz1)}}
+/* Prüfung 07.12.2026, livre-F36, F09: das grosse Foto hat seine Masse, bevor es geladen ist (Seitenverhältnis aus f.w/f.h), nichts darunter springt */
+.li-det__bild{--li-bh:min(64vh,576px)}
+.dx-bbild.li-det__bild[style*="--li-r"]{width:min(100%,calc(var(--li-bh) * var(--li-r)))}
+.li-det__bild[style*="--li-r"] img{width:100%;height:auto;aspect-ratio:var(--li-ar)}
+@media (max-width:600px){.li-det__bild{--li-bh:60vh}}
+/* Prüfung 07.12.2026, livre-F05, alle-122: die Wortmarke der Seitenleiste steht im ersten Bild. Bisher lud die Maske die Datei catgun-wortmarke.svg erst nach dem
+   CSS nach, das erste Bild nach dem Wechsel vom Control panel zeigte die Leiste ohne Wortmarke. Jetzt liegt dieselbe Datei (unverändert, Kleid des Hauses) hier eingebettet. */
+.li-wm{-webkit-mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMzAwIDEwNjIiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iVElERSBCb3V0aXF1ZSBIb3RlbCBIYW1idXJnIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwMDAwMCwxMDYyLjAwMDAwMCkgc2NhbGUoMC4xMDAwMDAsLTAuMTAwMDAwKSIKZmlsbD0iY3VycmVudENvbG9yIiBzdHJva2U9Im5vbmUiPgo8cGF0aCBkPSJNNjI2IDEwMDIyIGMtNCAtNiAtMTAgLTg4NCAtNyAtOTYwIDIgLTI2IDIzIDIgNTYgNzIgMTggMzkgNTMgOTUgNzgKMTI1IDQ2IDU1IDE2OSAxNTggMjE2IDE4MyAxNCA3IDQ2IDI0IDcxIDM4IDExMiA2NCAzNjIgMTU0IDU2MCAyMDMgNDE0IDEwMgo5MDAgMTUwIDE1MTkgMTQ5IDI2MCAtMSAyODYgLTMgMzAyIC0xOSAxNyAtMTcgMTggLTEzNCAxOSAtMjUwMyAxIC0xNTU3IC0zCi0yNTcxIC05IC0yNzE1IC0yNiAtNTc4IC0xMDggLTgzMiAtMzAxIC05MzAgLTI3IC0xNCAtNTAgLTI5IC01MCAtMzMgMCAtNAozNDIgLTcgNzYwIC03IDUwMiAwIDc1OSAzIDc1NyAxMCAtMiA2IC0yMyAyMCAtNDggMzMgLTE4NCA5NyAtMjUxIDI4OCAtMjkxCjgzMiAtMTkgMjYxIC0yMyA1Mjc5IC00IDUzMDUgMTQgMTkgMjYgMjAgNDIzIDIwIDIzNyAtMSA0NjAgLTYgNTMzIC0xMyA2OSAtNgoxNzUgLTE2IDIzNSAtMjIgNDUxIC00MSA4NDYgLTE0NCAxMTgzIC0zMDcgMTcxIC04MiAzMTIgLTIyMiAzODEgLTM3NSAxNyAtMzgKMzQgLTY4IDQwIC02OCAxMSAwIDkgOTU5IC0yIDk3OCAtOSAxNCAtNjQxMiAxOCAtNjQyMSA0eiIvPgo8cGF0aCBkPSJNMTA1ODUgMTAwMjAgYy0zIC01IDExIC0yMCAzMiAtMzMgOTQgLTYwIDE1MCAtMTUyIDE5MCAtMzEyIDY2IC0yNjkKNzIgLTUxMSA3MyAtMjcxMCAwIC0xODU4IC01IC0yMjYwIC0zNSAtMjQ4MCAtOCAtNTUgLTEwIC0xMDMgLTcgLTEwNyA3IC03CjI3NCA3MiAzNjIgMTA3IDE5IDcgOTEgMzQgMTYwIDYwIDY5IDI2IDE3MiA2NiAyMzAgODkgbDEwNSA0MSAtMiA2MCBjMCAzMyAtNQoyMjAgLTEwIDQxNSAtMTYgNjEyIC03IDM4MzMgMTEgNDA5NSAxNiAyMjggMzYgMzgwIDYzIDQ3NSAzMyAxMjAgMTA5IDI0NSAxNjcKMjc3IDU1IDMwIDUgMzMgLTY2NCAzMyAtNDE5IDAgLTY3MSAtNCAtNjc1IC0xMHoiLz4KPHBhdGggZD0iTTE2MDAwIDEwMDIxIGMtMTEgLTggLTkgLTEyIDEzIC0yMCAxNiAtNiAzNiAtMTEgNDUgLTExIDM2IC0xIDEwNQotNDIgMTYxIC05NSA5OCAtOTMgMTM5IC0yMDUgMTc3IC00ODAgMTQgLTEwMyAxNyAtMjYzIDIxIC0xMTQ1IDQgLTc0MSA4Ci0xMDI3IDE2IC0xMDMyIDYgLTQgMjYgMiA0NCAxMyA0OCAzMCA2MSAzNyA0MTggMjE3IGwzMzAgMTY3IDYgMTA0NSBjMyA1NzUgOQoxMDU3IDEzIDEwNzIgMTMgNDQgMjQgNDcgMjAyIDYzIDM4NyAzNSA0NjkgMzggOTI5IDM5IDQ1OSAxIDY0NiAtNyA4NjAgLTM0CjU5MyAtNzcgODE2IC0xMjYgMTI2NSAtMjc3IDI4MCAtOTQgNTQ4IC0yMTcgNzkwIC0zNjQgNjMgLTM5IDEyNCAtNzUgMTM1IC04MgoyOTkgLTE3OSA2OTQgLTUzNSA4OTYgLTgwNyAxMTkgLTE2MSAyMzAgLTMyNCAyNjkgLTM5NSAxOCAtMzMgMzYgLTY1IDQxIC03MAoxMSAtMTUgMTA5IC0yMTIgMTA5IC0yMjAgMCAtNCAxMyAtMzYgMzAgLTcxIDUyIC0xMTMgMTYwIC00NDkgMTkzIC01OTkgNDkKLTIyNCA3MyAtNTMxIDU4IC03MjAgLTcgLTc3IC0xNiAtMTU2IC0yMSAtMTc1IC01IC0xOSAtMTEgLTYwIC0xNSAtOTAgLTMwCi0yNTMgLTE0NyAtNjA3IC0yNjggLTgwNyAtMTAyIC0xNzEgLTI5NiAtMzk1IC00NTIgLTUyMiAtNzQgLTYxIC0yNDQgLTE2NgotMzU3IC0yMjIgLTExMSAtNTUgLTg0IC02MiAxMDQgLTI5IDI2MSA0NiA0MTkgOTYgNjI3IDE5OSA0NDMgMjIwIDc0MyA1MzAKOTc4IDEwMTEgNjIgMTI2IDEwNSAyNjggMTU3IDUyMCA3OCAzNzggMjYgOTIzIC0xMjkgMTMzNSAtMTUgMzkgLTMwIDgxIC0zNAo5NSAtNSAxNCAtMjMgNTcgLTQxIDk1IC0xOCAzOSAtNDkgMTA5IC03MCAxNTcgLTY0IDE0NiAtMjU0IDQ0MiAtNDA3IDYzMwotMTgxIDIyNyAtNDgxIDUwOSAtNzE1IDY3MyAtMTg1IDEzMCAtMzA0IDIxMCAtMzYzIDI0MiAtNzIgNDAgLTQzMiAyMjAgLTQ0MAoyMjAgLTQgMCAtMzAgMTEgLTU4IDI0IC0xMjkgNjAgLTQ2MiAxNzcgLTYxMiAyMTYgLTM4IDEwIC0xMTUgMzAgLTE3MCA0NQotMjgwIDczIC03NDUgMTQ2IC0xMTQwIDE3NyAtMTkxIDE1IC0zNTcyIDIzIC0zNTk1IDl6Ii8+CjxwYXRoIGQ9Ik0yNjY0NSAxMDAyMCBjLTIzIC05IC0yMiAtMTAgNjkgLTM1IDEzMyAtMzcgMjM3IC0xNDkgMjg5IC0zMTAgMjgKLTg1IDQ2IC0yMTQgNjQgLTQ2MSAyOCAtMzY5IDI3IC00NDA3IDAgLTQ3NjggLTM3IC00ODUgLTExNSAtNjg3IC0zMDIgLTc3NgotNjQgLTMwIC04OCAtNTAgLTYzIC01MCA3IDAgMTE0MCAwIDI1MTggMCAxOTgyIDAgMjUwNyAzIDI1MTcgMTMgNiA2IDM3IDcxCjY5IDE0MiAzMSA3MiAxMDggMjQzIDE3MCAzODIgNjMgMTM5IDExNCAyNTQgMTE0IDI1NyAwIDMgMzggODggODQgMTg4IDQ2IDEwMQo5NiAyMTUgMTExIDI1MyAxNSAzOSA0NSAxMDUgNjYgMTQ3IDY2IDEzMiA0OSAxNDIgLTMzIDIwIC0yNDUgLTM2OCAtNzU5IC03NTcKLTEyNjEgLTk1NyAtMjc2IC0xMTAgLTYxNyAtMTkzIC05NTcgLTIzNSAtNDIyIC01MSAtMTA0NCAtNjMgLTE1NzUgLTMxIC01NzUKMzYgLTU2NyAzNCAtNjExIDE2MSAtMTggNTMgLTE5IDEwNyAtMTkgMTYxNyAwIDE1NjMgMCAxNTYzIDI1IDE1ODggMzMgMzMgOTYKNDkgNDE1IDEwOSAxOTggMzcgMzQ4IDQ5IDYwNSA0OSAzMzQgLTEgNTIyIC0yNyA4MTkgLTExNSAxNDcgLTQzIDI4OCAtMTQxCjM0MSAtMjM3IDQ5IC04OSA1MCAtODUgNTAgMzUyIDAgNDIyIDAgNDI3IC00MSA0MDYgLTI5IC0xNSAtMTkwIC00NyAtMzE5IC02MwotNjkgLTkgLTE3NCAtMjMgLTIzNSAtMzEgLTYwIC04IC0xMzcgLTE3IC0xNzAgLTIwIC0zMyAtMyAtOTggLTEwIC0xNDUgLTE1Ci00NyAtNSAtMTU3IC0xNiAtMjQ1IC0yNSAtMTYwIC0xNiAtMzM2IC0zOCAtNDUwIC01NSAtMzMgLTUgLTEzNiAtMTkgLTIzMAotMzAgLTkzIC0xMiAtMjA0IC0yNyAtMjQ1IC0zNSAtMTM1IC0yNCAtMTQ5IC0yNSAtMTY2IC04IC0xNSAxNSAtMTYgMTEyIC0xMQoxMTE3IDUgMTE0MCA3IDExOTAgNDYgMTIyOSAyNyAyNyA2MjEgNjAgMTA2NiA2MCA3MDEgLTEgMTA5MyAtNDYgMTUzMCAtMTc0CjIwNyAtNjEgMjgxIC04NyAzOTQgLTE0MSA2OCAtMzIgMTI1IC01OCAxMjcgLTU4IDkgMCAxODYgLTEwOCAyNDQgLTE0OCA4MwotNTggMTg3IC0xNTggMjU5IC0yNDcgMzggLTQ4IDU3IC02NSA1OSAtNTMgMiA5IC0xOCA4NSAtNDMgMTcwIC0yNiA4NCAtNjQKMjEyIC04NSAyODMgLTIxIDcyIC01OSAxOTMgLTgzIDI3MCAtMjQgNzcgLTUwIDE2NSAtNTcgMTk1IC03IDMwIC0xNyA2MSAtMjMKNjggLTExIDE0IC00NjQ3IDE3IC00NjgyIDJ6Ii8+CjxwYXRoIGQ9Ik0xOTI5MyA3ODA5IGMtNTEwIC0yOSAtMTA2MiAtMTc0IC0xNjgzIC00NDAgLTE1MSAtNjUgLTMwMiAtMTMxCi0zMzUgLTE0NyAtMzMgLTE2IC0xMDcgLTUxIC0xNjUgLTc3IC01OCAtMjcgLTEyNyAtNjEgLTE1NSAtNzUgLTI3IC0xNSAtOTAKLTQ5IC0xNDAgLTc1IC0zMTEgLTE2NSAtNzIwIC00MDIgLTEyMDUgLTcwMCAtMzQyIC0yMTAgLTk3OSAtNTk1IC05ODQgLTU5NQotMiAwIC03MSAtNDAgLTE1MyAtODggLTgxIC00OSAtMTcwIC0xMDEgLTE5OCAtMTE3IC0yNyAtMTUgLTExMSAtNjIgLTE4NQotMTA1IC0xODEgLTEwMyAtMjQ3IC0xNDAgLTQ2NSAtMjU1IC00OSAtMjYgLTk0IC01MSAtMTAwIC01NSAtNDEgLTMyIC04MjMKLTQxMyAtMTAzNSAtNTA1IC0xMjUgLTU0IC0yMDMgLTg4IC0yODUgLTEyNSAtODIgLTM3IC0zNTggLTE0OSAtNjAwIC0yNDMKLTYyMiAtMjQyIC0xNDQ3IC00NTkgLTIwNDggLTUzNyAtODggLTExIC0xODIgLTI2IC0yMTAgLTMyIGwtNTIgLTEyIDQ1IC03CmM1NSAtOSA3MTcgNyA4NTUgMjAgNjAwIDU4IDk0MyAxMjggMTQ5NyAzMDYgMzk2IDEyNyA3ODkgMjc2IDEwOTIgNDE0IDMzIDE2CjExMyA1MSAxNzYgNzkgMjE4IDk1IDQ2OCAyMTYgNzY1IDM3MCAyMzEgMTIwIDQwNyAyMTMgNDIwIDIyMiA2IDQgNjYgMzYgMTM1CjcwIDY5IDM1IDIwOCAxMTMgMzEwIDE3MyAxMDIgNjAgMjMyIDEzNyAyOTAgMTcyIDU4IDM0IDEzNyA3OSAxNzUgMTAwIDc1IDQxCjE1NyA4OCA0MDUgMjMyIDg1IDUwIDE5OSAxMTYgMjUyIDE0NyAyNzcgMTU5IDEwMjAgNTY3IDExMjAgNjE0IDM3IDE3IDEzNiA2NQoyMjAgMTA1IDE3OSA4NyAyODYgMTM3IDI5MiAxMzcgMyAwIDQzIDE4IDg5IDM5IDgzIDM5IDIyNCA5OSAzMDIgMTI4IDIyIDkgNDkKMTkgNjAgMjQgMjQyIDEwNCA5MjIgMjkzIDEyMTUgMzM3IDIyMiAzNCAyODMgNDAgNTUyIDU4IDI0MyAxNyAyNjggMTcgNDc1IDAKMTIwIC05IDI1OSAtMjMgMzA4IC0zMSA1MCAtOCAxMTIgLTE3IDEzOCAtMjAgNzIgLTEwIDM3OSAtODkgNDgyIC0xMjUgNTAgLTE3CjEyOCAtNDQgMTc1IC02MCAyMzAgLTc3IDU0OSAtMjI1IDY0MCAtMjk1IDg0IC02NSAxMTkgLTg3IDEzMiAtODIgMjQgOCAtMzA2CjMyNCAtNDUyIDQzMyAtNjE2IDQ1OCAtMTM1MSA2NzAgLTIxNjcgNjIzeiIvPgo8cGF0aCBkPSJNMjAwNDUgNzEzOSBjLTE0MCAtMTMgLTQxMiAtODYgLTU5MCAtMTU3IC01MTEgLTIwMyAtOTA4IC01OTIgLTEwNTQKLTEwMzEgLTc4IC0yMzcgLTEwMCAtNTM1IC01MiAtNzI2IDg0IC0zMzkgMjI2IC01NjkgNTE1IC04MzQgMjU5IC0yMzcgNzA0Ci00NjkgMTE0NiAtNTk2IDI2MyAtNzYgNjg2IC0xNDQgMTAyNCAtMTY1IDM1MCAtMjIgMjkxNiAtMTYgMjg2NSA3IC0yNyAxMgotMTg3IDM4IC00NTMgNzQgLTQ3NCA2MyAtMTMzNSAyMjggLTE4NTEgMzU0IC0zNTQgODcgLTc0NyAyMTcgLTk4MiAzMjYgLTQ2CjIxIC0xMDYgNDggLTEzNSA2MSAtMTU4IDY2IC00ODcgMjc3IC02MzIgNDA0IC0xNjIgMTQxIC0zMzQgMzQ4IC00MDggNDg5Ci0xNDMgMjc1IC0xODUgNjIwIC0xMDkgOTA5IDQxIDE1NSA5MCAyNTggMTgzIDM4MSAxNTggMjA5IDMzMSAzNDMgNTUzIDQyOCAyMgo4IDU4IDIyIDgwIDMwIDIyIDggNDggMTggNTggMjEgOSAzIDE3IDEyIDE3IDIxIDAgMTcgLTM3IDE4IC0xNzUgNHoiLz4KPHBhdGggZD0iTTQxNDMgMTUyNSBjLTEwOSAtMzAgLTIwMiAtOTcgLTI1MiAtMTgxIC02OSAtMTE3IC02MCAtMjk5IDIyIC00MjcKOTkgLTE1NCAzMzIgLTIwMiA1MTkgLTEwNiAxNzYgOTAgMjM3IDM4MiAxMTcgNTYzIC04MiAxMjMgLTI2NSAxOTEgLTQwNiAxNTF6Cm0xODYgLTYwIGMxNjcgLTU5IDI0MiAtMzA1IDE1MiAtNTAwIC02MyAtMTM1IC0yMzMgLTE5MSAtMzczIC0xMjIgLTE4NSA5MQotMjIzIDM3NyAtNzMgNTU1IDYxIDczIDE5MyAxMDMgMjk0IDY3eiIvPgo8cGF0aCBkPSJNODUxMyAxNTI1IGMtMTM1IC0zNyAtMjM1IC0xMjUgLTI3MyAtMjQxIC0yOSAtODYgLTI1IC0yMTggMTAgLTMwOQo0NyAtMTI0IDE4NyAtMjE1IDMzMCAtMjE1IDUzIDAgNjIgLTMgMTA2IC00MSA2MyAtNTIgMTU5IC0xMDYgMjA1IC0xMTQgMjcgLTUKNDcgLTEgNzggMTQgMzkgMjAgNTYgNTAgMjkgNTEgLTg0IDMgLTExMyAxMSAtMTc1IDQ3IC04MSA0NyAtODcgNjEgLTM0IDkxIDU5CjM0IDEzNiAxMjUgMTYxIDE5MiAzMiA4NSAzMiAyMTUgMSAyOTggLTQyIDExMyAtMTM2IDE5MyAtMjY2IDIyNyAtNzEgMTggLTEwNAoxOCAtMTcyIDB6IG0xNzkgLTYyIGM2NSAtMjUgMTExIC02NiAxNDEgLTEyNSA5NiAtMTkwIDI0IC00NTYgLTEzOSAtNTEyIC0yNzkKLTk1IC00ODcgMjMyIC0zMzIgNTIwIDU3IDEwNiAyMTYgMTYyIDMzMCAxMTd6Ii8+CjxwYXRoIGQ9Ik0xNDI2MiAxNTMwIGMtMTIxIC0yNSAtMjM5IC0xMTUgLTI4MyAtMjE1IC0zMSAtNzAgLTM4IC0yMTkgLTE1Ci0yOTkgMzggLTEyOSAxMjQgLTIwOSAyNTkgLTI0MSAyNTkgLTYxIDQ3MiA4OCA0ODUgMzQwIDYgMTA0IC04IDE2NyAtNTMgMjQ0Ci03NSAxMjcgLTI0NiAyMDIgLTM5MyAxNzF6IG0xODMgLTc0IGMxMTIgLTUyIDE2OSAtMTU5IDE2OSAtMzE2IDAgLTE0MyAtNDkKLTIzNyAtMTUzIC0yOTMgLTIzNCAtMTI4IC00ODUgMTIxIC00MDUgNDAxIDIxIDczIDM3IDEwMyA3NyAxNDggNzIgODMgMjA4CjEwOSAzMTIgNjB6Ii8+CjxwYXRoIGQ9Ik0yNTAxNiAxNTE4IGMtOSAtMTIgLTE2IC0yNiAtMTYgLTMxIDAgLTUgLTM1IC03OSAtNzcgLTE2NSAtNDIgLTg2Ci05OCAtMjA5IC0xMjMgLTI3MiAtMjYgLTYyIC01MiAtMTE2IC01OSAtMTE4IC03IC0yIC0zMyA0MiAtNjIgMTA1IC05NSAyMDIKLTEwOSAyMzMgLTEwOSAyMzcgMCAzIC0xOCA0MyAtNDAgOTAgLTIyIDQ3IC00MCA4OCAtNDAgOTEgMCA0IC03IDIyIC0xNiA0MQotMTYgMzMgLTU0IDQ4IC02OCAyNiAtMyAtNSAtMTIgLTkxIC0yMSAtMTkzIC0xNCAtMTYyIC00MSAtMzk1IC02MSAtNTE3IC01Ci0zNSAtNCAtNDEgMTYgLTQ3IDM1IC0xMSA0MyA4IDU2IDEzMiA3IDY1IDE3IDE1OSAyMyAyMDggNiA1MCAxMSAxMTUgMTEgMTQ2CjAgMzEgMyA1OSA2IDYyIDkgOSA0NCAtMTEgNDQgLTI1IDAgLTYgMTYgLTQ3IDM2IC05MiAxOSAtNDQgMzkgLTkwIDQ0IC0xMDEgNAotMTEgMzUgLTc4IDY4IC0xNTAgMzMgLTcxIDYzIC0xNDAgNjYgLTE1MiAxNiAtNTEgNTIgLTMwIDc5IDQ3IDE5IDU1IDExNCAyODQKMTY0IDM5OCA0OCAxMDkgNjUgMTA4IDc1IC0zIDQgLTQ0IDEyIC0xMjkgMTggLTE5MCA2IC02MCAxNCAtMTQ1IDE3IC0xODggNQotNzEgOCAtNzkgMzAgLTg4IDMyIC0xMiAzOSAtMTEgNTYgNSAxMiAxMyAxMyAyNyAxIDk4IC03IDQ2IC0yMCAxNTcgLTI4IDI0OAotOSA5MSAtMjEgMjE3IC0yNyAyODAgLTE0IDE0MCAtMjkgMTY3IC02MyAxMTh6Ii8+CjxwYXRoIGQ9Ik0yOTYxMCAxNTMzIGMtMjEzIC0yMyAtMzYwIC0xODQgLTM2MCAtMzk0IDAgLTMwNCAzMTYgLTQ2OSA2MzMgLTMzMQpsNDcgMjEgMiAxMjYgYzEgNjkgMiAxMzMgMiAxNDMgMSAxNSAtMTIgMTggLTk0IDIyIC0xMTEgNiAtMTMyIDMgLTEyOCAtMTkgMgotMTIgMTggLTE3IDYwIC0yMSAzMSAtMyA2MCAtOSA2NSAtMTMgNCAtNSA3IC01MCA1IC0xMDAgLTQgLTExMCAtMTcgLTEyOAotMTA5IC0xNDcgLTI4MSAtNTkgLTQ3OCAyMzUgLTM0MCA1MDYgNTIgMTAyIDEzNSAxNDkgMjYyIDE0OSA4OSAwIDE1MiAtMjcKMTk0IC04MiAyMCAtMjcgMjEgLTI4IDM2IC05IDggMTEgMTUgMzAgMTUgNDIgMCA1OSAtMTY3IDEyMCAtMjkwIDEwN3oiLz4KPHBhdGggZD0iTTI3NjUgMTUxOSBjLTMgLTggLTQgLTE4MSAtMyAtMzg0IGwzIC0zNzAgMTY1IDMgYzE4NyA0IDIyMSAxMCAyNzcKNTEgMTE1IDg0IDEwNSAyNjkgLTE5IDMzMiAtNDUgMjMgLTQ3IDMzIC0xMyA1NSA0NCAyOSA2NSA3NSA2NSAxNDIgMCA1NSAtMwo2NSAtMzIgOTggLTU3IDY1IC0xMDEgNzggLTI4MCA4MiAtMTI3IDMgLTE1OSAxIC0xNjMgLTl6IG0zMjQgLTY0IGMzNiAtMTggNjEKLTcxIDYxIC0xMjkgMCAtNDAgLTUgLTUyIC0zOCAtODcgLTM3IC00MCAtMzcgLTQwIC0xMzQgLTQ2IC0xMzEgLTggLTEyOCAtMTEKLTEyOCAxNDIgMCA2NyAzIDEyNSA3IDEyOCAxMyAxNCAyMDMgNyAyMzIgLTh6IG0xMSAtMzM1IGM2MCAtMzEgODQgLTcyIDg0Ci0xNDUgMCAtMTEwIC01MCAtMTQ2IC0yMDcgLTE1MyAtMTMyIC02IC0xMjcgLTEyIC0xMjcgMTYzIDAgNzggMyAxNDUgNyAxNDggMwo0IDUxIDcgMTA1IDcgNzkgMCAxMDcgLTQgMTM4IC0yMHoiLz4KPHBhdGggZD0iTTUyMTggMTUxNyBjLTE5IC0xOSAtMTkgLTUzMyAwIC01OTUgMTggLTU4IDg3IC0xMjcgMTQ0IC0xNDMgMjMgLTcKODQgLTEzIDEzMyAtMTMgNzkgLTEgOTcgMiAxNDggMjcgMTE1IDU3IDEyOSAxMTEgMTI1IDQ4MiAtMyAyNTAgLTMgMjUwIC0yOAoyNTAgLTI1IDAgLTI1IDAgLTMwIC0yOTAgLTUgLTMwMiAtOCAtMzIxIC01MiAtMzYyIC01NCAtNTEgLTE3NiAtNzAgLTI0OSAtMzkKLTQxIDE3IC05NCA3MSAtMTA4IDEwOSAtNyAxNyAtMTEgMTI5IC0xMSAyODggMCAxNjAgLTQgMjY4IC0xMCAyODAgLTEyIDIyCi00MyAyNSAtNjIgNnoiLz4KPHBhdGggZD0iTTY0NDAgMTUyMCBjLTg5IC01IC05NSAtNiAtOTggLTI3IC0zIC0yMyAtMiAtMjMgMTExIC0yMyA4MCAwIDExOAotNCAxMjUgLTEyIDYgLTggOSAtMTI5IDcgLTMzMyAtMSAtMTc2IDIgLTMyOCA3IC0zMzcgMTQgLTI5IDc2IC0yNCA4NCA1IDMgMTMKMyAxNjYgMCAzNDAgLTUgMjY5IC0zIDMxNyA5IDMyNyAxMCA5IDQ4IDExIDEyMSA5IDkzIC00IDEwOCAtMiAxMTggMTMgNyAxMSA3CjIxIDEgMjYgLTEyIDExIC0zNTMgMjAgLTQ4NSAxMnoiLz4KPHBhdGggZD0iTTc1MjcgMTUxOCBjLTE2IC0xMiAtMTcgLTQ0IC0xNSAtMzgzIGwzIC0zNzAgNDAgMCA0MCAwIDMgMzczIGMyCjM3MiAyIDM3MiAtMjQgMzgyIC0zMSAxMiAtMjcgMTIgLTQ3IC0yeiIvPgo8cGF0aCBkPSJNOTYwMSAxNTE2IGMtOSAtMTAgLTEwIC04OSAtNiAtMjk2IDYgLTMwNSAxMCAtMzMxIDY1IC0zODkgNTkgLTYxCjIwMiAtODcgMzEzIC01NyA4NSAyNCAxMzcgNjEgMTY3IDEyMSAyNSA1MCAyNSA1MSAyNSAzMzQgMCAyNTAgLTIgMjg1IC0xNgoyOTQgLTkgNiAtMjQgNyAtMzMgNCAtMTQgLTYgLTE2IC0zMyAtMTYgLTI0MyAwIC0yODAgLTkgLTM1MSAtNTMgLTQwMSAtNDUKLTUyIC04MiAtNjcgLTE2MiAtNjcgLTg1IC0xIC0xMjUgMTkgLTE3MCA4MyAtMzAgNDMgLTMwIDQzIC0zMyAzMjQgLTIgMTc5IC03CjI4NiAtMTQgMjk0IC0xNCAxNyAtNTMgMTcgLTY3IC0xeiIvPgo8cGF0aCBkPSJNMTA4MjkgMTUxOSBjLTcgLTQgLTExIC0xMzAgLTExIC0zNzQgMCAtMzkxIDAgLTM5MiA0NyAtMzgwIDExIDIKMTA5IDUgMjE4IDUgMTk4IDAgMTk4IDAgMTk1IDI4IC0zIDI3IC0zIDI3IC0xODMgMjcgbC0xODAgMCAtMyAxMzkgYy0yIDk4IDEKMTQzIDEwIDE1MyAxMCAxMiAzNiAxNCAxNDAgMTEgMTMxIC0zIDE1NyAzIDE0NSAzNiAtNSAxMyAtMzEgMTYgLTE0OSAxOApsLTE0MyAzIC02IDEzMCBjLTUgMTExIC0zIDEzMiAxMCAxNDMgMTIgMTEgNTUgMTMgMTg2IDEwIDE3MCAtMyAxNzAgLTMgMTczCjIwIDIgMTIgLTMgMjQgLTEwIDI3IC0yMSA3IC00MjggMTEgLTQzOSA0eiIvPgo8cGF0aCBkPSJNMTMyNTEgMTUxNiBjLTggLTkgLTExIC02NCAtMTAgLTE2NiAwIC04MyAtMiAtMTU0IC01IC0xNTcgLTMgLTMKLTk0IC01IC0yMDMgLTQgLTE1NSAwIC0yMDAgNCAtMjA4IDE0IC02IDggLTExIDc5IC0xMyAxNTggLTIgNzkgLTcgMTQ4IC0xMQoxNTIgLTUgNSAtMjEgNyAtMzcgNSAtMjkgLTMgLTI5IC0zIC0zMiAtMzc1IGwtMiAtMzczIDQwIDAgYzI1IDAgNDAgNSA0MSAxMwowIDYgMCA4MSAtMSAxNjUgLTEgMTA3IDIgMTU3IDEwIDE2OCAxNiAxOSA0MDQgMjEgNDE2IDIgNCAtNiA2IC04NSA1IC0xNzQgLTIKLTE2MyAtMiAtMTYzIDIzIC0xNzAgNjQgLTE2IDYxIC0zNyA2NCAzNzAgMiAyODkgLTEgMzcxIC0xMCAzNzggLTIwIDEyIC01NCA5Ci02NyAtNnoiLz4KPHBhdGggZD0iTTE2NDgzIDE1MjIgYy00NSAtMiAtNzIgLTcgLTc1IC0xNSAtMSAtNyAtMiAtMTc1IDAgLTM3NCBsMiAtMzYyCjIxNCAtMyBjMjQ4IC0zIDI0OCAtMyAyNDQgMjUgLTMgMjEgLTggMjIgLTE4OCAyNyBsLTE4NSA1IC0zIDEzOSBjLTIgOTQgMQoxNDMgOSAxNTIgOSAxMSAzNyAxMyAxMzEgMTAgMTQyIC01IDE1OCAtMiAxNTggMjkgMCAzMiAtOCAzMyAtMTQ3IDI3IC0xNjAgLTYKLTE1NCAtMTIgLTE1MiAxNDIgMSA2NyA2IDEyNyAxMSAxMzQgOCA5IDU2IDEyIDE4MCAxMiAxNDQgMCAxNzAgMiAxNzUgMTYgMyA4CjIgMTkgLTMgMjQgLTEwIDkgLTI1MCAxNyAtMzcxIDEyeiIvPgo8cGF0aCBkPSJNMjE4NzIgMTUxOCBjLTkgLTkgLTEyIC0xMDYgLTEyIC0zNzQgMCAtMzk3IDAgLTM5NiA1NyAtMzc3IDI4IDEwCjI4IDEwIDMzIDE4NCBsNSAxNzQgMTk5IDMgYzE0NCAyIDIwMiAtMSAyMTMgLTEwIDEyIC05IDE0IC00MiAxMyAtMTY3IC0xIC04NgotMSAtMTYyIC0xIC0xNjggMSAtMTQgODEgLTE5IDgxIC01IDAgNCAyIDEyNiA0IDI3MiAyIDE0NiAxIDMxMSAtMiAzNjcgLTUKMTAxIC01IDEwMSAtMzMgMTA1IC01MSA4IC01NCAxIC01MiAtMTU5IDEgLTgxIC0yIC0xNTQgLTcgLTE2MiAtMTEgLTE5IC0zOTYKLTI3IC00MTggLTkgLTExIDEwIC0xMyA0MyAtMTEgMTY3IDMgMTQ2IDMgMTU1IC0xNiAxNjIgLTI5IDExIC00MCAxMCAtNTMgLTN6Ii8+CjxwYXRoIGQ9Ik0yMzM4MyAxNTE4IGMtMTEgLTE0IC00MyAtODMgLTQzIC05MSAwIC0zIC0yMSAtNTAgLTQ2IC0xMDQgLTI2IC01NAotNjkgLTE1NCAtOTYgLTIyMyAtMjggLTY5IC03MCAtMTY3IC05NCAtMjE5IC00NiAtOTggLTQ2IC0xMTkgLTEgLTEwNyAyMCA1CjMxIDIyIDU4IDg4IDU1IDEzOSAzNiAxMjggMjI0IDEyOCAxODUgMCAxNzkgMyAyMTUgLTkwIDQ2IC0xMjEgNTQgLTEzMCAxMDUKLTEzMCAzNyAwIDM3IDExIDEgOTYgLTE4MiA0MzIgLTI1MCA1OTUgLTI2MyA2MjcgLTE2IDM4IC00MiA0OCAtNjAgMjV6IG00NwotMjIwIGMxOCAtNDYgNDggLTExNiA2NyAtMTU2IDI0IC01MyAzMSAtNzcgMjQgLTg2IC0xNCAtMTYgLTI2NiAtMjIgLTI3NiAtNgotMTAgMTYgMTI2IDMzMCAxNDMgMzMwIDUgMCAyMyAtMzcgNDIgLTgyeiIvPgo8cGF0aCBkPSJNMjU4MDIgMTUxNSBjLTMgLTUgLTcgLTE3MiAtOSAtMzcyIC0yIC0zMzUgLTEgLTM2MyAxNSAtMzcxIDkgLTUgOTQKLTUgMTg3IC0yIDE4MiA3IDIyMSAxNyAyNzIgNzIgNDYgNDkgNjcgMTQ5IDQ0IDIxMCAtMTIgMzIgLTYwIDc5IC05MyA5MCAtMzcKMTMgLTM1IDIyIDEyIDc1IDQ3IDUzIDU3IDk0IDQwIDE2MyAtMTYgNjYgLTcwIDExNSAtMTQ0IDEyOSAtNzAgMTQgLTMxNiAxOQotMzI0IDZ6IG0zMDMgLTU5IGM4OCAtMzcgOTkgLTE2MyAyMSAtMjM2IC0yNiAtMjMgLTM0IC0yNSAtMTM0IC0yNSBsLTEwNyAwCi0zIDEyNCBjLTIgODIgMSAxMjggOSAxMzcgMTYgMTkgMTY4IDE5IDIxNCAweiBtMzQgLTM0NiBjODYgLTQ4IDEwOSAtMTU3IDQ5Ci0yMjYgLTQ2IC01MyAtODEgLTY0IC0xOTcgLTY0IC04MSAwIC0xMDAgMyAtMTA1IDE2IC05IDIyIC03IDI2NyAyIDI4MCAxMyAyMAozNiAyNCAxMjIgMjEgNjkgLTIgOTQgLTggMTI5IC0yN3oiLz4KPHBhdGggZD0iTTI2OTU4IDE1MTkgYy0xNyAtOSAtMTggLTM0IC0xOCAtMjkyIDAgLTI3NiAxIC0yODMgMjQgLTMzMyA0MSAtODkKMTI5IC0xMzQgMjYyIC0xMzQgMTIzIDAgMjE0IDQ1IDI1NCAxMjUgMjUgNDkgMjUgNTQgMjggMzQyIDQgMjkxIDQgMjkxIC0xOAoyOTggLTEyIDQgLTI2IDMgLTMwIC0yIC01IC00IC0xMCAtMTM0IC0xMiAtMjg4IC0zIC0zMDUgLTQgLTMxMCAtNjUgLTM2NyAtMzkKLTM3IC03MyAtNDggLTE0OCAtNDggLTEwMCAwIC0xNDYgMjYgLTE4OCAxMDUgLTIwIDM4IC0yMSA1MiAtMjAgMzA1IDEgMTQ2IC0xCjI3MCAtNSAyNzYgLTExIDE3IC00NSAyNCAtNjQgMTN6Ii8+CjxwYXRoIGQ9Ik0yODE3OSAxNTE5IGMtOSAtNSAtMTMgLTI0MCAtMTAgLTU5MiAxIC0xNzEgMyAtMTc2IDU2IC0xNjMgMjUgNiAyNQo2IDI1IDE2NCAwIDExMCA0IDE2MiAxMiAxNzAgMTMgMTMgNjYgMTYgOTIgNiAxNCAtNSAxMTMgLTEzNiAxOTAgLTI1MSAxNSAtMjMKMzYgLTQ5IDQ3IC01OSAyMSAtMTkgMTI2IC0zNiAxMzUgLTIzIDIgNCAtMTcgMjkgLTQzIDU2IC00NyA0NyAtMjA1IDI1NyAtMjExCjI4MCAtMiA2IDE5IDE5IDQ3IDI4IDg0IDI3IDEzMSA5NSAxMzEgMTg2IDAgODQgLTQzIDE0NiAtMTI2IDE4MSAtMzAgMTIgLTMyOQoyOCAtMzQ1IDE3eiBtMjk2IC02MyBjOTUgLTQwIDk5IC0yMTEgNiAtMjczIC0yOSAtMjAgLTQ3IC0yMyAtMTIzIC0yMyAtODYgMAotODkgMSAtOTggMjYgLTExIDI4IC0xNCAyNjcgLTMgMjc3IDEzIDEzIDE4MyA3IDIxOCAtN3oiLz4KPHBhdGggZD0iTTE1MjEwIDE0OTUgYzAgLTI1IDAgLTI1IDExOSAtMjUgODUgMCAxMjIgLTQgMTI4IC0xMiA0IC03IDggLTQ3IDgKLTg4IDIgLTUzNiA0IC01OTggMjUgLTYwNSAxMCAtMyAyOCAtMSA0MCA1IDIwIDEwIDIwIDE5IDIwIDM1MCAwIDM5NCAtMTkgMzQ4CjE0NSAzNTMgOTMgMiAxMDAgMyAxMDAgMjIgMCAxOSAtOCAyMCAtMjkyIDIzIC0yOTMgMiAtMjkzIDIgLTI5MyAtMjN6Ii8+CjxwYXRoIGQ9Ik0xNzUyMCAxNTAzIGMxIC0xMCAtMSAtMTc3IC00IC0zNzAgLTMgLTI0NyAtMSAtMzU1IDYgLTM1OSAxOCAtMTEKNDI5IC03IDQ0MCA0IDYgNiA4IDE4IDUgMjYgLTUgMTQgLTMxIDE2IC0xNzYgMTYgLTE1NCAwIC0xNzEgMiAtMTgwIDE4IC01IDEwCi0xMCAxNTQgLTEwIDM0MCAwIDE3OCAtMyAzMjcgLTYgMzMzIC0xMiAxOCAtNzUgMTEgLTc1IC04eiIvPgo8cGF0aCBkPSJNMTk5MDIgMTE4MCBjLTQ0IC00MSAtMTEgLTEyMCA1MCAtMTIwIDMxIDAgNjggNDEgNjggNzUgMCA1NCAtNzcgODMKLTExOCA0NXoiLz4KPC9nPgo8L3N2Zz4=);mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMzAwIDEwNjIiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iVElERSBCb3V0aXF1ZSBIb3RlbCBIYW1idXJnIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwMDAwMCwxMDYyLjAwMDAwMCkgc2NhbGUoMC4xMDAwMDAsLTAuMTAwMDAwKSIKZmlsbD0iY3VycmVudENvbG9yIiBzdHJva2U9Im5vbmUiPgo8cGF0aCBkPSJNNjI2IDEwMDIyIGMtNCAtNiAtMTAgLTg4NCAtNyAtOTYwIDIgLTI2IDIzIDIgNTYgNzIgMTggMzkgNTMgOTUgNzgKMTI1IDQ2IDU1IDE2OSAxNTggMjE2IDE4MyAxNCA3IDQ2IDI0IDcxIDM4IDExMiA2NCAzNjIgMTU0IDU2MCAyMDMgNDE0IDEwMgo5MDAgMTUwIDE1MTkgMTQ5IDI2MCAtMSAyODYgLTMgMzAyIC0xOSAxNyAtMTcgMTggLTEzNCAxOSAtMjUwMyAxIC0xNTU3IC0zCi0yNTcxIC05IC0yNzE1IC0yNiAtNTc4IC0xMDggLTgzMiAtMzAxIC05MzAgLTI3IC0xNCAtNTAgLTI5IC01MCAtMzMgMCAtNAozNDIgLTcgNzYwIC03IDUwMiAwIDc1OSAzIDc1NyAxMCAtMiA2IC0yMyAyMCAtNDggMzMgLTE4NCA5NyAtMjUxIDI4OCAtMjkxCjgzMiAtMTkgMjYxIC0yMyA1Mjc5IC00IDUzMDUgMTQgMTkgMjYgMjAgNDIzIDIwIDIzNyAtMSA0NjAgLTYgNTMzIC0xMyA2OSAtNgoxNzUgLTE2IDIzNSAtMjIgNDUxIC00MSA4NDYgLTE0NCAxMTgzIC0zMDcgMTcxIC04MiAzMTIgLTIyMiAzODEgLTM3NSAxNyAtMzgKMzQgLTY4IDQwIC02OCAxMSAwIDkgOTU5IC0yIDk3OCAtOSAxNCAtNjQxMiAxOCAtNjQyMSA0eiIvPgo8cGF0aCBkPSJNMTA1ODUgMTAwMjAgYy0zIC01IDExIC0yMCAzMiAtMzMgOTQgLTYwIDE1MCAtMTUyIDE5MCAtMzEyIDY2IC0yNjkKNzIgLTUxMSA3MyAtMjcxMCAwIC0xODU4IC01IC0yMjYwIC0zNSAtMjQ4MCAtOCAtNTUgLTEwIC0xMDMgLTcgLTEwNyA3IC03CjI3NCA3MiAzNjIgMTA3IDE5IDcgOTEgMzQgMTYwIDYwIDY5IDI2IDE3MiA2NiAyMzAgODkgbDEwNSA0MSAtMiA2MCBjMCAzMyAtNQoyMjAgLTEwIDQxNSAtMTYgNjEyIC03IDM4MzMgMTEgNDA5NSAxNiAyMjggMzYgMzgwIDYzIDQ3NSAzMyAxMjAgMTA5IDI0NSAxNjcKMjc3IDU1IDMwIDUgMzMgLTY2NCAzMyAtNDE5IDAgLTY3MSAtNCAtNjc1IC0xMHoiLz4KPHBhdGggZD0iTTE2MDAwIDEwMDIxIGMtMTEgLTggLTkgLTEyIDEzIC0yMCAxNiAtNiAzNiAtMTEgNDUgLTExIDM2IC0xIDEwNQotNDIgMTYxIC05NSA5OCAtOTMgMTM5IC0yMDUgMTc3IC00ODAgMTQgLTEwMyAxNyAtMjYzIDIxIC0xMTQ1IDQgLTc0MSA4Ci0xMDI3IDE2IC0xMDMyIDYgLTQgMjYgMiA0NCAxMyA0OCAzMCA2MSAzNyA0MTggMjE3IGwzMzAgMTY3IDYgMTA0NSBjMyA1NzUgOQoxMDU3IDEzIDEwNzIgMTMgNDQgMjQgNDcgMjAyIDYzIDM4NyAzNSA0NjkgMzggOTI5IDM5IDQ1OSAxIDY0NiAtNyA4NjAgLTM0CjU5MyAtNzcgODE2IC0xMjYgMTI2NSAtMjc3IDI4MCAtOTQgNTQ4IC0yMTcgNzkwIC0zNjQgNjMgLTM5IDEyNCAtNzUgMTM1IC04MgoyOTkgLTE3OSA2OTQgLTUzNSA4OTYgLTgwNyAxMTkgLTE2MSAyMzAgLTMyNCAyNjkgLTM5NSAxOCAtMzMgMzYgLTY1IDQxIC03MAoxMSAtMTUgMTA5IC0yMTIgMTA5IC0yMjAgMCAtNCAxMyAtMzYgMzAgLTcxIDUyIC0xMTMgMTYwIC00NDkgMTkzIC01OTkgNDkKLTIyNCA3MyAtNTMxIDU4IC03MjAgLTcgLTc3IC0xNiAtMTU2IC0yMSAtMTc1IC01IC0xOSAtMTEgLTYwIC0xNSAtOTAgLTMwCi0yNTMgLTE0NyAtNjA3IC0yNjggLTgwNyAtMTAyIC0xNzEgLTI5NiAtMzk1IC00NTIgLTUyMiAtNzQgLTYxIC0yNDQgLTE2NgotMzU3IC0yMjIgLTExMSAtNTUgLTg0IC02MiAxMDQgLTI5IDI2MSA0NiA0MTkgOTYgNjI3IDE5OSA0NDMgMjIwIDc0MyA1MzAKOTc4IDEwMTEgNjIgMTI2IDEwNSAyNjggMTU3IDUyMCA3OCAzNzggMjYgOTIzIC0xMjkgMTMzNSAtMTUgMzkgLTMwIDgxIC0zNAo5NSAtNSAxNCAtMjMgNTcgLTQxIDk1IC0xOCAzOSAtNDkgMTA5IC03MCAxNTcgLTY0IDE0NiAtMjU0IDQ0MiAtNDA3IDYzMwotMTgxIDIyNyAtNDgxIDUwOSAtNzE1IDY3MyAtMTg1IDEzMCAtMzA0IDIxMCAtMzYzIDI0MiAtNzIgNDAgLTQzMiAyMjAgLTQ0MAoyMjAgLTQgMCAtMzAgMTEgLTU4IDI0IC0xMjkgNjAgLTQ2MiAxNzcgLTYxMiAyMTYgLTM4IDEwIC0xMTUgMzAgLTE3MCA0NQotMjgwIDczIC03NDUgMTQ2IC0xMTQwIDE3NyAtMTkxIDE1IC0zNTcyIDIzIC0zNTk1IDl6Ii8+CjxwYXRoIGQ9Ik0yNjY0NSAxMDAyMCBjLTIzIC05IC0yMiAtMTAgNjkgLTM1IDEzMyAtMzcgMjM3IC0xNDkgMjg5IC0zMTAgMjgKLTg1IDQ2IC0yMTQgNjQgLTQ2MSAyOCAtMzY5IDI3IC00NDA3IDAgLTQ3NjggLTM3IC00ODUgLTExNSAtNjg3IC0zMDIgLTc3NgotNjQgLTMwIC04OCAtNTAgLTYzIC01MCA3IDAgMTE0MCAwIDI1MTggMCAxOTgyIDAgMjUwNyAzIDI1MTcgMTMgNiA2IDM3IDcxCjY5IDE0MiAzMSA3MiAxMDggMjQzIDE3MCAzODIgNjMgMTM5IDExNCAyNTQgMTE0IDI1NyAwIDMgMzggODggODQgMTg4IDQ2IDEwMQo5NiAyMTUgMTExIDI1MyAxNSAzOSA0NSAxMDUgNjYgMTQ3IDY2IDEzMiA0OSAxNDIgLTMzIDIwIC0yNDUgLTM2OCAtNzU5IC03NTcKLTEyNjEgLTk1NyAtMjc2IC0xMTAgLTYxNyAtMTkzIC05NTcgLTIzNSAtNDIyIC01MSAtMTA0NCAtNjMgLTE1NzUgLTMxIC01NzUKMzYgLTU2NyAzNCAtNjExIDE2MSAtMTggNTMgLTE5IDEwNyAtMTkgMTYxNyAwIDE1NjMgMCAxNTYzIDI1IDE1ODggMzMgMzMgOTYKNDkgNDE1IDEwOSAxOTggMzcgMzQ4IDQ5IDYwNSA0OSAzMzQgLTEgNTIyIC0yNyA4MTkgLTExNSAxNDcgLTQzIDI4OCAtMTQxCjM0MSAtMjM3IDQ5IC04OSA1MCAtODUgNTAgMzUyIDAgNDIyIDAgNDI3IC00MSA0MDYgLTI5IC0xNSAtMTkwIC00NyAtMzE5IC02MwotNjkgLTkgLTE3NCAtMjMgLTIzNSAtMzEgLTYwIC04IC0xMzcgLTE3IC0xNzAgLTIwIC0zMyAtMyAtOTggLTEwIC0xNDUgLTE1Ci00NyAtNSAtMTU3IC0xNiAtMjQ1IC0yNSAtMTYwIC0xNiAtMzM2IC0zOCAtNDUwIC01NSAtMzMgLTUgLTEzNiAtMTkgLTIzMAotMzAgLTkzIC0xMiAtMjA0IC0yNyAtMjQ1IC0zNSAtMTM1IC0yNCAtMTQ5IC0yNSAtMTY2IC04IC0xNSAxNSAtMTYgMTEyIC0xMQoxMTE3IDUgMTE0MCA3IDExOTAgNDYgMTIyOSAyNyAyNyA2MjEgNjAgMTA2NiA2MCA3MDEgLTEgMTA5MyAtNDYgMTUzMCAtMTc0CjIwNyAtNjEgMjgxIC04NyAzOTQgLTE0MSA2OCAtMzIgMTI1IC01OCAxMjcgLTU4IDkgMCAxODYgLTEwOCAyNDQgLTE0OCA4MwotNTggMTg3IC0xNTggMjU5IC0yNDcgMzggLTQ4IDU3IC02NSA1OSAtNTMgMiA5IC0xOCA4NSAtNDMgMTcwIC0yNiA4NCAtNjQKMjEyIC04NSAyODMgLTIxIDcyIC01OSAxOTMgLTgzIDI3MCAtMjQgNzcgLTUwIDE2NSAtNTcgMTk1IC03IDMwIC0xNyA2MSAtMjMKNjggLTExIDE0IC00NjQ3IDE3IC00NjgyIDJ6Ii8+CjxwYXRoIGQ9Ik0xOTI5MyA3ODA5IGMtNTEwIC0yOSAtMTA2MiAtMTc0IC0xNjgzIC00NDAgLTE1MSAtNjUgLTMwMiAtMTMxCi0zMzUgLTE0NyAtMzMgLTE2IC0xMDcgLTUxIC0xNjUgLTc3IC01OCAtMjcgLTEyNyAtNjEgLTE1NSAtNzUgLTI3IC0xNSAtOTAKLTQ5IC0xNDAgLTc1IC0zMTEgLTE2NSAtNzIwIC00MDIgLTEyMDUgLTcwMCAtMzQyIC0yMTAgLTk3OSAtNTk1IC05ODQgLTU5NQotMiAwIC03MSAtNDAgLTE1MyAtODggLTgxIC00OSAtMTcwIC0xMDEgLTE5OCAtMTE3IC0yNyAtMTUgLTExMSAtNjIgLTE4NQotMTA1IC0xODEgLTEwMyAtMjQ3IC0xNDAgLTQ2NSAtMjU1IC00OSAtMjYgLTk0IC01MSAtMTAwIC01NSAtNDEgLTMyIC04MjMKLTQxMyAtMTAzNSAtNTA1IC0xMjUgLTU0IC0yMDMgLTg4IC0yODUgLTEyNSAtODIgLTM3IC0zNTggLTE0OSAtNjAwIC0yNDMKLTYyMiAtMjQyIC0xNDQ3IC00NTkgLTIwNDggLTUzNyAtODggLTExIC0xODIgLTI2IC0yMTAgLTMyIGwtNTIgLTEyIDQ1IC03CmM1NSAtOSA3MTcgNyA4NTUgMjAgNjAwIDU4IDk0MyAxMjggMTQ5NyAzMDYgMzk2IDEyNyA3ODkgMjc2IDEwOTIgNDE0IDMzIDE2CjExMyA1MSAxNzYgNzkgMjE4IDk1IDQ2OCAyMTYgNzY1IDM3MCAyMzEgMTIwIDQwNyAyMTMgNDIwIDIyMiA2IDQgNjYgMzYgMTM1CjcwIDY5IDM1IDIwOCAxMTMgMzEwIDE3MyAxMDIgNjAgMjMyIDEzNyAyOTAgMTcyIDU4IDM0IDEzNyA3OSAxNzUgMTAwIDc1IDQxCjE1NyA4OCA0MDUgMjMyIDg1IDUwIDE5OSAxMTYgMjUyIDE0NyAyNzcgMTU5IDEwMjAgNTY3IDExMjAgNjE0IDM3IDE3IDEzNiA2NQoyMjAgMTA1IDE3OSA4NyAyODYgMTM3IDI5MiAxMzcgMyAwIDQzIDE4IDg5IDM5IDgzIDM5IDIyNCA5OSAzMDIgMTI4IDIyIDkgNDkKMTkgNjAgMjQgMjQyIDEwNCA5MjIgMjkzIDEyMTUgMzM3IDIyMiAzNCAyODMgNDAgNTUyIDU4IDI0MyAxNyAyNjggMTcgNDc1IDAKMTIwIC05IDI1OSAtMjMgMzA4IC0zMSA1MCAtOCAxMTIgLTE3IDEzOCAtMjAgNzIgLTEwIDM3OSAtODkgNDgyIC0xMjUgNTAgLTE3CjEyOCAtNDQgMTc1IC02MCAyMzAgLTc3IDU0OSAtMjI1IDY0MCAtMjk1IDg0IC02NSAxMTkgLTg3IDEzMiAtODIgMjQgOCAtMzA2CjMyNCAtNDUyIDQzMyAtNjE2IDQ1OCAtMTM1MSA2NzAgLTIxNjcgNjIzeiIvPgo8cGF0aCBkPSJNMjAwNDUgNzEzOSBjLTE0MCAtMTMgLTQxMiAtODYgLTU5MCAtMTU3IC01MTEgLTIwMyAtOTA4IC01OTIgLTEwNTQKLTEwMzEgLTc4IC0yMzcgLTEwMCAtNTM1IC01MiAtNzI2IDg0IC0zMzkgMjI2IC01NjkgNTE1IC04MzQgMjU5IC0yMzcgNzA0Ci00NjkgMTE0NiAtNTk2IDI2MyAtNzYgNjg2IC0xNDQgMTAyNCAtMTY1IDM1MCAtMjIgMjkxNiAtMTYgMjg2NSA3IC0yNyAxMgotMTg3IDM4IC00NTMgNzQgLTQ3NCA2MyAtMTMzNSAyMjggLTE4NTEgMzU0IC0zNTQgODcgLTc0NyAyMTcgLTk4MiAzMjYgLTQ2CjIxIC0xMDYgNDggLTEzNSA2MSAtMTU4IDY2IC00ODcgMjc3IC02MzIgNDA0IC0xNjIgMTQxIC0zMzQgMzQ4IC00MDggNDg5Ci0xNDMgMjc1IC0xODUgNjIwIC0xMDkgOTA5IDQxIDE1NSA5MCAyNTggMTgzIDM4MSAxNTggMjA5IDMzMSAzNDMgNTUzIDQyOCAyMgo4IDU4IDIyIDgwIDMwIDIyIDggNDggMTggNTggMjEgOSAzIDE3IDEyIDE3IDIxIDAgMTcgLTM3IDE4IC0xNzUgNHoiLz4KPHBhdGggZD0iTTQxNDMgMTUyNSBjLTEwOSAtMzAgLTIwMiAtOTcgLTI1MiAtMTgxIC02OSAtMTE3IC02MCAtMjk5IDIyIC00MjcKOTkgLTE1NCAzMzIgLTIwMiA1MTkgLTEwNiAxNzYgOTAgMjM3IDM4MiAxMTcgNTYzIC04MiAxMjMgLTI2NSAxOTEgLTQwNiAxNTF6Cm0xODYgLTYwIGMxNjcgLTU5IDI0MiAtMzA1IDE1MiAtNTAwIC02MyAtMTM1IC0yMzMgLTE5MSAtMzczIC0xMjIgLTE4NSA5MQotMjIzIDM3NyAtNzMgNTU1IDYxIDczIDE5MyAxMDMgMjk0IDY3eiIvPgo8cGF0aCBkPSJNODUxMyAxNTI1IGMtMTM1IC0zNyAtMjM1IC0xMjUgLTI3MyAtMjQxIC0yOSAtODYgLTI1IC0yMTggMTAgLTMwOQo0NyAtMTI0IDE4NyAtMjE1IDMzMCAtMjE1IDUzIDAgNjIgLTMgMTA2IC00MSA2MyAtNTIgMTU5IC0xMDYgMjA1IC0xMTQgMjcgLTUKNDcgLTEgNzggMTQgMzkgMjAgNTYgNTAgMjkgNTEgLTg0IDMgLTExMyAxMSAtMTc1IDQ3IC04MSA0NyAtODcgNjEgLTM0IDkxIDU5CjM0IDEzNiAxMjUgMTYxIDE5MiAzMiA4NSAzMiAyMTUgMSAyOTggLTQyIDExMyAtMTM2IDE5MyAtMjY2IDIyNyAtNzEgMTggLTEwNAoxOCAtMTcyIDB6IG0xNzkgLTYyIGM2NSAtMjUgMTExIC02NiAxNDEgLTEyNSA5NiAtMTkwIDI0IC00NTYgLTEzOSAtNTEyIC0yNzkKLTk1IC00ODcgMjMyIC0zMzIgNTIwIDU3IDEwNiAyMTYgMTYyIDMzMCAxMTd6Ii8+CjxwYXRoIGQ9Ik0xNDI2MiAxNTMwIGMtMTIxIC0yNSAtMjM5IC0xMTUgLTI4MyAtMjE1IC0zMSAtNzAgLTM4IC0yMTkgLTE1Ci0yOTkgMzggLTEyOSAxMjQgLTIwOSAyNTkgLTI0MSAyNTkgLTYxIDQ3MiA4OCA0ODUgMzQwIDYgMTA0IC04IDE2NyAtNTMgMjQ0Ci03NSAxMjcgLTI0NiAyMDIgLTM5MyAxNzF6IG0xODMgLTc0IGMxMTIgLTUyIDE2OSAtMTU5IDE2OSAtMzE2IDAgLTE0MyAtNDkKLTIzNyAtMTUzIC0yOTMgLTIzNCAtMTI4IC00ODUgMTIxIC00MDUgNDAxIDIxIDczIDM3IDEwMyA3NyAxNDggNzIgODMgMjA4CjEwOSAzMTIgNjB6Ii8+CjxwYXRoIGQ9Ik0yNTAxNiAxNTE4IGMtOSAtMTIgLTE2IC0yNiAtMTYgLTMxIDAgLTUgLTM1IC03OSAtNzcgLTE2NSAtNDIgLTg2Ci05OCAtMjA5IC0xMjMgLTI3MiAtMjYgLTYyIC01MiAtMTE2IC01OSAtMTE4IC03IC0yIC0zMyA0MiAtNjIgMTA1IC05NSAyMDIKLTEwOSAyMzMgLTEwOSAyMzcgMCAzIC0xOCA0MyAtNDAgOTAgLTIyIDQ3IC00MCA4OCAtNDAgOTEgMCA0IC03IDIyIC0xNiA0MQotMTYgMzMgLTU0IDQ4IC02OCAyNiAtMyAtNSAtMTIgLTkxIC0yMSAtMTkzIC0xNCAtMTYyIC00MSAtMzk1IC02MSAtNTE3IC01Ci0zNSAtNCAtNDEgMTYgLTQ3IDM1IC0xMSA0MyA4IDU2IDEzMiA3IDY1IDE3IDE1OSAyMyAyMDggNiA1MCAxMSAxMTUgMTEgMTQ2CjAgMzEgMyA1OSA2IDYyIDkgOSA0NCAtMTEgNDQgLTI1IDAgLTYgMTYgLTQ3IDM2IC05MiAxOSAtNDQgMzkgLTkwIDQ0IC0xMDEgNAotMTEgMzUgLTc4IDY4IC0xNTAgMzMgLTcxIDYzIC0xNDAgNjYgLTE1MiAxNiAtNTEgNTIgLTMwIDc5IDQ3IDE5IDU1IDExNCAyODQKMTY0IDM5OCA0OCAxMDkgNjUgMTA4IDc1IC0zIDQgLTQ0IDEyIC0xMjkgMTggLTE5MCA2IC02MCAxNCAtMTQ1IDE3IC0xODggNQotNzEgOCAtNzkgMzAgLTg4IDMyIC0xMiAzOSAtMTEgNTYgNSAxMiAxMyAxMyAyNyAxIDk4IC03IDQ2IC0yMCAxNTcgLTI4IDI0OAotOSA5MSAtMjEgMjE3IC0yNyAyODAgLTE0IDE0MCAtMjkgMTY3IC02MyAxMTh6Ii8+CjxwYXRoIGQ9Ik0yOTYxMCAxNTMzIGMtMjEzIC0yMyAtMzYwIC0xODQgLTM2MCAtMzk0IDAgLTMwNCAzMTYgLTQ2OSA2MzMgLTMzMQpsNDcgMjEgMiAxMjYgYzEgNjkgMiAxMzMgMiAxNDMgMSAxNSAtMTIgMTggLTk0IDIyIC0xMTEgNiAtMTMyIDMgLTEyOCAtMTkgMgotMTIgMTggLTE3IDYwIC0yMSAzMSAtMyA2MCAtOSA2NSAtMTMgNCAtNSA3IC01MCA1IC0xMDAgLTQgLTExMCAtMTcgLTEyOAotMTA5IC0xNDcgLTI4MSAtNTkgLTQ3OCAyMzUgLTM0MCA1MDYgNTIgMTAyIDEzNSAxNDkgMjYyIDE0OSA4OSAwIDE1MiAtMjcKMTk0IC04MiAyMCAtMjcgMjEgLTI4IDM2IC05IDggMTEgMTUgMzAgMTUgNDIgMCA1OSAtMTY3IDEyMCAtMjkwIDEwN3oiLz4KPHBhdGggZD0iTTI3NjUgMTUxOSBjLTMgLTggLTQgLTE4MSAtMyAtMzg0IGwzIC0zNzAgMTY1IDMgYzE4NyA0IDIyMSAxMCAyNzcKNTEgMTE1IDg0IDEwNSAyNjkgLTE5IDMzMiAtNDUgMjMgLTQ3IDMzIC0xMyA1NSA0NCAyOSA2NSA3NSA2NSAxNDIgMCA1NSAtMwo2NSAtMzIgOTggLTU3IDY1IC0xMDEgNzggLTI4MCA4MiAtMTI3IDMgLTE1OSAxIC0xNjMgLTl6IG0zMjQgLTY0IGMzNiAtMTggNjEKLTcxIDYxIC0xMjkgMCAtNDAgLTUgLTUyIC0zOCAtODcgLTM3IC00MCAtMzcgLTQwIC0xMzQgLTQ2IC0xMzEgLTggLTEyOCAtMTEKLTEyOCAxNDIgMCA2NyAzIDEyNSA3IDEyOCAxMyAxNCAyMDMgNyAyMzIgLTh6IG0xMSAtMzM1IGM2MCAtMzEgODQgLTcyIDg0Ci0xNDUgMCAtMTEwIC01MCAtMTQ2IC0yMDcgLTE1MyAtMTMyIC02IC0xMjcgLTEyIC0xMjcgMTYzIDAgNzggMyAxNDUgNyAxNDggMwo0IDUxIDcgMTA1IDcgNzkgMCAxMDcgLTQgMTM4IC0yMHoiLz4KPHBhdGggZD0iTTUyMTggMTUxNyBjLTE5IC0xOSAtMTkgLTUzMyAwIC01OTUgMTggLTU4IDg3IC0xMjcgMTQ0IC0xNDMgMjMgLTcKODQgLTEzIDEzMyAtMTMgNzkgLTEgOTcgMiAxNDggMjcgMTE1IDU3IDEyOSAxMTEgMTI1IDQ4MiAtMyAyNTAgLTMgMjUwIC0yOAoyNTAgLTI1IDAgLTI1IDAgLTMwIC0yOTAgLTUgLTMwMiAtOCAtMzIxIC01MiAtMzYyIC01NCAtNTEgLTE3NiAtNzAgLTI0OSAtMzkKLTQxIDE3IC05NCA3MSAtMTA4IDEwOSAtNyAxNyAtMTEgMTI5IC0xMSAyODggMCAxNjAgLTQgMjY4IC0xMCAyODAgLTEyIDIyCi00MyAyNSAtNjIgNnoiLz4KPHBhdGggZD0iTTY0NDAgMTUyMCBjLTg5IC01IC05NSAtNiAtOTggLTI3IC0zIC0yMyAtMiAtMjMgMTExIC0yMyA4MCAwIDExOAotNCAxMjUgLTEyIDYgLTggOSAtMTI5IDcgLTMzMyAtMSAtMTc2IDIgLTMyOCA3IC0zMzcgMTQgLTI5IDc2IC0yNCA4NCA1IDMgMTMKMyAxNjYgMCAzNDAgLTUgMjY5IC0zIDMxNyA5IDMyNyAxMCA5IDQ4IDExIDEyMSA5IDkzIC00IDEwOCAtMiAxMTggMTMgNyAxMSA3CjIxIDEgMjYgLTEyIDExIC0zNTMgMjAgLTQ4NSAxMnoiLz4KPHBhdGggZD0iTTc1MjcgMTUxOCBjLTE2IC0xMiAtMTcgLTQ0IC0xNSAtMzgzIGwzIC0zNzAgNDAgMCA0MCAwIDMgMzczIGMyCjM3MiAyIDM3MiAtMjQgMzgyIC0zMSAxMiAtMjcgMTIgLTQ3IC0yeiIvPgo8cGF0aCBkPSJNOTYwMSAxNTE2IGMtOSAtMTAgLTEwIC04OSAtNiAtMjk2IDYgLTMwNSAxMCAtMzMxIDY1IC0zODkgNTkgLTYxCjIwMiAtODcgMzEzIC01NyA4NSAyNCAxMzcgNjEgMTY3IDEyMSAyNSA1MCAyNSA1MSAyNSAzMzQgMCAyNTAgLTIgMjg1IC0xNgoyOTQgLTkgNiAtMjQgNyAtMzMgNCAtMTQgLTYgLTE2IC0zMyAtMTYgLTI0MyAwIC0yODAgLTkgLTM1MSAtNTMgLTQwMSAtNDUKLTUyIC04MiAtNjcgLTE2MiAtNjcgLTg1IC0xIC0xMjUgMTkgLTE3MCA4MyAtMzAgNDMgLTMwIDQzIC0zMyAzMjQgLTIgMTc5IC03CjI4NiAtMTQgMjk0IC0xNCAxNyAtNTMgMTcgLTY3IC0xeiIvPgo8cGF0aCBkPSJNMTA4MjkgMTUxOSBjLTcgLTQgLTExIC0xMzAgLTExIC0zNzQgMCAtMzkxIDAgLTM5MiA0NyAtMzgwIDExIDIKMTA5IDUgMjE4IDUgMTk4IDAgMTk4IDAgMTk1IDI4IC0zIDI3IC0zIDI3IC0xODMgMjcgbC0xODAgMCAtMyAxMzkgYy0yIDk4IDEKMTQzIDEwIDE1MyAxMCAxMiAzNiAxNCAxNDAgMTEgMTMxIC0zIDE1NyAzIDE0NSAzNiAtNSAxMyAtMzEgMTYgLTE0OSAxOApsLTE0MyAzIC02IDEzMCBjLTUgMTExIC0zIDEzMiAxMCAxNDMgMTIgMTEgNTUgMTMgMTg2IDEwIDE3MCAtMyAxNzAgLTMgMTczCjIwIDIgMTIgLTMgMjQgLTEwIDI3IC0yMSA3IC00MjggMTEgLTQzOSA0eiIvPgo8cGF0aCBkPSJNMTMyNTEgMTUxNiBjLTggLTkgLTExIC02NCAtMTAgLTE2NiAwIC04MyAtMiAtMTU0IC01IC0xNTcgLTMgLTMKLTk0IC01IC0yMDMgLTQgLTE1NSAwIC0yMDAgNCAtMjA4IDE0IC02IDggLTExIDc5IC0xMyAxNTggLTIgNzkgLTcgMTQ4IC0xMQoxNTIgLTUgNSAtMjEgNyAtMzcgNSAtMjkgLTMgLTI5IC0zIC0zMiAtMzc1IGwtMiAtMzczIDQwIDAgYzI1IDAgNDAgNSA0MSAxMwowIDYgMCA4MSAtMSAxNjUgLTEgMTA3IDIgMTU3IDEwIDE2OCAxNiAxOSA0MDQgMjEgNDE2IDIgNCAtNiA2IC04NSA1IC0xNzQgLTIKLTE2MyAtMiAtMTYzIDIzIC0xNzAgNjQgLTE2IDYxIC0zNyA2NCAzNzAgMiAyODkgLTEgMzcxIC0xMCAzNzggLTIwIDEyIC01NCA5Ci02NyAtNnoiLz4KPHBhdGggZD0iTTE2NDgzIDE1MjIgYy00NSAtMiAtNzIgLTcgLTc1IC0xNSAtMSAtNyAtMiAtMTc1IDAgLTM3NCBsMiAtMzYyCjIxNCAtMyBjMjQ4IC0zIDI0OCAtMyAyNDQgMjUgLTMgMjEgLTggMjIgLTE4OCAyNyBsLTE4NSA1IC0zIDEzOSBjLTIgOTQgMQoxNDMgOSAxNTIgOSAxMSAzNyAxMyAxMzEgMTAgMTQyIC01IDE1OCAtMiAxNTggMjkgMCAzMiAtOCAzMyAtMTQ3IDI3IC0xNjAgLTYKLTE1NCAtMTIgLTE1MiAxNDIgMSA2NyA2IDEyNyAxMSAxMzQgOCA5IDU2IDEyIDE4MCAxMiAxNDQgMCAxNzAgMiAxNzUgMTYgMyA4CjIgMTkgLTMgMjQgLTEwIDkgLTI1MCAxNyAtMzcxIDEyeiIvPgo8cGF0aCBkPSJNMjE4NzIgMTUxOCBjLTkgLTkgLTEyIC0xMDYgLTEyIC0zNzQgMCAtMzk3IDAgLTM5NiA1NyAtMzc3IDI4IDEwCjI4IDEwIDMzIDE4NCBsNSAxNzQgMTk5IDMgYzE0NCAyIDIwMiAtMSAyMTMgLTEwIDEyIC05IDE0IC00MiAxMyAtMTY3IC0xIC04NgotMSAtMTYyIC0xIC0xNjggMSAtMTQgODEgLTE5IDgxIC01IDAgNCAyIDEyNiA0IDI3MiAyIDE0NiAxIDMxMSAtMiAzNjcgLTUKMTAxIC01IDEwMSAtMzMgMTA1IC01MSA4IC01NCAxIC01MiAtMTU5IDEgLTgxIC0yIC0xNTQgLTcgLTE2MiAtMTEgLTE5IC0zOTYKLTI3IC00MTggLTkgLTExIDEwIC0xMyA0MyAtMTEgMTY3IDMgMTQ2IDMgMTU1IC0xNiAxNjIgLTI5IDExIC00MCAxMCAtNTMgLTN6Ii8+CjxwYXRoIGQ9Ik0yMzM4MyAxNTE4IGMtMTEgLTE0IC00MyAtODMgLTQzIC05MSAwIC0zIC0yMSAtNTAgLTQ2IC0xMDQgLTI2IC01NAotNjkgLTE1NCAtOTYgLTIyMyAtMjggLTY5IC03MCAtMTY3IC05NCAtMjE5IC00NiAtOTggLTQ2IC0xMTkgLTEgLTEwNyAyMCA1CjMxIDIyIDU4IDg4IDU1IDEzOSAzNiAxMjggMjI0IDEyOCAxODUgMCAxNzkgMyAyMTUgLTkwIDQ2IC0xMjEgNTQgLTEzMCAxMDUKLTEzMCAzNyAwIDM3IDExIDEgOTYgLTE4MiA0MzIgLTI1MCA1OTUgLTI2MyA2MjcgLTE2IDM4IC00MiA0OCAtNjAgMjV6IG00NwotMjIwIGMxOCAtNDYgNDggLTExNiA2NyAtMTU2IDI0IC01MyAzMSAtNzcgMjQgLTg2IC0xNCAtMTYgLTI2NiAtMjIgLTI3NiAtNgotMTAgMTYgMTI2IDMzMCAxNDMgMzMwIDUgMCAyMyAtMzcgNDIgLTgyeiIvPgo8cGF0aCBkPSJNMjU4MDIgMTUxNSBjLTMgLTUgLTcgLTE3MiAtOSAtMzcyIC0yIC0zMzUgLTEgLTM2MyAxNSAtMzcxIDkgLTUgOTQKLTUgMTg3IC0yIDE4MiA3IDIyMSAxNyAyNzIgNzIgNDYgNDkgNjcgMTQ5IDQ0IDIxMCAtMTIgMzIgLTYwIDc5IC05MyA5MCAtMzcKMTMgLTM1IDIyIDEyIDc1IDQ3IDUzIDU3IDk0IDQwIDE2MyAtMTYgNjYgLTcwIDExNSAtMTQ0IDEyOSAtNzAgMTQgLTMxNiAxOQotMzI0IDZ6IG0zMDMgLTU5IGM4OCAtMzcgOTkgLTE2MyAyMSAtMjM2IC0yNiAtMjMgLTM0IC0yNSAtMTM0IC0yNSBsLTEwNyAwCi0zIDEyNCBjLTIgODIgMSAxMjggOSAxMzcgMTYgMTkgMTY4IDE5IDIxNCAweiBtMzQgLTM0NiBjODYgLTQ4IDEwOSAtMTU3IDQ5Ci0yMjYgLTQ2IC01MyAtODEgLTY0IC0xOTcgLTY0IC04MSAwIC0xMDAgMyAtMTA1IDE2IC05IDIyIC03IDI2NyAyIDI4MCAxMyAyMAozNiAyNCAxMjIgMjEgNjkgLTIgOTQgLTggMTI5IC0yN3oiLz4KPHBhdGggZD0iTTI2OTU4IDE1MTkgYy0xNyAtOSAtMTggLTM0IC0xOCAtMjkyIDAgLTI3NiAxIC0yODMgMjQgLTMzMyA0MSAtODkKMTI5IC0xMzQgMjYyIC0xMzQgMTIzIDAgMjE0IDQ1IDI1NCAxMjUgMjUgNDkgMjUgNTQgMjggMzQyIDQgMjkxIDQgMjkxIC0xOAoyOTggLTEyIDQgLTI2IDMgLTMwIC0yIC01IC00IC0xMCAtMTM0IC0xMiAtMjg4IC0zIC0zMDUgLTQgLTMxMCAtNjUgLTM2NyAtMzkKLTM3IC03MyAtNDggLTE0OCAtNDggLTEwMCAwIC0xNDYgMjYgLTE4OCAxMDUgLTIwIDM4IC0yMSA1MiAtMjAgMzA1IDEgMTQ2IC0xCjI3MCAtNSAyNzYgLTExIDE3IC00NSAyNCAtNjQgMTN6Ii8+CjxwYXRoIGQ9Ik0yODE3OSAxNTE5IGMtOSAtNSAtMTMgLTI0MCAtMTAgLTU5MiAxIC0xNzEgMyAtMTc2IDU2IC0xNjMgMjUgNiAyNQo2IDI1IDE2NCAwIDExMCA0IDE2MiAxMiAxNzAgMTMgMTMgNjYgMTYgOTIgNiAxNCAtNSAxMTMgLTEzNiAxOTAgLTI1MSAxNSAtMjMKMzYgLTQ5IDQ3IC01OSAyMSAtMTkgMTI2IC0zNiAxMzUgLTIzIDIgNCAtMTcgMjkgLTQzIDU2IC00NyA0NyAtMjA1IDI1NyAtMjExCjI4MCAtMiA2IDE5IDE5IDQ3IDI4IDg0IDI3IDEzMSA5NSAxMzEgMTg2IDAgODQgLTQzIDE0NiAtMTI2IDE4MSAtMzAgMTIgLTMyOQoyOCAtMzQ1IDE3eiBtMjk2IC02MyBjOTUgLTQwIDk5IC0yMTEgNiAtMjczIC0yOSAtMjAgLTQ3IC0yMyAtMTIzIC0yMyAtODYgMAotODkgMSAtOTggMjYgLTExIDI4IC0xNCAyNjcgLTMgMjc3IDEzIDEzIDE4MyA3IDIxOCAtN3oiLz4KPHBhdGggZD0iTTE1MjEwIDE0OTUgYzAgLTI1IDAgLTI1IDExOSAtMjUgODUgMCAxMjIgLTQgMTI4IC0xMiA0IC03IDggLTQ3IDgKLTg4IDIgLTUzNiA0IC01OTggMjUgLTYwNSAxMCAtMyAyOCAtMSA0MCA1IDIwIDEwIDIwIDE5IDIwIDM1MCAwIDM5NCAtMTkgMzQ4CjE0NSAzNTMgOTMgMiAxMDAgMyAxMDAgMjIgMCAxOSAtOCAyMCAtMjkyIDIzIC0yOTMgMiAtMjkzIDIgLTI5MyAtMjN6Ii8+CjxwYXRoIGQ9Ik0xNzUyMCAxNTAzIGMxIC0xMCAtMSAtMTc3IC00IC0zNzAgLTMgLTI0NyAtMSAtMzU1IDYgLTM1OSAxOCAtMTEKNDI5IC03IDQ0MCA0IDYgNiA4IDE4IDUgMjYgLTUgMTQgLTMxIDE2IC0xNzYgMTYgLTE1NCAwIC0xNzEgMiAtMTgwIDE4IC01IDEwCi0xMCAxNTQgLTEwIDM0MCAwIDE3OCAtMyAzMjcgLTYgMzMzIC0xMiAxOCAtNzUgMTEgLTc1IC04eiIvPgo8cGF0aCBkPSJNMTk5MDIgMTE4MCBjLTQ0IC00MSAtMTEgLTEyMCA1MCAtMTIwIDMxIDAgNjggNDEgNjggNzUgMCA1NCAtNzcgODMKLTExOCA0NXoiLz4KPC9nPgo8L3N2Zz4=)}
+/* TIDE 13.12.2026: das TIDE-Logo (Roberts Entwurf, Datei des Kleids catgun-wortmarke.svg, unverändert, 3300 × 1062) in Kalk, mittig im Feld der früheren Wortmarke wie in der Seitenleiste der Zentrale */
+.li-wm{width:150px;aspect-ratio:3300/1062;background:#f7eee0}
+.li-mkopf .li-wm{width:112px;aspect-ratio:3300/1062}
+/* livre-F03, F09 (09.12.2026): Die Farbleisten zeichnet der Browser erst, wenn sie ans Fenster kommen; beim Einsetzen einer Ansicht und beim Browser-Zurück
+   baute er sie sonst im selben Bild mit (Chromium zwei Bilder um 70 ms). Gleiche Farben und Masse; die Höhe merkt sich der Browser nach dem ersten Zeichnen. */
+[data-palette]{content-visibility:auto;contain-intrinsic-size:auto 520px}
+/* livre-F05, F03, F09: ruhende Farbleisten (livre.js palWach) ohne Karten; sie liegen weit unter dem Fenster und behalten ihre Höhe (content-visibility oben) */
+[data-palette].pal-ruht .li-fk2,[data-palette].pal-ruht .li-fz{display:none}
+/* livre-F05, F09: Blöcke unter dem Fenster erscheinen beim Laden und beim Zurück je einer pro Bild nach dem ersten (livre.js spaeter) */
+#ansicht>.li-spaeter{display:none}
+/* KINILAW 11.12.2026: Titel der Übersicht «Marken-buch» (Archivo Expanded, ein langes Wort mit weicher Trennstelle) eine Stufe kleiner als «Brand book» in Gloock,
+   damit «Marken-» links neben der Fotospalte bleibt. Gleiche Stufen wie vorher, je rund 0,82. */
+.li-held.dx-bheld .dx-ghi h2{font-size:112px}
+@media (max-width:1360px){.li-held.dx-bheld .dx-ghi h2{font-size:97px}}
+@media (max-width:1000px){.li-held.dx-bheld .dx-ghi h2{font-size:79px}}
+@media (max-width:600px){.li-held.dx-bheld .dx-ghi h2{font-size:54px}}
+
+/* TIDE Titelgrösse (Robert 15.12.2026): ein Mass für den Haupttitel aller Werkzeuge, 100 px bei 1440, im selben Verhältnis bei anderen Breiten, nie unter 52 px (390). */
+html body .li-held.dx-bheld .dx-ghi h2{font-size:max(52px, 6.9444vw)!important}

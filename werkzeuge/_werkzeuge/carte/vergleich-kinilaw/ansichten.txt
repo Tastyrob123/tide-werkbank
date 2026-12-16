@@ -1,0 +1,30 @@
+# name | url-catgun | url-kinilaw   (Speisekarten · Menus & price lists; Grösse im Namen: @Breite×Höhe, sonst 1440×900; nach «!»: Aktion)
+# Cat & Gun hat drei Karten (Drinks, Coffee & juices, Kitchen), KINILAW zwei (Siargao, Hamburg). Gegenstücke: Kitchen ↔ Siargao, Drinks ↔ Hamburg.
+uebersicht | http://127.0.0.1:9729/_werkzeuge/carte/ | http://127.0.0.1:9790/_werkzeuge/carte/
+uebersicht@390x844 | http://127.0.0.1:9729/_werkzeuge/carte/ | http://127.0.0.1:9790/_werkzeuge/carte/
+karte-1 | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9790/_werkzeuge/carte/#siargao
+karte-1@390x844 | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9790/_werkzeuge/carte/#siargao
+karte-2 | http://127.0.0.1:9729/_werkzeuge/carte/#drinks | http://127.0.0.1:9790/_werkzeuge/carte/#hamburg
+karte-2@390x844 | http://127.0.0.1:9729/_werkzeuge/carte/#drinks | http://127.0.0.1:9790/_werkzeuge/carte/#hamburg
+karte-3 | http://127.0.0.1:9729/_werkzeuge/carte/#coffee-juices | (keine dritte Karte bei KINILAW)
+karte-1-website | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9790/_werkzeuge/carte/#siargao ! Knopf «Website» über der Vorschau
+karte-1-seite-2 | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9790/_werkzeuge/carte/#siargao ! «Seite 2»
+karte-1-punkte | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9790/_werkzeuge/carte/#siargao ! Schalter «Punkte»
+karte-1-erweitert | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9790/_werkzeuge/carte/#siargao ! «Erweitert», Klick auf einen Namen im Blatt
+karte-1-eintrag | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9790/_werkzeuge/carte/#siargao ! Stift an einem Gericht
+karte-1-neu | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9790/_werkzeuge/carte/#siargao ! «Eintrag hinzufügen» an einem Abschnitt
+karte-1-ueberall | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9790/_werkzeuge/carte/#siargao ! Beschreibung eines Gerichts ändern → «Überall ändern»
+karte-1-vorher-nachher | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9790/_werkzeuge/carte/#siargao ! nach einer Änderung «Vorher, nachher»
+karte-1-test-pdf | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9790/_werkzeuge/carte/#siargao ! «Test-PDF»
+karte-1-veroeffentlichen | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9790/_werkzeuge/carte/#siargao ! «Veröffentlichen»
+karte-1-fassungen | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9790/_werkzeuge/carte/#siargao ! «Fassungen» im Kopf, «In den Entwurf legen»
+fassungen | http://127.0.0.1:9729/_werkzeuge/carte/#versionen | http://127.0.0.1:9790/_werkzeuge/carte/#versionen
+fassungen@390x844 | http://127.0.0.1:9729/_werkzeuge/carte/#versionen | http://127.0.0.1:9790/_werkzeuge/carte/#versionen
+rundgang | http://127.0.0.1:9729/_werkzeuge/carte/?rundgang | http://127.0.0.1:9790/_werkzeuge/carte/?rundgang
+anleitung | http://127.0.0.1:9729/_werkzeuge/carte/anleitung.html | http://127.0.0.1:9790/_werkzeuge/carte/anleitung.html
+anleitung@390x844 | http://127.0.0.1:9729/_werkzeuge/carte/anleitung.html | http://127.0.0.1:9790/_werkzeuge/carte/anleitung.html
+pruefung | http://127.0.0.1:9729/_werkzeuge/carte/pruefung.html | http://127.0.0.1:9790/_werkzeuge/carte/pruefung.html
+pruefung@390x844 | http://127.0.0.1:9729/_werkzeuge/carte/pruefung.html | http://127.0.0.1:9790/_werkzeuge/carte/pruefung.html
+pruefung-herunterladen | http://127.0.0.1:9729/_werkzeuge/carte/pruefung.html | http://127.0.0.1:9790/_werkzeuge/carte/pruefung.html ! «Herunterladen» (alle Daten als JSON)
+pdf-1 | http://127.0.0.1:9729/_werkzeuge/carte/api/pdf?z=kitchen | http://127.0.0.1:9790/_werkzeuge/carte/api/pdf?z=siargao
+pdf-2 | http://127.0.0.1:9729/_werkzeuge/carte/api/pdf?z=drinks | http://127.0.0.1:9790/_werkzeuge/carte/api/pdf?z=hamburg

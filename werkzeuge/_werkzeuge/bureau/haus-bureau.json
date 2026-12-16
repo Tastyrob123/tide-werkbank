@@ -1,0 +1,81 @@
+{
+ "_lies_mich": "Hausdatei von Edit website (bureau-F47, 09.12.2026): was nur zu diesem Haus gehört und nicht in der gemeinsamen Hausdatei _werkzeuge/_haus/haus.json steht (Name, Kürzel, Ort, Ansprechperson, Namen und Ports der Werkzeuge stehen dort). Gelesen von stamm/werkzeuge/website/hausdatei.py; der Server gibt die Werte an den Browser. Werte unverändert aus dem Code vom 09.12.2026 übernommen. TIDE 13.12.2026: Vorwahl, Uhr, Preiszeichen und fertige Hinweise auf TIDE umgestellt (Website deutsch, ein Haus in Övelgönne, Hamburg).",
+ "vorwahl": "+49",
+ "_vorwahl": "Telefonlinks: «040 …» wird «tel:+4940…» (Deutschland). Die Nummer des Hauses ist nicht belegt (OFFEN-TIDE.md), das Feld ist leer.",
+ "uhr_versatz": 1,
+ "_uhr_versatz": "Fester Abstand zu UTC für Hausdateien ohne Zeitzone.",
+ "uhr_zeitzone": "Europe/Berlin",
+ "_uhr_zeitzone": "Uhr des Hauses für datierte Gästehinweise, mit Sommerzeit.",
+ "preis_zeichen": "€",
+ "_preis_zeichen": "Muster für Preise (€): Preise gehören zu «Karten & Preise», Zimmerpreise stehen als Text der Website",
+ "hinweis_vorlagen": [
+  [
+   "kalender",
+   "An einem Tag geschlossen",
+   "Am [Datum] ist [Restaurant oder Bar] geschlossen. Ab [Datum] sind wir wieder für Sie da."
+  ],
+  [
+   "uhr",
+   "Zeiten an Feiertagen",
+   "Am [Datum] hat [Restaurant oder Bar] von [Uhrzeit] bis [Uhrzeit] geöffnet."
+  ],
+  [
+   "mond",
+   "Heute früher zu",
+   "Die Bar am Steg schliesst heute früher, um [Uhrzeit]."
+  ],
+  [
+   "schild",
+   "Geschlossene Gesellschaft",
+   "Am [Datum] ab [Uhrzeit] geschlossene Gesellschaft in [Restaurant oder Bar]."
+  ],
+  [
+   "verbergen",
+   "Bereich geschlossen",
+   "[Bereich] ist heute geschlossen. Alles andere ist wie gewohnt geöffnet."
+  ],
+  [
+   "pin",
+   "Anreise",
+   "Am [Datum]: [was sich bei der Anreise ändert]."
+  ],
+  [
+   "megafon",
+   "Besonderer Abend",
+   "Am [Datum] ab [Uhrzeit]: [was stattfindet]."
+  ],
+  [
+   "menu",
+   "Neu auf der Karte",
+   "Neu auf der Karte von [Restaurant]: [Gericht]."
+  ]
+ ],
+ "_hinweis_vorlagen": "Fertige Hinweise in «Hinweis für Gäste», je [Symbol, Titel, Satz], deutsch wie die Website (TIDE 13.12.2026, Rollen wie bei Cat & Gun; statt des Sonntagsmarkts von Cat & Gun die Anreise mit Fähre 62 und Bus 112). Ohne Personen, ohne Buchungsweg (nicht belegt). Titel = Schlüssel in catgun.json «hinweis_fotos».",
+ "namen_sonst": {
+  "werkbank": "Werkbank"
+ },
+ "nachbar_namen": {
+  "maison": "Zentrale",
+  "carte": "Karten & Preise",
+  "reception": "Anfragen-Postfach",
+  "livre": "Logo & Farben",
+  "registre": "Besucherbuch",
+  "imprimerie": "Druck & Instagram",
+  "sticker": "Ihre Sticker",
+  "markenbuch-editor": "Ihr Markenbuch"
+ },
+ "nachbar_saetze": {
+  "maison": "Übersicht über die Werkzeuge und ihren Stand.",
+  "carte": "Gerichte, Getränke und Preise für die Karten und die Website.",
+  "reception": "Anfragen und Fragen der Gäste.",
+  "livre": "Logo, Fotos, Farben und Schriften des Hauses.",
+  "registre": "Besuche, Herkunft und aufgerufene Seiten.",
+  "imprimerie": "Drucksachen und Beiträge für Instagram.",
+  "sticker": "Sticker des Hauses bearbeiten.",
+  "markenbuch-editor": "Logo, Farben, Schriften und Fotos bearbeiten.",
+  "werkbank": "Werkzeuge und Unterlagen des Hauses."
+ },
+ "_nachbar_saetze": "Satz auf der Seite «läuft auf diesem Rechner noch nicht» (nachbar.html) je Werkzeug, wie in oberflaeche/kleid/catgun.js (WO_HAUS.saetze)",
+ "log_sprache": "de",
+ "_log_sprache": "KINILAW 11.12.2026: Zeilen im Log (Frühere Fassungen) deutsch wie die Website (api.py › log_zeile)"
+}

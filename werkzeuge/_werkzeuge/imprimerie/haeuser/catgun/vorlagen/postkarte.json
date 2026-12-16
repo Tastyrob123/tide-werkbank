@@ -1,0 +1,149 @@
+{
+"art": "postkarte",
+"format": "a6q",
+"vorlagen": [
+{
+"id": "postkarte-001",
+"titel": "Postkarte · Grüsse aus Övelgönne",
+"bereich": "Das Haus",
+"vorlage": "ansicht",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b24",
+"titel": "Grüsse aus Övelgönne",
+"unter": "TIDE"
+},
+"rueck": {
+"vorlage": "kartengruss",
+"inhalt": {
+"titel": "Am Elbstrand von Övelgönne, Hamburg.",
+"text": ""
+},
+"ton": "hell"
+}
+},
+{
+"id": "postkarte-002",
+"titel": "Postkarte · Die Bar am Steg",
+"bereich": "Bar am Steg",
+"vorlage": "ansicht",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b27",
+"titel": "Die Bar am Steg",
+"unter": "80 Meter draussen auf der Elbe"
+},
+"rueck": {
+"vorlage": "kartengruss",
+"inhalt": {
+"titel": "Am Elbstrand von Övelgönne, Hamburg.",
+"text": ""
+},
+"ton": "hell"
+}
+},
+{
+"id": "postkarte-003",
+"titel": "Postkarte · Die Steghäuser am Abend",
+"bereich": "Die Zimmer",
+"vorlage": "ansicht",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b04",
+"titel": "Die Steghäuser am Abend",
+"unter": "Övelgönne · Hamburg"
+},
+"rueck": {
+"vorlage": "kartengruss",
+"inhalt": {
+"titel": "Am Elbstrand von Övelgönne, Hamburg.",
+"text": ""
+},
+"ton": "hell"
+}
+},
+{
+"id": "postkarte-004",
+"titel": "Postkarte · Ebbe und Flut",
+"bereich": "Das Haus",
+"vorlage": "deckel",
+"ton": "creme",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "53°33′ N · 10°00′ E",
+"titel": "Ebbe und Flut",
+"unter": "Zweimal am Tag",
+"fuss": ""
+},
+"rueck": {
+"vorlage": "kartengruss",
+"inhalt": {
+"titel": "Am Elbstrand von Övelgönne, Hamburg.",
+"text": ""
+},
+"ton": "hell"
+}
+},
+{
+"id": "postkarte-005",
+"titel": "Postkarte · Lotsensuite",
+"bereich": "Die Zimmer",
+"vorlage": "fenster",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b19",
+"ueber": "Oberstes Geschoss",
+"titel": "Lotsensuite",
+"unter": "Fernglas am Fenster",
+"text": ""
+},
+"rueck": {
+"vorlage": "kartengruss",
+"inhalt": {
+"titel": "Am Elbstrand von Övelgönne, Hamburg.",
+"text": ""
+},
+"ton": "hell"
+}
+}
+]
+}

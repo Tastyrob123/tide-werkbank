@@ -1,0 +1,115 @@
+{
+"art": "plakat",
+"format": "a3h",
+"vorlagen": [
+{
+"id": "plakat-001",
+"titel": "Plakat · TIDE",
+"bereich": "Das Haus",
+"vorlage": "fenster",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b08",
+"ueber": "Övelgönne · Hamburg",
+"titel": "Am Elbstrand von Övelgönne",
+"unter": "Boutique Hotel",
+"text": "32 Zimmer auf drei Geschossen. Der Steg führt 80 Meter in die Elbe."
+}
+},
+{
+"id": "plakat-002",
+"titel": "Plakat · KINILAW",
+"bereich": "KINILAW",
+"vorlage": "buehne",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b20",
+"ueber": "Philippinisch",
+"titel": "KINILAW",
+"text": "Roher Fisch aus Nord- und Ostsee, mariniert mit Calamansi, Kokosessig und Kokosmilch.",
+"aktion": "Tische unter den Arkaden, im Sommer auch auf dem Sand."
+}
+},
+{
+"id": "plakat-003",
+"titel": "Plakat · MARISMA",
+"bereich": "MARISMA",
+"vorlage": "geteilt",
+"ton": "creme",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b16",
+"ueber": "Spanisch",
+"titel": "MARISMA",
+"text": "Spanisch für das Marschland am Meer, das die Tide überflutet.",
+"aktion": "Räuchereiche, Terrakotta, grüne Fliesen."
+}
+},
+{
+"id": "plakat-004",
+"titel": "Plakat · ARVE",
+"bereich": "ARVE",
+"vorlage": "buehne",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b22",
+"ueber": "Schweiz",
+"titel": "ARVE",
+"text": "Benannt nach der Arve, der Zirbelkiefer der Alpen; ihr Holz täfelt den Raum.",
+"aktion": "Weine vom Genfersee und aus dem Wallis"
+}
+},
+{
+"id": "plakat-005",
+"titel": "Plakat · Bar am Steg",
+"bereich": "Bar am Steg",
+"vorlage": "deckel",
+"ton": "dc",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Am Ende des Stegs",
+"titel": "Die Bar am Steg",
+"unter": "16 Uhr bis Mitternacht",
+"text": "Die Sonne geht elbabwärts unter."
+}
+}
+]
+}

@@ -1,0 +1,966 @@
+/* Print & feed · neuer Look des Control panels (26.11.2026). Vorlage _entwurf-dashboard/print-bereich + runde2/stil.css + runde3/zusatz.css,
+   Seitenleiste wie im Panel (dx-rail dx-lack6). Liegt als letzte Schicht über allem; entfernen = vorheriger Stand. Nur Aussehen. */
+@font-face{font-family:"Gloock";src:url(../schriften/gloock-400.woff2) format("woff2");font-display:block;font-weight:100 900}
+@font-face{font-family:"DM Mono";src:url(../schriften/jost-400.woff2) format("woff2");font-display:block;size-adjust:106%}   /* TIDE: Etiketten in Jost wie die Zentrale */
+html.nacht{--nl-gold1:#e6c99a;--nl-gold2:#9f8553;--nl-gruen:#8cc29a;--nl-tx:#f3ece2;--nl-tx2:rgba(243,236,226,.78);--nl-tx3:rgba(243,236,226,.58);
+  --nl-li:rgba(255,235,210,.12);--nl-li2:rgba(255,235,210,.2);--nl-feld:rgba(0,0,0,.24);
+  --nl-glas:linear-gradient(165deg,rgba(255,238,215,.12),rgba(255,238,215,.035) 45%,rgba(16,16,12,.22));
+  --nl-glas-s:inset 0 1px 0 rgba(255,240,220,.2),inset 0 -1px 0 rgba(0,0,0,.3);
+  --nl-goldv:linear-gradient(150deg,#e6c99a,#9f8553);
+  --nl-raum:#100f0c}
+
+/* ================= Raum: dunkel, weiches Foto des Hauses wie das Panel ================= */
+html.nacht body{background:var(--nl-raum)}
+html.nacht #start.start.ms{background:var(--nl-raum)!important;color:var(--nl-tx);isolation:isolate;
+  grid-template-columns:268px minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important;column-gap:18px;padding:22px 22px 0 22px}
+html.nacht #start.start.ms::before{content:"";position:fixed;inset:0;z-index:-2;background:url(b19-weich.webp) center/cover no-repeat;opacity:.9}
+html.nacht #start.start.ms::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(110% 70% at 50% 0%,rgba(13,12,10,.1),rgba(13,12,10,.62) 75%),linear-gradient(180deg,rgba(13,12,10,.7),rgba(13,12,10,.15) 18%,rgba(13,12,10,.35) 70%,rgba(13,12,10,.85))}
+
+/* ================= Seitenleiste wie im Panel ================= */
+html.nacht #start.start.ms .ms-leiste{grid-column:1;grid-row:1/3;align-self:start;margin:0 0 22px;padding:8px;border-radius:30px;color:var(--nl-tx);
+  background:linear-gradient(170deg,#1b1a16,#100f0c 60%,#0d0c0a)!important;border:1px solid rgba(230,201,154,.35);box-shadow:0 40px 80px -50px rgba(0,0,0,.95)!important;
+  max-height:calc(100vh - 44px);overflow:auto;scrollbar-width:none;position:relative;top:0}
+html.nacht #start.start.ms .ms-leiste::-webkit-scrollbar{display:none}
+html.nacht .ms-leiste>*:not(.nl-rahmen):not(.nl-hoch-zeile){display:none!important}
+.nl-rahmen{display:flex;flex-direction:column;border:1px solid rgba(230,201,154,.22);border-radius:23px;padding:20px 8px 14px;min-height:100%}
+.nl-mono{font-family:var(--mono);font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--nl-tx3);display:flex;align-items:center;gap:9px}
+.nl-ico{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nl-marke{display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 0 20px;border-bottom:1px solid rgba(230,201,154,.16);text-decoration:none}
+.nl-marke img{width:118px;height:auto;display:block}
+.nl-marke .nl-mono{font-size:13px;letter-spacing:.22em;color:var(--nl-tx3)}
+.nl-rk{justify-content:space-between;padding:16px 12px 6px;color:rgba(230,201,154,.7)}
+.nl-rk span{letter-spacing:.08em;font-size:13px}
+.nl-rahmen a,.nl-rahmen .nl-rfuss button{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:15px;color:var(--nl-tx2);text-decoration:none;position:relative;
+  border:0;background:none;width:100%;text-align:left;font:inherit;cursor:pointer;transition:background .25s}
+.nl-rahmen a b,.nl-rahmen .nl-rfuss button b{display:block;font:500 15px/1.25 var(--sans);color:var(--nl-tx)}
+.nl-rahmen a i,.nl-rahmen .nl-rfuss button i{display:block;font-style:normal;font-size:13px;line-height:1.3;color:var(--nl-tx3);margin-top:1px}
+.nl-rahmen a .nl-ico,.nl-rahmen .nl-rfuss .nl-ico{color:var(--nl-gold1)}
+.nl-rahmen a:not(.nl-jetzt):not(.nl-marke):hover,.nl-rahmen .nl-rfuss button:hover{background:rgba(255,240,222,.06)}
+.nl-rahmen kbd{font-family:var(--mono);font-size:13px;width:24px;height:24px;border-radius:6px;border:1px solid rgba(230,201,154,.32);display:grid;place-items:center;color:var(--nl-tx3);flex:none}
+.nl-tools{display:flex;flex-direction:column;gap:2px}
+.nl-tools a.nl-jetzt{background:var(--nl-goldv)}
+.nl-tools a.nl-jetzt b{color:#17160f}.nl-tools a.nl-jetzt i{color:rgba(23,22,15,.7)}
+.nl-tools a.nl-jetzt kbd{color:#17160f;border-color:rgba(23,22,15,.35)}
+.nl-tools a.nl-jetzt .nl-ico{color:#17160f}
+.nl-panel{margin:12px 0 0}
+.nl-rhaus{margin-top:14px;border-top:1px solid rgba(230,201,154,.16);padding:16px 12px 0;display:flex;flex-direction:column;gap:9px;font-size:13px;color:var(--nl-tx2)}
+.nl-rhaus:empty{display:none}
+.nl-rhaus span{display:flex;gap:9px;align-items:center}.nl-rhaus .nl-ico{width:14px;height:14px;color:var(--nl-gold1)}
+.nl-rfuss{margin-top:14px;border-top:1px solid rgba(230,201,154,.16);padding-top:10px;display:flex;flex-direction:column;gap:2px}
+.nl-rfuss .nl-gespeichert{display:block;padding:8px 12px 0;font-size:13px;line-height:1.4;color:var(--nl-tx3)}
+
+/* ================= Kopfzeile: schmale Glasleiste über der Arbeitsfläche ================= */
+html.nacht #start.start.ms .ms-kopf{grid-column:2;grid-row:1;height:auto;min-height:0;margin:0 0 18px;padding:10px 12px 10px 22px!important;border-radius:999px;
+  background:var(--nl-glas)!important;backdrop-filter:blur(30px) saturate(1.35);-webkit-backdrop-filter:blur(30px) saturate(1.35);
+  border:1px solid rgba(255,235,210,.14)!important;box-shadow:var(--nl-glas-s)!important;color:var(--nl-tx)}
+html.nacht #start.start.ms .ms-kopf::after,html.nacht #start.start.ms .ms-kopf::before{display:none!important}
+html.nacht #start.start.ms .ms-kopf .wo-marke-w,html.nacht #start.start.ms .ms-kopf-zeichen,html.nacht #start.start.ms .ms-kopf-name{display:none!important}
+html.nacht #start.start.ms .ms-suche{flex:1;max-width:none;height:48px;margin:0 auto 0 0;border-radius:999px;background:var(--nl-feld)!important;border:1px solid var(--nl-li2);box-shadow:none!important;color:var(--nl-tx3)}
+html.nacht #start.start.ms .ms-suche svg{color:var(--nl-gold1)}
+html.nacht #start.start.ms .ms-suche input[type=search]{color:var(--nl-tx);font-size:15px}
+html.nacht #start.start.ms .ms-suche input::placeholder{color:var(--nl-tx3)}
+html.nacht #start.start.ms .ms-suche kbd{color:var(--nl-tx3);background:none;border:1px solid var(--nl-li2);font-family:var(--mono)}
+html.nacht #start .rund,html.nacht #start .ms-rund{width:46px;height:46px;border-radius:50%;background:rgba(255,240,222,.06)!important;border:1px solid var(--nl-li2)!important;box-shadow:none!important;color:var(--nl-gold1)!important}
+html.nacht #start .rund:hover{background:rgba(255,240,222,.12)!important}
+html.nacht #start .rund svg{color:var(--nl-gold1);stroke:var(--nl-gold1)}
+html.nacht #start .ms-kopf .kn,html.nacht .nl-wk{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 8px 0 20px;border-radius:999px;border:1px solid var(--nl-li2)!important;
+  background:rgba(255,240,222,.06)!important;box-shadow:none!important;color:var(--nl-tx)!important;font:500 14.5px var(--sans)!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap}
+html.nacht #start .ms-kopf .kn.ms-kn-neu,html.nacht .nl-wk.nl-gold{background:var(--nl-goldv)!important;color:#17160f!important;border:0!important;box-shadow:0 10px 24px -14px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html.nacht #start .ms-kopf .kn i,html.nacht .nl-wk i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(23,22,15,.85)!important;color:var(--nl-gold1)!important;box-shadow:none!important}
+html.nacht #start .ms-kopf .kn i svg,html.nacht .nl-wk i svg{width:14px;height:14px;stroke:currentColor}
+html.nacht #start .ms-kopf .kn::before,html.nacht #start .ms-kopf .kn::after,html.nacht .nl-wk::before,html.nacht .nl-wk::after{display:none!important}
+html.nacht #start .ms-kopf .kn span,html.nacht .nl-wk span{color:inherit!important;font:inherit!important;letter-spacing:0!important;text-transform:none!important;background:none!important;-webkit-text-fill-color:currentColor}
+
+/* ================= Arbeitsfläche ================= */
+html.nacht #start.start.ms .start__in{grid-column:2;grid-row:2;margin:0!important;background:none!important;box-shadow:none!important;border-radius:0}
+html.nacht #start.start.ms .ms-haupt{padding:0 0 60px!important;scrollbar-color:rgba(230,201,154,.3) transparent}
+
+/* Kopfkachel jeder Ansicht (Vorlage .wkopf): Glas, Foto rechts im Bogen, Titel in Gloock */
+html.nacht #start :is(.ws-sb,.ms-bue){background:var(--nl-glas),linear-gradient(165deg,rgba(66,61,40,.30),rgba(27,25,18,.34))!important;
+  border:1px solid rgba(255,235,210,.14);box-shadow:var(--nl-glas-s)!important;border-radius:22px;color:var(--nl-tx);overflow:hidden;
+  min-height:330px;padding:44px 48px 36px!important;margin:0 0 18px!important;justify-content:flex-start;align-items:flex-start}
+html.nacht #start :is(.ws-sb,.ms-bue)::before,html.nacht #start :is(.ws-sb,.ms-bue)::after{display:none!important}
+html.nacht #start :is(.ws-sb,.ms-bue)>*:not(.ms-bue__foto):not(.wo-sb__foto):not(.nl-tabs){position:relative;z-index:1;max-width:min(640px,56%)}
+html.nacht #start :is(.wo-sb__foto,.ms-bue__foto){position:absolute!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:58%!important;height:auto!important;z-index:0;border-radius:0 22px 22px 0;overflow:hidden;
+  -webkit-mask-image:radial-gradient(130% 120% at 100% 50%,#000 58%,transparent 58.4%)!important;mask-image:radial-gradient(130% 120% at 100% 50%,#000 58%,transparent 58.4%)!important;opacity:1!important;transform:none!important}
+html.nacht #start :is(.wo-sb__foto,.ms-bue__foto)::before,html.nacht #start :is(.wo-sb__foto,.ms-bue__foto)::after{display:none!important}
+html.nacht #start :is(.wo-sb__foto,.ms-bue__foto) img{width:100%!important;height:100%!important;object-fit:cover;opacity:1!important;filter:none!important;transform:none!important}
+.nl-kick{color:var(--nl-tx3);margin:0 0 18px}
+.nl-mi{width:14px;height:14px;stroke:var(--nl-gold1);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+html.nacht #start :is(.ws-sb,.ms-bue) h1,html.nacht #start :is(.ws-sb,.ms-bue) .nl-titel{font:400 clamp(64px,6.4vw,100px)/.95 var(--serif)!important;letter-spacing:-.02em;color:var(--nl-tx)!important;text-shadow:none!important;margin:0 0 18px!important;text-align:left}
+html.nacht #start :is(.ws-sb,.ms-bue) .ms-leise,html.nacht #start :is(.ws-sb,.ms-bue) .start__satz,html.nacht #start :is(.ws-sb,.ms-bue) .nl-satz,html.nacht #start :is(.ws-sb,.ms-bue) p{font:400 19px/1.5 var(--sans)!important;color:var(--nl-tx2)!important;text-shadow:none!important;max-width:540px;text-align:left;letter-spacing:0;text-transform:none}
+html.nacht #start .ms-titel{display:block;min-width:0}
+
+/* Übersicht: Titel und Satz der Vorlage, Suchfeld, Stand und Knöpfe */
+html.nacht #start .nl-uebersicht{min-height:400px}
+html.nacht #start .nl-uebersicht .nl-titel{font-size:clamp(80px,8.4vw,124px)!important}
+html.nacht #start .nl-uebersicht #msGruss,html.nacht #start .nl-uebersicht #msSatz{display:none!important}
+.nl-wkst{display:flex;align-items:center;gap:12px;margin:22px 0 4px;flex-wrap:wrap}
+html.nacht #start .nl-wkst #msAlle{display:inline-flex!important;align-items:center;gap:10px;flex-basis:100%;margin:0 0 6px;padding:0;background:none!important;border:0;box-shadow:none;
+  font:400 14.5px var(--sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--nl-tx)!important}
+html.nacht #start .nl-wkst #msAlle::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--nl-gruen);box-shadow:0 0 0 4px rgba(140,194,154,.2);flex:none}
+html.nacht #start .nl-wkst #msAlle svg{width:14px;height:14px;color:var(--nl-gold1);stroke:var(--nl-gold1)}
+html.nacht #start .nl-uebersicht .ms-feld{width:min(560px,100%);margin:22px 0 0;height:60px;padding:0 6px 0 18px;border-radius:999px;background:var(--nl-feld)!important;border:1px solid var(--nl-li2);box-shadow:none!important}
+html.nacht #start .nl-uebersicht .ms-feld::before,html.nacht #start .nl-uebersicht .ms-feld::after{display:none!important}
+html.nacht #start .ms-feld__ic,html.nacht #start .ms-feld__ic svg{color:var(--nl-gold1)!important;stroke:var(--nl-gold1)}
+html.nacht #start .ms-feld textarea{color:var(--nl-tx)!important;font:400 16px/1.4 var(--sans)!important;background:none!important}
+html.nacht #start .ms-feld textarea::placeholder{color:var(--nl-tx3)}
+/* imprimerie-F11 (Prüfung 07.12.2026): das helle Feld im Kopf eines Bereichs (z. B. «Pool table») behält dunkle Schrift und einen dunklen Platzhalter, wie in der Vorlage (ms-bureau.css) */
+html.nacht #start .kd .ms-feld--klein textarea{color:#2c2b25!important}
+html.nacht #start .kd .ms-feld--klein textarea::placeholder{color:rgba(44,43,37,.72);opacity:1}
+html.nacht #start .ms-feld .kn{height:48px;padding:0 6px 0 20px;border-radius:999px;background:var(--nl-goldv)!important;color:#17160f!important;border:0!important;box-shadow:none!important;font:500 14.5px var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+html.nacht #start .ms-feld .kn span{color:#17160f!important;-webkit-text-fill-color:#17160f;background:none!important;font:inherit!important;letter-spacing:0!important;text-transform:none!important}
+html.nacht #start .ms-feld .kn i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(23,22,15,.85)!important;color:var(--nl-gold1)!important;box-shadow:none!important}
+html.nacht #start .ms-feld .kn::before,html.nacht #start .ms-feld .kn::after{display:none!important}
+
+/* Reiter unten in der Kopfkachel (Vorlage .tabs) */
+html.nacht #start .nl-tabs{position:relative;z-index:2;display:flex!important;flex-wrap:wrap;gap:6px;margin:28px 0 0!important;padding:6px!important;border-radius:28px;max-width:100%!important;width:max-content;
+  background:rgba(9,9,7,.5)!important;border:1px solid var(--nl-li);box-shadow:none!important;
+  flex-direction:row!important;height:auto!important;overflow:visible!important;transform:none!important;opacity:1!important;visibility:visible!important;inset:auto!important}
+html.nacht #start :is(.ws-sb,.ms-bue)>.nl-tabs{align-self:flex-start;margin-top:auto!important;max-width:100%!important}
+html.nacht #start :is(.ws-sb,.ms-bue){display:flex;flex-direction:column}
+html.nacht #start :is(.ws-sb,.ms-bue)>.nl-tabs{margin-top:28px!important}
+html.nacht #start .nl-tabs .ms-gleiter{display:none!important}
+html.nacht #start .nl-tabs .ms-trenn{flex-basis:100%;height:0;margin:0;border:0;background:none}
+html.nacht #start .nl-tabs button[hidden]{display:none!important}
+html.nacht #start .nl-tabs button:not([hidden]){display:inline-flex!important;align-items:center;gap:8px;width:auto!important;height:auto!important;padding:11px 18px!important;border-radius:999px!important;margin:0!important;
+  font:400 14px/1.2 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--nl-tx2)!important;background:none!important;border:0!important;box-shadow:none!important;white-space:nowrap;transition:background .25s,color .25s}
+html.nacht #start .nl-tabs button svg{display:none}
+html.nacht #start .nl-tabs button span{color:inherit!important;font:inherit!important}
+html.nacht #start .nl-tabs button em{font:400 13px var(--mono)!important;font-style:normal;color:var(--nl-tx3)!important;background:none!important;padding:0;min-width:0;margin:0}
+html.nacht #start .nl-tabs button em:empty{display:none}
+html.nacht #start .nl-tabs button:hover{background:rgba(255,240,222,.08)!important;color:var(--nl-tx)!important}
+html.nacht #start .nl-tabs button.an{background:var(--nl-goldv)!important;color:#17160f!important;font-weight:500!important}
+html.nacht #start .nl-tabs button.an em{color:rgba(23,22,15,.7)!important}
+html.nacht #start .nl-tabs--frei{margin:0 0 18px!important}
+
+/* Startbilder der Hausschicht (ws-sb): Text links, Zierzeile als Monozeile der Vorlage */
+html.nacht #start .ws-sb{display:flex;flex-direction:column;align-items:stretch}
+html.nacht #start .ws-sb .wo-sb__text{max-width:min(640px,56%)!important;padding:0;margin:0;flex:1}
+html.nacht #start .ws-sb .wo-sb__zier{font:400 13px/1.4 var(--mono)!important;letter-spacing:.15em!important;color:var(--nl-tx3)!important;gap:9px;margin:0 0 18px}
+html.nacht #start .ws-sb .wo-sb__zier span{font:inherit!important;letter-spacing:inherit!important;color:inherit}
+html.nacht #start .ws-sb .wo-sb__zier .wo-zeichen{height:15px;color:var(--nl-gold1)}
+html.nacht #start .ws-sb .wo-sb__zier i{display:none}
+html.nacht #start .ws-sb .wo-sb__kn{margin:0;display:block}
+html.nacht #start .ws-sb h1.wo-sb__h{margin:0 0 18px!important}
+html.nacht #start .ws-sb .wo-sb__foto figcaption{display:none!important}
+html.nacht #start .ws-sb::after{display:none!important}
+
+/* Kopfzeile: «View website» als Glasknopf, «New» gold */
+html.nacht #start .ms-kopf .ws-web{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 8px 0 20px!important;border-radius:999px;border:1px solid var(--nl-li2)!important;
+  background:rgba(255,240,222,.06)!important;box-shadow:none!important;color:var(--nl-tx)!important;font:500 14.5px var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+html.nacht #start .ms-kopf .ws-web span{font:inherit!important;letter-spacing:0!important;text-transform:none!important;color:inherit!important}
+html.nacht #start .ms-kopf .ws-web i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--nl-goldv)!important;color:#17160f!important;box-shadow:none!important}
+html.nacht #start .ms-kopf .ws-web::before,html.nacht #start .ms-kopf .ws-web::after{display:none!important}
+html.nacht .nl-wkst .nl-wk{width:auto!important;flex:none}
+
+/* ================= Fenster und Hilfekarten: Lack mit Goldkante wie die Seitenleiste ================= */
+html.nacht .hs--dunkel{background:rgba(9,9,7,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+html.nacht .hk,html.nacht .dialog__karte,html.nacht .menue{color:var(--nl-tx)!important;background:linear-gradient(170deg,#1b1a16,#100f0c 60%,#0d0c0a)!important;
+  border:1px solid rgba(230,201,154,.35)!important;box-shadow:0 40px 80px -40px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,230,200,.06)!important}
+html.nacht .hk h2,html.nacht .hk h3,html.nacht .hk__drei b,html.nacht .dialog__karte h2,html.nacht .dialog__karte h3,html.nacht .menue b{color:var(--nl-tx)!important;font-family:var(--serif)!important;font-weight:400!important}
+html.nacht .hk p,html.nacht .hk__unter,html.nacht .hk__drei p,html.nacht .hk--tour p,html.nacht .dialog__karte p,html.nacht .menue small{color:var(--nl-tx2)!important}
+html.nacht .hk__zeichen{color:var(--nl-gold1)!important}
+html.nacht .hk--tour small,html.nacht .hk__leise{color:var(--nl-gold1)!important}
+html.nacht .hk__drei>div,html.nacht .hk .hk__vier>*,html.nacht .hk [class*="hk__schritt"]{background:rgba(255,240,222,.05)!important;box-shadow:inset 0 0 0 1px var(--nl-li)!important;color:var(--nl-tx)!important}
+html.nacht .hk__bild,html.nacht .hk__x,html.nacht .hk__video svg{background:var(--nl-goldv)!important;color:#17160f!important;box-shadow:none!important}
+html.nacht .hk__video{background:rgba(255,240,222,.06)!important;color:var(--nl-tx)!important;border:1px solid var(--nl-li2)!important;box-shadow:none!important}
+/* Hilfe-Fenster ohne helle Kästen (Robert 06.12.2026: «ich brauche nirgendwo diese weißen Erklärfelder»): Zeilen, Tasten und Beschreibungen im Ton der übrigen Karten, Beschreibungen lesbar */
+html.nacht .hk--menue .hk__zeile{background:rgba(255,240,222,.07)!important;box-shadow:inset 0 0 0 1px rgba(230,201,154,.32)!important;color:var(--nl-tx)!important}
+html.nacht .hk--menue .hk__zeile b{color:var(--nl-tx)!important}
+html.nacht .hk--menue .hk__zeile small{color:var(--nl-tx2)!important}
+html.nacht .hk--menue .hk__ic{background:var(--nl-goldv)!important;color:#17160f!important;box-shadow:none!important}
+html.nacht .hk__tasten dt{background:rgba(255,240,222,.07)!important;box-shadow:inset 0 0 0 1px var(--nl-li2)!important;color:var(--nl-tx)!important}
+html.nacht .hk__tasten dd{color:var(--nl-tx2)!important}
+html.nacht .hk__fort{background:rgba(255,235,210,.14)}
+html.nacht .hk__fort span{background:var(--nl-goldv)}
+
+/* ================= Knöpfe im ganzen Werkzeug: Pillen der Vorlage (.wk / .wk.gold) ================= */
+html.nacht .knopf--voll,html.nacht .hk__nav .knopf,html.nacht .dialog__knoepfe .knopf--voll{background:var(--nl-goldv)!important;color:#17160f!important;border:0!important;border-radius:999px!important;
+  box-shadow:0 10px 24px -14px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.35)!important;font:500 14.5px var(--sans)!important;letter-spacing:0!important;text-transform:none!important;text-shadow:none!important}
+html.nacht .knopf--voll::before,html.nacht .knopf--voll::after{display:none!important}
+html.nacht .knopf--voll span{color:inherit!important;-webkit-text-fill-color:currentColor;background:none!important;font:inherit!important;letter-spacing:0!important;text-transform:none!important}
+html.nacht .knopf--voll i{background:rgba(23,22,15,.85)!important;color:var(--nl-gold1)!important;box-shadow:none!important;border-radius:50%}
+html.nacht .knopf--voll i svg{stroke:currentColor}
+
+/* ================= Inhalt der Übersicht: Schrift hell auf Glas ================= */
+html.nacht #start{--navy:#f3ece2;--tinte:#f3ece2;--taupe-tief:rgba(243,236,226,.62);--leise:rgba(243,236,226,.62);--taupe:#e6c99a;--linie:rgba(255,235,210,.14);color:var(--nl-tx)}
+/* Abschnittstitel (Vorlage .stitel) */
+html.nacht #start .ms-zeile{display:flex;align-items:center;gap:18px;margin:34px 2px 16px!important;padding:0!important;border:0!important}
+html.nacht #start .ms-zeile h2{font:400 32px/1 var(--serif)!important;color:var(--nl-tx)!important;letter-spacing:-.005em;margin:0!important;text-shadow:none!important}
+.nl-snr{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;border:1px solid rgba(230,201,154,.35);background:rgba(230,201,154,.06)}
+.nl-snr svg{width:22px;height:22px;color:var(--nl-gold1);stroke:var(--nl-gold1);fill:none;stroke-width:1.5}
+html.nacht #start .ms-lnk{margin-left:auto;display:inline-flex;align-items:center;gap:10px;font:400 13px var(--mono)!important;letter-spacing:.15em!important;text-transform:uppercase;color:var(--nl-gold1)!important;background:none!important;border:0;box-shadow:none!important}
+html.nacht #start .ms-lnk svg{width:14px;height:14px;stroke:var(--nl-gold1)}
+html.nacht #start .ms-lnk--zurueck{margin-left:0}
+html.nacht #start .ms-leise,html.nacht #start .start__satz,html.nacht #start .pk-zuletzt-satz{color:var(--nl-tx2)!important}
+html.nacht #start h1,html.nacht #start h2,html.nacht #start h3{color:var(--nl-tx)}
+
+/* Dokumente und Vorlagen als Glaskarten (Vorlage .vk: Glas, innen dunkle Platte, Titel in Gloock) */
+/* imprimerie-F39/F26 (Prüfung 07.12.2026): die Karten liegen auf der schon weichgezeichneten, festen Kulisse. Ein eigener Weichzeichner hinter jeder der bis zu
+   76 Karten musste beim Scrollen in jedem Bild neu gerechnet werden. Das Glas entsteht jetzt aus Farbe: derselbe Verlauf, darunter ein warmer, leicht dichterer
+   Ton, der die Sättigung und Dämpfung des früheren Filters nachbildet. Kopf, Leisten und Inseln (wenige Flächen) behalten ihren Filter. */
+html.nacht #start .stueck{padding:10px 10px 18px!important;border-radius:22px;background:var(--nl-glas),linear-gradient(165deg,rgba(66,61,40,.30),rgba(27,25,18,.34));border:1px solid rgba(255,235,210,.14);box-shadow:var(--nl-glas-s)}
+html.nacht #start .stueck__buehne{border-radius:14px;background:radial-gradient(60% 60% at 50% 42%,rgba(255,235,210,.09),transparent 72%),rgba(0,0,0,.22);border:1px solid var(--nl-li)}
+html.nacht #start .stueck__name,html.nacht #start .zl__name{font:400 21px/1.2 var(--serif)!important;color:var(--nl-tx)!important;margin-top:14px}
+html.nacht #start .stueck__format{color:var(--nl-tx3)!important}
+html.nacht #start .stueck:hover{border-color:rgba(230,201,154,.35)}
+
+/* Wahlknöpfe (Gruppen, Themen der Fotos): Reiter der Vorlage */
+html.nacht #start :is(.start__gruppen,.fo-reihe,.ms-chips){display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+html.nacht #start :is(.start__gruppen,.fo-reihe,.ms-chips) button{padding:10px 16px!important;border-radius:999px!important;border:1px solid var(--nl-li2)!important;background:rgba(255,240,222,.05)!important;box-shadow:none!important;
+  font:400 14px/1.2 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--nl-tx2)!important;height:auto!important}
+html.nacht #start :is(.start__gruppen,.fo-reihe,.ms-chips) button:hover{background:rgba(255,240,222,.1)!important;color:var(--nl-tx)!important}
+html.nacht #start :is(.start__gruppen,.fo-reihe,.ms-chips) button.an{background:var(--nl-goldv)!important;color:#17160f!important;border-color:transparent!important;font-weight:500!important}
+html.nacht #start .fo-reihe__t{font:400 13px var(--mono)!important;letter-spacing:.15em;text-transform:uppercase;color:var(--nl-tx3)!important;margin-right:6px}
+/* Suchfeld in Kopfkacheln (Kinds and templates) wie das der Übersicht */
+html.nacht #start .start__direkt{width:min(560px,100%);height:60px;padding:0 6px 0 18px;border-radius:999px;background:var(--nl-feld)!important;border:1px solid var(--nl-li2)!important;box-shadow:none!important}
+html.nacht #start .start__direkt::before,html.nacht #start .start__direkt::after{display:none!important}
+html.nacht #start .start__direkt-ic,html.nacht #start .start__direkt-ic svg{color:var(--nl-gold1)!important;stroke:var(--nl-gold1)}
+html.nacht #start .start__direkt textarea{color:var(--nl-tx)!important;font:400 16px/1.4 var(--sans)!important;background:none!important}
+html.nacht #start .start__direkt textarea::placeholder{color:var(--nl-tx3)}
+/* Zweitknöpfe (kn, kn--mehr, «Design with it»): Glaspille */
+html.nacht #start .kn:not(.knopf--voll):not(.ms-kn-neu):not(.nl-gold){background:rgba(16,16,12,.55)!important;border:1px solid var(--nl-li2)!important;box-shadow:none!important;color:var(--nl-tx)!important;
+  font:500 14px var(--sans)!important;letter-spacing:0!important;text-transform:none!important;border-radius:999px!important}
+html.nacht #start .kn:not(.knopf--voll):not(.ms-kn-neu):not(.nl-gold)::before,html.nacht #start .kn:not(.knopf--voll):not(.ms-kn-neu):not(.nl-gold)::after{display:none!important}
+html.nacht #start .kn:not(.knopf--voll):not(.ms-kn-neu):not(.nl-gold) span{color:inherit!important;-webkit-text-fill-color:currentColor;background:none!important;font:inherit!important;letter-spacing:0!important;text-transform:none!important}
+html.nacht #start .kn:not(.knopf--voll):not(.ms-kn-neu):not(.nl-gold) i{background:var(--nl-goldv)!important;color:#17160f!important;box-shadow:none!important;border-radius:50%}
+html.nacht #start .kn i svg{stroke:currentColor}
+
+/* Colours & fonts: Tafeln als Glas (Vorlage .wdt) */
+html.nacht #start .mb__p{background:var(--nl-glas),linear-gradient(165deg,rgba(66,61,40,.30),rgba(27,25,18,.34))!important;border:1px solid rgba(255,235,210,.14);box-shadow:var(--nl-glas-s)!important;color:var(--nl-tx)}
+html.nacht #start .mb__p h3{font:400 27px/1.1 var(--serif)!important;color:var(--nl-tx)!important}
+html.nacht #start .mb__p :is(p,li,dd,small,span,i){color:var(--nl-tx2)}
+html.nacht #start .mb__p :is(b,dt,strong){color:var(--nl-tx)}
+html.nacht #start .mb__p dt{color:var(--nl-tx3)!important}
+html.nacht #start .mb__p--zeichen{background:radial-gradient(60% 60% at 50% 42%,rgba(255,235,210,.09),transparent 72%),rgba(0,0,0,.28)!important}
+html.nacht #start .mb__tw-flaeche{box-shadow:inset 0 0 0 1px var(--nl-li)!important}
+/* Robert 05.12.2026 («Warum sind diese Patterns so klein und auf so einem hässlichen Hintergrund?»): das Muster auf seinem eigenen Grund, Black auf Schwarz, White auf Weiss */
+html.nacht #start .mb__tw-flaeche--nacht{background-color:#131311!important}
+html.nacht #start .mb__tw-flaeche--tag{background-color:#ffffff!important}
+html.nacht #start .mb__p p,html.nacht #start .mb__p figcaption{color:var(--nl-tx2)!important}
+
+/* ===================================================================================================
+   EDITOR (Vorlage B «Eine Vorlage geöffnet»): Raum dunkel, schmale Leiste, Kopf als Glasleiste, Platten aus Glas
+   =================================================================================================== */
+html.nacht body::before{content:"";position:fixed;inset:0;z-index:-2;background:url(b19-weich.webp) center/cover no-repeat;opacity:.9;pointer-events:none}
+html.nacht body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(110% 70% at 50% 0%,rgba(13,12,10,.1),rgba(13,12,10,.62) 75%),linear-gradient(180deg,rgba(13,12,10,.7),rgba(13,12,10,.15) 18%,rgba(13,12,10,.35) 70%,rgba(13,12,10,.85))}
+html.nacht body{isolation:isolate}
+/* schmale Leiste */
+.nl-schmal{position:fixed;z-index:21;left:14px;top:14px;bottom:14px;width:72px;display:flex;flex-direction:column;align-items:center;padding:16px 0 12px;border-radius:26px;
+  background:linear-gradient(170deg,#1b1a16,#100f0c 60%,#0d0c0a);border:1px solid rgba(230,201,154,.35);box-shadow:0 40px 80px -50px rgba(0,0,0,.95)}
+html.nacht body.startoffen .nl-schmal{display:none}
+/* Robert 10.12.2026 (Safari, Wechsel zu Print & feed): die schmale Editor-Leiste stand im ersten Bild kurz neben der Werkzeugliste, bis start.js die Startseite öffnet; solange die Startseite gleich kommt (start-gleich), bleibt sie weg */
+html.start-gleich .nl-schmal{display:none}
+.nl-schmal .nl-et{display:block;width:34px;margin:2px 0 16px}.nl-schmal .nl-et img{width:100%;display:block}
+.nl-schmal nav{display:flex;flex-direction:column;gap:6px;border-top:1px solid rgba(230,201,154,.16);padding-top:14px}
+.nl-schmal nav a,.nl-schmal .nl-unten{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;color:var(--nl-gold1);transition:background .25s}
+.nl-schmal nav a:hover,.nl-schmal .nl-unten:hover{background:rgba(255,240,222,.07)}
+.nl-schmal nav a.nl-jetzt{background:var(--nl-goldv);color:#17160f}
+.nl-schmal .nl-unten{margin-top:auto}
+/* Kopf: Glasleiste */
+html.nacht .kopf{inset:14px 14px auto 100px!important;height:64px!important;border-radius:999px;padding:0 10px 0 18px!important;
+  background:var(--nl-glas)!important;backdrop-filter:blur(30px) saturate(1.35);-webkit-backdrop-filter:blur(30px) saturate(1.35);
+  border:1px solid rgba(255,235,210,.14)!important;box-shadow:var(--nl-glas-s),0 30px 60px -40px rgba(0,0,0,.8)!important}
+html.nacht .kopf::after,html.nacht .kopf::before{display:none!important}
+html.nacht .kopf .wo-marke-w b{font:400 21px/1.1 var(--serif)!important;color:var(--nl-tx)!important}
+html.nacht .kopf .wo-marke-w small{font:400 13px/1.4 var(--mono)!important;letter-spacing:.15em!important;color:var(--nl-tx3)!important}
+html.nacht .kopf .kopf__name{font:400 23px/1.15 var(--serif)!important;color:var(--nl-tx)!important}
+html.nacht .kopf .kopf__gespeichert{color:var(--nl-gold1)}
+html.nacht .kopf .kopf__gespeichert.nicht{color:#eac892;opacity:1}   /* imprimerie-F01/F02: «Not saved» bleibt stehen, bis ein Speichern wieder gelingt */
+/* Titel senkrecht mittig (Robert 06.12.2026): «Saved» liegt unter dem Titel ausserhalb des Flusses und schiebt ihn nicht mehr nach oben */
+html.nacht .kopf .kopf__mitte{position:relative}
+html.nacht .kopf .kopf__gespeichert{position:absolute;left:0;right:0;top:calc(100% - 1px);text-align:center;line-height:14px;pointer-events:none}
+html.nacht .kopf .rund{width:44px;height:44px;border-radius:50%;background:rgba(255,240,222,.06)!important;border:1px solid var(--nl-li2)!important;box-shadow:none!important;color:var(--nl-gold1)!important}
+html.nacht .kopf .rund svg{stroke:var(--nl-gold1)}
+html.nacht .kopf .rund:hover{background:rgba(255,240,222,.12)!important}
+html.nacht .kopf .rund:disabled{opacity:.4}
+html.nacht .kopf .kopf__trenn{background:var(--nl-li2)!important}
+html.nacht .kopf .kn{height:46px!important;border-radius:999px!important;border:1px solid var(--nl-li2)!important;background:rgba(255,240,222,.06)!important;box-shadow:none!important;
+  color:var(--nl-tx)!important;font:500 14.5px var(--sans)!important;letter-spacing:0!important;text-transform:none!important;text-shadow:none!important}
+html.nacht .kopf .kn::before,html.nacht .kopf .kn::after{display:none!important}
+html.nacht .kopf .kn span{color:inherit!important;-webkit-text-fill-color:currentColor;background:none!important;font:inherit!important;letter-spacing:0!important;text-transform:none!important}
+html.nacht .kopf .kn svg{stroke:var(--nl-gold1)}
+html.nacht .kopf #btnSpeichern{background:var(--nl-goldv)!important;color:#17160f!important;border:0!important;padding:0 7px 0 20px!important;box-shadow:0 10px 24px -14px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html.nacht .kopf #btnSpeichern i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(23,22,15,.85)!important;color:var(--nl-gold1)!important;box-shadow:none!important}
+html.nacht .kopf #btnSpeichern i svg{stroke:var(--nl-gold1)}
+html.nacht .kopf .pruef__zahl{background:var(--nl-goldv)!important;color:#17160f!important;box-shadow:none!important}
+/* Ausgabe-Menü */
+html.nacht .menue button{color:var(--nl-tx)!important;background:none!important;border-radius:14px}
+html.nacht .menue button:hover{background:rgba(255,240,222,.07)!important}
+html.nacht .menue button i{background:rgba(230,201,154,.1)!important;border:1px solid rgba(230,201,154,.24);color:var(--nl-gold1)!important;box-shadow:none!important}
+html.nacht .menue button i svg{stroke:var(--nl-gold1)}
+/* Arbeitsbereich */
+html.nacht .studio{inset:92px 14px 14px 100px!important;padding:0!important;gap:18px!important}
+html.nacht :is(.links,.rechts,.lf){--navy:#f3ece2;--tinte:#f3ece2;--taupe-tief:rgba(243,236,226,.62);--leise:rgba(243,236,226,.62);--taupe:#e6c99a;--linie:rgba(255,235,210,.14);
+  --kuhle:rgba(0,0,0,.24);--kuhle-s:inset 0 0 0 1px rgba(255,235,210,.12);
+  color:var(--nl-tx)!important;background:var(--nl-glas)!important;border:1px solid rgba(255,235,210,.14)!important;border-radius:22px!important;box-shadow:var(--nl-glas-s)!important;
+  backdrop-filter:blur(30px) saturate(1.35);-webkit-backdrop-filter:blur(30px) saturate(1.35)}
+/* Helle Knöpfe der rechten Tafel mit dunkler Schrift (Robert 06.12.2026: «Da kann man die Buttons nicht so gut lesen») */
+html.nacht .rechts .knoepfe button{color:#26241b!important}
+html.nacht .rechts .knoepfe button.weg{color:#8a2330!important}
+html.nacht :is(.links,.rechts,.lf) :is(h2,h3,h4){color:var(--nl-tx)!important;font-family:var(--serif);font-weight:400}
+html.nacht :is(.links,.rechts,.lf) :is(.leise,p,small,label){color:var(--nl-tx2)}
+/* Reiter links: Segment der Vorlage (Design | Brand kit) */
+html.nacht .reiter{background:var(--nl-feld)!important;border:1px solid var(--nl-li2);box-shadow:none!important;border-radius:999px!important;padding:4px!important}
+html.nacht .reiter button{font:400 14px var(--sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--nl-tx2)!important}
+html.nacht .reiter button.an{color:#17160f!important;font-weight:500!important}
+html.nacht .reiter__gleiter{background:var(--nl-goldv)!important;box-shadow:none!important;border-radius:999px!important}
+/* Werkzeuginsel: Pillen mit Zeichen (Vorlage .tw) */
+html.nacht .mitte .werkzeug .insel{background:var(--nl-glas)!important;border:1px solid rgba(255,235,210,.14);box-shadow:var(--nl-glas-s)!important;border-radius:22px;padding:8px!important;gap:6px!important;flex-wrap:wrap;color:var(--nl-tx)!important;
+  backdrop-filter:blur(30px) saturate(1.35);-webkit-backdrop-filter:blur(30px) saturate(1.35)}
+html.nacht .mitte .werkzeug .insel button{height:38px!important;padding:0 12px!important;border-radius:999px!important;border:1px solid var(--nl-li2)!important;flex-direction:row!important;gap:7px!important;
+  font:400 13px var(--sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--nl-tx)!important}
+html.nacht .mitte .werkzeug .insel button svg{width:15px!important;height:15px!important;color:var(--nl-gold1)!important;stroke:var(--nl-gold1)}
+html.nacht .mitte .werkzeug .insel button span{font:inherit!important;letter-spacing:0!important;text-transform:none!important}
+html.nacht .mitte .werkzeug .insel__trenn{display:none!important}
+html.nacht .mitte .werkzeug .insel button:hover{background:rgba(255,240,222,.08)!important}
+/* zu schmal für eine Reihe mit Wörtern (nacht.js insel()): erst die Seitenwahl in eine eigene Zeile darunter, dann nur die Zeichen, dann kleiner, zuletzt 3 × 3,
+   nie eine halb leere Reihe (Robert 06.12.2026) */
+html.nacht .mitte .werkzeug.nl-zwei{flex-direction:column!important;align-items:center!important;gap:10px!important}
+html.nacht .mitte .werkzeug.nl-zwei>.insel{flex:0 1 auto!important;max-width:100%}
+html.nacht .mitte .werkzeug.nl-zwei>.seitenwahl{max-width:100%!important}
+html.nacht .mitte .werkzeug:not(.nl-zwei)>.insel{flex:0 1 auto!important}   /* imprimerie-F14: Seitenwahl daneben, die Leiste bleibt so breit wie ihre Knöpfe */
+html.nacht .mitte .werkzeug .insel:is(.nl-knapp1,.nl-knapp2,.nl-knapp3) button>span:not(.insel__zeichen){display:none!important}
+html.nacht .mitte .werkzeug .insel:is(.nl-knapp1,.nl-knapp2,.nl-knapp3) button{padding:0 12px!important;justify-content:center}
+html.nacht .mitte .werkzeug .insel:is(.nl-knapp2,.nl-knapp3){gap:4px!important;padding:6px!important}
+html.nacht .mitte .werkzeug .insel:is(.nl-knapp2,.nl-knapp3) button{padding:0 9px!important}
+html.nacht .mitte .werkzeug .insel.nl-knapp3 button{height:34px!important}
+html.nacht .mitte .werkzeug .insel.nl-knapp3{display:grid!important;grid-template-columns:repeat(5,auto);justify-content:center}
+html.nacht .insel__zeichen{color:var(--nl-gold1)!important}
+/* Vorder- und Rückseite */
+html.nacht .seitenwahl{background:var(--nl-feld)!important;border:1px solid var(--nl-li2);box-shadow:none!important}
+html.nacht .seitenwahl button{font:400 13.5px var(--sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--nl-tx2)!important}
+html.nacht .seitenwahl button.an{background:var(--nl-goldv)!important;color:#17160f!important;box-shadow:none!important}
+/* Bühne: dunkle Platte (Vorlage .art); dunkle Dokumente auf hellerem Glas */
+html.nacht .flaeche{background:radial-gradient(70% 60% at 50% 45%,rgba(255,235,210,.07),transparent 70%),rgba(7,7,6,.42)!important;border:1px solid var(--nl-li);
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.35)!important;border-radius:22px!important}
+html.nacht .flaeche.flaeche--hell{background:radial-gradient(70% 60% at 50% 45%,rgba(255,240,222,.2),transparent 75%),rgba(255,240,222,.13)!important;border-color:var(--nl-li2)}
+/* Fussleiste */
+html.nacht .fussleiste .insel{background:var(--nl-glas)!important;border:1px solid rgba(255,235,210,.14);box-shadow:var(--nl-glas-s)!important;color:var(--nl-tx)!important;
+  backdrop-filter:blur(30px) saturate(1.35);-webkit-backdrop-filter:blur(30px) saturate(1.35);font:400 13px var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+html.nacht .fussleiste .insel *{letter-spacing:0!important;text-transform:none!important}
+html.nacht .fussleiste .insel__trenn{background:var(--nl-li2)!important}
+html.nacht .fussleiste .rund{background:rgba(255,240,222,.06)!important;border:1px solid var(--nl-li2)!important;box-shadow:none!important;color:var(--nl-gold1)!important}
+/* Kopf: Marke nur als Zeichen (Name steht in der Leiste), so passen Name des Entwurfs und alle Knöpfe */
+html.nacht .kopf .kopf__marke>span:not(.ws-alt):not(.wo-zeichen){display:none!important}
+html.nacht .kopf .wo-marke-w>span:not(.wo-zeichen):not(.ws-alt){display:none!important}
+html.nacht .kopf .kopf__mitte{min-width:0;flex:1}
+html.nacht .kopf .kopf__name{width:100%!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Platten links/rechts: Karten, Felder, Segmente */
+html.nacht :is(.links,.rechts,.dialog__karte) .ab{background:rgba(255,240,222,.05)!important;box-shadow:inset 0 0 0 1px var(--nl-li)!important}
+html.nacht :is(.links,.rechts,.dialog__karte) .ab b{color:var(--nl-tx)!important}
+html.nacht :is(.links,.rechts,.dialog__karte) .ab small{color:var(--nl-tx3)!important}
+/* imprimerie-neu-Druckhinweis (Nachprüfung 09.12.2026): die Punkte in «Notes for printing» standen hell auf hellem Feld; im dunklen Fenster wie die Einträge daneben (.ab) */
+html.nacht .dialog__karte li{background:rgba(255,240,222,.05)!important;box-shadow:inset 0 0 0 1px var(--nl-li)!important;color:var(--nl-tx)!important}
+html.nacht .dialog__karte li.rot{background:rgba(180,65,58,.16)!important;box-shadow:inset 0 0 0 1px rgba(226,120,108,.55)!important}
+html.nacht .leicht{background:rgba(255,240,222,.06)!important;border:1px solid var(--nl-li2)!important;box-shadow:none!important;color:var(--nl-tx)!important;font:500 14px var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+html.nacht .leicht:hover{background:rgba(255,240,222,.12)!important}
+html.nacht .segment{background:var(--nl-feld)!important;border:1px solid var(--nl-li2);box-shadow:none!important;border-radius:999px!important}
+html.nacht .segment button{border-radius:999px!important;font:400 13.5px var(--sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--nl-tx2)!important}
+html.nacht .segment button.an{background:var(--nl-goldv)!important;color:#17160f!important;box-shadow:none!important}
+html.nacht .filter button{background:rgba(255,240,222,.05)!important;border:1px solid var(--nl-li2)!important;box-shadow:none!important;color:var(--nl-tx2)!important;font:400 13.5px var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+html.nacht .filter button.an{background:var(--nl-goldv)!important;color:#17160f!important;border-color:transparent!important}
+html.nacht .bs-schriften button{background:rgba(255,240,222,.05)!important;box-shadow:inset 0 0 0 1px var(--nl-li)!important;color:var(--nl-tx)!important;border:0!important}
+html.nacht .bs-schriften button:hover{background:rgba(255,240,222,.1)!important}
+html.nacht .bs-schriften button :is(small,i,span:last-child){color:var(--nl-tx3)!important}
+html.nacht .foto{background:rgba(0,0,0,.3)!important}
+html.nacht :is(.links,.rechts,.lf,.dialog__karte) :is(input[type=search],input[type=text],input[type=number],textarea,select){background:var(--nl-feld)!important;border:1px solid var(--nl-li2)!important;box-shadow:none!important;color:var(--nl-tx)!important}
+html.nacht :is(.links,.rechts,.lf,.dialog__karte) ::placeholder{color:var(--nl-tx3)}
+html.nacht .hochladen{background:rgba(255,240,222,.05)!important;border:1px dashed rgba(230,201,154,.4)!important;box-shadow:none!important;color:var(--nl-tx)!important}
+html.nacht .hochladen__ic{background:var(--nl-goldv)!important;color:#17160f!important;box-shadow:none!important}
+html.nacht .kopf .kopf__mitte{flex:1 1 0!important;min-width:120px!important;width:auto!important}
+html.nacht .kopf .kopf__werk{flex:none!important;margin-left:auto}
+html.nacht .segment{border-radius:18px!important;flex-wrap:wrap}
+html.nacht .schalter span{font:400 13px var(--sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--nl-tx)!important}
+html.nacht .schalter b{background:var(--nl-feld)!important;box-shadow:inset 0 0 0 1px var(--nl-li2)!important}
+html.nacht .schalter input:checked+b{background:var(--nl-goldv)!important}
+html.nacht .kopf{position:fixed!important;z-index:20}
+
+/* ================= Handy und schmale Fenster (bis 900 px): eine Spalte, Leiste als Fach (Knopf «Sections») ================= */
+@media (max-width:900px){
+  html.nacht #start.start.ms{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important;padding:12px 12px 0;column-gap:0;inset:0!important}
+  html.nacht #start.start.ms .ms-kopf{grid-column:1;grid-row:1;margin:0 0 12px;padding:6px 6px 6px 8px!important;gap:6px}
+  html.nacht #start.start.ms .ms-leiste{display:block!important;position:fixed!important;z-index:40;top:10px!important;left:10px!important;bottom:10px;height:calc(100dvh - 20px)!important;width:min(300px,calc(100vw - 20px))!important;max-height:none;margin:0!important;overflow:auto;transform:translateX(calc(-100% - 20px));transition:transform .5s cubic-bezier(.32,.72,0,1)}
+  html.nacht #start.start.ms.leiste-auf .ms-leiste{transform:none}   /* Schublade wie Menus (left 10, top 10) */
+  html.nacht #start.start.ms .start__in{grid-column:1;grid-row:2}
+  html.nacht #start .ms-kopf .ms-suche{height:44px;min-width:0;flex:1 1 auto}
+  html.nacht #start .ms-kopf .ms-suche kbd{display:none}
+  html.nacht #start .ms-kopf .rund{width:42px;height:42px;flex:none}
+  html.nacht #start .ms-kopf .kn.ms-kn-neu span,html.nacht #start .ms-kopf .ws-web span{display:none}
+  html.nacht #start .ms-kopf .kn.ms-kn-neu,html.nacht #start .ms-kopf .ws-web{padding:0 5px!important;height:42px}
+  html.nacht #start .ms-kopf [data-ansicht="livre"]{display:none!important}   /* gemeinsam-F03: der runde Knopf ins Control panel bleibt am Handy im Kopf (wie Sticker editor), das Suchfeld wird schmaler */
+  /* Kopfkachel: Foto oben im Bogen, Text darunter in voller Breite */
+  html.nacht #start :is(.ws-sb,.ms-bue){padding:0 0 20px!important;min-height:0!important;margin:0 0 14px!important}
+  html.nacht #start :is(.wo-sb__foto,.ms-bue__foto){position:relative!important;width:100%!important;height:200px!important;inset:auto!important;border-radius:22px 22px 0 0!important;
+    -webkit-mask-image:radial-gradient(120% 130% at 50% 0%,#000 60%,transparent 60.5%)!important;mask-image:radial-gradient(120% 130% at 50% 0%,#000 60%,transparent 60.5%)!important}
+  html.nacht #start :is(.ws-sb,.ms-bue)>*:not(.ms-bue__foto):not(.wo-sb__foto):not(.nl-tabs),html.nacht #start .ws-sb .wo-sb__text{max-width:none!important;padding:0 20px!important}
+  html.nacht #start .ws-sb .wo-sb__text{margin-top:-6px!important}
+  html.nacht #start :is(.ws-sb,.ms-bue) h1,html.nacht #start :is(.ws-sb,.ms-bue) .nl-titel{font-size:46px!important}
+  html.nacht #start .nl-uebersicht .nl-titel{font-size:60px!important}
+  html.nacht #start :is(.ws-sb,.ms-bue) :is(p,.ms-leise,.nl-satz,.start__satz){font-size:16px!important}
+  html.nacht #start .nl-uebersicht .ms-feld,html.nacht #start .start__direkt{height:auto;min-height:56px;flex-wrap:wrap;border-radius:24px;padding:8px 8px 8px 14px}
+  html.nacht #start .ms-feld textarea,html.nacht #start .start__direkt textarea{flex:1 1 160px;min-width:0}
+  html.nacht #start .ms-feld .kn,html.nacht #start .start__direkt .kn{width:100%;justify-content:space-between}
+  html.nacht #start :is(.ws-sb,.ms-bue)>.nl-tabs{margin:20px 12px 0!important;width:auto;max-width:calc(100% - 24px)!important}
+  html.nacht #start .nl-tabs button:not([hidden]){padding:9px 12px!important;font-size:13.5px!important}
+  html.nacht #start .nl-tabs .ms-trenn{display:none}
+  html.nacht #start .ms-zeile{gap:12px;margin:24px 0 12px!important;flex-wrap:wrap}
+  html.nacht #start .ms-zeile h2{font-size:26px!important}
+  .nl-snr{width:42px;height:42px}
+}
+@media (max-width:900px){
+  .nl-schmal{display:none}
+  html.nacht .kopf{inset:8px 8px auto 8px!important;height:56px!important;padding:0 6px 0 8px!important}
+  html.nacht .studio{inset:72px 0 0 0!important}
+  /* imprimerie-F13 (Prüfung 07.12.2026): am Handy steht der Name des Entwurfs in einer Glasleiste direkt unter dem Kopf; antippen und ändern wie am Rechner */
+  html.nacht .kopf .kopf__mitte{display:flex!important;position:absolute!important;top:calc(100% + 6px);left:0;right:0;height:44px;justify-content:center;padding:0 10px;border-radius:999px;
+    background:var(--nl-glas),#433f2d;border:1px solid rgba(255,235,210,.14);box-shadow:var(--nl-glas-s),0 14px 26px -16px rgba(0,0,0,.7)}   /* deckend: ein Weichzeichner im Kopf wirkt hier nicht (verschachtelt), sonst schiene das Blatt durch */
+  html.nacht .kopf .kopf__mitte .kopf__name{font-size:18px!important;line-height:1.2!important;padding:3px 8px 1px!important}
+  html.nacht .kopf .kopf__mitte .kopf__name.zwei{font-size:18px!important}
+  html.nacht body .studio{padding-top:126px!important}
+  /* imprimerie-F18 (Prüfung 07.12.2026): die Seite scrollt hier als Ganzes; über dem Blatt gibt das Mausrad an die Seite weiter (overscroll-behavior:none liess es dort stehen) */
+  html.nacht .studio #flaeche,html.nacht .studio #flaeche *{overscroll-behavior:auto}
+}
+@media (max-width:900px){html.nacht #start .ms-zeile{justify-content:flex-start;text-align:left}html.nacht #start .ms-zeile .ms-lnk{margin-left:0}}
+@media (max-width:900px){
+  html.nacht .studio{padding:76px 10px 10px!important}
+  html.nacht .kopf .kopf__mitte{min-width:0!important;flex:1 1 0!important}
+  html.nacht .kopf .rund{width:40px;height:40px}
+  html.nacht .kopf .kopf__werk{gap:5px!important}
+  html.nacht .kopf #btnSpeichern{height:42px!important;padding:0 5px 0 14px!important}
+}
+html.nacht #start .ws-sb{min-width:0;width:100%;box-sizing:border-box}
+html.nacht #start .nl-tabs{width:fit-content!important;box-sizing:border-box}
+html.nacht #start :is(.start__direkt,.ms-feld){box-sizing:border-box;max-width:100%}
+/* 901–1240 px: hell.css bricht das Feld der Übersicht in zwei Zeilen um, die feste Höhe 60 px schnitt es ab (Knopf lag über «See 55 …»). Hier bleibt es eine Zeile wie ab 1241 px. */
+@media (min-width:901px) and (max-width:1240px){html.nacht #start .nl-uebersicht .ms-feld{flex-wrap:nowrap}html.nacht #start .nl-uebersicht .ms-feld textarea{flex:1 1 auto}html.nacht #start .nl-uebersicht .ms-feld .knopf--voll{width:auto}}
+@media (max-width:900px){html.nacht .kopf .kopf__werk{gap:3px!important}html.nacht .kopf{padding:0 4px 0 6px!important}html.nacht .kopf .rund{width:38px;height:38px}}
+@media (max-width:900px){html.nacht #start :is(.ws-sb,.ms-bue)>.start__direkt{width:auto!important;margin:18px 20px 0!important;padding:8px 8px 8px 14px!important}}
+html.nacht .bs-schriften button>*:first-child,html.nacht .bs-schriften button b{color:var(--nl-tx)!important}
+html.nacht .reiter{background:rgba(18,18,14,.94)!important}
+html.nacht .lf{background:linear-gradient(170deg,rgba(30,29,23,.97),rgba(16,15,12,.97))!important}
+html.nacht .lf__farbe{background:rgba(255,240,222,.05)!important;box-shadow:inset 0 0 0 1px var(--nl-li)!important;color:var(--nl-tx)!important}
+html.nacht .lf__chips button{background:rgba(255,240,222,.05)!important;border:1px solid var(--nl-li2)!important;box-shadow:none!important;color:var(--nl-tx2)!important;font:400 13.5px var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+html.nacht .lf__chips button.an{background:var(--nl-goldv)!important;color:#17160f!important}
+html.nacht .lf__foto{background:rgba(0,0,0,.3)!important}
+html.nacht .lf__z{color:var(--nl-gold1)!important}
+html.nacht .lf__kopf small,html.nacht .lf__kopf i{color:var(--nl-tx3)!important}
+html.nacht .lf__kopie{color:var(--nl-gold1)!important}
+/* imprimerie-F04 (Prüfung 07.12.2026, Sollsatz imprimerie-022): Bild und Name mittig in der hellen Kachel, Name dunkel in der Textschrift, nie mitten im Wort umbrochen */
+html.nacht .lf .lf__m{justify-content:center}
+html.nacht .lf .lf__m--hell small{color:#27251d!important;font:500 13px/1.3 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;overflow-wrap:normal!important;word-break:normal!important;-webkit-hyphens:manual!important;hyphens:manual!important;max-width:100%}
+html.nacht .lf .lf__m--dunkel small{color:var(--nl-gold1)!important;font:500 13px/1.3 var(--sans)!important;letter-spacing:0!important}
+
+/* ================= Seitenleiste exakt wie Edit website (Robert 27.11.2026: gleich breit, gleiche Masse, fährt mit) =================
+   Werte gemessen an aside.wo-rand.dx-rail.dx-lack6 (bureau, 1440×900): 280 px, links/oben 35 px, Grundschrift 15/1.55 */
+html.nacht{--nl-rand:clamp(20px,2.4vw,44px)}
+html.nacht{--nl-links:calc(max(0px,(100vw - 1528px)/2) + var(--nl-rand))}   /* ab 1600 px wie Menus (.cg-lay max-width 1528 px, mittig): 1600 74 · 1728 141 · 1920 240 · 2560 560 (Oberchat 05.12.2026) */   /* Rand wie Menus (carte-look.css .cg-lay, Robert 05.12.2026: «Warum ist … die Seitenleiste etwas weiter rechts als die anderen?») */
+html.nacht #start.start.ms{grid-template-columns:280px minmax(0,1fr)!important;padding-left:var(--nl-links);padding-top:var(--nl-rand)}
+html.nacht #start.start.ms .ms-leiste{width:280px;border-radius:30px;font-size:15px;line-height:1.55;padding:8px;
+  --tx:#f3ece2;--tx2:rgba(243,236,226,.7);--tx3:rgba(243,236,226,.46);--li:rgba(230,201,154,.16);--li2:rgba(230,201,154,.32)}
+@media (min-width:1200px){
+  /* Leiste steht fest und scrollt für sich (LEISTE-FEST.md, Oberchat 06.12.2026): oben --nl-rand, unten 28 px zum Fensterrand, eigenes Scrollen ohne sichtbaren Balken */
+  html.nacht #start.start.ms .ms-leiste{position:fixed!important;left:var(--nl-links)!important;top:var(--nl-rand)!important;bottom:28px;align-self:stretch!important;height:auto!important;width:280px!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:none;margin:0!important;z-index:30}
+}
+html.nacht #start .nl-rahmen{border-radius:23px;padding:20px 8px 14px;min-height:0}
+html.nacht #start .nl-rahmen *{line-height:inherit}
+html.nacht #start .nl-marke{padding:6px 0 22px;border-radius:0;color:var(--tx);gap:12px;border-bottom:1px solid var(--li)}
+html.nacht #start .nl-marke a{display:block;padding:0;background:none!important}
+html.nacht #start .nl-marke img{width:118px}
+html.nacht #start .nl-marke .nl-mono{font-size:13px;letter-spacing:.22em;line-height:1.55;color:var(--tx3)}
+html.nacht #start .nl-rk{padding:18px 10px 8px;font-size:13px;letter-spacing:.15em;line-height:1.55;color:rgba(230,201,154,.7)}
+html.nacht #start .nl-rk span{font-size:13px;letter-spacing:.08em}
+html.nacht #start .nl-tools{gap:0}
+html.nacht #start .nl-tools a{padding:12px 12px;border-radius:15px;color:var(--tx2)}
+html.nacht #start .nl-tools a b{font-size:15px;line-height:1.55}
+html.nacht #start .nl-tools a i,html.nacht #start .nl-rfuss :is(a,button) i{font-size:13px;line-height:1.55;color:var(--tx3)}
+html.nacht #start .nl-tools a.nl-jetzt i{color:rgba(23,22,15,.7)}
+html.nacht #start .nl-rahmen kbd{font-size:13px;width:24px;height:24px;line-height:1.55;color:var(--tx3);border-color:var(--li2)}
+html.nacht #start .nl-tools a.nl-jetzt kbd{color:#17160f}
+html.nacht #start .nl-rhaus{margin-top:14px;padding:16px 10px 2px;font-size:13px;line-height:1.55;color:var(--tx2);border-top:1px solid var(--li)}
+html.nacht #start .nl-rfuss{margin-top:8px;padding-top:10px;gap:0;border-top:1px solid var(--li)}
+html.nacht #start .nl-rfuss :is(a,button){padding:10px;border-radius:13px;color:var(--tx2)}
+html.nacht #start .nl-rfuss :is(a,button) b{font-size:14px;line-height:1.55}
+html.nacht #start.start.ms .ms-leiste{border-radius:30px!important}
+html.nacht #start .nl-rahmen .nl-marke a{display:block!important;width:auto!important;padding:0!important;gap:0}
+html.nacht #start .nl-rahmen .nl-marke img{display:block;height:auto}
+html.nacht #start .nl-marke{color:#f3ece2}
+
+/* ===================================================================================================
+   Abnahme 28.11.2026: Felder der Vorlagen-Galerie, die der neue Look ausgelassen hatte
+   =================================================================================================== */
+/* «Size», «Kind», «Area of the house» und «Search the templates»: helle Schrift stand auf dem hellen Feld des alten Looks (nicht lesbar). Felder wie die übrigen des Looks. */
+html.nacht #start .start__format .hwahl-knopf,html.nacht #start .start__format select,html.nacht #start .start__suche input{background:var(--nl-feld)!important;border:1px solid var(--nl-li2)!important;box-shadow:none!important;color:var(--nl-tx)!important}
+html.nacht #start .start__suche input::placeholder{color:var(--nl-tx3)!important}
+html.nacht #start .start__suche svg{color:var(--nl-gold1)!important}
+/* Grund-Knöpfe der Galerie (Black, Paper, White, Red, Green): dunkle Schrift auf dunklem Raum (nicht lesbar). Farben wie die Wahlknöpfe des Looks, Form bleibt. */
+html.nacht #start .vb__toene button{color:var(--nl-tx2)!important;background:rgba(255,240,222,.05)!important;border:1px solid var(--nl-li2)!important;box-shadow:none!important}
+html.nacht #start .vb__toene button:hover{color:var(--nl-tx)!important;background:rgba(255,240,222,.1)!important}
+html.nacht #start .vb__toene button.an{background:var(--nl-goldv)!important;color:#17160f!important;border-color:transparent!important}
+/* Satz unter jeder Art («Round Ø 107 mm, front and back»): dunkle Schrift des alten Looks auf dunklem Raum */
+html.nacht #start .stueck__satztext:not(.stueck__nimm){color:var(--nl-tx3)!important}
+html.nacht #start .stueck:hover .stueck__satztext:not(.stueck__nimm){color:var(--nl-tx2)!important}
+/* Suchfeld einer Art: der Beispielsatz («For example: Chalkboard with the ten beers on draught») lief bei 8 von 15 Arten in eine zweite, abgeschnittene Zeile */
+@media (min-width:901px){html.nacht #start .start__direkt--weg{width:min(700px,100%)}}
+/* Handy (bis 900 px): die Spalte der Seitenleiste (280 px, 27.11.2026) galt auch hier, die Seite nutzte nur 280 von 390 px und rechts blieb ein leerer Streifen.
+   Wieder eine Spalte über die ganze Breite, Rand wie vor dem 27.11. */
+@media (max-width:900px){html.nacht #start.start.ms{grid-template-columns:minmax(0,1fr)!important;padding-left:12px;padding-top:12px}}
+/* Kopf «With this photo» (Übergabe aus dem Brand book, «Design with it»): helle Schrift lag auf der hellen Pille des alten Looks. Pille als Glas wie die Zweitknöpfe. */
+html.nacht #start .mit-foto{background:rgba(16,16,12,.55)!important;border:1px solid var(--nl-li2);box-shadow:none!important;}
+html.nacht #start .mit-foto small{color:var(--nl-tx3)!important}
+html.nacht #start .mit-foto b{color:var(--nl-tx)!important}
+
+
+/* ---- Robert 03.12.2026 (alle neun Werkzeuge gleich, wie Edit website): Seitenleiste einklappbar. Knopf ‹/› an der rechten Kante auf Höhe der Wortmarke; eingeklappt 88 px,
+   nur die Symbole der Werkzeuge und des Fussblocks; der Inhalt rechts nimmt die Breite ein. Übergang 250 ms. Unter 1200 px wie bisher (Knopf weg). ---- */
+html.nacht #start .nl-leiste-kn,html.nacht #start .nl-marke__z{display:none}
+@media (min-width:1200px){
+ html.nacht #start.start.ms{transition:grid-template-columns .25s ease}
+ html.nacht #start.start.ms .ms-leiste{transition:width .25s ease}
+ html.nacht.nl-leiste-zu #start.start.ms{grid-template-columns:88px minmax(0,1fr)!important}
+ html.nacht.nl-leiste-geht #start .stueck__buehne{transition:none!important}   /* imprimerie-F52: Kacheln ordnen sich einmal am Ende des Übergangs */
+ html.nacht.nl-leiste-zu #start.start.ms .ms-leiste{width:88px!important}
+ /* Robert 05.12.2026: Knopf wie in der internen Zentrale (zentrale.css 455–482): in der Leiste neben der Wortmarke, rund 30 px, ohne Rand und Schatten,
+    Fläche Weiss 7 % (darüber 14 %), Linienpfeil 14 px in Papierton 76 % (darüber voll), Namensschild rechts daneben. Eingeklappt mittig unter dem Zeichen. */
+ html.nacht #start .nl-marke__reihe{display:flex;align-items:center;justify-content:center;gap:8px;position:relative;width:100%}
+ html.nacht #start .nl-leiste-kn{display:grid;place-items:center;position:absolute;right:4px;top:calc(50% - 15px);transform:none;flex:none;width:30px;height:30px;padding:0;border:0;border-radius:50%;cursor:pointer;
+  color:rgba(243,236,226,.76);background:color-mix(in srgb,white 7%,transparent);box-shadow:none}
+ html.nacht #start .nl-leiste-kn .nl-ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:inherit}
+ html.nacht #start .nl-leiste-kn::after{content:attr(data-name);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);z-index:20;padding:6px 11px;border-radius:9px;white-space:nowrap;
+  font:500 13px/1 var(--sans);color:#f3ece2;background:#191814;box-shadow:inset 0 0 0 1px rgba(230,201,154,.3);opacity:0;pointer-events:none;transition:opacity .15s}
+ @media (hover:hover){html.nacht #start .nl-leiste-kn:hover{color:#f3ece2;background:color-mix(in srgb,white 14%,transparent)}html.nacht #start .nl-leiste-kn:hover::after{opacity:1}}
+ html.nacht #start .nl-leiste-kn:focus-visible::after{opacity:1}
+ html.nacht.nl-leiste-zu #start .nl-marke{display:flex!important;padding:0 0 14px;gap:0}
+ html.nacht.nl-leiste-zu #start .nl-marke a>img,html.nacht.nl-leiste-zu #start .nl-marke>.nl-mono{display:none!important}
+ html.nacht.nl-leiste-zu #start .nl-marke__reihe{flex-direction:column;gap:12px}
+ html.nacht.nl-leiste-zu #start .nl-marke__z{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#f3ece2;box-shadow:inset 0 0 0 1px rgba(243,236,226,.6)}
+ html.nacht.nl-leiste-zu #start .nl-marke__z :is(.wo-zeichen,img){width:20px;height:auto;display:block}
+ html.nacht.nl-leiste-zu #start .nl-leiste-kn{position:relative;right:auto;top:auto;transform:none}
+ html.nacht.nl-leiste-zu #start .nl-rk,html.nacht.nl-leiste-zu #start .nl-rhaus,
+ html.nacht.nl-leiste-zu #start .nl-tools a>span,html.nacht.nl-leiste-zu #start .nl-tools a>kbd,html.nacht.nl-leiste-zu #start .nl-rfuss :is(a,button)>span{display:none!important}
+ html.nacht.nl-leiste-zu #start .nl-rahmen{padding:16px 6px 12px}
+ html.nacht.nl-leiste-zu #start .nl-tools,html.nacht.nl-leiste-zu #start .nl-rfuss{align-items:center;gap:6px}
+ html.nacht.nl-leiste-zu #start .nl-tools a,html.nacht.nl-leiste-zu #start .nl-rfuss :is(a,button){width:52px;height:52px;padding:0;justify-content:center;border-radius:15px;flex:none}
+ html.nacht.nl-leiste-zu #start .nl-rahmen .nl-ico{width:20px;height:20px}
+ html.nacht.nl-leiste-zu #start .nl-rfuss{margin-top:14px;padding-top:12px}
+ html.nacht.nl-leiste-zu #start .nl-leiste-kn .nl-ico{width:14px;height:14px}
+}
+@media (min-width:1200px) and (prefers-reduced-motion:reduce){html.nacht #start.start.ms,html.nacht #start.start.ms .ms-leiste{transition:none}}
+
+/* ---- Robert 05.12.2026 (zum vierten Mal, Berichtigung am selben Tag): Reiterleiste deckend genau dort, wo das Foto hinter ihr liegt, der Rundung des Fotos folgend.
+   Die deckende Fläche ist eine Ebene im Foto (::after der figure, nacht.js deckend() setzt nl-deck und --nl-lx/ly/lw/lh/lr): unter der Leiste, mit deren Rundung,
+   beschnitten von Maske, border-radius und overflow des Fotos. Farbe so gewählt, dass die halbdurchsichtige Leiste darüber rgb(18,17,14) zeigt, wie über dem dunklen Grund. ---- */
+html.nacht #start :is(.wo-sb__foto,.ms-bue__foto).nl-deck::after{content:""!important;display:block!important;position:absolute!important;z-index:1;pointer-events:none;
+  left:var(--nl-lx);top:var(--nl-ly);width:var(--nl-lw);height:var(--nl-lh);right:auto!important;bottom:auto!important;border-radius:var(--nl-lr,28px);background:rgb(26,26,22)!important;opacity:1!important;transform:none!important;filter:none!important}
+
+/* ---- Kacheln (Robert 05.12.2026: «Diese länglichen Kacheln gehen gar nicht … so gut wie es geht alles freistellen … bei den Stickern … nicht diese weißen
+   Hintergründe dahinter. Mach dann lieber die Kachel … ein bisschen heller … Buttons, die da durch die Kachel durch»). nacht.js kacheln() setzt --nl-sp, --nl-span,
+   --nl-bh und zoom je Stück. Eine Bühne je Kachel ohne zweite Kachel darin; das Stück steht frei (kein Papiergrund, kein eckiger Schatten, Schatten folgt der Form);
+   Sticker-Kacheln heller; die Knöpfe liegen oben in der Kachel und gehen nie über ihren Rand. ---- */
+html.nacht #start .nl-kacheln{grid-template-columns:var(--nl-sp)!important;align-items:stretch!important;justify-items:stretch!important}
+html.nacht #start .nl-kacheln>.stueck{grid-column:var(--nl-span,auto)!important;width:auto!important;max-width:none!important;min-width:0;margin:0!important;align-self:stretch!important;
+  padding:14px 14px 18px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;position:relative;box-sizing:border-box}
+html.nacht #start .nl-kacheln>.stueck .stueck__buehne{height:var(--nl-bh)!important;width:100%;flex:none;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+html.nacht #start .nl-kacheln>.stueck .stueck__buehne::before,html.nacht #start .nl-kacheln>.stueck .stueck__buehne::after{content:none!important;display:none!important}
+html.nacht #start .nl-kacheln .stueck__satz{--s:1!important;transform-origin:50% 50%}
+html.nacht #start .nl-kacheln .stueck__satz::before{display:none!important}
+html.nacht #start .nl-kacheln .papier:not(.papier--warten):not(.papier--neu){background:transparent!important;box-shadow:none!important;filter:none!important}
+html.nacht #start .nl-kacheln .papier--hinten:not(.papier--warten):not(.papier--neu){filter:brightness(.82)!important}
+/* Schatten folgt der Form, nie eckig (Prüfpunkte 21/39): gesetzte Seite = box-shadow mit der Rundung der Seite (nacht.js übernimmt sie von .blatt), Bild = drop-shadow auf dem Bild selbst */
+html.nacht #start .nl-kacheln .papier:not(.papier--warten):not(.papier--neu):has(>.blatt){box-shadow:0 2px 3px rgba(0,0,0,.3),0 12px 22px -8px rgba(0,0,0,.55)!important}
+html.nacht #start .nl-kacheln .papier:not(.papier--warten):not(.papier--neu):has(>img){overflow:visible!important}
+html.nacht #start .nl-kacheln .papier:not(.papier--warten):not(.papier--neu)>img{filter:drop-shadow(0 10px 14px rgba(0,0,0,.42))!important}
+html.nacht #start .nl-kacheln .papier:not(.papier--warten):not(.papier--neu)::before,html.nacht #start .nl-kacheln .papier:not(.papier--warten):not(.papier--neu)::after{content:none!important;display:none!important}
+html.nacht #start .nl-kacheln>.stueck:has(.papier[data-fk="r45"],.papier[data-fk="et84"],.hs-papier[data-g="sticker"]){background:linear-gradient(165deg,rgba(255,238,215,.24),rgba(255,238,215,.13) 50%,rgba(255,238,215,.08))!important}
+html.nacht #start .nl-kacheln .zl__name{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;margin-top:12px!important;padding:0 4px!important;font-size:19px!important;line-height:1.22!important;text-align:center;max-width:100%}
+html.nacht #start .nl-kacheln .stueck__format{display:block;margin-top:6px!important;font-size:13px!important;line-height:1.45!important;text-align:center;max-width:100%}
+html.nacht #start .nl-kacheln .doc__aktionen{position:absolute!important;top:12px;left:12px;right:12px;margin:0!important;z-index:5;display:flex!important;flex-wrap:wrap;justify-content:center;gap:6px}
+html.nacht #start .nl-kacheln .doc__aktionen button{width:34px!important;height:34px!important;flex:none}
+/* «Use this» liegt unten auf der Bühne (erscheint beim Darüberfahren) statt als unsichtbare Zeile unter dem Text: sonst blieb unten in jeder Kachel ein leerer Streifen */
+html.nacht #start .nl-kacheln .stueck__nimm{position:absolute!important;top:calc(14px + var(--nl-bh) - 46px);left:14px;right:14px;width:max-content;max-width:calc(100% - 28px);margin:0 auto!important;z-index:5}
+
+/* ================= Hintergrund wie das Tides-Panel (Robert 05.12.2026: «so einen Hintergrund … wie beim tides hotel panel - für alle Seiten? also nur hintergrund»)
+   Vorlage _Zentrale-Luxushotel/universal/stil.css «Kulisse»: weichgezeichnetes Bild des Hauses (hier der Gastraum mit den Bögen, b24), darüber warme
+   Lichtflecken und ein Verlauf nach unten, darauf feines Korn. Gilt für die Übersicht (#start) und den Editor (body). ================= */
+html.nacht{--nl-raum:#14130d}
+html.nacht #start.start.ms::before,html.nacht body::before{
+  background:radial-gradient(1100px 700px at 78% 8%,rgba(230,201,154,.20),transparent 60%),radial-gradient(900px 700px at 8% 92%,rgba(159,133,83,.22),transparent 60%),
+    linear-gradient(180deg,rgba(20,19,13,.18),rgba(20,19,13,.55)),url(kulisse.webp?v=3) center/cover no-repeat!important;opacity:1!important;transform:scale(1.04)}
+html.nacht #start.start.ms::after,html.nacht body::after{background:url(korn.svg)!important;opacity:.9;mix-blend-mode:overlay}
+
+/* Kachel hell, wenn das Stück darin dunkel ist (nacht.js dunkleStuecke, Robert 05.12.2026). Helle Fläche wie im Tides-Panel (ton-hell), Schrift dunkel. */
+html.nacht #start .nl-kacheln>.stueck.nl-hell:not(#fd){background:linear-gradient(165deg,rgba(247,240,229,.96),rgba(236,226,211,.93))!important;border-color:rgba(255,255,255,.5)!important}   /* :not(#fd): schlägt die Sticker-Karte (Zeile oben, :has zählt zwei Klassen), Nachprüfung R01-Stickers */
+/* imprimerie-R01 (Robert 08.12.2026, Safari: «diese weißen Hintergründe, die da sein müssten beim schwarzen text»): während des Auftritts trägt die Karte keinen eigenen
+   Grund (bewegung.css fd-teil), der Rahmen liegt in ::before mit den Werten von vor nl-hell. Eine helle Karte bekommt dort denselben hellen Grund; er blendet im selben Takt
+   ein wie der dunkle Titel, nie dunkler Titel auf dunkler Karte. */
+/* Nachprüfung R01 (08.12.2026): auch bei der Rückkehr von einem anderen Reiter kam der Grund später als der Titel (::before mit Deckkraft 0). Darum trägt eine helle
+   Karte ihren hellen Grund immer selbst, vom ersten Bild an, auch während des Auftritts; die Schicht ::before entfällt bei ihr. */
+html.nacht #start .nl-kacheln>.stueck.nl-hell.fd-teil:not(#fd){background:linear-gradient(165deg,rgba(247,240,229,.96),rgba(236,226,211,.93))!important;border-color:rgba(255,255,255,.5)!important}
+html.nacht #start .nl-kacheln>.stueck.nl-hell.fd-teil:not(#fd)::before{content:none!important;display:none!important}
+html.nacht #start .nl-kacheln>.stueck.nl-hell :is(.zl__name,.stueck__name){color:#1a1914!important}
+html.nacht #start .nl-kacheln>.stueck.nl-hell :is(.stueck__format,.stueck__satztext,small,em){color:rgba(26,25,20,.66)!important}
+html.nacht #start .nl-kacheln>.stueck.nl-hell .papier:not(.papier--warten):not(.papier--neu)>img{filter:drop-shadow(0 8px 12px rgba(52,48,28,.22))!important}
+/* Freigestellte Stücke mit zwei Seiten: nebeneinander statt übereinander, sonst scheint die Rückseite durch (Paper bags, Stamps) */
+html.nacht #start .nl-kacheln>.stueck.nl-frei .stueck__satz{display:flex!important;align-items:center;gap:14px}
+html.nacht #start .nl-kacheln>.stueck.nl-frei .papier--hinten{position:relative!important;left:auto!important;bottom:auto!important;order:2;transform:none!important;filter:none!important}
+
+/* Brand kit im Editor (Robert 05.12.2026: «Warum sitzen die alle so weit oberhalb in den Kacheln? Warum nicht mittig?»): Inhalt mittig in der hellen Kachel,
+   Name dunkel (die helle Schrift des neuen Looks stand unsichtbar auf der hellen Kachel) */
+html.nacht .bs-elemente button{justify-content:center!important}
+html.nacht .bs-elemente small{color:#46443a!important;min-height:0!important}
+
+/* «Back to the design» (Robert 05.12.2026: «Die Schrift sitzt nicht richtig im Button»): der Knopf hat rechts keinen runden Pfeil, darum rechts so viel Luft wie links */
+html.nacht #start .start__zu{padding:0 20px!important}
+
+/* Werkzeugwechsel (Robert 05.12.2026, über den Oberchat, gemeinsames Muster aller Werkzeuge): Hintergrund und Seitenleiste stehen sofort, der Inhalt rechts
+   blendet beim Ankommen in 280 ms ein (von 8 px unten), sobald die Bilder des ersten Bilds da sind (#start.bereit), und beim Weggehen in 220 ms aus. */
+/* Seitenende (Robert 05.12.2026: «… dass man den Hintergrund also sieht, dass es vorbei ist? Lieber nicht»): kein Gummiband, auch nicht in den Scroll-Flächen */
+html.nacht,html.nacht body,html.nacht #start .ms-haupt,html.nacht .nl-rahmen,html.nacht .studio *{overscroll-behavior:none}
+
+/* Kopf der Übersicht: Stücke des Hauses einzeln auf einem Haufen, jedes schwebt für sich (nacht.js wand(), Robert 05.12.2026) */
+html.nacht #start .wo-sb__foto.nl-mit-wand{-webkit-mask-image:none!important;mask-image:none!important;background:none!important;border-radius:0!important;overflow:visible!important}
+html.nacht #start .wo-sb__foto.nl-mit-wand>img{opacity:0!important}
+html.nacht #start .nl-wand{position:absolute;inset:0;z-index:0}
+html.nacht #start .wo-sb__foto .nl-wand img{position:absolute;display:block;width:calc(var(--b) * var(--nl-wk,1))!important;height:auto!important;max-width:none;object-fit:contain!important;opacity:1!important;filter:none!important;
+  transform:translate(-50%,-50%) rotate(var(--r))!important;animation:nl-schweben 8s ease-in-out infinite;will-change:transform}
+@keyframes nl-schweben{0%,100%{transform:translate(-50%,-50%) rotate(var(--r))}50%{transform:translate(-50%,calc(-50% - 10px)) rotate(calc(var(--r) + 1.6deg))}}
+@media (prefers-reduced-motion:reduce){html.nacht #start .wo-sb__foto .nl-wand img{animation:none}}
+
+/* «Start from zero» (vonnull.js, Robert 05.12.2026, Vorlage Sticker editor): Einstieg in «Kinds and templates» und Fenster mit Vorschau und vier Schritten */
+html.nacht #start .pf-eigen{display:flex;align-items:center;gap:20px;width:100%;margin:26px 0 8px;padding:18px 22px;border-radius:24px;text-align:left;cursor:pointer;color:var(--nl-tx);
+  background:var(--nl-glas);border:1px solid var(--nl-li2);box-shadow:var(--nl-glas-s);transition:border-color .25s}
+html.nacht #start .pf-eigen:hover{border-color:rgba(230,201,154,.5)}
+html.nacht #start .pf-eigen__formen{position:relative;flex:none;width:86px;height:58px}
+html.nacht #start .pf-eigen__formen i{position:absolute;background:#f3ece2;border:1.5px solid #e6c99a}
+html.nacht #start .pf-eigen__formen .r{width:40px;height:40px;border-radius:50%;left:0;top:9px;background:#40391a}
+html.nacht #start .pf-eigen__formen .h{width:30px;height:46px;border-radius:3px;left:30px;top:6px;background:#5d7a3a}
+html.nacht #start .pf-eigen__formen .q{width:34px;height:34px;border-radius:6px;left:52px;top:12px}
+html.nacht #start .pf-eigen__txt{flex:1;min-width:0}
+html.nacht #start .pf-eigen__txt b{display:block;font:400 24px/1.2 var(--serif,"DM Serif Display",serif)}
+html.nacht #start .pf-eigen__txt small{display:block;margin-top:4px;font-size:15px;line-height:1.45;color:var(--nl-tx2)}
+html.nacht #start .pf-eigen__pfeil{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--nl-goldv)}
+html.nacht #start .pf-eigen__pfeil svg{width:18px;height:18px;fill:none;stroke:#1a1812;stroke-width:1.8}
+.pf-bau{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px;background:rgba(11,10,7,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pf-bau__karte{width:min(1080px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column;border-radius:28px;overflow:hidden;color:#f3ece2;
+  background:linear-gradient(165deg,rgba(54,51,38,.97),rgba(24,22,16,.98));border:1px solid rgba(255,235,210,.18);font:400 15px/1.5 "Instrument Sans",system-ui,sans-serif}
+.pf-bau__kopf{display:flex;align-items:center;justify-content:space-between;padding:22px 26px 10px}
+.pf-bau__kicker{font:400 13px "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:#e6c99a}
+.pf-bau__kopf h2{margin:4px 0 0;font:400 32px/1.1 "DM Serif Display",serif}
+.pf-bau__zu{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,235,210,.2);background:rgba(0,0,0,.25);color:#f3ece2;cursor:pointer;display:grid;place-items:center}
+.pf-bau__zu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.pf-bau__schritte{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:6px 26px 14px}
+.pf-bau__schritte button{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,235,210,.14);background:rgba(0,0,0,.18);color:rgba(243,236,226,.72);cursor:pointer;font:inherit;text-align:left}
+.pf-bau__schritte button i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:400 13px "DM Mono",monospace;font-style:normal;border:1px solid rgba(255,235,210,.3)}
+.pf-bau__schritte button.an{background:linear-gradient(150deg,#e6c99a,#9f8553);color:#1a1812;border-color:transparent}
+.pf-bau__schritte button.an i{border-color:#1a1812}
+.pf-bau__schritte button.fertig i{background:rgba(140,194,154,.25);border-color:#8cc29a}
+.pf-bau__leib{display:grid;grid-template-columns:5fr 6fr;gap:22px;padding:0 26px;min-height:0;flex:1;overflow:hidden}
+.pf-bau__vorschau{display:flex;flex-direction:column;align-items:center;gap:10px;min-height:0}
+.pf-bau__bild{width:100%;height:min(52vh,460px);display:grid;place-items:center;border-radius:20px;background:rgba(0,0,0,.25);border:1px solid rgba(255,235,210,.1)}
+.pf-bau__bild .blatt{box-shadow:0 18px 30px -14px rgba(0,0,0,.7)}
+.pf-bau__vorschau small{font:400 13px "DM Mono",monospace;letter-spacing:.12em;color:rgba(243,236,226,.62)}
+.pf-bau__inhalt{overflow:auto;padding-bottom:10px;min-height:0}
+.pf-bau__inhalt h3{margin:4px 0 4px;font:400 26px/1.2 "DM Serif Display",serif}
+.pf-bau__satz{margin:0 0 14px;color:rgba(243,236,226,.72)}
+.pf-bau__arten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pf-bau__art,.pf-bau__schriften button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:14px;border:1px solid rgba(255,235,210,.14);background:rgba(0,0,0,.2);color:#f3ece2;cursor:pointer;font:inherit;text-align:center}
+.pf-bau__art.an,.pf-bau__schriften button.an,.pf-bau__groessen button.an{border-color:#e6c99a;background:rgba(230,201,154,.16)}
+.pf-bau__form{display:block;height:44px;aspect-ratio:var(--ar);max-width:80px;border-radius:3px;background:#f3ece2;border:1.5px solid #e6c99a}
+.pf-bau__form.rund{border-radius:50%}
+.pf-bau__art b{font-weight:500;font-size:14px;line-height:1.25}
+.pf-bau__art small,.pf-bau__schriften small{font-size:13px;line-height:1.3;color:rgba(243,236,226,.6)}
+.pf-bau__gruppe{margin-top:16px}
+.pf-bau__gruppe label{display:block;margin-bottom:8px;font:400 13px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#e6c99a}
+.pf-bau__farben{display:flex;flex-wrap:wrap;gap:8px}
+.pf-bau__farben button{width:34px;height:34px;border-radius:50%;background:var(--bf);border:2px solid rgba(255,235,210,.25);cursor:pointer}
+.pf-bau__farben button.an{border-color:#e6c99a;box-shadow:0 0 0 3px rgba(230,201,154,.35)}
+.pf-bau__name{display:block;margin-top:6px;font-size:13px;color:rgba(243,236,226,.62)}
+.pf-bau__groessen{display:flex;flex-wrap:wrap;gap:8px}
+.pf-bau__groessen button{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,235,210,.18);background:rgba(0,0,0,.2);color:#f3ece2;cursor:pointer;font:inherit}
+.pf-bau__merkmale{display:grid;gap:8px}
+.pf-bau__mk{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,235,210,.14);background:rgba(0,0,0,.2);cursor:pointer}
+.pf-bau__mk input[type=checkbox]{width:20px;height:20px;accent-color:#e6c99a;flex:none}
+.pf-bau__mk span{flex:1;min-width:0}.pf-bau__mk b{display:block;font-weight:500}.pf-bau__mk small{display:block;font-size:13px;color:rgba(243,236,226,.6)}
+.pf-bau__mk--text{flex-wrap:wrap}.pf-bau__mk--text input{flex:1 1 100%;min-width:0;height:42px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,235,210,.2);background:rgba(0,0,0,.3);color:#f3ece2;font:inherit}
+.pf-bau__schriften{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pf-bau__aa{font-size:34px;line-height:1.1}
+.pf-bau__schriften b{font-weight:500}
+.pf-bau__fuss{display:flex;align-items:center;gap:10px;padding:16px 26px 22px}
+.pf-bau__platz{flex:1}
+.pf-bau__kn{height:46px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,235,210,.25);background:rgba(0,0,0,.25);color:#f3ece2;cursor:pointer;font:500 15px "Instrument Sans",sans-serif}
+.pf-bau__gold{background:linear-gradient(150deg,#e6c99a,#9f8553);color:#1a1812;border-color:transparent}
+@media (max-width:820px){.pf-bau{padding:0}.pf-bau__karte{max-height:100vh;height:100%;border-radius:0}.pf-bau__leib{grid-template-columns:1fr;overflow:auto}.pf-bau__bild{height:240px}.pf-bau__inhalt{overflow:visible}
+  .pf-bau__schritte{grid-template-columns:repeat(2,1fr)}.pf-bau__arten{grid-template-columns:repeat(2,minmax(0,1fr))}html.nacht #start .pf-eigen__formen{display:none}}
+.pf-bau h2,.pf-bau h3{color:#f3ece2!important}
+.pf-bau .pf-bau__mk{font:400 15px/1.45 "Instrument Sans",system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:#f3ece2!important}
+.pf-bau .pf-bau__mk b{color:#f3ece2!important;font-weight:500!important}
+.pf-bau .pf-bau__mk small{color:rgba(243,236,226,.62)!important;font-size:13px!important}
+
+/* Leisten beim Scrollen und Zurück-Knopf unten links (start.js verlauf(), Robert 05.12.2026, gleiches Muster in allen Werkzeugen) */
+html.nacht #start.start.ms .ms-kopf,html.nacht .kopf,html.nacht .fussleiste{transition:transform .25s ease,opacity .25s ease}
+/* Übersicht: obere Leiste bleibt stehen, sonst bleibt über der Tafel ein leerer Streifen (Robert 06.12.2026) */
+html.nacht.pf-weg .kopf{transform:translateY(-140%);opacity:0;pointer-events:none}
+html.nacht.pf-weg .fussleiste{transform:translateY(140%);opacity:0;pointer-events:none}
+.pf-zurueck[hidden]{display:none}
+/* «← Back to …» rechts in der Kennzeile über dem Titel (Robert 06.12.2026, 23:43, über den Oberchat: deckt nie Inhalt zu): gleiche Schrift und Grösse wie
+   die Kennzeile, Pfeil links, Gold wie das Zeichen der Zeile; mit der Seite gescrollt, nichts schwebt. Am Handy rückt er in die zweite Zeile der Kennzeile. */
+html.nacht #start .ms-haupt .wo-sb__zier.pf-mit-zurueck{align-self:stretch;max-width:none!important;flex-wrap:wrap;row-gap:6px}   /* über die ganze Textspalte, damit er rechts in derselben Zeile steht */
+html.nacht #start .pf-zurueck{position:static;display:inline-flex;align-items:center;gap:8px;margin:0 0 0 auto;padding:0;border:0;background:none;box-shadow:none;cursor:pointer;
+  font:400 13px/1.4 var(--mono)!important;letter-spacing:.15em!important;text-transform:uppercase;color:var(--nl-gold1);white-space:nowrap;transition:color .2s}
+html.nacht #start .pf-zurueck span{font:inherit!important;letter-spacing:inherit!important;color:inherit!important;text-transform:inherit}
+html.nacht #start .pf-zurueck:hover{color:#f3ece2}
+html.nacht #start .pf-zurueck:focus-visible{outline:1px solid currentColor;outline-offset:4px;border-radius:2px}
+html.nacht #start .pf-zurueck svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}
+/* «New» ohne Kennzeile: rechts oben auf der Höhe des Titels (rechts endet er wie in den anderen Köpfen am Ende der Textspalte); am Handy und Tablet
+   reicht der Titel bis dorthin, dann steht er in einer eigenen Zeile über dem Titel */
+html.nacht #start .ms-haupt .pf-mit-zurueck:not(.wo-sb__zier){position:relative}
+html.nacht #start .nl-tafel>.pf-zurueck.pf-zurueck--ecke{position:absolute!important;z-index:3;top:0;right:0;margin:0}
+@media (max-width:899px){html.nacht #start .nl-tafel>.pf-zurueck.pf-zurueck--ecke{position:static!important;display:flex;width:fit-content;max-width:100%;white-space:normal;margin:0 0 16px auto}}
+@media (prefers-reduced-motion:reduce){html.nacht #start.start.ms .ms-kopf,html.nacht .kopf,html.nacht .fussleiste{transition:opacity .2s}}
+
+@media (max-width:900px){html.nacht #start .nl-wand{--nl-wk:.5}}
+   /* die Stücke enden unter der Reiterleiste (Prüfpunkt 45: nichts scheint durch) */
+
+/* «To the top» (start.js): ZURUECK.md Regel 3 / FLUESSIG.md Punkt 4 (06.12.2026), Vorlage Menus .r-hoch/.cg-hoch. Keine Pille über dem Inhalt.
+   Über 900 px letzte Zeile der Seitenleiste in der Schrift der Einträge, steht am unteren Rand der Leiste; bis 900 px runder Knopf neben dem Menüknopf. */
+.nl-rfuss button.nl-hoch{width:100%;border:0;background:none;font:inherit;text-align:left;cursor:pointer}
+.nl-rfuss button.nl-hoch b{white-space:nowrap}
+.ms-leiste>.nl-rfuss.nl-hoch-zeile[hidden]{display:none}
+/* Prüfpunkt 47 (nichts über einem Knopf, Vorlage Brand editor 6cded34d): die Einträge scrollen im Rahmen, «To the top» ist eine eigene Zeile darunter, nie über einem Eintrag */
+@media (min-width:901px){html.nacht #start .ms-leiste{display:flex!important;flex-direction:column;overflow:hidden!important}
+  html.nacht #start .ms-leiste>.nl-rahmen{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+  html.nacht #start .ms-leiste>.nl-rahmen::-webkit-scrollbar{display:none}
+  html.nacht #start .ms-leiste>.nl-rfuss.nl-hoch-zeile{flex:none;margin:0 9px 9px;padding:6px 0 0;border-top:1px solid var(--li)}
+  html.nacht #start .nl-hoch-zeile button.nl-hoch{display:flex;align-items:center;gap:12px;padding:10px;border-radius:13px;color:var(--tx2)}
+  html.nacht #start .nl-hoch-zeile button.nl-hoch:hover{background:rgba(255,240,222,.06)}
+  html.nacht #start .nl-hoch-zeile button.nl-hoch b{display:block;font:500 14px/1.55 var(--sans);color:var(--nl-tx)}
+  html.nacht #start .nl-hoch-zeile .nl-ico{width:22px;height:22px;flex:none;color:var(--nl-gold1);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  html.nacht.nl-leiste-zu #start .nl-hoch-zeile{align-items:center}
+  html.nacht.nl-leiste-zu #start .nl-hoch-zeile button.nl-hoch{width:52px;height:52px;padding:0;justify-content:center}
+  html.nacht.nl-leiste-zu #start .nl-hoch-zeile button.nl-hoch>span{display:none}}
+/* oben rechts in der Kopfleiste (Oberchat 07.12.2026): Fläche wie die runden Knöpfe der Leiste, Pfeil in Gold, «To the top» 14 px, 500, Textfarbe; bis 900 px nur der Pfeil.
+   Unter 400 px Scrollweg unsichtbar, der Platz bleibt (Prüfpunkt 47: eigener Platz, nichts liegt darüber) */
+html.nacht #start.start.ms .ms-kopf .pf-hoch-kopf{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:none;width:auto;padding:0 18px 0 15px;border-radius:999px;cursor:pointer;
+  color:var(--nl-tx)!important;font:500 14px/1 var(--sans);letter-spacing:0;text-transform:none;white-space:nowrap}
+html.nacht #start.start.ms .ms-kopf .pf-hoch-kopf{position:relative}
+html.nacht #start.start.ms .ms-kopf .pf-hoch-kopf::after{content:"";position:absolute;inset:-6px;border-radius:0;background:none}   /* Klickfläche 6 px über den Rand und in die runden Ecken (Oberchat 07.12.2026: Klick bei 1350/48 lag knapp über dem Knopf und traf die Kopfleiste); Abstand zum Nachbarknopf bleibt 8 px */
+html.nacht #start.start.ms .ms-kopf .pf-hoch-kopf svg{width:18px;height:18px;flex:none}
+html.nacht #start.start.ms .ms-kopf .pf-hoch-kopf span{color:var(--nl-tx)}
+html.nacht #start.start.ms .ms-kopf .pf-hoch-kopf.pf-aus{visibility:hidden;pointer-events:none}
+@media (max-width:1200px){html.nacht #start.start.ms .ms-kopf .pf-hoch-kopf{width:46px;padding:0}html.nacht #start.start.ms .ms-kopf .pf-hoch-kopf span{display:none}html.nacht #start .ms-kopf .ms-suche kbd{display:none}}   /* bis 1200 px nur der Pfeil, Suchfeld ohne Tastenkürzel (brach bei 1000 px senkrecht um): sonst wird «New» zusammengedrückt */
+@media (max-width:900px){html.nacht #start .ms-leiste>.nl-rfuss.nl-hoch-zeile{display:none!important}
+  html.nacht #start.start.ms .ms-kopf .pf-hoch-kopf{width:42px;height:42px;padding:0}
+  html.nacht #start.start.ms .ms-kopf .pf-hoch-kopf span{display:none}}
+.pf-hoch-kopf svg,.pf-hoch-entwurf svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kopf .pf-hoch-entwurf[hidden]{display:none}
+@media (max-width:600px){.kopf .pf-hoch-entwurf{display:none!important}}   /* am Handy ist die obere Leiste des Entwurfs voll («Save» rutschte sonst über den Rand) */
+
+/* Reiterleiste als Atelier (Robert 05.12.2026: «Das kann man auch noch schöner, übersichtlicher, mehr ateliermässig gestalten»): gleich grosse Kacheln in
+   zwei vollen Reihen, je Zeichen, Name und Zahl; die gewählte in Gold */
+html.nacht #start .nl-tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px!important;width:100%!important;padding:8px!important;border-radius:26px}
+html.nacht #start .nl-tabs:has(button[data-ansicht="events"]:not([hidden])){grid-template-columns:repeat(4,minmax(0,1fr))}
+html.nacht #start .nl-tabs .ms-trenn{display:none!important}
+html.nacht #start .nl-tabs button:not([hidden]){display:grid!important;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-items:center;justify-items:start;text-align:left;
+  min-height:62px;padding:10px 14px!important;border-radius:18px!important;background:rgba(255,238,215,.045)!important;border:1px solid rgba(255,235,210,.09)!important;transition:background .2s,border-color .2s}
+html.nacht #start .nl-tabs button:not([hidden]):hover{background:rgba(255,238,215,.09)!important;border-color:rgba(255,235,210,.18)!important}
+html.nacht #start .nl-tabs button svg{display:block!important;grid-row:1/3;width:34px;height:34px;padding:8px;border-radius:50%;background:rgba(255,238,215,.08);fill:none;stroke:var(--nl-gold1);stroke-width:1.5;box-sizing:border-box}
+html.nacht #start .nl-tabs button span{grid-column:2;font:500 15px/1.2 var(--sans,"Instrument Sans",sans-serif)!important;white-space:normal;overflow-wrap:anywhere}
+html.nacht #start .nl-tabs button em{grid-column:2;font:400 13px/1.2 var(--mono)!important;letter-spacing:.06em}
+html.nacht #start .nl-tabs button em:empty{display:block!important;visibility:hidden}
+html.nacht #start .nl-tabs button.an{background:var(--nl-goldv)!important;border-color:transparent!important;color:#1a1812!important}
+html.nacht #start .nl-tabs button.an svg{background:rgba(26,24,18,.85);stroke:var(--nl-gold1)}
+html.nacht #start .nl-tabs button.an em{color:rgba(26,24,18,.66)!important}
+@media (max-width:900px){html.nacht #start .nl-tabs,html.nacht #start .nl-tabs:has(button[data-ansicht="events"]:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Reiterleiste ohne Kasten (Robert 05.12.2026: «Aber bitte nicht mit diesem schwarzen Kasten-Hintergrund noch zusätzlich»), Kacheln als eingeprägte Mulden,
+   der gewählte Reiter erhaben in Gold mit feiner Kreuzschraffur, gleitet federnd (nacht.js goldknopf(), Vorlage Backoffice-Schalter) */
+html.nacht #start .nl-tabs{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.nacht #start .nl-tabs button:not([hidden]){position:relative;z-index:1;border:0!important;
+  background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.2))!important;box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06)!important}
+html.nacht #start .nl-tabs button:not([hidden]):hover{background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.14))!important;color:#fff!important}
+html.nacht #start .nl-tabs button.an:not([hidden]){background:transparent!important;box-shadow:none!important;color:#1a1812!important}
+/* imprimerie-F24 Runde 4 (09.12.2026): die Kreuzschraffur liegt als fertiges Bild vor (goldschraffur.webp, in WebKit aus denselben zwei Verläufen gerendert, 2-fach,
+   297 px = 70 Streifen, Kachel ohne Versatz). Die Verläufe rasterte WebKit bei jedem Umhängen der Kachelreihe neu (ein Bild über 50 ms beim Bereichswechsel). */
+html.nacht .nl-mulde>.nl-knopf{position:absolute;left:0;top:0;z-index:2;border-radius:18px;pointer-events:none;
+  background:url(goldschraffur.webp) 0 0/297px 297px,linear-gradient(150deg,#e6c99a,#9f8553);
+  box-shadow:0 2px 4px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5);transition:opacity .2s;will-change:transform}
+html.nacht #start .nl-tabs button.an:not([hidden]){z-index:3}
+/* Schrift nie unter dem Gold (Robert 06.12.2026 über den Oberchat: «Empty gold … the label stays inside the gold at every frame»): die Mulde jeder Kachel
+   liegt unter dem Goldknopf (::before), Symbol, Name und Zahl darüber. Zieht der Knopf über andere Kacheln, bleibt deren Schrift lesbar; die Schrift der
+   gewählten Kachel wird dunkel, wenn das Gold dort ankommt. */
+html.nacht #start .nl-tabs.nl-mulde button:not([hidden]){z-index:auto!important;background:none!important;box-shadow:none!important;transition:color .2s}
+html.nacht #start .nl-tabs.nl-mulde button:not([hidden])::before{content:'';position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.2));box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06);transition:opacity .2s}
+html.nacht #start .nl-tabs.nl-mulde button:not([hidden]):hover::before{background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.14))}
+html.nacht #start .nl-tabs.nl-mulde button.an:not([hidden])::before{opacity:0;transition:opacity .2s .32s}
+html.nacht #start .nl-tabs.nl-mulde button:not([hidden])>*{position:relative;z-index:3}
+html.nacht #start .nl-tabs.nl-mulde button:not([hidden]) :is(span,em){transition:color .2s}
+html.nacht #start .nl-tabs.nl-mulde button.an:not([hidden]),html.nacht #start .nl-tabs.nl-mulde button.an:not([hidden]) :is(span,em){transition:color .2s .32s}
+
+/* ohne Kasten braucht die Leiste keine deckende Fläche mehr: das Foto endet an der Oberkante der Leiste (nichts scheint durch, Prüfpunkt 45) */
+html.nacht #start :is(.wo-sb__foto,.ms-bue__foto).nl-deck::after{display:none!important}
+/* Robert 05.12.2026: «dieser Bereich, wo meist abgeschnitten ist … die Buttons viel zu nah an dem Bild»: das Foto behält seine ganze Form und endet 20 px über der Leiste (gemeinsamer Abstand aller Werkzeuge) */
+@media (min-width:901px){html.nacht #start :is(.wo-sb__foto,.ms-bue__foto).nl-foto-ab{bottom:calc(100% - var(--nl-navtop) + 20px)!important;height:auto!important}}
+
+/* Freistehende Knöpfe: Material der Mulde wieder entfernt (Robert 05.12.2026: «das sieht nicht so schön aus … wenn das so weiß ist …, das beißt sich so sehr») */
+
+/* Weitere Mulden mit Goldknopf (nacht.js mulden()): Reiter im Editor, Seitenwahl, Gruppen der Arten; ohne dunklen Kasten, jeder Knopf eine kleine Mulde */
+html.nacht .nl-mulde{position:relative}
+html.nacht :is(nav.reiter,#seitenwahl,#startGruppen).nl-mulde{background:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;gap:6px!important}
+html.nacht :is(nav.reiter,#seitenwahl,#startGruppen).nl-mulde>button{position:relative;z-index:1;border:0!important;color:rgba(243,236,226,.82)!important;
+  background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.2))!important;box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06)!important}
+html.nacht :is(nav.reiter,#seitenwahl,#startGruppen).nl-mulde>button:hover{color:#fff!important}
+html.nacht .nl-mulde>button.an{background:transparent!important;box-shadow:none!important;color:#1a1812!important;z-index:3}
+html.nacht .nl-mulde>:is(.reiter__gleiter,.ms-gleiter){display:none!important}
+html.nacht :is(nav.reiter,#seitenwahl,#startGruppen).nl-mulde>button.an{background:transparent!important;box-shadow:none!important;color:#1a1812!important;z-index:3}
+@media (min-width:901px){html.nacht #start :is(.wo-sb__foto,.ms-bue__foto).nl-foto-ab:not(.nl-mit-wand){-webkit-mask-image:radial-gradient(118% 100% at 100% 0%,#000 99.3%,transparent 100%)!important;mask-image:radial-gradient(118% 100% at 100% 0%,#000 99.3%,transparent 100%)!important}}   /* Foto mit runder Kante bis unten, keine gerade Schnittkante (Robert 05.12.2026) */
+
+/* ================= Kopf der Bereiche nach Fassung 9 (Robert 05.12.2026: «Nummer 9, also das laufende Band sind nicht Bilder, sondern das sind freigestellte Sticker
+   oder Flyer»; nacht.js kreide() und band()). Glaskarte, Text links (höchstens 820 px), darunter das laufende Band mit freigestellten Stücken, darunter die Reiter.
+   Das einzelne Foto und der Haufen der Übersicht stehen nicht mehr im Kopf. Die Schatten liegen in den Bildern (_bau/wand_bauen.py). ================= */
+html.nacht #start :is(.ws-sb,.ms-bue).nl-kreide{height:auto!important;max-height:none!important;min-height:0!important;display:block!important;padding:52px 56px 44px!important;overflow:hidden}
+html.nacht #start .nl-kreide>:is(.wo-sb__text,.nl-tafel){max-width:820px!important;width:auto!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0}
+html.nacht #start .nl-kreide>:is(.wo-sb__foto,.ms-bue__foto){display:none!important}
+html.nacht #start .nl-kreide>.nl-lauf{margin:34px -56px 0;width:auto!important;max-width:none!important;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+html.nacht #start .nl-lauf>.nl-spur{display:flex;align-items:center;gap:6px;width:max-content;max-width:none!important;animation:nl-lauf 60s linear infinite}
+html.nacht #start .nl-lauf>.nl-spur>img{height:210px;width:auto;max-width:none!important;flex:none;object-fit:contain}
+@keyframes nl-lauf{to{transform:translateX(-50%)}}
+/* Ankunft aus einem anderen Werkzeug: die Schicht (_schicht/wechsel.css) setzt im Inhalt jede Animation auf 1 ms; das endlose Band lief dadurch in jedem Bild einmal ganz durch und flackerte (Robert 06.12.2026). Das Band behält seine 60 s. */
+html.nl-ankunft #start .nl-lauf>.nl-spur{animation-duration:60s!important}
+html.nacht #start .nl-lauf.nl-steht>.nl-spur{animation-play-state:paused}   /* imprimerie-F51: ausserhalb des Bilds steht das Band still */
+html.nacht #start .nl-kreide>#msNav{margin-top:20px!important}
+@media (prefers-reduced-motion:reduce){html.nacht #start .nl-lauf>.nl-spur{animation:none}}
+@media (max-width:900px){
+  html.nacht #start :is(.ws-sb,.ms-bue).nl-kreide{padding:26px 20px 24px!important}
+  html.nacht #start .nl-kreide>.nl-lauf{margin:28px -20px 0}
+  html.nacht #start .nl-lauf>.nl-spur{gap:4px}
+  html.nacht #start .nl-lauf>.nl-spur>img{height:150px}
+}
+
+/* ================= Bereiche unter «Print & feed» in der Seitenleiste (Robert 05.12.2026, Vorlage Menus look/leiste.css .r-unter/.r-ur; nacht.js unter()) ================= */
+html.nacht #start .nl-unter{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .45s cubic-bezier(.32,.72,0,1),opacity .35s ease}
+html.nacht #start .nl-unter>ul{overflow:hidden;min-height:0;list-style:none;margin:4px 0 6px 34px;padding:0 0 0 10px;border-left:1px solid rgba(230,201,154,.22);display:flex;flex-direction:column;gap:2px}
+html.nacht #start .nl-unter li[hidden]{display:none}
+html.nacht #start .nl-ur{display:flex;align-items:center;width:100%;min-height:0;padding:9px 12px;border:0;border-radius:15px;background:none;text-align:left;cursor:pointer;font:500 15px/1.3 var(--sans,"Instrument Sans",system-ui,sans-serif);color:var(--tx2);transition:background-color .3s,color .3s,box-shadow .3s}
+html.nacht #start .nl-ur:hover{background:rgba(255,240,222,.06);color:var(--tx)}
+html.nacht #start .nl-ur.an{color:var(--tx);background:rgba(255,240,222,.07);box-shadow:inset 0 0 0 1px rgba(230,201,154,.32)}
+@media (min-width:1200px){html.nacht.nl-leiste-zu #start .nl-unter{grid-template-rows:0fr;opacity:0;pointer-events:none}html.nacht.nl-leiste-zu #start .nl-unter>ul{margin-top:0;margin-bottom:0;border-left-color:transparent}}
+@media (prefers-reduced-motion:reduce){html.nacht #start .nl-unter{transition:none}}
+
+
+/* ================= Seitenleiste beim Werkzeugwechsel (Robert 05.12.2026: «Wenn ich in der Seitenleiste … zwischen den Sachen wechsle, dann wird der
+   Bildschirm dunkel …»). Den Wechsel zwischen den Werkzeugen übernimmt seit 06.12.2026 die gemeinsame Schicht am Tor (/tide-werkbank/werkzeuge/_schicht/wechsel.js, wechsel.css,
+   über den Oberchat); eigene Namen und Regeln für den Seitenübergang dorthin sind weg. Hier bleibt: die Leiste steht ab dem ersten Bild, das Gold des
+   gewählten Eintrags ist ein eigenes Element (mark.nl-mark), die Leiste trägt ihren Namen für den Reiterwechsel innerhalb von Print & feed (reiterwechsel.js). ================= */
+html.nacht #start.start.ms .ms-leiste{view-transition-name:nl-leiste}
+html.nacht #start.start.ms.an .ms-leiste{animation:none!important}   /* die Leiste steht ab dem ersten Bild (nacht/leiste.js), kein Hereinfahren */
+html.nacht #start .nl-tools a.nl-jetzt{background:none;isolation:isolate;position:relative}
+html.nacht #start .nl-tools a.nl-jetzt>.nl-mark{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--nl-goldv);color:inherit;padding:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.01s!important}}
+
+/* Effekte zurück, nur kürzer (Robert 05.12.2026): Bühne der Kopfkarte aus dem gemeinsamen Kleid (kleid/catgun.css: Foto schwebt und zoomt, Zier, Titel Wort für Wort,
+   Satz und Knöpfe steigen) mit gleichen Wegen, Kurven und Reihenfolge, nur die Dauer: 1,1–2,6 s → 0,7–0,8 s, Verzögerungen ×0,4. Das Kleid selbst bleibt unverändert. */
+@media screen and (prefers-reduced-motion:no-preference){
+  html.nacht:not(.still) .wo-sb__foto{animation-duration:.7s}
+  html.nacht:not(.still) .wo-sb__foto img{animation-duration:.8s}
+  html.nacht:not(.still) :is(.wo-sb__zier,.wo-sb__h,.wo-sb__satz,.wo-sb__kn){animation-duration:.7s}
+  html.nacht:not(.still) .wo-sb__zier{animation-delay:.04s}
+  html.nacht:not(.still) .wo-sb__h{animation-delay:.07s}
+  html.nacht:not(.still) .wo-sb__satz{animation-delay:.12s}
+  html.nacht:not(.still) .wo-sb__kn{animation-delay:.17s}
+  html.nacht:not(.still) .wo-sb__h.wo-zl .wo-w{animation-duration:.7s;animation-delay:calc(.07s + var(--z,0) * .045s)}
+  @supports (animation-timeline:view()){html.nacht:not(.still) .wo-sb__foto img{animation-duration:.8s,auto}}
+}
+
+/* Goldknopf auch in den Themen der Fotos und im Editor (Fotofilter, Bildform), Vorlage Visitors goldtropfen/EINBAU.md: der Goldknopf ist das einzige Gold der Reihe.
+   Der gewählte Knopf ohne eigenes Gold, nur die Schrift wird dunkel; Knöpfe z 1, Gold z 2, gewählter Knopf z 3. Die Bildform verliert ihre Spur und bekommt Mulden wie die Seitenwahl. */
+html.nacht :is(#fotoGruppen .fo-reihe,#fotoFilter,#fotoLage).nl-mulde>button{position:relative;z-index:1}
+html.nacht #start #fotoGruppen .fo-reihe.nl-mulde>button.an,html.nacht #fotoFilter.nl-mulde>button.an,html.nacht #fotoLage.nl-mulde>button.an{background:transparent!important;box-shadow:none!important;border-color:transparent!important;color:#1a1812!important;z-index:3}
+html.nacht #fotoFilter.nl-mulde>button.an i{color:rgba(26,24,18,.7)!important}
+html.nacht #fotoLage.nl-mulde{background:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;gap:6px!important;padding:0!important}
+html.nacht #fotoLage.nl-mulde>button:not(.an){border:0!important;background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.2))!important;box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06)!important}
+html.nacht :is(#fotoFilter,#fotoGruppen .fo-reihe).nl-mulde>button{transition:color .2s!important}
+
+
+/* ================= Reiterwechsel weich, ohne springende Höhen (reiterwechsel.js, Robert 05.12.2026 über den Oberchat: «viel flüssiger und eleganter … diese
+   verschiedenen Höhen … mega nervig»). Seitenübergang auf derselben Seite, 640 ms wie der Goldknopf: alter Inhalt aus, neuer ein, die Fläche unter den Reitern
+   gleitet zur neuen Höhe (oben angeschlagen, nichts gestreckt), die Knopfreihe steht live darüber, die Seitenleiste ebenso. ================= */
+html.nl-wechsel::view-transition-group(root){animation-duration:.64s}
+html.nl-wechsel::view-transition-old(root){animation:nl-vt-aus .32s cubic-bezier(.4,0,1,1) both}
+html.nl-wechsel::view-transition-new(root){animation:nl-vt-ein .64s cubic-bezier(.22,1,.36,1) both}
+html.nl-wechsel::view-transition-group(nl-flaeche){animation-duration:.64s;animation-timing-function:cubic-bezier(.32,.72,0,1);overflow:hidden;border-radius:30px}
+html.nl-wechsel::view-transition-image-pair(nl-flaeche){isolation:auto}
+html.nl-wechsel::view-transition-old(nl-flaeche),html.nl-wechsel::view-transition-new(nl-flaeche){height:auto;width:100%;inset:0 auto auto 0;object-fit:none;object-position:top}
+html.nl-wechsel::view-transition-old(nl-flaeche){animation:nl-vt-aus .32s cubic-bezier(.4,0,1,1) both}
+html.nl-wechsel::view-transition-new(nl-flaeche){animation:nl-vt-ein .64s cubic-bezier(.22,1,.36,1) both}
+html.nl-wechsel::view-transition-group(nl-reihe){animation-duration:.64s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+html.nl-wechsel::view-transition-old(nl-reihe){display:none}
+html.nl-wechsel::view-transition-new(nl-reihe){animation:none;opacity:1}
+html.nl-wechsel::view-transition-group(nl-leiste){animation:none}
+html.nl-wechsel::view-transition-old(nl-leiste){display:none}
+html.nl-wechsel::view-transition-new(nl-leiste){animation:none;opacity:1}
+@keyframes nl-vt-aus{to{opacity:0}}
+@keyframes nl-vt-ein{from{opacity:0}}
+
+/* ================= Kurze Wege für alle Auftritte (Robert 05.12.2026 über den Oberchat: «wie weit unten diese Buttons sind, die da reinfliegen? Das ist viel zu weit»).
+   Die Bühne der Kopfkarte aus dem gemeinsamen Kleid (catgun.css) nur im Weg verkürzt, gleiche Namen, gleiche Dauer und Kurve: Stücke, Zeilen und Titel 24 px.
+   Das Kleid selbst ist nicht angefasst; diese Fassung der Keyframes gilt, weil nacht.css nach dem Kleid lädt. ================= */
+@keyframes woAufFoto{from{translate:0 24px;scale:1.05}}
+@keyframes woAuf{from{translate:0 24px}}
+@keyframes woHoch{from{translate:0 24px}}
+/* Seite einer Art («Beer mat», «Blank page»): ein Zurück genügt (Oberchat 06.12.2026, Pfade prüfen). Das kleine «Back» der Vorlage führte immer zu «Kinds and templates»,
+   auch wenn man von der Übersicht kam; «Back to …» im Kopf führt dorthin, woher man kam. */
+html.nacht #startWeg > .start__zurueck[data-st="zurueck"]{display:none!important}
+/* Nachprüfung 08.12.2026, reception-N7 (alle-119): seit die Leiste seitlich nicht mehr schiebt, schnitt sie das Namensschild des Einklapp-Knopfs ab.
+   Beim Zeigen steht das Schild fest im Fenster an seiner gewohnten Stelle neben dem Knopf; es ragt so nicht in die Leiste und macht sie nicht breiter. */
+html.nacht body #start .nl-leiste-kn:is(:hover,:focus-visible)::after{position:fixed;inset:auto;justify-self:start;align-self:start;margin:15px 0 0 40px;transform:translateY(-50%)}
+
+/* imprimerie-F23 (Prüfung 07.12.2026, Sollsatz alle-014): «New design» und «Blank page» stehen auf einem Blatt, das nacht.js mit zoom einpasst (bis 0,53).
+   Die Schrift gleicht das aus und bleibt am Bildschirm mindestens 14 px gross. */
+html.nacht #start .papier__neu b{font-size:max(15px,calc(14px / var(--nl-z,1)))!important}
+html.nacht #start .papier__neu--breit b{font-size:max(var(--hz,15px),calc(14px / var(--nl-z,1)))!important}
+
+/* KINILAW (11.12.2026): «Drucksachen & Feed» in Archivo Expanded ist breiter als «Print & feed» in Gloock; der Titel der Übersicht bleibt eine Zeile wie in der Vorlage */
+html.nacht #start .nl-uebersicht .nl-titel{font-size:clamp(48px,6.6vw,104px)!important;white-space:nowrap;width:max-content;max-width:none}
+@media (max-width:700px){html.nacht #start .nl-uebersicht .nl-titel{font-size:30px!important}}
+/* KINILAW (11.12.2026): «Speichern» ist länger als «Save»; am Telefon passt der Knopf sonst nicht mehr in die Kopfleiste des Editors (ragte 28 px über den Rand) */
+@media (max-width:440px){
+  html.nacht .kopf__werk{gap:2px!important}
+  html.nacht .kopf__werk>.ws-rund{width:33px!important;min-width:33px!important;height:33px!important}
+  html.nacht #btnSpeichern>i{width:26px!important;height:26px!important}
+  html.nacht #btnSpeichern{padding:0 4px 0 10px!important;gap:4px!important}
+  html.nacht #btnSpeichern .nk{font-size:13px!important;letter-spacing:0!important}
+}
+/* KINILAW (11.12.2026): die deutschen Namen der Reiter («Freigegeben», «Druckfarben & Schriften») sind länger; am Telefon brachen sie mitten im Wort um («Freigeb|en»).
+   Kleinere Schrift, Trennung nach deutscher Regel statt an beliebiger Stelle */
+@media (max-width:440px){
+  html.nacht #msNav [data-ansicht] *{overflow-wrap:normal!important;word-break:normal!important;-webkit-hyphens:manual!important;hyphens:manual!important}
+  html.nacht #start #msNav.nl-tabs [data-ansicht]>span{font-size:13px!important;line-height:1.25!important}
+  html.nacht #start #msNav.nl-tabs [data-ansicht]>svg{display:none!important}
+  html.nacht #start #msNav.nl-tabs [data-ansicht]{grid-template-columns:minmax(0,1fr)!important}
+  html.nacht #start #msNav.nl-tabs [data-ansicht]>*{grid-column:1!important}
+}
+/* KINILAW 11.12.2026: deutsche Kachelnamen («Druckfarben», «Freigegeben») zwischen 441 und 1439 px nie mitten im Wort trennen */
+@media (min-width:441px) and (max-width:1439px){
+  html.nacht #msNav [data-ansicht] *{overflow-wrap:normal!important;word-break:normal!important;-webkit-hyphens:manual!important;hyphens:manual!important}
+  html.nacht #start #msNav.nl-tabs [data-ansicht]{padding-left:10px!important;padding-right:10px!important}
+  html.nacht #start #msNav.nl-tabs [data-ansicht]>span{font-size:13.5px!important;line-height:1.25!important} }
+@media (min-width:441px) and (max-width:1199px){
+  html.nacht #start #msNav.nl-tabs [data-ansicht]>svg{display:none!important}
+  html.nacht #start #msNav.nl-tabs [data-ansicht]{grid-template-columns:minmax(0,1fr)!important}
+  html.nacht #start #msNav.nl-tabs [data-ansicht]>*{grid-column:1!important} }
+
+/* Lange eigene Namen bleiben in der Karte, im Editor und im Dialog lesbar. */
+html.nacht #start .stueck--doc .zl__name,
+html.nacht .dialog__karte,
+html.nacht .meldung{overflow-wrap:anywhere}
+html.nacht .kopf textarea.kopf__name{white-space:normal;overflow-wrap:anywhere;max-height:4.2em;overflow:auto}
+
+/* TIDE Titelgrösse (Robert 15.12.2026): ein Mass für den Haupttitel aller Werkzeuge, 100 px bei 1440, im selben Verhältnis bei anderen Breiten, nie unter 52 px (390). */
+html.nacht body #start .nl-uebersicht .nl-titel.nl-titel{font-size:max(52px, 6.9444vw)!important}
+/* Handy: bei 52 px bricht «Druck & Instagram» in zwei Zeilen um, statt über den Rand zu laufen. */
+@media (max-width:700px){html.nacht body #start .nl-uebersicht .nl-titel.nl-titel{white-space:normal!important;min-width:0!important;max-width:100%!important}}

@@ -1,0 +1,69 @@
+/* Anreise · «Am Ufer der Elbe.»: gezeichnete Karte auf einer Tafel aus Creme, darunter die Orte (Machart Carlton-Europe) */
+.uk__tafel{position:relative;border-radius:var(--r1);background:linear-gradient(180deg,#fdf9f1 0%,#f5ecdb 100%);
+  box-shadow:0 1px 0 #fff inset,0 34px 60px -40px rgba(37,33,15,.5),0 12px 24px -18px rgba(37,33,15,.28);padding:clamp(18px,2.6vw,44px) clamp(18px,2.6vw,44px) clamp(26px,3vw,50px)}
+.uk__tafel::before{content:'';position:absolute;inset:10px;border:1px solid rgba(99,81,47,.28);border-radius:calc(var(--r1) - 8px);pointer-events:none}
+.uk__tafel::after{content:'';position:absolute;inset:14px;border:1px solid rgba(99,81,47,.12);border-radius:calc(var(--r1) - 11px);pointer-events:none}
+.uk__karte{margin:0;position:relative;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(180deg,transparent 0,#000 6%,#000 93%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(180deg,transparent 0,#000 6%,#000 93%,transparent 100%);mask-composite:intersect}
+.uk__svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* Tinte */
+.uk__tinte .zg{fill:none;stroke:#5d4c2c;stroke-linecap:round;stroke-linejoin:round}
+.uk__tinte .zg--nach{stroke:#8c7a55;opacity:.38}
+.uk__wort{font-family:var(--text);fill:#5d4c2c;stroke:none}
+.uk__wort--ort{font-size:16px;letter-spacing:.13em;font-weight:500}
+.uk__wort--kursiv{font-family:var(--titel);font-style:italic;font-size:18px;letter-spacing:.03em;fill:#6f5d38}
+.uk__wort--strand{font-size:15px}
+.uk__wort--elbe{font-family:var(--titel);font-style:italic;font-size:46px;letter-spacing:.32em;fill:#5f6f68;stroke-width:0}
+.uk__wort--weit{font-family:var(--titel);font-size:24px;letter-spacing:.4em;fill:#7a6640}
+.uk__wort--fein{font-size:12px;letter-spacing:.16em;text-transform:uppercase;fill:#8c7a55;stroke-width:0}
+.uk__schildwort{font-family:var(--titel);font-size:27px;letter-spacing:.24em;fill:#25210F}
+
+/* Punkte mit Nummer */
+.uk__ps{transform-box:fill-box;transform-origin:center;transform:scale(var(--s,1));transition:transform .8s var(--e1) calc(var(--d,0s)*.8)}
+.uk__ps circle{fill:#fdf8ea;stroke:#63512F;stroke-width:1.4;transition:fill .35s ease}
+.uk__ps text{font-family:var(--text);font-size:14px;font-weight:500;text-anchor:middle;fill:#63512F;transition:fill .35s ease}
+.uk__p--haus .uk__ps circle{fill:#63512F}.uk__p--haus .uk__ps text{fill:#fdf8ea}
+.uk__p{cursor:pointer}
+.uk__p.an .uk__ps circle{fill:#474020;stroke:#474020}.uk__p.an .uk__ps text{fill:#fdf8ea}
+.uk__schild{transform-box:fill-box;transform-origin:50% 100%;transform:var(--sch,none);transition:transform .9s var(--e1) var(--d,0s),opacity .6s ease var(--d,0s)}
+
+/* Auftritt: die Linien ziehen sich einmal, dann Worte und Punkte */
+.uk--bereit .zg{stroke-dasharray:1 1;stroke-dashoffset:1}
+.uk--bereit.uk--an .zg{animation:uk-zug var(--t,2.2s) cubic-bezier(.42,0,.22,1) calc(var(--d,0s)*.8) forwards}
+@keyframes uk-zug{to{stroke-dashoffset:0}}
+.uk--bereit .uk__fl,.uk--bereit .uk__wort{opacity:0}
+.uk--bereit .uk__fl{transition:opacity 1.6s ease calc(var(--d,0s)*.8)}
+.uk--bereit .uk__wort{transition:opacity 1.2s ease calc(var(--d,0s)*.8)}
+.uk--bereit.uk--an .uk__fl,.uk--bereit.uk--an .uk__wort{opacity:1}
+.uk--bereit:not(.uk--an) .uk__ps{transform:scale(0)}
+.uk--bereit:not(.uk--an) .uk__schild{opacity:0;transform:translateY(-14px)}
+
+/* Orte unter der Karte: vier Spalten, zwei Reihen */
+.uk__liste{list-style:none;margin:clamp(22px,2.6vw,40px) 0 0;padding:clamp(22px,2.4vw,36px) 0 0;border-top:1px solid rgba(99,81,47,.26);
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,2.4vw,36px) clamp(20px,2.6vw,44px)}
+.uk__ort{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px;align-content:start;padding:4px 0}
+.uk__ort>*{grid-column:2}
+.uk__nr{grid-column:1!important;grid-row:1/span 3;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.4px solid #63512F;background:#fdf8ea;
+  font:500 14px/1 var(--text);color:#63512F;transition:background .35s ease,color .35s ease,border-color .35s ease}
+.uk__ort--haus .uk__nr{background:#63512F;color:#fdf8ea}
+.uk__ort.an .uk__nr{background:#474020;border-color:#474020;color:#fdf8ea}
+.uk__ort .klein{font-size:13px;line-height:34px}
+.uk__name{font:400 clamp(22px,1.7vw,27px)/1.15 var(--titel);color:var(--kiefer);margin-top:2px}
+.uk__ort p{margin-top:8px;font-size:16px;line-height:1.55;color:rgba(37,33,15,.86)}
+
+@media (max-width:1100px){.uk__liste{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){
+  .uk__tafel{padding:16px 12px 24px;border-radius:var(--r2)}
+  .uk__tafel::before{inset:6px;border-radius:calc(var(--r2) - 4px)}.uk__tafel::after{inset:9px;border-radius:calc(var(--r2) - 7px)}
+  .uk__wort--k{display:none}
+  .uk__ps{--s:2.9}
+  .uk__schild{--sch:translateY(-24px) scale(1.8)}
+  .uk__wort--elbe{font-size:36px;letter-spacing:.24em;transform:translate(-110px,-6px)}
+  .uk__liste{grid-template-columns:minmax(0,1fr);padding:22px 10px 0;margin-top:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .uk--bereit .zg{stroke-dasharray:none;stroke-dashoffset:0;animation:none}
+  .uk__ps,.uk__schild,.uk__fl,.uk__wort{transition:none!important}
+}

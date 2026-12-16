@@ -1,0 +1,83 @@
+/* Print & feed · Bewegung nach der gemeinsamen Vorgabe aller Werkzeuge (Robert 06.12.2026 über den Oberchat: «Der Reinscrollen der ganzen Dinge soll auf
+   jeden Fall auch noch schöner und luxuriöser sein und das Hochzoomen und das Reinrollen der Schriften und der Bilder allgemein, der Kacheln»).
+   Eine Kurve für jeden Auftritt: cubic-bezier(.16,1,.3,1). Titel 1000 ms (Zeile für Zeile aus ihrer Maske, laden.js), Bilder 1200 ms (von unten
+   aufgedeckt und im Rahmen von 1,15 auf 1), Karten und Kacheln 900 ms (48 px, .94, Deckkraft, Unschärfe 8 px in den ersten 60 %), Zeilen 700 ms.
+   Nur Verschieben, Grösse, Deckkraft, Ausschnitt und Unschärfe; die Plätze stehen von Anfang an fest. Lädt nach feder.css, nacht.css und dem Kleid.
+   Langsamer (Robert 06.12.2026 über den Oberchat: «Diese ganzen Effekte mit dem Auffüllen der Farben, dem Hochschweben der Fotos und so und der Kacheln,
+   das passiert alles zu schnell»): Farbfelder 1400 ms, Fotos 1800 ms, Karten und Kacheln 1300 ms, Titel 1400 ms (110 ms je Zeile), Zeilen 1000 ms,
+   Staffel 110 ms, zusammen höchstens 800 ms. Wege, Grösse, Zoom und Unschärfe wie vorher.
+   Bilder ohne Aufdecken (Robert 06.12.2026: «Wer hat gesagt, dass die Bilder jetzt so hochfahren sollen, wie so ein Fenster, das sich öffnet?»):
+   das Foto ist vom ersten Bild an ganz zu sehen, es zoomt von 1,15 auf 1 und blendet dabei ein.
+   Beim Scrollen nach oben kommen Karten von oben (--wk-dir aus wiederkehr.js, feder.js). */
+@media (prefers-reduced-motion:no-preference){
+  html.nacht{--nl-ex:cubic-bezier(.16,1,.3,1)}
+
+  /* Karten und Kacheln (feder.js: sobald 15 % im Bild sind; bei jedem neuen Besuch einer Ansicht wieder) */
+  @keyframes ce-feder{0%{translate:0 calc(var(--wk-dir,1) * 48px);scale:.94;opacity:0;filter:blur(8px)}60%{filter:blur(0)}100%{translate:0 0;scale:1;opacity:1;filter:blur(0)}}
+  @keyframes nl-karte-klar{0%{translate:0 calc(var(--wk-dir,1) * 48px);scale:.94;opacity:0}100%{translate:0 0;scale:1;opacity:1}}
+  html.nacht [data-fd]:not(.da){translate:0 calc(var(--wk-dir,1) * 48px);scale:.94;opacity:0}
+  html.nacht [data-fd].da:not(.gespielt){animation:ce-feder 1.3s var(--nl-ex) backwards!important;animation-delay:calc(var(--i,0) * 110ms)!important}
+  html.nacht [data-fd].da.fd-klar:not(.gespielt){animation-name:nl-karte-klar!important}
+
+  /* Bilder in Karten: ganz zu sehen, zoomen von 1,15 auf 1 (kein Aufdecken, kein Einblenden) */
+  /* nur Zoom, kein Einblenden (Oberchat 07.12.2026, Auftrag Leerbleiben: «Bilder sind ab dem ersten Bild voll sichtbar und zoomen nur»); 1,15 → 1, 1,8 s, Kurve wie bisher */
+  @keyframes ce-zoom{from{scale:1.05}to{scale:1}}
+  html.nacht [data-fd].da:not(.gespielt) :is(.wo__bild,.fg-abt__foto),html.nacht [data-fd].da:not(.gespielt)>.ms-bue__foto img,html.nacht #fotoRaster>.fo[data-fd].da:not(.gespielt) img{
+    animation:ce-zoom .9s var(--nl-ex) backwards!important;animation-delay:calc(var(--i,0) * 110ms)!important}
+
+  /* Farbfelder füllen sich von links (feder.css), 1400 ms, Staffel 110 ms, zusammen höchstens 800 ms */
+  html.nacht [data-fd].da [data-fd-farben]>*>i{animation:fd-fuell 1.4s var(--nl-ex) backwards!important;animation-delay:min(calc((var(--i,0) + var(--j,0)) * 110ms), 800ms)!important}
+  html.nacht .studio [data-fd].da:not(.gespielt) [data-fd-farben]>*{animation:fd-fuell 1.4s var(--nl-ex) backwards!important;animation-delay:min(calc(var(--j,0) * 110ms), 800ms)!important}
+  html.nacht [data-fd].gespielt [data-fd-farben]>*>i{animation:none!important}
+
+  /* Kopf jedes Bereichs (Kleid): Zeile, Satz und Knöpfe als Zeilen, der Titel rollt Wort für Wort aus seiner Maske (laden.js) */
+  /* Ende ausdrücklich (Robert 06.12.2026 15:35, Suchfeld der Übersicht kam erst beim Scrollen): ohne «to» nahm Safari/WebKit die Lage im Augenblick,
+     in dem diese Datei nachlud und den Auftritt des Kleids ablöste, als Ende (Deckkraft 0,25 und weniger, 36 px tief) */
+  @keyframes nl-zeile{from{translate:0 48px;opacity:0}to{translate:0 0;opacity:1}}
+  html.nacht:not(.still) #start :is(.wo-sb__zier,.wo-sb__satz,.wo-sb__kn){animation:nl-zeile 1s var(--nl-ex) both}
+  html.nacht:not(.still) #start .wo-sb__zier{animation-delay:0s}
+  html.nacht:not(.still) #start .wo-sb__satz{animation-delay:.11s}
+  html.nacht:not(.still) #start .wo-sb__kn{animation-delay:.22s}
+  /* Foto der Bühne (Kleid): steigt wie eine Karte (1300 ms), das Bild darin zoomt 1800 ms */
+  html.nacht:not(.still) #start .wo-sb__foto{animation-duration:1.3s;animation-timing-function:var(--nl-ex)}
+  html.nacht:not(.still) #start .wo-sb__foto img{animation-duration:1.8s;animation-timing-function:var(--nl-ex)}
+  @supports (animation-timeline:view()){html.nacht:not(.still) #start .wo-sb__foto img{animation-duration:1.8s,auto;animation-timing-function:var(--nl-ex),linear}}
+  /* aus dem Bild gescrollt: die Zeilen des Kopfs ruhen und spielen beim nächsten Eintritt neu (laden.js, wiederkehr.js) */
+  html.nacht #start .nl-ruht,html.nacht #start .nl-ruht img{animation:none!important}
+  html.nacht:not(.still) #start .wo-sb__h{animation:none}
+  html.nacht:not(.still) #start .wo-sb__h.wo-zl .wo-w{animation:none}
+
+  /* Schrift in den Karten (Name, Format, Satz, Schild) mit derselben Kurve */
+  html.nacht #start :is(.schild,.stueck__name,.stueck__format,.stueck__satztext){animation-timing-function:var(--nl-ex)!important}
+
+  /* Maske je Wort für das Hochrollen der Titel; Unterlängen bleiben ganz */
+  html.nacht .nl-zm{display:inline-block;vertical-align:baseline;clip-path:inset(-1em -.3em 0 -.3em)}   /* Ausschnitt statt Überlauf: die Grundlinie und die Zeilenhöhe bleiben */
+  html.nacht .nl-zm>*{display:inline-block;padding-bottom:.18em;margin-bottom:-.18em}
+  html.nacht .nl-zwart .nl-zm>*{translate:0 105%}
+}
+
+/* Karten mit Bild (feder.js bildKarte, Oberchat 07.12.2026, Klarstellung zum Auftrag Leerbleiben): das Bild steht ab dem ersten Bild und zoomt nur; die Karte steigt
+   und wächst als Ganzes wie bisher (48 px, .94, 1,3 s, Kurve, Staffel); Rahmen (::before, fd-teil), Name, Format, Satz und Knöpfe (data-fd-t) blenden ein wie bisher
+   die Karte, mit Unschärfe 8 px in den ersten 60 %, wenn die Karte sie hat (nicht fd-klar). Nur für die Dauer des Auftritts eine eigene Ebene (will-change). */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes fd-steigen{0%{translate:0 calc(var(--wk-dir,1) * 48px);scale:.94}100%{translate:0 0;scale:1}}
+  @keyframes fd-steigen-s{0%{translate:0 calc(var(--wk-dir,1) * 48px);scale:.94;box-shadow:none;background-color:transparent}100%{translate:0 0;scale:1}}
+  @keyframes fd-blende{from{opacity:0}}
+  @keyframes fd-blende-u{0%{opacity:0;filter:blur(8px)}60%{filter:blur(0)}100%{filter:blur(0)}}
+  html.nacht #start [data-fd].fd-bild.fd-nah:not(.da){opacity:1}   /* weit weg unsichtbar wie bisher; in der Nah-Zone (600 px vor dem Rand) stehen Bild und Platz schon da */
+  html.nacht #start [data-fd].fd-bild.da:not(.gespielt){animation-name:fd-steigen!important}
+  html.nacht #start [data-fd].fd-bild.fd-schein:not(.da){box-shadow:none!important;background-color:transparent!important}
+  html.nacht #start [data-fd].fd-bild.fd-schein.da:not(.gespielt){animation-name:fd-steigen-s!important}
+  html.nacht #start [data-fd].fd-bild:not(.da)>[data-fd-t]{animation:none!important;opacity:0!important}   /* auch über dem eigenen Auftritt der Schrift (schildAuf, einmal beim Aufbau) */
+  html.nacht #start [data-fd].fd-bild.gespielt>[data-fd-t]{animation:none!important}   /* nach dem Auftritt nicht in schildAuf zurückfallen (sonst verschwand die Schrift und kam ein zweites Mal) */
+  html.nacht #start [data-fd].fd-teil:not(.da)::before{opacity:0}
+  html.nacht #start [data-fd].fd-bild.da:not(.gespielt)>[data-fd-t],html.nacht #start [data-fd].fd-teil.da:not(.gespielt)::before{
+    animation:fd-blende-u 1.3s var(--nl-ex) backwards!important;animation-delay:calc(var(--i,0) * 110ms)!important;will-change:opacity,filter}
+  html.nacht #start [data-fd].fd-bild.fd-klar.da:not(.gespielt)>[data-fd-t],html.nacht #start [data-fd].fd-teil.fd-klar.da:not(.gespielt)::before{animation-name:fd-blende!important;will-change:opacity}
+}
+/* Rahmen in eigener Schicht während des Auftritts: gleiche Werte wie die Karte selbst (aus ihr gelesen), die Karte trägt so lange keinen eigenen Rahmen */
+html.nacht #start [data-fd].fd-teil:not(#fd){background:none!important;box-shadow:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:0}
+html.nacht #start [data-fd].fd-teil:not(#fd)::before{content:'';position:absolute;inset:calc(-1 * var(--fd-bw,0px));z-index:-1;border-radius:inherit;pointer-events:none;
+  background-image:var(--fd-bgi,none);background-color:var(--fd-bgc,transparent);box-shadow:var(--fd-bs,none);border:var(--fd-bw,0px) var(--fd-bst,solid) var(--fd-bc,transparent);
+  -webkit-backdrop-filter:var(--fd-bf,none);backdrop-filter:var(--fd-bf,none)}
+html.nacht #start [data-fd].fd-ruhe:not(#fd),html.nacht #start [data-fd].fd-ruhe:not(#fd)>*{transition:none!important}

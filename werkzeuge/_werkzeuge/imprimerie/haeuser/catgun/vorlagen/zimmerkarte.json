@@ -1,0 +1,90 @@
+{
+"art": "zimmerkarte",
+"format": "zk",
+"vorlagen": [
+{
+"id": "zimmerkarte-001",
+"titel": "Zimmerkarte · Elbzimmer",
+"bereich": "Die Zimmer",
+"vorlage": "deckel",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "",
+"titel": "Elbzimmer",
+"unter": "TIDE · Övelgönne",
+"fuss": ""
+}
+},
+{
+"id": "zimmerkarte-002",
+"titel": "Zimmerkarte · Strandzimmer",
+"bereich": "Die Zimmer",
+"vorlage": "deckel",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "",
+"titel": "Strandzimmer",
+"unter": "TIDE · Övelgönne",
+"fuss": ""
+}
+},
+{
+"id": "zimmerkarte-003",
+"titel": "Zimmerkarte · Steghaus",
+"bereich": "Die Zimmer",
+"vorlage": "deckel",
+"ton": "creme",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "",
+"titel": "Steghaus",
+"unter": "TIDE · Övelgönne",
+"fuss": ""
+}
+},
+{
+"id": "zimmerkarte-004",
+"titel": "Zimmerkarte · Lotsensuite",
+"bereich": "Die Zimmer",
+"vorlage": "deckel",
+"ton": "dc",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "",
+"titel": "Lotsensuite",
+"unter": "TIDE · Övelgönne",
+"fuss": ""
+}
+}
+]
+}

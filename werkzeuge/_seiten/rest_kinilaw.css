@@ -1,0 +1,39 @@
+/* KINILAW auf restaurants.html: Tresen und Karte, darunter Teller und Gastraum, dann der Raum im Text */
+.kin2{--sp:clamp(20px,2vw,32px)}
+.kin2__oben,.kin2__raum,.kin2__t{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--sp)}
+.kin2__oben{align-items:center}
+.kin2__tresen{grid-column:1/8;aspect-ratio:3/2;border-radius:var(--r2)}
+.kin2__karte{grid-column:9/13}
+.kin2__liste{list-style:none;margin:22px 0 22px;padding:0;border-bottom:1px solid rgba(37,33,15,.18)}
+.kin2__liste li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid rgba(37,33,15,.18)}
+.kin2__liste b{font:400 clamp(18px,1.4vw,22px)/1.2 var(--titel);letter-spacing:.02em;color:var(--kiefer);hyphens:manual;min-width:0}
+.kin2__liste span{flex:none;font-size:16px;color:var(--olive)}
+.kin2__karte>p{max-width:30em}
+.kin2__raum{margin-top:clamp(56px,6vw,104px)}
+.kin2__teller{grid-column:1/5;border-radius:var(--r2);min-height:0}
+.kin2__gastraum{grid-column:5/13;aspect-ratio:16/10;border-radius:var(--r2)}
+.kin2__teller figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 16px;font:400 18px/1.2 var(--titel);letter-spacing:.03em;color:var(--kalk);background:linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,0))}
+.kin2__t{align-items:center;padding-top:clamp(24px,2.6vw,38px)}
+.kin2__t h3{grid-column:1/5}
+.kin2__t p{grid-column:5/10;margin:0;max-width:34em}
+.kin2__t>div{grid-column:10/13;justify-self:end}
+@media (max-width:1100px){
+  .kin2__tresen{grid-column:1/13;aspect-ratio:16/9}
+  .kin2__karte{grid-column:1/13;margin-top:clamp(28px,4vw,40px)}
+  .kin2__liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--sp);border-bottom:0}
+  .kin2__liste li{border-bottom:1px solid rgba(37,33,15,.18);border-top:0}
+  .kin2__liste li:nth-child(-n+2){border-top:1px solid rgba(37,33,15,.18)}
+}
+@media (max-width:900px){
+  .kin2__t{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .kin2__t h3,.kin2__t p,.kin2__t>div{grid-column:1/-1;justify-self:start}
+}
+@media (max-width:600px){
+  .kin2__liste{grid-template-columns:minmax(0,1fr)}
+  .kin2__liste li:nth-child(2){border-top:0}
+  .kin2__raum{grid-template-columns:minmax(0,1fr);row-gap:var(--sp)}
+  .kin2__teller,.kin2__gastraum{grid-column:1/-1}
+  .kin2__tresen{aspect-ratio:4/3}
+  .kin2__teller{aspect-ratio:1/1}
+  .kin2__gastraum{aspect-ratio:4/3}
+}

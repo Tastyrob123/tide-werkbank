@@ -1,0 +1,101 @@
+/* Menus & price lists · KINILAW — Seite «Versions» (versionen.js, Robert 06.12.2026). Bausteine des Looks: Rauchglas (.p), Titel (.stitel), Knöpfe (.wk),
+   Papier der Karte (Putz #f7f1e8, Tinte), Gold als Kante, Filzrot nur als Linie. Bewegung nur über transform und opacity, will-change nur während der Bewegung. */
+.versionen{display:flex;flex-direction:column;gap:18px;min-width:0}
+.vs-innen{display:flex;flex-direction:column;gap:18px;min-width:0}
+.vs-innen>.cg-weg{opacity:0;transition:opacity .16s cubic-bezier(.4,0,1,1)}
+
+/* Wahl der Karte */
+.vs-wahl{display:flex;gap:6px;flex-wrap:wrap;padding:6px;border-radius:999px;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px var(--li);align-self:flex-start}
+.vs-wahl button{padding:9px 18px;border-radius:999px;font-size:14px;color:var(--tx2);transition:background-color .3s,color .3s}
+.vs-wahl button:hover{color:var(--tx)}
+.vs-wahl button[aria-pressed="true"]{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c}
+
+/* Gruppe: eine Veröffentlichung oder der Entwurf */
+.vs-g,.vs-ohne{padding:24px 26px 10px}
+.vs-ohne{padding-bottom:24px}
+.vs-gk{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding-bottom:14px}
+.vs-gk .mono,.vs-ohne .mono{display:block}.vs-gk .mono .mi,.vs-ohne .mono .mi{display:inline-block;vertical-align:-2px;margin-right:8px}
+.vs-gk h4,.vs-ohne h4{margin:8px 0 0;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}
+.vs-ohne p{margin:10px 0 0;color:var(--tx2);max-width:62ch}
+.vs-karten{display:flex;flex-direction:column}
+.vs-mehr{margin:4px 0 16px}
+
+/* eine Stelle: links Art und Name, rechts vorher und nachher */
+.vs-k{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;padding:20px 0;border-top:1px solid var(--li)}
+.vs-kk{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.vs-kk b{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.2;overflow-wrap:anywhere}
+.vs-kk i{font-style:normal;color:var(--tx3)}
+.vs-kt{color:var(--tx2);font-size:14px}
+.vs-art{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:999px;color:var(--gold1);box-shadow:inset 0 0 0 1px rgba(230,209,174,.4)}
+.vs-art--neu,.vs-art--anders{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c;box-shadow:none}
+.vs-paar{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);gap:10px;align-items:stretch;min-width:0}
+.vs-a{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.vs-a figcaption{color:var(--tx3)}
+.vs-nach figcaption{color:var(--gold1)}
+.vs-pfeil{display:grid;place-items:center;padding-top:26px;color:var(--gold1)}
+.vs-pfeil .ico{width:18px;height:18px}
+.vs-papier{position:relative;flex:1;min-height:90px;border-radius:10px;overflow:hidden;background:#f7f1e8;box-shadow:inset 0 0 0 1px rgba(22,21,14,.08)}
+.vs-vor .vs-papier{background:#f2eadc}
+.vs-bild{display:block;width:100%}
+.vs-papier--seite{display:grid;place-items:center;padding:14px;background:#2c291a}
+.vs-papier--seite .vs-druck{width:min(100%,260px)}
+.vs-leer{position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center}
+.vs-leer span{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(22,21,14,.45)}
+.vs-aus{position:absolute;right:10px;top:10px;font-style:normal;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#6a6559;padding:2px 8px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(22,21,14,.25)}
+.vs-papier:has(.vs-aus) .vs-bild{opacity:.4}
+
+/* Bewegung: das neue Bild liegt unter einem leeren Blatt, eine Goldkante zieht es von links nach rechts ab (bei jedem Eintritt) */
+.vs-vorhang{position:absolute;inset:0;z-index:2;background:#efe5d6;transform-origin:100% 50%;pointer-events:none}
+.vs-kante{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0}
+.vs-kante::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:linear-gradient(var(--gold1),var(--gold2))}
+.vs-papier--seite .vs-vorhang{background:#2c291a}
+.vs-k.da .vs-vorhang{transform:scaleX(0);transition:transform 1.5s cubic-bezier(.65,0,.35,1) .45s;will-change:transform}
+.vs-k.da .vs-kante{transform:translateX(100%);transition:transform 1.5s cubic-bezier(.65,0,.35,1) .45s;animation:vs-kante 1.6s linear .45s both;will-change:transform,opacity}
+@keyframes vs-kante{0%,85%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.vs-vorhang,.vs-kante{display:none}}
+@media print{.vs-vorhang,.vs-kante{display:none}}
+
+/* Wand mit den Drucken (Ateliergalerie): gleich breite Felder über die ganze Wand, jeder Druck im Rahmen mit Passepartout, darunter das Schild */
+.vs-wand{padding:34px 26px 26px;overflow:hidden;background:radial-gradient(90% 60% at 50% 0,rgba(243,223,192,.07),transparent 70%),linear-gradient(165deg,rgba(249,238,221,.08),rgba(249,238,221,.02) 50%,rgba(10,10,6,.2))}
+.vs-reihe{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--n) - 1) * 22px) / var(--n));gap:22px;align-items:stretch}
+.vs-reihe.viele{grid-auto-columns:calc((100% - 4 * 22px) / 4.6);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:8px}
+.vs-rahmen{container-type:inline-size;margin:0;display:flex;flex-direction:column;align-items:center;gap:18px;scroll-snap-align:start;position:relative;min-width:0}
+.vs-rahmen::before{content:"";position:absolute;left:50%;top:-34px;width:150%;height:200px;translate:-50% 0;background:radial-gradient(closest-side,rgba(243,223,192,.12),transparent);pointer-events:none}
+.vs-druck-k{position:relative;display:flex;justify-content:center;width:100%;height:min(340px,calc((100cqw - 48px) / var(--r) + 48px));align-items:flex-end;cursor:zoom-in}
+.vs-holz{position:relative;display:block;height:100%;padding:12px;border-radius:3px;background:linear-gradient(160deg,#2d2915,#131108);box-shadow:inset 0 0 0 1px rgba(230,209,174,.28),0 26px 34px -22px rgba(0,0,0,.9);transition:transform .5s cubic-bezier(.32,.72,0,1)}
+.vs-holz.mehr::after{content:"";position:absolute;z-index:-1;inset:0;transform:translate(8px,-8px);border-radius:3px;background:#1b190d;box-shadow:inset 0 0 0 1px rgba(230,209,174,.16)}
+.vs-druck-k:hover .vs-holz{transform:translateY(-4px)}
+.vs-rahmen--jetzt .vs-holz{box-shadow:inset 0 0 0 1px var(--gold1),0 26px 34px -22px rgba(0,0,0,.9)}
+.vs-pp{display:block;height:100%;padding:12px;background:#f2e8d9;box-shadow:inset 0 1px 3px rgba(0,0,0,.25)}
+.vs-pp .vs-druck{height:100%;width:auto}
+.vs-schild{flex:1;width:100%;max-width:240px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.vs-schild .mono{color:var(--gold1)}
+.vs-schild b{font-weight:500;font-size:15px}
+.vs-schild i{font-style:normal;color:var(--tx3);font-size:13.5px}
+.vs-schild .kn,.vs-schild .wo-kn{margin-top:auto}
+.vs-schild i{margin-bottom:8px}
+.vs-jetzt{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--tx2)}
+.vs-jetzt .ck{width:14px;height:14px;color:var(--gruen)}
+.vs-fuss{margin:0 4px;color:var(--tx3);font-size:14px}
+
+/* Fenster: alle Seiten einer Fassung */
+.vs-gross{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:18px;margin:18px 0 6px;padding:18px;border-radius:14px;background:#2c291a}
+.vs-gross__s .vs-druck{width:100%}
+
+@media (max-width:1199px){.vs-k{grid-template-columns:170px minmax(0,1fr)}}
+@media (max-width:900px){
+  .vs-k{grid-template-columns:minmax(0,1fr);gap:14px}
+  .vs-kk{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .vs-reihe,.vs-reihe.viele{grid-auto-columns:calc((100% - 22px) / 2.3);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+  .vs-druck-k{height:min(300px,calc((100cqw - 48px) / var(--r) + 48px))}
+}
+@media (max-width:600px){
+  .vs-g,.vs-ohne{padding:20px 16px 6px}.vs-wand{padding:28px 16px 18px}
+  .vs-gk{flex-direction:column;align-items:flex-start}
+  .vs-paar{grid-template-columns:minmax(0,1fr);gap:8px}
+  .vs-pfeil{padding:0;transform:rotate(90deg)}
+  .vs-reihe,.vs-reihe.viele{grid-auto-columns:72%}
+  .vs-druck-k{height:min(280px,calc((100cqw - 48px) / var(--r) + 48px))}
+  .vs-gross{grid-template-columns:minmax(0,1fr)}
+  .vs-wahl{align-self:stretch;border-radius:22px}
+}

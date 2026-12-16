@@ -1,0 +1,273 @@
+/* Markenbuch TIDE · Ebene über marke.css und erstkontakt.css (von Hand, 03.12.2026), abgeleitet aus kinilaw.css des Markenbuchs KINILAW.
+   Logo, Welle, Tapete, Papiere und Lockups von TIDE. Farben (Farbwelt F4 Olive und Stein): Kalk #F7EEE0, Stein #D9C7B0, Olivenholz #948055,
+   Olive #63512F, Olivbaum #474020, Kiefer #25210F. Titel und Leiste hell (Robert 03.12.2026: TIDE hebt sich auf der dunkelblauen Seite
+   von Tasty Studios hell ab, Logo dunkel). */
+
+/* ---------- Tapete: das D mit der Welle Ton in Ton (Rapport 180 px am Bildschirm) ---------- */
+.tapete,.tapete-h,.ab-senden{background-size:180px auto}
+.tap__f{background-size:180px auto!important}
+
+/* ---------- Leiste hell ---------- */
+.leiste{color:var(--tinte);background:#f7eee0;box-shadow:inset 0 -1px 0 rgba(148,128,85,.35),0 18px 34px -24px rgba(37,33,15,.35)}
+.leiste::after{display:none}
+.leiste__m{color:var(--tinte)}
+.leiste__m svg{width:62px;height:28px;filter:none}
+.leiste__m b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--tinte);filter:none}
+.leiste__m small{color:#63512f}
+.leiste__k a{color:rgba(37,33,15,.62)}
+.leiste__k a:hover,.leiste__k a.an{color:var(--tinte)}
+.leiste__k a::after{background:#948055}
+
+/* ---------- Titel hell, Logo in Kiefer ---------- */
+.titel.tapete-t{background:#f7eee0 url(assets/img/tapete-titel.svg) 50% 0/180px auto;color:var(--tinte)}
+.titel__z{color:var(--tinte)}
+.titel__w{width:min(980px,74vw);color:var(--tinte)}
+.titel__kap{color:#63512f}
+.titel__kap b,.titel__ort{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#63512f}
+.titel__ort .raute{border-color:#63512f}
+.titel__lead{color:rgba(37,33,15,.8)}
+.titel .index{border-top-color:rgba(37,33,15,.16)}
+.titel .index a{color:rgba(37,33,15,.78)}
+.titel .index a:hover{color:var(--tinte)}
+
+/* ---------- Lockups ---------- */
+.lock__h{width:min(520px,88%)}
+.lock--marine{color:#f7eee0}
+.lock--papier{color:var(--tinte)}
+.lock__st{width:min(420px,78%);height:auto;color:var(--tinte)}
+.lock--groessen{color:#f7eee0}
+.g1{width:200px}.g2{width:120px}.g3{width:68px}.g4{width:40px}
+
+/* ---------- Was das Zeichen nicht darf ---------- */
+.nein svg{width:70%;color:var(--tinte)}
+.nein--cal div{background:#948055}
+.nein--verlauf svg{color:transparent}
+.nein--verlauf svg use{fill:url(#k-verlauf)}
+.nein--schatten svg{filter:drop-shadow(5px 6px 3px rgba(37,33,15,.45))}
+.nein i{background:var(--tinte)}
+.nein figcaption{color:var(--tinte)}
+.schutz{width:min(330px,92%);color:#63512f}
+.regel__f.klein svg{height:auto}
+
+/* ---------- Ende ---------- */
+.ende__w{width:min(620px,82vw);color:#f7eee0}
+.strich svg{width:92px;height:42px}
+.strich--gross svg{width:112px;height:50px}
+
+/* ---------- Papiere (gezeichnet in _bau/papiere.py) ---------- */
+.pa--briefbogen .pa__o::before{background-image:url(schatten/briefbogen.webp)}
+.pa--visitenkarte .pa__o::before{background-image:url(schatten/visitenkarte.webp)}
+.pa--karte-restaurants .pa__o::before{background-image:url(schatten/karte-restaurants.webp)}
+.pa--zimmerkarte .pa__o::before{background-image:url(schatten/zimmerkarte.webp)}
+.pa--kofferetikett .pa__o::before{background-image:url(schatten/kofferetikett.webp)}
+.pa--umschlag .pa__o::before{background-image:url(schatten/umschlag.webp)}
+
+/* ---------- aus der Prüfung des KINILAW-Markenbuchs übernommen ---------- */
+.her__wird .mini i{box-shadow:0 0 0 1px rgba(217,199,176,.55)}
+.fz__f{box-shadow:inset 0 0 0 1px rgba(37,33,15,.16)}
+.regel__f .schutz{width:100%;max-width:340px}
+.sch__satz .bw{white-space:nowrap}
+
+/* ---------- Tapete nur an wenigen Stellen (wie KINILAW, Robert 03.12.2026: «zu viel von der Tapete»): Titel, die dunklen Karten im
+   Kapitel Zeichen, die Muster im Kapitel Tapete, der Abschluss. Abschnitts-Hintergründe und die Sendetafel bleiben glatt. ---------- */
+.tapete-h{background-image:none}
+.ab.tapete{background-image:none}
+.ab-senden{background-image:none}
+
+/* ---------- Oberflächen-Regeln aus KINILAW ---------- */
+.index a span{font-size:clamp(15px,1.25vw,19px)!important}   /* Robert 05.12.2026: grösser */
+.gr--eigen .gr__s{font-family:var(--sans);font-weight:400;text-transform:none;font-size:1.08rem;line-height:1.55}
+.mk__t{line-height:1.16}
+.mk__t .z{padding-top:.1em;padding-bottom:.1em}
+.rang__l .z{padding-top:.26em;margin-top:-.26em}
+.anteil__b>span{min-width:112px}
+@media (max-width:620px){
+  .anteil__b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto}
+  .anteil__b>span{min-width:0;height:58px}
+}
+
+/* ---------- Titel: alles mittig im ersten Bildschirm, Kapitelleiste unten sichtbar; die Kapitel-Links oben erst, wenn sie aus dem Bild ist ---------- */
+.titel{height:calc(100svh - 72px);min-height:600px;padding:0;justify-content:space-between}
+.titel__in{flex:1;justify-content:center;padding-top:clamp(20px,3vh,48px);padding-bottom:clamp(20px,3vh,48px)}
+.titel__kap{margin-bottom:clamp(28px,5vh,64px)}
+.titel__lead{margin:clamp(20px,3.4vh,40px) 0}
+.index{margin-top:0}
+.index a{padding-top:clamp(14px,2.2vh,24px);padding-bottom:clamp(14px,2.2vh,24px)}
+.titel__runter{display:none}
+.leiste__k{transition:opacity .5s var(--e2),visibility .5s}
+.index-da .leiste__k{opacity:0;visibility:hidden;pointer-events:none}
+@media (max-width:760px){.titel{height:auto;min-height:calc(100svh - 58px);padding:40px 0 0}}
+.leiste-eng .leiste__k{display:none}
+.leiste-eng .glanz{margin-left:auto}
+
+/* ---------- Orte mit Koordinaten im Titel ---------- */
+.titel__ort{align-items:flex-start}
+.titel__ort .ort{display:flex;flex-direction:column;align-items:center;gap:6px}
+.titel__ort .ort small{font-family:var(--mono);font-weight:400;font-size:13px;letter-spacing:.06em;text-transform:none;color:rgba(71,64,32,.85)}
+.titel__ort .raute{margin-top:.45em}
+/* kein heller Balken unten im Titel: die runde Kante des nächsten Blatts liegt unter dem Bildrand */
+.titel{height:calc(100svh - 72px + var(--rund));padding-bottom:var(--rund)}
+@media (max-width:760px){.titel{height:auto;min-height:calc(100svh - 58px + var(--rund));padding-bottom:var(--rund)}}
+@media (min-width:1000px){.index{flex-wrap:nowrap}.index a{padding-left:clamp(8px,1vw,22px);padding-right:clamp(8px,1vw,22px);white-space:nowrap}}
+
+/* ---------- Ansehen und Bearbeiten (wie KINILAW) ---------- */
+.leiste__r{display:flex;align-items:center;gap:10px;flex:none;margin-left:auto}
+.modus{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border-radius:999px;color:var(--tinte);font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;box-shadow:inset 0 0 0 1px rgba(37,33,15,.35);transition:background .35s,box-shadow .35s}
+.modus i{position:relative;width:18px;height:18px}
+.modus i::before{content:'';position:absolute;left:3px;top:9px;width:13px;height:2px;background:currentColor;transform:rotate(-45deg);border-radius:1px}
+.modus i::after{content:'';position:absolute;left:2px;bottom:1px;width:5px;height:2px;background:currentColor}
+.modus:hover{background:rgba(148,128,85,.14)}
+.bearbeiten .modus{background:#63512f;color:#f7eee0;box-shadow:none}
+html:not(.bearbeiten) #ablauf,html:not(.bearbeiten) #auswahl,html:not(.bearbeiten) .notiz,html:not(.bearbeiten) .wahl,html:not(.bearbeiten) .gr--eigen,
+html:not(.bearbeiten) .bi__aus,html:not(.bearbeiten) .glanz,html:not(.bearbeiten) .fz__tun,html:not(.bearbeiten) .fz__m,
+html:not(.bearbeiten) .leiste__k a[href="#auswahl"],html:not(.bearbeiten) .nur-bearbeiten,.bearbeiten .nur-ansehen{display:none!important}
+html:not(.bearbeiten) .fz{cursor:copy}
+.fz.kopiert .fz__h::after{content:' · kopiert'}
+[data-text].geaendert{box-shadow:inset 3px 0 0 #948055;padding-left:.35em}
+.kt__alt{opacity:.7;font-style:normal}
+.her__m b{font-family:var(--caps);font-weight:400;color:#d9c7b0;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- Erster Blick: die Seite zeigt sich, sobald die Bilder im Titel geladen sind ---------- */
+html.js.warte::after{content:"";position:fixed;inset:0;z-index:2147483000;background:var(--marine);pointer-events:none;will-change:opacity;animation:decke-weg 0s 2s forwards}@keyframes decke-weg{to{visibility:hidden;opacity:0}}
+@keyframes zeigen{to{visibility:visible}}
+
+/* ==========  Titel in Ebenen (wie KINILAW): hinten die Karte Hamburg – Siargao, darüber Bilder, darüber freie Sticker, vorne Logo und Text.
+   Bilder und Sticker schweben gegenläufig, beim Scrollen ziehen die Ebenen in verschiedene Richtungen. ========== */
+.titel{overflow:hidden;isolation:isolate;z-index:0}
+.titel__karte,.titel__bilder,.titel__sticker{position:absolute;pointer-events:none;will-change:transform}
+.titel__karte{z-index:0;inset:-12px 0 0 0;transform:translate3d(0,calc(var(--sy,0) * -0.06px),0)}
+.titel__karte img{width:100%;height:100%;object-fit:cover;opacity:.3}
+.titel__bilder{z-index:1;inset:-4px 0 0 0;transform:translate3d(0,calc(var(--sy,0) * -0.24px),0)}
+.titel__sticker{z-index:2;inset:-20px 0 0 0;transform:translate3d(0,calc(var(--sy,0) * -0.1px),0)}
+.titel__in,.titel .index{position:relative;z-index:3}
+.hb{position:absolute;display:block;aspect-ratio:4/5;rotate:var(--r,0deg);animation:schweben var(--d,10s) ease-in-out var(--v,0s) infinite alternate;animation-play-state:paused}
+.laeuft .hb{animation-play-state:running}
+.hb img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+@keyframes schweben{from{transform:translate3d(0,14px,0)}to{transform:translate3d(0,-22px,0)}}
+.hb--0{left:2vw;top:2.5%;width:clamp(128px,min(12vw,22vh),230px);--r:-4deg;--d:11s;--v:-3s}
+.hb--1{right:2vw;top:3%;width:clamp(128px,min(12vw,22vh),230px);--r:4deg;--d:12s;--v:-6s}
+.hb--2{left:3vw;top:56%;width:clamp(150px,min(14vw,24vh),270px);--r:3deg;--d:10s;--v:-1s}
+.hb--3{right:3vw;top:58%;width:clamp(140px,min(12.5vw,22vh),240px);--r:-3deg;--d:13s;--v:-5s}
+.fs{position:absolute;display:block;width:clamp(68px,5.6vw,98px);height:auto;rotate:var(--r,0deg);animation:gegen var(--d,9s) ease-in-out var(--v,0s) infinite alternate;animation-play-state:paused}
+.laeuft .fs{animation-play-state:running}
+@keyframes gegen{from{transform:translate3d(0,-16px,0) rotate(-2deg)}to{transform:translate3d(0,18px,0) rotate(2deg)}}
+.fs--0{left:4vw;top:44%;--r:-9deg;--d:9s;--v:-2s}
+.fs--1{right:4vw;top:35%;--r:8deg;--d:10s;--v:-4s}
+.fs--2{left:21vw;top:76%;--r:-6deg;--d:8s;--v:-3s}
+.fs--3{right:20vw;top:78%;--r:5deg;--d:11s;--v:-6s}
+.fs--4{right:21vw;top:5%;width:clamp(58px,4.6vw,82px);--r:-7deg;--d:9.5s;--v:-1s}
+@media (max-width:1100px){.titel__bilder,.titel__sticker{display:none}.titel__karte img{opacity:.22}}
+@media (prefers-reduced-motion:reduce){.hb,.fs{animation:none}.titel__karte,.titel__bilder,.titel__sticker{transform:none}}
+
+/* ---------- Siegel über dem Logo ---------- */
+.titel__kap{margin-bottom:clamp(8px,1.6vh,24px)}
+.titel__z--siegel{margin:0 0 clamp(14px,2.6vh,34px)}
+.titel__z--siegel svg{width:clamp(104px,15.5vh,176px);height:auto;display:block}
+.titel__lead{margin:clamp(14px,2.6vh,34px) 0}
+
+/* ---------- Herkunft: jeder Streifen füllt sich erst, wenn er ins Bild kommt ---------- */
+.her{display:flex;flex-direction:column}.her__wird{margin-top:auto}
+.da .her__st{clip-path:inset(0 100% 0 0);transition-delay:.25s}
+.her__st.st-da,.da .her__st.st-da{clip-path:inset(0 0 0 0)}
+
+/* ---------- Abschluss in Ebenen (wie KINILAW): schwache Tapete, eigene Karte, andere Bilder und Sticker als im Titel ---------- */
+.schluss{overflow:hidden}
+.strich svg{overflow:hidden}
+.ende{position:relative;isolation:isolate;min-height:clamp(560px,82vh,860px);justify-content:center;margin-top:clamp(60px,7vw,120px)}
+.ende>*:not(.ende__buehne){position:relative;z-index:3}
+.ende__buehne{position:absolute;z-index:0;top:-90px;bottom:-140px;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;
+  background:#25210f url(assets/img/tapete-ende.svg) 50% 0/180px auto;
+  -webkit-mask:linear-gradient(180deg,transparent 0,#000 90px,#000 calc(100% - 60px),transparent);mask:linear-gradient(180deg,transparent 0,#000 90px,#000 calc(100% - 60px),transparent)}
+.ende__karte,.ende__bilder,.ende__sticker{position:absolute;inset:0;will-change:transform}
+.ende__karte{transform:translate3d(0,calc(var(--ey,0) * 0.05px),0)}
+.ende__karte img{width:100%;height:100%;object-fit:cover;opacity:.22}
+.ende__bilder{inset:-4px 0 0 0;transform:translate3d(0,calc(var(--ey,0) * 0.16px),0)}
+.ende__sticker{inset:-20px 0 0 0;transform:translate3d(0,calc(var(--ey,0) * -0.1px),0)}
+.eb{position:absolute;display:block;width:clamp(140px,min(13vw,24vh),250px);aspect-ratio:4/5;rotate:var(--r,0deg);animation:schweben var(--d,10s) ease-in-out var(--v,0s) infinite alternate;animation-play-state:paused}
+.eb img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.es{position:absolute;display:block;width:clamp(66px,5.4vw,96px);height:auto;rotate:var(--r,0deg);animation:gegen var(--d,9s) ease-in-out var(--v,0s) infinite alternate;animation-play-state:paused}
+.ende.laeuft .eb,.ende.laeuft .es{animation-play-state:running}
+.eb--0{left:5vw;top:14%;--r:-5deg;--d:12s;--v:-4s}
+.eb--1{right:5vw;top:10%;--r:4deg;--d:10s;--v:-2s}
+.eb--2{left:12vw;top:58%;--r:3deg;--d:11s;--v:-7s;width:clamp(120px,min(11vw,20vh),210px)}
+.eb--3{right:11vw;top:60%;--r:-4deg;--d:13s;--v:-1s;width:clamp(120px,min(11vw,20vh),210px)}
+.es--0{left:5vw;top:46%;--r:-8deg;--d:9s;--v:-3s}
+.es--1{right:calc(5vw + clamp(140px,min(13vw,24vh),250px) - 26px);top:39%;--r:9deg;--d:10s;--v:-5s}
+.es--2{left:26vw;top:84%;--r:-6deg;--d:8.5s;--v:-1s}
+.es--3{right:4vw;top:84%;width:clamp(54px,4.2vw,76px);border-radius:22%;--r:7deg;--d:9.5s;--v:-6s}
+@media (max-width:1100px){.ende__bilder,.ende__sticker{display:none}.ende{min-height:0}}
+@media (prefers-reduced-motion:reduce){.eb,.es{animation:none}.ende__karte,.ende__bilder,.ende__sticker{transform:none}}
+
+/* ---------- Titel: Logo so gross, dass Kapitelleiste unten im ersten Bildschirm bleibt ---------- */
+.titel__w{width:min(820px,62vw,calc((100svh - 560px) * 3.31))}
+.titel__w svg{min-width:0}
+@media (max-width:760px){.titel__w{width:88vw}}
+.bau__t .z{padding-top:.28em;margin-top:-.28em}   /* 21: Umlaut über dem Ö von «Övelgönne.» */
+@media (max-width:520px){.titel__ort{gap:10px;letter-spacing:.24em}.titel__ort .ort small{font-size:13px;letter-spacing:0;white-space:nowrap}}   /* Koordinaten am Handy in einer Zeile */
+
+/* ---------- Lesbarkeit: Farbfeld füllt sich von links nach rechts, die Zahl zählt dabei hoch (Robert 05.12.2026) ---------- */
+.js .ko .ko__p{clip-path:inset(0 100% 0 0);transition:clip-path 1.5s cubic-bezier(.65,0,.3,1);transition-delay:calc(var(--i,0) * 180ms)}
+.js .ko.ko-da .ko__p{clip-path:inset(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.js .ko .ko__p{clip-path:none;transition:none}}
+
+/* ---------- Fenster: der Schatten der Schrift wird nicht mehr an den Zeilen abgeschnitten (Robert 05.12.2026) ----------
+   Die Zeilen-Maske (.z, overflow:hidden) schnitt den weichen Schatten an jeder Zeile gerade ab, man sah Rechtecke.
+   Die Maske gilt nur, solange die Zeilen aufsteigen; danach ist der Schatten frei. */
+.fenster__t.frei .fenster__s .z{overflow:visible}   /* .frei setzt das Skript, wenn die Zeilen oben sind (auch in Safari sicher) */
+
+/* ---------- Trenner zwischen Titel und erstem Abschnitt: Linie, in der Mitte die Welle (Robert 05.12.2026) ---------- */
+#ablauf::before,#haltung::before{content:'';position:absolute;left:max(var(--rand),calc(50% - var(--max) / 2 + var(--rand)));right:max(var(--rand),calc(50% - var(--max) / 2 + var(--rand)));top:calc((var(--ab) + var(--rund) * .4) * .46);height:1px;background:linear-gradient(90deg,rgba(37,33,15,.16) 0,rgba(37,33,15,.16) calc(50% - 64px),transparent calc(50% - 64px),transparent calc(50% + 64px),rgba(37,33,15,.16) calc(50% + 64px))}
+#ablauf::after,#haltung::after{content:'';position:absolute;left:50%;top:calc((var(--ab) + var(--rund) * .4) * .46);width:76px;height:34px;translate:-50% -55%;background:url(assets/logo/tide-welle-kiefer.svg) center/contain no-repeat;opacity:.82}
+
+/* ---------- Fenster: kein breiter Schatten mehr an der Schrift (Robert 05.12.2026: «immer noch die Schatten … so hart abgeschnitten») ----------
+   Der breite Schatten sass an jeder Zeile und wurde je nach Browser an der Zeilen-Maske gerade abgeschnitten. Jetzt liegt eine weiche,
+   runde Abdunklung hinter dem ganzen Textblock (ohne Kante), an der Schrift bleibt nur ein feiner Schatten, der in die Zeile passt. */
+.fenster__s{text-shadow:0 .015em .03em rgba(20,18,8,.55)}
+.fenster__t::before{content:'';position:absolute;z-index:-1;left:50%;top:50%;width:min(1500px,130%);height:190%;translate:-50% -50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(20,18,8,.46) 0%,rgba(20,18,8,.34) 38%,rgba(20,18,8,.14) 70%,rgba(20,18,8,0) 100%)}
+
+/* ---------- Herkunft: Codes als Farbmuster unter dem Streifen, mittig; Farbe und Code heben sich gegenseitig hervor (Robert 05.12.2026) ---------- */
+.her__m{margin-top:16px;text-align:center;font-family:var(--caps);font-weight:600;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(236,226,207,.55)}
+.her__c{list-style:none;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin:10px 0 0;padding:0}
+.her__c li{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:10px 2px 9px;border-radius:12px;cursor:default;text-align:center;
+  background:rgba(255,253,248,.035);box-shadow:inset 0 0 0 1px rgba(236,226,207,.1);transition:opacity .35s var(--e2),background-color .35s var(--e2),box-shadow .35s var(--e2)}
+.her__c li i{display:block;width:100%;max-width:46px;height:18px;border-radius:5px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,253,248,.18);transition:transform .45s var(--feder)}
+.her__c li span{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;line-height:1;color:rgba(236,226,207,.82);transition:color .35s var(--e2)}
+.her__c li b{font-family:var(--caps);font-weight:600;font-size:9px;letter-spacing:.12em;line-height:1;text-transform:uppercase;color:#ece2cf}
+.her__st i{transition:opacity .35s var(--e2),filter .35s var(--e2)}
+/* Robert 06.12.2026: jedes Farbfeld immer in voller Farbe, nie abgeschwächt; hervorgehoben wird nur mit Rahmen und Grösse */
+.her.zeigt .her__st i.an{box-shadow:inset 0 0 0 2px #fffdf8}
+.her.zeigt .her__c li.an{opacity:1;background:rgba(255,253,248,.1);box-shadow:inset 0 0 0 1px rgba(236,226,207,.42)}
+.her.zeigt .her__c li.an i{transform:scale(1.12)}
+.her.zeigt .her__c li.an span{color:#fffdf8}
+@media (max-width:520px){.her__c{gap:4px}.her__c li span{font-size:9.5px}}
+
+/* Markenfarbe für Führung und Hervorhebung im Bearbeiten (bearbeiten.css, Robert 05.12.2026) */
+:root{--wahl:#63512f}
+/* Ortszeile mit drei Orten (Robert 05.12.2026: Fuerteventura dazu): am Handy umbrechen, mittig */
+@media (max-width:760px){.titel__ort{flex-wrap:wrap;justify-content:center;row-gap:14px}.titel__ort .raute ~ .raute{display:none}}
+
+/* Herkunft: Anteil des Tons im Bild (05.12.2026) */
+.her__c li small{font-family:var(--mono);font-size:10px;letter-spacing:.02em;line-height:1;opacity:.72}
+
+/* Herkunft: Ton, der in keinem Foto des Hauses vorkommt (Regel der Vorlage, 05.12.2026) */
+.hers__fehlt{margin-top:clamp(40px,5vw,72px);font-size:1rem;line-height:1.66;color:rgba(251,247,239,.8)}
+.her__st i{box-shadow:inset 0 0 0 1px rgba(217,199,176,.42)}
+.her__c li i{box-shadow:inset 0 0 0 1px rgba(217,199,176,.42)}
+
+/* Haltung: Karten enden mit ihrem Inhalt statt auf die versetzte Nachbarin gestreckt zu werden (Prüfpunkt 10, 05.12.2026) */
+.drei{align-items:start}
+/* Weitere Töne im Bild (Robert 05.12.2026): sechs Werte aus dem Foto, kleiner als die Töne der Palette */
+.her__c--mehr{gap:4px;margin-top:8px}
+.her__c--mehr li{gap:6px;padding:8px 1px 7px}
+.her__c--mehr li i{height:12px;max-width:38px;border-radius:4px}
+.her__c--mehr li span{font-size:9.5px}
+@media (max-width:520px){.her__c--mehr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Robert 06.12.2026: «das letzte Logo sitzt da zu sehr am Rand rechts». Die vier Grössen wachsen mit der Karte mit,
+   damit links und rechts gleich viel Rand bleibt; auf breiten Karten bleiben sie so gross wie bisher. */
+.lock--groessen>div{gap:clamp(10px,6%,52px)}
+.lock--groessen>div>svg.g1{width:min(224px,34%)}
+.lock--groessen>div>svg.g2{width:min(134px,20.3%)}
+.lock--groessen>div>svg.g3{width:min(76px,11.5%)}
+.lock--groessen>div>svg.g4{width:min(45px,6.8%)}

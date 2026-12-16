@@ -1,0 +1,132 @@
+{
+"art": "aushang",
+"format": "a4h",
+"vorlagen": [
+{
+"id": "aushang-001",
+"titel": "Aushang · Bar am Steg",
+"bereich": "Bar am Steg",
+"vorlage": "aushang",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Bar am Steg",
+"titel": "16 Uhr bis Mitternacht",
+"text": "Unter Reet am Ende des Stegs, 80 Meter draussen auf der Elbe.",
+"aktion": "24 Plätze an einem Tresen aus Teak"
+}
+},
+{
+"id": "aushang-002",
+"titel": "Aushang · Anreise",
+"bereich": "Das Haus",
+"vorlage": "aushang",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Anreise",
+"titel": "Fähre 62",
+"text": "HADAG-Fähre 62 ab Landungsbrücken bis zum Anleger Neumühlen/Övelgönne, von dort wenige Minuten zu Fuss am Strand entlang.",
+"aktion": "Bus 112 hält ebenfalls in Neumühlen."
+}
+},
+{
+"id": "aushang-003",
+"titel": "Aushang · Schwimmen im Haus",
+"bereich": "Das Haus",
+"vorlage": "aushang",
+"ton": "creme",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Spa",
+"titel": "Schwimmen im Haus",
+"text": "In der Elbe zu schwimmen ist wegen Strömung und Schiffswellen gefährlich.",
+"aktion": "Geschwommen wird im Becken unter dem Gewölbe aus Kalkputz."
+}
+},
+{
+"id": "aushang-004",
+"titel": "Aushang · Frühstück",
+"bereich": "Das Haus",
+"vorlage": "aushang",
+"ton": "gruen",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Strandterrasse",
+"titel": "Frühstück auf der Strandterrasse",
+"text": "Zum Frühstück gibt es Franzbrötchen.",
+"aktion": "Vor dem Tisch fahren die Schiffe zum Hafen."
+}
+},
+{
+"id": "aushang-005",
+"titel": "Aushang · Ebbe und Flut",
+"bereich": "Das Haus",
+"vorlage": "aushang",
+"ton": "dc",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "TIDE",
+"titel": "Ebbe und Flut",
+"text": "Die Elbe in Hamburg steigt und fällt zweimal am Tag um rund 3,6 Meter.",
+"aktion": "Bei Niedrigwasser sieht man den Grund."
+}
+},
+{
+"id": "aushang-006",
+"titel": "Aushang · Das Spa",
+"bereich": "Das Haus",
+"vorlage": "aushang",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Das Spa",
+"titel": "Sechs Räume",
+"text": "Ein Becken unter dem Gewölbe, eine Sauna am Steg und ein Aussenbad unter Segeltuch.",
+"aktion": "Von der Sauna, der Fitness und vom Steg sieht man die Elbe."
+}
+}
+]
+}

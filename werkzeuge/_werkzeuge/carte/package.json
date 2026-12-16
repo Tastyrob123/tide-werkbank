@@ -1,0 +1,7 @@
+{
+  "name": "catgun-menus-druck",
+  "private": true,
+  "description": "Menus & price lists: Druck der Karten als PDF (drucke.js). carte-F27: Playwright fest auf eine Version; einrichten mit «npm install» in diesem Ordner.",
+  "engines": { "node": ">=20" },
+  "dependencies": { "playwright": "1.62.1" }
+}

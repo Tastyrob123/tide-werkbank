@@ -1,0 +1,62 @@
+/* «Am Tresen.» auf bar.html: gedruckte Barkarte auf dunklem Grund (Robert 06.12.2026) */
+.tresen2 .kopfzeile{margin-bottom:clamp(32px,3.6vw,56px)}
+.bk{position:relative;background:var(--kalk);color:var(--kiefer);border-radius:var(--r2);padding:clamp(30px,3.6vw,60px) clamp(22px,3.4vw,56px)}
+.bk::before{content:"";position:absolute;inset:12px;border:1px solid rgba(148,128,85,.5);border-radius:calc(var(--r2) - 8px);pointer-events:none}
+
+.bk__kopf{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px}
+.bk__ort,.bk__zeit{font:500 14px/1.4 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--olive)}
+.bk__zeit{text-align:right}
+.bk__logo{display:block;width:clamp(120px,10vw,156px);color:var(--olivbaum)}
+.bk__logo svg{display:block;width:100%;height:auto}
+
+.bk__welle{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:center;gap:14px;margin:clamp(24px,2.6vw,38px) 0;color:var(--olivholz)}
+.bk__welle i{display:block;height:1px;background:rgba(148,128,85,.45)}
+.bk__welle svg{display:block;width:72px;height:20px}
+
+.bk__liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.bk__g{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:6px clamp(12px,1.4vw,24px)}
+.bk__g+.bk__g{border-left:1px solid rgba(148,128,85,.35)}
+.bk__g b{font:400 clamp(25px,2.1vw,36px)/1.1 var(--titel);color:var(--kiefer)}
+.bk__g span{font-size:16px;line-height:1.5;color:var(--olive);max-width:15em;text-wrap:balance}
+
+.bk__fuss{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 0;margin-top:clamp(28px,3vw,44px);padding-top:clamp(22px,2.4vw,32px);border-top:1px solid rgba(148,128,85,.45);
+  font:500 14px/1.5 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--olive);text-align:center;text-wrap:balance}
+.bk__fuss span+span::before{content:"·";margin:0 .8em}
+
+/* schmaler: die Karte wird eine Liste, Name links, Beschreibung rechts */
+@media (max-width:1180px){
+  .bk__liste{grid-template-columns:minmax(0,1fr)}
+  .bk__g{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:baseline;text-align:left;gap:24px;padding:18px 0}
+  .bk__g+.bk__g{border-left:0;border-top:1px solid rgba(148,128,85,.35)}
+  .bk__g span{max-width:none}
+}
+@media (max-width:700px){
+  .bk{padding:34px 24px 30px}
+  .bk::before{inset:9px;border-radius:calc(var(--r2) - 6px)}
+  .bk__kopf{grid-template-columns:minmax(0,1fr);justify-items:center;gap:10px;text-align:center}
+  .bk__logo{order:-1;width:128px;margin-bottom:6px}
+  .bk__zeit{text-align:center}
+  .bk__g{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:6px;padding:18px 0}
+  .bk__g span{max-width:18em}
+  .bk__fuss{flex-direction:column;letter-spacing:.08em}
+  .bk__fuss span+span::before{content:none}
+}
+
+/* Robert 08.12.2026: acht Getränke, je mit freistehendem Bild, 4 + 4 */
+.bk__bild{display:block;width:auto;height:clamp(150px,13vw,230px);aspect-ratio:512/688;object-fit:contain;margin-bottom:4px}
+.bk__liste{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:clamp(28px,3vw,44px)}
+.bk__g:nth-child(4n+1){border-left:0}
+@media (max-width:1180px){
+  .bk__liste{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bk__g{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:6px 16px}
+  .bk__g+.bk__g{border-top:0}
+  .bk__g:nth-child(odd){border-left:0}
+  .bk__g:nth-child(even){border-left:1px solid rgba(148,128,85,.35)}
+}
+@media (max-width:700px){
+  .bk__liste{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+  .bk__g{gap:6px;padding:6px 10px}
+  .bk__g b{font-size:23px}
+  .bk__g span{font-size:15px}
+  .bk__bild{height:150px}
+}

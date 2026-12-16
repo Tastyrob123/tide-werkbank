@@ -1,0 +1,120 @@
+{
+"art": "tuerhaenger",
+"format": "tuer",
+"vorlagen": [
+{
+"id": "tuerhaenger-001",
+"titel": "Türanhänger · Steghaus 3",
+"bereich": "Die Zimmer",
+"vorlage": "deckel",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "",
+"titel": "Steghaus 3",
+"unter": "TIDE",
+"fuss": ""
+},
+"rueck": {
+"vorlage": "deckel",
+"inhalt": {
+"ueber": "",
+"titel": "Bitte nicht stören",
+"unter": "TIDE",
+"fuss": ""
+},
+"ton": "dunkel"
+}
+},
+{
+"id": "tuerhaenger-002",
+"titel": "Türanhänger · Bitte nicht stören",
+"bereich": "Die Zimmer",
+"vorlage": "deckel",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "",
+"titel": "Bitte nicht stören",
+"unter": "Övelgönne · Hamburg",
+"fuss": ""
+}
+},
+{
+"id": "tuerhaenger-003",
+"titel": "Türanhänger · Elbzimmer",
+"bereich": "Die Zimmer",
+"vorlage": "deckel",
+"ton": "creme",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Erstes und zweites Geschoss",
+"titel": "Elbzimmer",
+"unter": "TIDE",
+"fuss": ""
+},
+"rueck": {
+"vorlage": "deckel",
+"inhalt": {
+"ueber": "",
+"titel": "Bitte nicht stören",
+"unter": "TIDE",
+"fuss": ""
+},
+"ton": "dunkel"
+}
+},
+{
+"id": "tuerhaenger-004",
+"titel": "Türanhänger · Lotsensuite",
+"bereich": "Die Zimmer",
+"vorlage": "deckel",
+"ton": "gruen",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Oberstes Geschoss",
+"titel": "Lotsensuite",
+"unter": "TIDE",
+"fuss": ""
+},
+"rueck": {
+"vorlage": "deckel",
+"inhalt": {
+"ueber": "",
+"titel": "Bitte nicht stören",
+"unter": "TIDE",
+"fuss": ""
+},
+"ton": "dunkel"
+}
+}
+]
+}

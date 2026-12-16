@@ -1,0 +1,340 @@
+{
+"art": "speisekarte",
+"format": "a4h",
+"vorlagen": [
+{
+"id": "speisekarte-001",
+"titel": "Abendkarte · KINILAW",
+"bereich": "KINILAW",
+"vorlage": "karte",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Abendkarte",
+"titel": "KINILAW",
+"text": "Philippinisch, roher Fisch",
+"liste": [
+{
+"name": "Kinilaw vom Gelbflossen-Thun",
+"detail": "Calamansi, Kokos, Ingwer",
+"preis": "24"
+},
+{
+"name": "Kingfish",
+"detail": "Grüne Mango, Siling labuyo",
+"preis": "22"
+},
+{
+"name": "Jakobsmuschel",
+"detail": "Kokosessig, Ube",
+"preis": "26"
+},
+{
+"name": "Inihaw na Pusit",
+"detail": "Gegrillter Kalmar, Annatto",
+"preis": "28"
+},
+{
+"name": "Lechon Kawali",
+"detail": "Schweinebauch, Sarsa",
+"preis": "32"
+},
+{
+"name": "Ube Halaya",
+"detail": "Kokos, Pinipig",
+"preis": "12"
+},
+{
+"name": "Turon",
+"detail": "Banane, Jackfruit, Karamell",
+"preis": "11"
+}
+],
+"fuss": "Beispielpreise"
+},
+"format": "lang"
+},
+{
+"id": "speisekarte-002",
+"titel": "Karte · KINILAW · Die Gerichte",
+"bereich": "KINILAW",
+"vorlage": "karte",
+"ton": "creme",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "KINILAW",
+"titel": "Die Karte",
+"liste": [
+{
+"name": "CLOUD 9",
+"detail": "Tuba",
+"preis": ""
+},
+{
+"name": "JACKING HORSE",
+"detail": "Sinuglaw",
+"preis": ""
+},
+{
+"name": "ÖVELGÖNNE",
+"detail": "Gata",
+"preis": ""
+},
+{
+"name": "LANDUNGSBRÜCKEN",
+"detail": "Kilawen",
+"preis": ""
+},
+{
+"name": "ROCK ISLAND",
+"detail": "Puso",
+"preis": ""
+},
+{
+"name": "TUASON",
+"detail": "Kurat",
+"preis": ""
+}
+],
+"fuss": ""
+}
+},
+{
+"id": "speisekarte-003",
+"titel": "Karte · MARISMA",
+"bereich": "MARISMA",
+"vorlage": "karte",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Spanisch",
+"titel": "MARISMA",
+"text": "Tapas an einer langen Theke aus Marmor",
+"liste": [
+{
+"name": "Pan con tomate",
+"detail": "Tomate, Olivenöl, Meersalz",
+"preis": "7"
+},
+{
+"name": "Croquetas de jamón",
+"detail": "Ibérico, Béchamel",
+"preis": "9"
+},
+{
+"name": "Pimientos de Padrón",
+"detail": "Fleur de Sel",
+"preis": "8"
+},
+{
+"name": "Pulpo a la gallega",
+"detail": "Kartoffel, Pimentón",
+"preis": "24"
+},
+{
+"name": "Arroz negro",
+"detail": "Sepia, Alioli",
+"preis": "29"
+},
+{
+"name": "Tarta de queso",
+"detail": "Gebrannt, Beeren",
+"preis": "11"
+},
+{
+"name": "Crema catalana",
+"detail": "Zimt, Zitrone",
+"preis": "10"
+}
+],
+"fuss": "Beispielpreise"
+}
+},
+{
+"id": "speisekarte-004",
+"titel": "Karte · ARVE",
+"bereich": "ARVE",
+"vorlage": "karte",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Schweiz",
+"titel": "ARVE",
+"text": "Sieben Tische, ein Menü am Abend",
+"liste": [
+{
+"name": "Bündner Gerstensuppe",
+"detail": "Rauchspeck, Wurzelgemüse",
+"preis": "14"
+},
+{
+"name": "Engadiner Bergkäse",
+"detail": "Birne, Nüsse, Brot",
+"preis": "16"
+},
+{
+"name": "Zürcher Geschnetzeltes",
+"detail": "Kalb, Champignons, Rösti",
+"preis": "38"
+},
+{
+"name": "Capuns",
+"detail": "Mangold, Bündnerfleisch, Bergkäse",
+"preis": "32"
+},
+{
+"name": "Käsefondue moitié-moitié",
+"detail": "Für zwei Personen",
+"preis": "64"
+},
+{
+"name": "Engadiner Nusstorte",
+"detail": "Doppelrahm",
+"preis": "12"
+},
+{
+"name": "Meringue",
+"detail": "Gruyère-Doppelrahm, Beeren",
+"preis": "13"
+}
+],
+"fuss": "Beispielpreise"
+}
+},
+{
+"id": "speisekarte-005",
+"titel": "Getränkekarte · Bar am Steg",
+"bereich": "Bar am Steg",
+"vorlage": "karte",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "16 Uhr bis Mitternacht",
+"titel": "Bar am Steg",
+"text": "Getränke von den Philippinen und aus Hamburg.",
+"liste": [
+{
+"name": "Calamansi",
+"detail": "Getränke mit Calamansi",
+"preis": ""
+},
+{
+"name": "Kokoswasser",
+"detail": "Frisches Kokoswasser",
+"preis": ""
+},
+{
+"name": "Tuba",
+"detail": "Palmwein",
+"preis": ""
+},
+{
+"name": "Rum",
+"detail": "Philippinischer Rum",
+"preis": ""
+},
+{
+"name": "Bier",
+"detail": "Aus Hamburger Brauereien",
+"preis": ""
+},
+{
+"name": "Lambanog",
+"detail": "Kokosschnaps aus Quezon",
+"preis": ""
+},
+{
+"name": "Salabat",
+"detail": "Heisser Ingwertee",
+"preis": ""
+},
+{
+"name": "Sago't Gulaman",
+"detail": "Braunzucker, Tapioka und Gelee auf Eis",
+"preis": ""
+}
+],
+"fuss": ""
+},
+"format": "a5h"
+},
+{
+"id": "speisekarte-006",
+"titel": "Karte · Restaurants und Bar",
+"bereich": "Das Haus",
+"vorlage": "karte",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "TIDE",
+"titel": "Restaurants und Bar",
+"liste": [
+{
+"name": "KINILAW",
+"detail": "Philippinisch",
+"preis": ""
+},
+{
+"name": "MARISMA",
+"detail": "Spanisch",
+"preis": ""
+},
+{
+"name": "ARVE",
+"detail": "Schweiz",
+"preis": ""
+},
+{
+"name": "Bar am Steg",
+"detail": "Unter Reet über dem Wasser",
+"preis": ""
+}
+],
+"fuss": ""
+},
+"format": "a5h"
+}
+]
+}

@@ -1,0 +1,166 @@
+/* Wechsel zwischen den Werkzeugen, eine Schicht für alle neun (siehe wechsel.js). Steht als letzter Stil im <head>. */
+/* gemeinsam-F04 (Robert 09.12.2026): die Zusage @view-transition setzt wechsel.js, nur ausserhalb von WebKit; in Safari erscheint die neue Seite sofort */
+/* Nur die Namen dieser Schicht gelten im Übergang; eigene Namen der Werkzeuge ruhen. */
+/* gemeinsam-F29 (09.12.2026): nicht mehr jeder Knoten der Seite (die Regel mit * liess den Browser beim Setzen und Wegnehmen von sch-vt den Stil jedes Knotens neu rechnen:
+   Sticker editor 11 600 Knoten, 25 ms in WebKit unmittelbar vor dem Standbild der alten Seite und noch einmal am Ende). Genannt sind die Stellen, an denen die Werkzeuge
+   einen eigenen Namen vergeben; findet wechsel.js in den Stilen eines Werkzeugs eine weitere, setzt es dieselbe Regel für sie nach (vtNamen). */
+html.sch-vt :is(#ws-rand, #ws-leiste, .dx-rail, .nl-bg, .nl-rail, .ms-leiste) { view-transition-name: none !important; }
+::view-transition-group(root) { animation-duration: .3s !important; }
+/* Der Grund (Foto hinter allem) blendet ruhig über; nur der Inhalt bewegt sich. */
+::view-transition-old(root) { animation: sch-halt-alt .3s step-end both !important; }   /* gemeinsam-F02: das alte Bild bleibt deckend, bis das neue darüber ganz da ist; nie ein dunkles Zwischenbild in Safari */
+::view-transition-new(root) { animation: sch-her .3s ease both !important; }
+::view-transition-group(sch-leiste) { animation: none !important; }
+/* Die alte Leiste (schon zugeklappt) steht, bis die neue wirklich sichtbar ist; dann ist sie in einem Bild weg, die neue steht genau an ihrer Stelle (keine Überblendung zweier Leisten) */
+::view-transition-old(sch-leiste) { animation: none !important; opacity: 1; }
+html.sch-leiste-da::view-transition-old(sch-leiste) { opacity: 0 !important; }
+/* Solange das Standbild der alten Leiste steht, ist von der neuen nichts zu sehen; mit sch-leiste-da tauschen beide in einem Bild (Robert 12:51/13:30, Safari: nie zwei Lagen Einträge) */
+::view-transition-new(sch-leiste) { animation: none !important; opacity: 1 !important; }
+html.sch-vt:not(.sch-ohne-leiste):not(.sch-leiste-da)::view-transition-new(sch-leiste) { opacity: 0 !important; }
+::view-transition-group(sch-inhalt) { animation: none !important; }
+/* Robert 14.12.2026 («mehr cinematic effect, jetzt überblendet das zu stark»): der alte Inhalt geht in 0,2 s mit Unschärfe weg, der neue kommt erst danach
+   aus der Unschärfe ins Bild (leicht vergrössert, 1,1 s). Beide liegen höchstens 0,06 s übereinander und dann beide unscharf, nie zwei lesbare Seiten zugleich.
+   Dazwischen steht das Foto des Grunds, nie ein leeres Bild. Alter Stand: wechsel.vor-kino-2026-12-14.css */
+html.nl-runter::view-transition-old(sch-inhalt) { animation: sch-kino-aus-hoch .34s cubic-bezier(.5,0,.75,0) both !important; }
+html.nl-runter::view-transition-new(sch-inhalt) { animation: sch-kino-ein-unten 1.1s cubic-bezier(.16,1,.3,1) .14s both !important; }
+html.nl-hoch::view-transition-old(sch-inhalt) { animation: sch-kino-aus-runter .34s cubic-bezier(.5,0,.75,0) both !important; }
+html.nl-hoch::view-transition-new(sch-inhalt) { animation: sch-kino-ein-oben 1.1s cubic-bezier(.16,1,.3,1) .14s both !important; }
+@keyframes sch-kino-aus-hoch { 60% { opacity: 0; } to { transform: translateY(-16px) scale(.985); opacity: 0; filter: blur(8px); } }
+@keyframes sch-kino-aus-runter { 60% { opacity: 0; } to { transform: translateY(16px) scale(.985); opacity: 0; filter: blur(8px); } }
+@keyframes sch-kino-ein-unten { from { transform: translateY(28px) scale(1.025); opacity: 0; filter: blur(12px); } 45% { opacity: 1; } to { transform: none; opacity: 1; filter: blur(0); } }
+@keyframes sch-kino-ein-oben { from { transform: translateY(-28px) scale(1.025); opacity: 0; filter: blur(12px); } 45% { opacity: 1; } to { transform: none; opacity: 1; filter: blur(0); } }
+@keyframes sch-weg { to { opacity: 0; } }
+@keyframes sch-her { from { opacity: 0; } }
+@keyframes sch-aus-hoch { to { transform: translateY(-40px); opacity: 0; } }
+@keyframes sch-aus-runter { to { transform: translateY(40px); opacity: 0; } }
+@keyframes sch-ein-unten { from { transform: translateY(40px); opacity: 0; } }
+@keyframes sch-ein-oben { from { transform: translateY(-40px); opacity: 0; } }
+/* Seitenleiste in Folge (06.12.2026, 09:34): das alte Untermenü klappt als eigenes Stück zu (200 ms, wechsel.js altesUntermenue),
+   dann gleitet das Gold, dann klappt das neue Untermenü auf. Gold, Einträge und neues Untermenü bewegen sich auf der neuen Seite selbst. */
+::view-transition-group(sch-leiste) { z-index: 1; }
+/* Bei der Ankunft steht der Inhalt ab dem ersten Bild: eigene Auftritte im Inhalt sind sofort am Ziel. */
+/* Endlose Bewegungen (data-sch-lauf, von wechsel.js markiert) bleiben ausgenommen: sie laufen in ihrem eigenen Takt weiter. */
+html.nl-ankunft :is(main, #start, #haupt):not([data-sch-lauf]), html.nl-ankunft :is(main, #start, #haupt) *:not([data-sch-lauf]), html.nl-ankunft :is(main, #start, #haupt) *:not([data-sch-lauf])::before, html.nl-ankunft :is(main, #start, #haupt) *:not([data-sch-lauf])::after {
+  animation-delay: 0s !important; animation-duration: 1ms !important; transition-delay: 0s !important; transition-duration: 0s !important;
+}
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* Wechsel ins oder aus dem Control panel (keine Seitenleiste dort): die alte Seite ist in 160 ms weg, dann kommt die neue. Nie zwei Seiten zugleich, kein Untermenü allein im Bild (06.12.2026) */
+/* reception-F01 (08.12.2026): zwischen «alte weg» und «neue da» stand ein fast schwarzes Bild, bei offener Überblendung lag der alte Titel als Geist über dem neuen.
+   Jetzt steht das alte Bild deckend, bis die neue Seite bereit ist (wechsel.js hält die Animationen an, bis bereit()), dann tauschen beide in einem Bild. Nie zwei Seiten zugleich, nie ein leeres Bild. */
+/* Robert 14.12.2026 (filmischer): in die Zentrale und aus ihr eine Schärfenblende. Die alte Seite bleibt deckend und wird unscharf, die neue kommt darüber
+   aus der Unschärfe; erst wenn die neue ganz deckt (0,42 s), ist die alte weg. Nie ein dunkles Bild dazwischen, nie zwei lesbare Seiten zugleich. */
+html.sch-ohne-leiste::view-transition-group(root) { animation-duration: 1s !important; }
+html.sch-ohne-leiste::view-transition-old(root) { animation: sch-kino-halt-alt .42s linear both !important; }
+html.sch-ohne-leiste::view-transition-new(root) { animation: sch-kino-blende 1s cubic-bezier(.16,1,.3,1) both !important; }
+@keyframes sch-kino-halt-alt { from { opacity: 1; filter: blur(0); transform: none; } 99.9% { opacity: 1; filter: blur(10px); transform: scale(.99); } to { opacity: 0; filter: blur(10px); transform: scale(.99); } }
+@keyframes sch-kino-blende { from { opacity: 0; filter: blur(14px); transform: scale(1.03); } 42% { opacity: 1; } to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes sch-halt-alt { from { opacity: 1; } to { opacity: 0; } }
+@keyframes sch-halt-neu { from { opacity: 0; } to { opacity: 1; } }
+html.sch-ohne-leiste/* Die alte Leiste (schon zugeklappt) steht, bis die neue wirklich sichtbar ist; dann ist sie in einem Bild weg, die neue steht genau an ihrer Stelle (keine Überblendung zweier Leisten) */
+::view-transition-old(sch-leiste) { animation: none !important; opacity: 1; }
+html.sch-leiste-da::view-transition-old(sch-leiste) { opacity: 0 !important; }
+@keyframes sch-her-f { from { filter: opacity(0); } }
+html.sch-ohne-leiste::view-transition-new(sch-leiste) { animation: sch-her-f .3s ease .16s both !important; }
+
+/* Das Gold trägt seine Schrift: während des Wechsels liegt die Schrift jedes Eintrags über dem gleitenden Gold, nie wird ein Name verdeckt (06.12.2026).
+   Jeder bewegte Eintrag ist eine eigene Ebene: darum liegt der Eintrag mit dem Gold unter allen anderen, das Gold gleitet unter ihrer Schrift. */
+.sch-reihe > a { z-index: 2; }
+.sch-reihe > a:has(> mark.nl-mark), .sch-reihe > a:has(> .nl-knopf), .sch-reihe > .nl-knopf { z-index: 1; }
+.sch-reihe > a > :not(mark):not(.nl-mark):not(.nl-knopf) { position: relative; z-index: 2; }
+.sch-reihe > a > mark.nl-mark { z-index: 1; }
+
+/* Safari: kein Stück der Werkzeugliste schrumpft unter seinen Inhalt (Untermenü läge sonst über den nächsten Einträgen); wechsel.js setzt sch-fest an jede Flex-Spalte der Liste */
+/* .sch-fest > * { flex-shrink: 0 !important; }  aus 06.12. 18:00: machte die Leiste seitlich verschiebbar */
+
+/* 06.12. 18:05: die Seitenleiste lässt sich nie seitlich verschieben (Robert: «Warum kann ich die Seitenleiste jetzt nach links schieben?»); nur die senkrecht scrollenden Kästen der Leiste */
+aside.dx-rail, aside.rail.lack6, aside .nl-s6 { overflow-x: hidden !important; }
+
+/* 06.12. 18:15: jeder senkrecht scrollende Kasten der Leiste (wechsel.js setzt sch-quer) scrollt nie seitlich, auch Print & feed (nl-rahmen). Ursache: die Beschriftung am Einklapp-Knopf neben dem Logo ragt 65-90 px über die Leiste */
+.sch-quer { overflow-x: hidden !important; }
+
+/* Wechsel zwischen zwei Werkzeugen ohne Ankunft der Schicht (Zurück im Browser, Marke verloren): die alte Seite ist in 160 ms weg, dann kommt die neue. Nie Text der alten über Text der neuen (Robert 07.12.2026, 13:55) */
+/* gemeinsam-Zurück-dunkel (08.12.2026): kein Ausblenden mehr ins Dunkle. Das alte Bild steht deckend, bis die neue Seite bereit ist (wechsel.js fremdHalten), dann tauschen beide in einem Bild. Nie Text über Text, nie ein dunkles Zwischenbild */
+html.sch-fremd::view-transition-old(root) { animation: sch-halt-alt .12s step-end both !important; }
+html.sch-fremd::view-transition-new(root) { animation: sch-halt-neu .12s step-end both !important; }   /* bureau-N07 (09.12.2026): old(*) und new(*) liessen den Tab in WebKit abstürzen, sobald eine Gruppe nur auf einer Seite stand (alte Seite: sch-inhalt, sch-leiste; neue Seite: eigene Namen des Werkzeugs, z. B. Inquiries nl-grund). Nur noch root; die übrigen Gruppen hält fremdHalten an, bis es den Übergang überspringt */
+html.sch-fremd::view-transition-group(*) { animation: none !important; }
+
+/* Entscheidung Robert 08.12.2026, Ankreuz-Karte 1: «To the top» gibt es in allen Werkzeugen nur noch als Knopf oben rechts; der Knopf unten in der Seitenleiste entfällt */
+aside :is(.dx-hoch, .r-hoch, .nl-hochz, .li-hoch, .sk-hoch, .nl-hoch, .nl-hoch-zeile) { display: none !important; }   /* gemeinsam-F43: in Print & feed blieb die leere Zeile mit Linie stehen */
+
+/* Entscheidung Robert 08.12.2026, Ankreuz-Karte 5: Schublade mit den anderen Werkzeugen unter 900 px */
+.sch-schub-kn, .sch-schub-decke { display: none; }
+@media (max-width: 900px) {
+  .sch-schub-kn { display: inline-flex; align-items: center; gap: 8px; position: fixed; left: 12px; bottom: 16px; z-index: 9001;
+    height: 44px; padding: 0 18px 0 14px; border: 0; border-radius: 999px; background: var(--ink, #1f1d15); color: var(--paper, #f8f1e6);
+    font: 600 15px/1 inherit; font-family: inherit; letter-spacing: .01em; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  .sch-schub-kn span { width: 16px; height: 10px; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; position: relative; }
+  .sch-schub-kn span::after { content: ''; position: absolute; left: 0; right: 0; top: 2px; border-top: 2px solid currentColor; }
+  .sch-schub-decke { display: block; position: fixed; inset: 0; z-index: 8999; background: rgba(21,19,11,.38); opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .sch-schub-decke--auf { opacity: 1; pointer-events: auto; }
+  /* registre-F09 (09.12.2026): die Schublade ist nie höher als der Bildschirm und scrollt in sich, sonst lagen Guide und Short tour in Visitors unter dem Rand */
+  aside.sch-schub-auf { display: flex !important; flex-direction: column; position: fixed !important; top: 0 !important; bottom: 0 !important; left: 0 !important; right: auto !important;
+    width: min(320px, 86vw) !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: 100dvh !important; z-index: 9000 !important; overflow-y: auto !important; padding-bottom: 76px !important;
+    transform: none !important; translate: none; visibility: visible !important; opacity: 1 !important; background: #1d1b13; }
+}
+@media (max-width: 900px) {
+  /* Einträge, die in der versteckten Leiste noch auf ihren Auftritt warten, sind in der Schublade gleich da */
+  aside.sch-schub-auf :is(a[href], nav > *, .dx-s6rahmen > *) { opacity: 1 !important; transform: none !important; translate: none !important; filter: none !important; }
+}
+@media (max-width: 900px) {
+  .sch-schub-kn b { font-weight: inherit; }
+  .sch-schub-kn.sch-schub-kn--kopf b { display: none; }
+  .sch-schub-kn.sch-schub-kn--kopf { position: static; flex: none; width: 44px; height: 44px; padding: 0; justify-content: center; box-shadow: none; border: 1px solid rgba(246,237,223,.18); background: rgba(29,27,19,.72); color: #f6eddf; z-index: auto; }
+}
+
+/* sticker-F30 (09.12.2026): die Werkzeugliste steht in allen Werkzeugen gleich; Edit website und Sticker editor hatten 2 px Abstand je Eintrag
+   (dash.css «.dx-rail nav{gap:2px}»), alle anderen 0 – beim Wechsel rückte die Liste darum bis 10 px */
+.dx-rail nav { row-gap: 0 !important; }
+/* sticker-F30: Zähler (em data-stand="d-…-n") in der Seitenleiste des Control panel sind Stände; Seitenleiste fest wie in den acht Werkzeugen */
+.dx-rail nav a > em[data-stand] { display: none !important; }
+
+/* sticker-F31 (09.12.2026): Safari lädt die Wortmarke der Leiste bei jedem neu gebauten <img> nach (Server: no-cache) und zeigte sie beim Werkzeugwechsel
+   ein bis zwei Bilder lang nicht; sie war dabei 0 px hoch, alle Einträge darunter standen 71 px höher und sprangen. Die Wortmarke steht darum als Bild im Stil
+   (lädt ohne Netz, bleibt für jedes neu gebaute <img> sofort da), das <img> behält seine Höhe aus dem Seitenverhältnis */
+img[src$="/wortmarke-weiss.svg"] { aspect-ratio: 621 / 534; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 621 534%22%3E%3Cg transform=%22translate(0.000000,534.000000) scale(0.100000,-0.100000)%22 fill=%22#ffffff%22%3E%3Cpath d=%22M5 5330 c-2 -3 -1 -112 2 -243 6 -221 7 -237 24 -237 12 0 21 10 24 28 20 92 70 226 104 280 59 90 136 131 249 132 l42 0 -1 -597 c0 -436 -3 -607 -12 -632 -18 -52 -56 -74 -132 -79 -56 -4 -65 -7 -65 -23 0 -18 14 -19 365 -19 358 0 365 0 365 20 0 17 -7 20 -50 20 -64 0 -113 20 -137 56 -17 26 -18 67 -21 641 l-3 613 49 0 c104 0 185 -42 243 -126 35 -51 81 -170 99 -256 10 -49 15 -58 33 -58 22 0 22 1 24 240 l2 240 -600 2 c-331 2 -602 1 -604 -2z M2957 5322 c-14 -18 7 -32 51 -32 24 0 42 -9 63 -29 l29 -30 -2 -600 c-3 -594 -3 -601 -24 -621 -12 -13 -41 -24 -70 -28 -35 -5 -50 -12 -52 -25 -3 -16 29 -17 549 -17 l552 0 -7 46 c-3 26 -6 129 -6 230 0 177 -1 184 -20 184 -13 0 -22 -9 -26 -27 -35 -162 -64 -231 -121 -294 -62 -68 -121 -92 -243 -97 -126 -5 -182 7 -198 43 -8 18 -12 116 -12 312 l0 286 70 -5 c116 -9 180 -67 216 -198 15 -52 20 -60 42 -60 20 0 23 4 18 23 -3 12 -6 138 -6 280 l0 257 -24 0 c-20 0 -25 -7 -31 -37 -9 -48 -57 -142 -87 -170 -35 -33 -91 -53 -148 -53 l-51 0 3 295 c3 267 5 296 21 312 14 15 38 19 127 21 146 5 205 -12 270 -77 57 -57 81 -115 115 -273 4 -19 12 -28 25 -28 21 0 20 -21 25 380 l0 40 -518 3 c-421 2 -521 -1 -530 -11z M1350 5316 c0 -15 12 -20 71 -30 20 -4 45 -16 55 -27 18 -20 19 -47 19 -625 0 -599 0 -604 -21 -624 -12 -13 -41 -24 -70 -28 -35 -5 -50 -12 -52 -25 -3 -16 17 -17 302 -17 292 0 306 1 306 19 0 15 -10 19 -46 24 -29 3 -54 13 -68 26 -20 21 -21 30 -24 316 l-3 295 261 0 260 0 0 -267 c0 -307 -5 -338 -55 -359 -19 -8 -48 -14 -65 -14 -23 0 -30 -4 -30 -20 0 -20 7 -20 305 -20 291 0 305 1 305 19 0 15 -10 19 -47 24 -68 7 -89 36 -98 129 -11 127 -1 1100 12 1129 12 27 48 46 98 51 19 2 31 9 33 21 3 16 -17 17 -303 17 -286 0 -306 -1 -303 -17 2 -13 17 -20 52 -25 93 -13 91 -6 94 -338 l3 -290 -260 0 -261 0 0 284 c0 284 0 285 23 312 17 19 37 29 68 33 31 4 45 11 47 24 3 16 -16 17 -302 17 -259 0 -306 -2 -306 -14z M625 3399 c-288 -38 -503 -240 -571 -534 -26 -113 -24 -311 5 -420 33 -125 85 -219 166 -300 128 -128 278 -186 490 -188 143 -2 198 12 318 85 106 63 119 65 136 17 6 -18 11 -43 11 -55 0 -19 5 -24 26 -24 l27 0 -7 92 c-3 50 -6 163 -6 250 0 159 0 159 -22 156 -20 -3 -23 -13 -35 -96 -8 -51 -23 -119 -35 -150 -28 -76 -102 -153 -187 -195 -59 -29 -74 -32 -156 -32 -83 0 -95 3 -152 33 -82 45 -140 119 -182 232 -97 266 -87 645 24 875 47 97 85 139 159 175 55 27 75 32 142 32 108 0 176 -27 255 -100 74 -68 103 -123 125 -238 22 -119 21 -114 44 -114 19 0 20 6 20 153 0 83 3 191 7 240 l6 87 -27 0 c-21 0 -26 -5 -26 -25 0 -35 -26 -95 -41 -95 -7 0 -40 18 -73 39 -149 97 -266 124 -441 100z M1941 3358 c-5 -13 -77 -198 -161 -413 -84 -214 -183 -470 -221 -568 -99 -256 -128 -307 -194 -343 -19 -10 -35 -25 -35 -34 0 -13 27 -15 193 -15 105 0 193 3 195 8 6 19 -1 25 -41 31 -56 9 -105 39 -118 74 -22 55 11 204 81 368 l19 44 216 0 c118 0 215 -2 215 -4 0 -2 32 -90 70 -195 39 -106 70 -203 70 -217 0 -37 -33 -62 -90 -70 -37 -5 -50 -11 -50 -23 0 -14 30 -16 300 -16 268 -1 300 1 300 15 0 9 -15 24 -34 33 -43 20 -72 68 -129 217 -25 63 -126 324 -225 580 -99 256 -188 484 -197 508 l-17 42 -69 0 c-63 0 -70 -2 -78 -22z m38 -551 c50 -137 91 -251 91 -253 0 -2 -88 -4 -195 -4 -126 0 -195 4 -195 10 0 24 194 510 201 503 4 -4 48 -120 98 -256z M2754 3280 c3 -52 6 -161 6 -242 0 -141 1 -148 20 -148 13 0 22 9 26 28 33 149 81 265 135 326 48 55 119 86 197 86 l62 0 0 -592 c0 -376 -4 -607 -10 -630 -15 -54 -49 -76 -131 -84 -56 -5 -69 -10 -69 -24 0 -15 27 -17 368 -16 202 1 366 4 365 9 -2 4 -3 11 -3 16 0 4 -27 11 -60 14 -33 4 -73 13 -88 21 -58 30 -57 17 -60 679 l-3 607 63 0 c159 0 254 -102 318 -340 20 -77 29 -96 45 -98 19 -3 20 3 20 140 0 79 2 188 4 242 l5 99 -608 1 -609 1 7 -95z M5802 3262 c-58 -21 -87 -44 -108 -84 -31 -59 -9 -145 44 -171 76 -39 174 -25 222 30 48 55 36 123 -32 177 l-33 26 61 0 c104 0 180 -54 191 -137 7 -51 -14 -91 -64 -126 -43 -29 -237 -98 -448 -158 -307 -88 -417 -181 -419 -353 -1 -94 28 -157 92 -197 117 -74 331 -58 417 32 22 22 29 41 33 82 8 98 -41 148 -143 148 -76 0 -123 -24 -146 -76 -14 -31 -16 -49 -9 -79 9 -41 41 -82 73 -92 36 -11 1 -26 -62 -25 -109 0 -191 63 -191 146 0 84 54 117 325 195 99 29 192 56 206 60 50 15 119 -46 140 -124 15 -53 6 -142 -19 -197 -39 -89 -134 -154 -282 -195 -94 -26 -370 -27 -455 -1 -83 26 -130 52 -182 100 -52 48 -76 91 -92 165 -24 116 -5 213 58 283 l38 44 50 -23 c32 -16 62 -22 88 -20 35 3 40 6 43 30 6 49 -63 72 -145 49 -25 -7 -35 -6 -47 8 -52 57 -65 194 -27 274 23 47 69 89 118 108 38 14 121 14 158 0 l29 -12 -39 -22 c-102 -57 -115 -184 -25 -229 43 -22 121 -23 160 -3 87 45 96 160 18 232 -102 95 -340 108 -516 28 -95 -44 -132 -92 -132 -175 0 -83 51 -143 171 -200 37 -17 57 -31 48 -34 -184 -65 -281 -136 -341 -248 -19 -36 -23 -58 -23 -138 0 -82 3 -102 25 -144 93 -183 422 -291 778 -257 286 28 478 128 566 296 29 56 31 67 31 165 0 122 -16 164 -85 223 l-40 34 62 23 c123 44 202 101 241 175 24 48 34 171 18 231 -15 54 -70 117 -128 144 -68 32 -198 38 -271 12z M589 1435 c-151 -30 -305 -121 -393 -233 -63 -78 -100 -151 -132 -257 -23 -79 -27 -108 -28 -235 -1 -171 15 -250 76 -379 71 -149 210 -260 383 -307 33 -9 116 -19 185 -21 152 -6 213 7 350 76 52 26 107 51 121 54 33 8 55 -15 67 -69 6 -29 13 -39 27 -39 19 0 20 10 25 263 5 246 6 265 24 278 11 8 28 14 38 14 11 0 18 7 18 20 0 20 -7 20 -300 20 -286 0 -300 -1 -300 -19 0 -15 10 -19 62 -24 72 -6 108 -29 125 -78 18 -52 17 -352 -2 -388 -33 -65 -179 -92 -288 -55 -172 58 -260 279 -260 654 1 316 77 531 224 633 173 120 443 36 534 -166 13 -29 31 -90 39 -135 9 -46 18 -88 22 -93 9 -14 31 -10 38 7 3 9 6 117 6 240 0 215 -1 224 -19 224 -20 0 -24 -8 -36 -68 -10 -50 -34 -56 -86 -21 -73 50 -155 88 -221 104 -76 18 -209 18 -299 0z M1460 1402 c0 -14 12 -20 52 -28 38 -7 56 -16 72 -37 20 -27 21 -44 27 -510 7 -519 9 -539 62 -630 78 -133 220 -197 436 -197 275 0 417 108 468 357 12 61 17 170 22 503 7 491 4 475 93 508 30 11 54 27 56 36 3 14 -17 16 -192 16 -185 0 -196 -1 -196 -19 0 -14 10 -20 43 -25 56 -9 102 -37 124 -78 17 -30 18 -68 18 -458 0 -378 -2 -433 -18 -496 -38 -145 -113 -236 -220 -265 -59 -16 -214 -7 -254 14 -43 23 -81 75 -107 145 -19 54 -20 82 -24 553 -4 564 -4 559 65 578 21 6 50 11 66 11 20 0 27 5 27 20 0 20 -7 20 -310 20 -293 0 -310 -1 -310 -18z M2870 1400 c0 -15 7 -20 29 -20 15 0 41 -5 57 -10 60 -21 59 -7 62 -575 3 -571 -1 -642 -45 -687 -14 -14 -42 -30 -62 -35 -24 -6 -36 -14 -36 -26 0 -16 17 -18 188 -20 180 -2 188 -1 185 17 -2 15 -16 23 -56 31 -60 14 -88 35 -111 85 -13 30 -16 97 -19 440 -2 223 -2 427 0 455 l3 50 428 -543 428 -542 49 0 50 0 0 589 c0 354 4 610 10 642 13 71 37 101 93 119 33 10 47 20 47 33 0 16 -14 17 -192 15 -159 -3 -193 -6 -193 -17 0 -9 19 -19 52 -26 68 -15 101 -38 121 -83 14 -31 17 -94 20 -419 2 -211 0 -383 -5 -382 -4 0 -30 28 -58 63 -27 35 -196 244 -375 464 l-325 402 -172 0 c-166 0 -173 -1 -173 -20z%22/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+/* sticker-F31: Gerüst der Unterliste (wechsel.js), bis die echte da ist; nimmt Platz ein, zeigt nichts */
+.sch-geruest { visibility: hidden !important; pointer-events: none !important; }
+/* gemeinsam-F13/F19 (Behebung Oberchef 09.12.2026): Korn ohne Mischmodus und Karten ohne zweite Unschärfe in allen Werkzeugen, wie im Control panel (maison/dash.css)
+   und in Visitors (registre/look.css). Eine Ebene mit mix-blend-mode über dem ganzen Fenster liess den Browser bei jedem Bild die ganze Fläche neu mischen. */
+.cgl::after, body.cgl::after, .dx-root::after, .dx-szene::after, .cg-dk::after, .dk-root::after { mix-blend-mode: normal !important; opacity: .03 !important; }
+html.nacht #start.start.ms::after, html.nacht body::after { mix-blend-mode: normal !important; opacity: .45 !important; }
+:is(.t-glas, .cgl) :is(.p, .sek, .glk, .pill, .aufsym, .aufwo, .mki, .ski, .knopf.hell),
+html.nacht :is(.links, .rechts, .lf, .mitte .werkzeug .insel),
+html body.cg-dk :is(.dk-p, .platte, .mb-welt, .li-fg, .li-farbe, .li-tafel, .dk-sek, .dk-glk),
+.dx-t-glas :is(.dx-p, .dx-sek, .dx-pill, .dx-aufsym, .dx-aufwo, .dx-mki) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* Robert 10.12.2026, 01:10 (Safari, Guests: «Überblendung in der Seitenleiste»): die Markierung der Unterpunkte blendet nicht mehr über zwei Zeilen über
+   (Hintergrund, Rand und Schrift je 0,3 s). Sie steht im selben Bild auf der neuen Zeile, die Schrift bleibt scharf; wo ein Knopf gleitet (Guests, Visitors), gleitet er scharf. */
+aside :is(.r-ur, .dk-ur, .nl-ur, .dx-ur, .dx-r-ur) { transition: none !important; }
+/* Firefox-Durchgang 10.12.2026: Firefox verankert die Seite beim Reiterwechsel an einem Stück, dessen Lage sich ändert (Scroll-Anker), und die Werkzeuge
+   halten die Lage selbst (wie in Safari, das keinen Anker kennt). Beides zusammen schob die Reiterreihe in Menus, Edit website, Brand book, Brand book editor
+   und Visitors um 15 bis 63 px weg. Nur Firefox; Chromium und Safari bleiben, wie sie sind. */
+@supports (-moz-appearance: none) { html, body { overflow-anchor: none; } }
+
+/* Robert 14.12.2026 («abgehackt … erscheint einfach», dann «muss noch smoother sein»; TIDE, KINILAW und Cat & Gun gleich): Werkzeugwechsel in Safari (WebKit, ohne
+   Seitenübergang, wechsel.js sch-wk-*). Der alte Inhalt blendet in 0,18 s ganz aus, dann lädt die neue Seite; ihr Inhalt wartet unsichtbar (sch-wk-vor), bis das Werkzeug
+   fertig ist, und kommt dann ins Bild (sch-wk-ein): Deckkraft in 0,75 s, 14 px Weg in 1,1 s, beides auf der Grafikebene. Kein Vergrössern (Safari zeichnete die Schrift
+   am Ende neu). Mit festem Stück im Inhalt nur Deckkraft (sch-wk-still). Die Seitenleiste gleitet wie in Chrome (Gold, Einträge, Untermenü), der Grund steht. */
+html.sch-wk-raus :is(#haupt, #ws-mitte, #start > .ms-kopf, #start > .ms-haupt, main > .dx-root) { animation: sch-wk-raus .18s cubic-bezier(.4,0,1,1) both !important; pointer-events: none; }
+html.sch-wk-vor :is(#haupt, #ws-mitte, #start > .ms-kopf, #start > .ms-haupt, main > .dx-root) { opacity: 0 !important; }
+html.sch-wk-ein :is(#haupt, #ws-mitte, #start > .ms-kopf, #start > .ms-haupt, main > .dx-root) { animation: sch-wk-o .75s cubic-bezier(.33,0,.2,1) both, sch-wk-t 1.1s cubic-bezier(.16,1,.3,1) both !important; will-change: opacity, transform; }
+html.sch-wk-ein.sch-wk-still :is(#haupt, #ws-mitte, #start > .ms-kopf, #start > .ms-haupt, main > .dx-root) { animation: sch-wk-o .75s cubic-bezier(.33,0,.2,1) both !important; will-change: opacity; }
+/* Feste Stücke neben dem Inhalt (untere Leiste in Edit website, Brand book editor und Sticker editor; Kulisse und Kopf des Control panels) gehen und kommen mit, nur über die Deckkraft */
+html.sch-wk-raus :is(body > .wo-leiste, body > #leiste, main > .dx-kulisse, body > header.m-oben) { animation: sch-wk-raus .18s cubic-bezier(.4,0,1,1) both !important; }
+html.sch-wk-vor :is(body > .wo-leiste, body > #leiste, main > .dx-kulisse, body > header.m-oben) { opacity: 0 !important; }
+html.sch-wk-ein :is(body > .wo-leiste, body > #leiste, main > .dx-kulisse, body > header.m-oben) { animation: sch-wk-o .75s cubic-bezier(.33,0,.2,1) both !important; }
+/* ins Control panel und aus ihm (keine Seitenleiste dort): die Seitenleiste blendet mit dem Inhalt aus und ein */
+html.sch-wk-ganz.sch-wk-raus aside { animation: sch-wk-raus .18s cubic-bezier(.4,0,1,1) both !important; }
+html.sch-wk-ganz.sch-wk-vor aside { opacity: 0 !important; }
+html.sch-wk-ganz.sch-wk-ein aside { animation: sch-wk-o .75s cubic-bezier(.33,0,.2,1) both !important; }
+/* Sticker editor hält beim Ankommen die ganze Seite verborgen (html.sk-kommt), in Safari stand so lange ein schwarzes Bild: Seitenleiste und Grund der Übersicht stehen jetzt,
+   sobald es sie gibt; alles andere bleibt verborgen, bis das Werkzeug fertig ist (nur diese zwei Stücke werden gezeigt, nie der Editor dahinter) */
+html.sch-wk-vor.sk-kommt #start > aside, html.sch-wk-vor.sk-kommt #start > .nl-grund { visibility: visible !important; }
+@keyframes sch-wk-raus { to { opacity: 0; } }
+/* ohne «to»: das Ziel ist der eigene Wert des Stücks (eine Leiste, die das Werkzeug gerade verbirgt, bleibt verborgen) */
+@keyframes sch-wk-o { from { opacity: 0; } }
+@keyframes sch-wk-t { from { transform: translateY(14px); } }

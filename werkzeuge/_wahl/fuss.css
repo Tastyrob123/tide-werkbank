@@ -1,0 +1,269 @@
+/* Fuss TIDE, 20 Fassungen (Präfix wf-). Ruhig, Tapete als Grund, Linkspalten mit Linie und rundem Pfeil, schmale Zeile ganz unten. */
+.wf-fuss{padding:0;--wf-tx:var(--kiefer);--wf-li:rgba(37,33,15,.2);--wf-kl:var(--olive);--wf-bg:var(--stein);color:var(--wf-tx);background:var(--wf-bg)}
+.wf-dk{--wf-tx:var(--kalk);--wf-li:rgba(247,238,224,.22);--wf-kl:var(--stein);--wf-bg:var(--olivbaum);color:var(--wf-tx)}
+.wf-fuss.wf-dk.tapete::before{opacity:.13;filter:brightness(1.9)}
+.wf-in{padding-top:calc(var(--ecke) + clamp(44px,5vw,80px));padding-bottom:clamp(48px,5vw,80px)}
+
+/* Bausteine */
+.wf-logo{display:block;width:var(--wf-lw,210px);max-width:100%;color:inherit}
+.wf-logo svg{display:block;width:100%;height:auto}
+.wf-ort{font-size:17px;line-height:1.55;margin-top:18px}
+.wf-satz{font:400 clamp(22px,1.9vw,30px)/1.22 var(--titel);margin-top:12px;max-width:20em}
+.wf-zeit{font-size:16px;line-height:1.5;color:var(--wf-kl);margin-top:10px}
+.wf-fuss h3{font:500 14px/1.3 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--wf-kl);padding:0 0 12px;margin:0;border:0}
+.wf-fuss h3 a{text-decoration:none}
+.wf-sp ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--wf-li)}
+.wf-fuss .wf-sp li{padding:0;font-size:17px;border-bottom:1px solid var(--wf-li)}
+.wf-r{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:50px;padding:7px 0;text-decoration:none;font-size:17px;line-height:1.35}
+.wf-r--i{color:var(--wf-kl)}
+.wf-p{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--wf-li);color:var(--wf-tx);transition:background-color .5s var(--ek),border-color .5s var(--ek),color .5s var(--ek)}
+.wf-p svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--ek)}
+.wf-fuss a.wf-r:hover{text-decoration:none}
+.wf-fuss a.wf-r:hover .wf-p{background:var(--wf-tx);border-color:var(--wf-tx);color:var(--wf-bg)}
+.wf-fuss a.wf-r:hover .wf-p svg{transform:translateX(2px)}
+.wf-zeile{display:flex;flex-wrap:wrap;gap:6px 34px}
+.wf-zeile .wf-r{justify-content:flex-start;gap:12px}
+.wf-unten{font-size:14px;line-height:1.5;padding:16px 0;background:var(--kiefer);color:var(--stein)}
+.wf-unten .w{display:flex;justify-content:space-between;gap:6px 24px;flex-wrap:wrap}
+.wf-dk .wf-unten{background:var(--kiefer)}
+
+/* Logo baut sich einmal von unten auf */
+.wf-auf .wf-logo svg{clip-path:inset(100% 0 0 0);transition:clip-path 1.8s var(--e1) .25s}
+.wf-auf.da .wf-logo svg{clip-path:inset(0 0 0 0)}
+
+/* gemeinsames Raster: Marke + drei Spalten */
+.wf-1 .wf-g,.wf-4 .wf-g,.wf-5 .wf-g,.wf-11 .wf-g,.wf-17 .wf-g,.wf-20 .wf-g{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,56px)}
+@media (max-width:1000px){
+  .wf-1 .wf-g,.wf-4 .wf-g,.wf-5 .wf-g,.wf-11 .wf-g,.wf-17 .wf-g,.wf-20 .wf-g{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wf-1 .wf-marke,.wf-4 .wf-marke,.wf-5 .wf-marke,.wf-11 .wf-marke,.wf-17 .wf-marke,.wf-20 .wf-marke{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .wf-1 .wf-g,.wf-4 .wf-g,.wf-5 .wf-g,.wf-11 .wf-g,.wf-17 .wf-g,.wf-20 .wf-g{grid-template-columns:minmax(0,1fr);gap:34px}
+}
+
+/* 1 · Platte oben, drei Spalten */
+.wf-1{--wf-bg:var(--stein)}
+.wf-1 .wf-platte{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;padding:clamp(26px,2.6vw,40px) clamp(26px,3vw,48px);background:var(--kalk);border-radius:var(--r2);box-shadow:0 26px 50px -36px rgba(37,33,15,.55)}
+.wf-1 .wf-platte p{font:400 clamp(26px,2.4vw,38px)/1.18 var(--titel)}
+.wf-1 .wf-g{margin-top:clamp(52px,5.4vw,84px)}
+
+/* 2 · Inschrift zwischen Linien */
+.wf-2{text-align:center}
+.wf-2 .wf-ins{display:grid;grid-template-columns:minmax(40px,1fr) auto minmax(40px,1fr);align-items:center;gap:clamp(18px,2.4vw,36px)}
+.wf-2 .wf-ins::before,.wf-2 .wf-ins::after{content:"";height:1px;background:var(--wf-li)}
+.wf-2 .wf-ins p{font:400 clamp(24px,2.3vw,36px)/1.22 var(--titel);max-width:30em}
+.wf-2 .wf-logo{--wf-lw:220px;margin:clamp(46px,4.6vw,70px) auto 0}
+.wf-2 .wf-ort{color:var(--stein)}
+.wf-2 .wf-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,64px);max-width:1100px;margin:clamp(46px,4.6vw,70px) auto 0;text-align:left}
+.wf-2 .wf-unten .w{justify-content:center}
+@media (max-width:640px){.wf-2 .wf-ins{grid-template-columns:minmax(0,1fr)}.wf-2 .wf-ins::before,.wf-2 .wf-ins::after{display:none}.wf-2 .wf-g{grid-template-columns:minmax(0,1fr);gap:34px}}
+
+/* 3 · Bogen links, Spalten rechts */
+.wf-3{--wf-bg:var(--kalk)}
+.wf-3 .wf-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:clamp(32px,4vw,72px);align-items:start}
+.wf-3__b{aspect-ratio:3/4}
+.wf-3__b.bogen,.wf-16__b.bogen{border-radius:50% 50% var(--r2) var(--r2)/37.5% 37.5% var(--r2) var(--r2)}
+.wf-3__kopf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,3vw,56px);align-items:end;padding-bottom:clamp(32px,3.4vw,52px)}
+.wf-3__kopf .wf-ort{margin-top:0}
+.wf-3__sp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.6vw,44px)}
+@media (max-width:1000px){.wf-3 .wf-g{grid-template-columns:minmax(0,1fr)}.wf-3__b{aspect-ratio:16/10;max-height:380px}.wf-3__b.bogen{border-radius:var(--r2)}}
+@media (max-width:640px){.wf-3__kopf{grid-template-columns:minmax(0,1fr)}.wf-3__sp{grid-template-columns:minmax(0,1fr);gap:34px}}
+
+/* 4 · Fotostreifen, darunter Spalten */
+.wf-4{--wf-bg:var(--grund2)}
+.wf-4__streif{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:clamp(48px,5vw,80px)}
+.wf-4__b{aspect-ratio:16/10;border-radius:var(--r3)}
+@media (max-width:640px){.wf-4__streif{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+
+/* 5 · Tide-Linie unter dem Satz */
+.wf-5{--wf-bg:var(--kiefer)}
+.wf-5__kopf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
+.wf-5__kopf .wf-satz{font-size:clamp(26px,2.4vw,38px);max-width:17em;margin:0}
+.wf-5 .wf-logo{--wf-lw:200px}
+.wf-5__welle.sw{display:block;width:100%;height:40px;margin:clamp(30px,3vw,46px) 0 clamp(40px,4vw,64px);transform:translateY(56px);transition-duration:2.6s}
+.wf-5__welle.sw.da{transform:none}
+.wf-5__welle path{fill:none;stroke:var(--olivholz);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.wf-5 .wf-marke .wf-ort{margin-top:0}
+.wf-5 .wf-unten{background:#1b180b}
+@media (max-width:640px){.wf-5__kopf{grid-template-columns:minmax(0,1fr)}.wf-5__kopf>.sw:last-child{order:-1}}
+
+/* 6 · Zwei Hälften, Kalk und Oliv */
+.wf-6{--wf-bg:var(--kalk)}
+.wf-6__g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr)}
+.wf-6__l{padding:calc(var(--ecke) + clamp(44px,5vw,80px)) clamp(28px,4vw,72px) clamp(48px,5vw,80px) max(var(--rand),calc((100vw - var(--breit))/2 + var(--rand)))}
+.wf-6__l .wf-logo{--wf-lw:220px}
+.wf-6__l .wf-satz{margin-top:clamp(28px,3vw,44px)}
+.wf-6__r{background:var(--olivbaum);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,40px);align-content:start;
+  padding:calc(var(--ecke) + clamp(44px,5vw,80px)) max(var(--rand),calc((100vw - var(--breit))/2 + var(--rand))) clamp(48px,5vw,80px) clamp(28px,4vw,64px)}
+@media (max-width:1000px){.wf-6__g{grid-template-columns:minmax(0,1fr)}.wf-6__l{padding-right:var(--rand);padding-left:var(--rand)}.wf-6__r{padding:clamp(44px,6vw,64px) var(--rand)}}
+@media (max-width:640px){.wf-6__r{grid-template-columns:minmax(0,1fr);gap:34px}}
+
+/* 7 · Weg zum Haus als Tafel */
+.wf-7{--wf-bg:var(--grund2)}
+.wf-7__tafel{background:var(--kalk);border-radius:var(--r2);padding:clamp(28px,3vw,48px);box-shadow:0 26px 50px -38px rgba(37,33,15,.5)}
+.wf-7__weg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;position:relative}
+.wf-7__weg::before{content:"";position:absolute;left:7px;right:calc((100% - 48px)/3 - 7px);top:7px;height:1px;background:var(--olivholz);opacity:.6}
+.wf-7__weg li{position:relative;padding-top:34px}
+.wf-7__weg li::before{content:"";position:absolute;left:0;top:0;width:15px;height:15px;border-radius:50%;background:var(--kalk);border:1.5px solid var(--olivholz)}
+.wf-7__weg li:last-child::before{background:var(--olive);border-color:var(--olive)}
+.wf-7__weg b{display:block;font:400 clamp(22px,1.8vw,28px)/1.2 var(--titel)}
+.wf-7__weg span{display:block;margin-top:6px;font-size:17px;color:var(--olive)}
+.wf-7__mehr{margin-top:clamp(22px,2.4vw,34px);border-top:1px solid var(--wf-li);padding-top:14px;min-height:0}
+.wf-7 .wf-g{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,56px);margin-top:clamp(48px,5vw,76px)}
+@media (max-width:760px){
+  .wf-7__weg{grid-template-columns:minmax(0,1fr);gap:22px}
+  .wf-7__weg::before{left:7px;right:auto;top:8px;bottom:8px;width:1px;height:auto}
+  .wf-7__weg li{padding:0 0 0 36px}
+  .wf-7 .wf-g{grid-template-columns:repeat(2,minmax(0,1fr))}.wf-7 .wf-marke{grid-column:1/-1}
+}
+@media (max-width:640px){.wf-7 .wf-g{grid-template-columns:minmax(0,1fr);gap:34px}}
+
+/* 8 · Planken quer, vier Zeilen */
+.wf-8{--wf-bg:var(--stein)}
+.wf-8__kopf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vw,80px);align-items:end;margin-bottom:clamp(40px,4.4vw,68px)}
+.wf-8__kopf .wf-ort{margin-top:0}
+.wf-8 .wf-logo{--wf-lw:230px}
+.wf-8__tab{border-top:1px solid var(--wf-li)}
+.wf-8__z{display:grid;grid-template-columns:minmax(0,.8fr) repeat(3,minmax(0,1fr));gap:0 clamp(20px,2.6vw,44px);align-items:center;border-bottom:1px solid var(--wf-li);padding:6px 0}
+.wf-8__z h3{padding:0}
+.wf-8__z .wf-r{min-height:56px}
+@media (max-width:900px){.wf-8__z{grid-template-columns:repeat(3,minmax(0,1fr))}.wf-8__z h3{grid-column:1/-1;padding-top:14px}}
+@media (max-width:640px){.wf-8__kopf{grid-template-columns:minmax(0,1fr)}.wf-8__z{grid-template-columns:minmax(0,1fr)}.wf-8__z .wf-r+.wf-r{border-top:1px solid var(--wf-li)}}
+
+/* 9 · Vier Spalten mit Restaurants */
+.wf-9{--wf-bg:var(--kalk)}
+.wf-9__kopf{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding-bottom:clamp(30px,3vw,44px);margin-bottom:clamp(36px,3.6vw,56px);border-bottom:1px solid var(--wf-li)}
+.wf-9__kopf .wf-ort{margin:0}
+.wf-9 .wf-logo{--wf-lw:240px}
+.wf-9 .wf-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,2.6vw,48px)}
+.wf-9__rest .wf-r span{font:400 21px/1.2 var(--titel);letter-spacing:.04em}
+@media (max-width:1000px){.wf-9 .wf-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.wf-9 .wf-g{grid-template-columns:minmax(0,1fr);gap:34px}}
+
+/* 10 · Bar-Tafel mit Uhrzeit */
+.wf-10 .wf-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:clamp(32px,4vw,72px);align-items:start}
+.wf-10__tafel{background:var(--kiefer);border-radius:var(--r2);padding:clamp(28px,2.6vw,40px);border:1px solid rgba(217,199,176,.18)}
+.wf-10__zeit{font:400 clamp(30px,2.6vw,40px)/1.12 var(--titel);margin:8px 0 14px}
+.wf-10__tafel p:not(.wf-10__zeit){font-size:17px;line-height:1.55;color:var(--stein)}
+.wf-10__tafel .wf-r{margin-top:20px;border-top:1px solid var(--wf-li);padding-top:12px}
+.wf-10__kopf{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(30px,3vw,48px)}
+.wf-10__kopf .wf-ort{margin:0}
+.wf-10__sp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.6vw,44px)}
+@media (max-width:1000px){.wf-10 .wf-g{grid-template-columns:minmax(0,1fr)}.wf-10__tafel{order:2}}
+@media (max-width:640px){.wf-10__sp{grid-template-columns:minmax(0,1fr);gap:34px}}
+
+/* 11 · Fotoband mit Tafel */
+.wf-11{--wf-bg:var(--kalk)}
+.wf-11__band{position:relative;margin-bottom:clamp(52px,5.4vw,84px)}
+.wf-11__b{height:clamp(230px,22vw,340px);border-radius:var(--r1)}
+.wf-11__tafel{position:absolute;left:clamp(20px,3vw,48px);bottom:clamp(-34px,-2.4vw,-22px);max-width:min(560px,calc(100% - 40px));background:var(--kalk);border-radius:var(--r2);padding:clamp(22px,2.2vw,32px) clamp(24px,2.6vw,38px);box-shadow:0 26px 50px -30px rgba(37,33,15,.5)}
+.wf-11__tafel p{font:400 clamp(22px,1.8vw,28px)/1.22 var(--titel)}
+.wf-11__tafel .wf-zeit{display:block}
+@media (max-width:640px){.wf-11__tafel{position:relative;left:auto;bottom:auto;margin:-48px 14px 0;max-width:none}.wf-11__band{margin-bottom:44px}}
+
+/* 12 · Alles auf der Mittelachse */
+.wf-12{--wf-bg:var(--stein);text-align:center}
+.wf-12 .wf-logo{--wf-lw:230px;margin:0 auto}
+.wf-12 .wf-ort{margin-bottom:clamp(40px,4vw,60px)}
+.wf-12__z{border-top:1px solid var(--wf-li);padding:22px 0 18px}
+.wf-12__z:last-child{border-bottom:1px solid var(--wf-li)}
+.wf-12__z h3{padding-bottom:6px}
+.wf-12 .wf-zeile{justify-content:center}
+.wf-12 .wf-unten .w{justify-content:center;text-align:center}
+.wf-12 .wf-zeile .wf-r{min-height:46px}
+@media (max-width:640px){.wf-12 .wf-zeile{flex-direction:column;align-items:center;gap:0}}
+
+/* 13 · Messingplatte mit Logo */
+.wf-13{--wf-bg:var(--kiefer)}
+.wf-13 .wf-g{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,56px);align-items:start}
+.wf-13__platte{position:relative;padding:clamp(30px,3vw,46px);border-radius:var(--r2);color:var(--kalk);
+  background:linear-gradient(160deg,#a08c5f 0%,var(--olivholz) 38%,var(--olive) 100%);box-shadow:inset 0 1px 0 rgba(255,244,220,.3),0 26px 50px -30px rgba(0,0,0,.6)}
+.wf-13__platte::after{content:"";position:absolute;inset:10px;border:1px solid rgba(247,238,224,.32);border-radius:14px;pointer-events:none}
+.wf-13__platte .wf-logo{--wf-lw:200px}
+.wf-13__platte .wf-zeit{color:#efe3cd}
+.wf-13 .wf-unten{background:#1b180b}
+@media (max-width:1000px){.wf-13 .wf-g{grid-template-columns:repeat(3,minmax(0,1fr))}.wf-13__platte{grid-column:1/-1}}
+@media (max-width:640px){.wf-13 .wf-g{grid-template-columns:minmax(0,1fr);gap:34px}}
+
+/* 14 · Spalten mit Bildkopf */
+.wf-14{--wf-bg:var(--grund2)}
+.wf-14__kopf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vw,80px);align-items:end;margin-bottom:clamp(40px,4.4vw,64px)}
+.wf-14__kopf .wf-ort{margin-top:0}
+.wf-14 .wf-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.6vw,44px)}
+.wf-14__b{aspect-ratio:2/1;border-radius:var(--r3);margin-bottom:22px}
+@media (max-width:640px){.wf-14__kopf{grid-template-columns:minmax(0,1fr)}.wf-14 .wf-g{grid-template-columns:minmax(0,1fr);gap:40px}}
+
+/* 15 · Zwei flache Zeilen */
+.wf-15 .wf-in{padding-bottom:clamp(36px,3.6vw,56px)}
+.wf-15__z{display:flex;align-items:center;justify-content:space-between;gap:18px 40px;flex-wrap:wrap;padding:20px 0}
+.wf-15__z+.wf-15__z{border-top:1px solid var(--wf-li)}
+.wf-15 .wf-logo{--wf-lw:170px}
+.wf-15__info{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.wf-15__info .wf-r{min-height:0;padding:2px 0}
+.wf-15__info .wf-ort{margin:0}
+.wf-15 .wf-unten{background:var(--kiefer)}
+@media (max-width:1180px){
+  .wf-15__z{flex-direction:column;align-items:stretch}
+  .wf-15 .wf-zeile,.wf-15__info{flex-direction:column;align-items:stretch;gap:0}
+  .wf-15 .wf-zeile .wf-r{justify-content:space-between;border-bottom:1px solid var(--wf-li)}
+  .wf-15__info .wf-ort{padding-bottom:8px}
+  .wf-15__info .wf-r{min-height:50px}
+}
+
+/* 16 · Bogen mittig, Spalten beidseits */
+.wf-16{--wf-bg:var(--kalk)}
+.wf-16 .wf-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,4.6vw,90px);align-items:center}
+.wf-16__m{text-align:center}
+.wf-16__b{width:min(250px,80%);aspect-ratio:3/4;margin:0 auto clamp(28px,3vw,40px)}
+.wf-16 .wf-logo{--wf-lw:200px;margin:0 auto}
+@media (max-width:900px){.wf-16 .wf-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wf-16__m{grid-column:1/-1;order:-1}}
+@media (max-width:640px){.wf-16 .wf-g{grid-template-columns:minmax(0,1fr);gap:34px}.wf-16__b{width:min(220px,64%)}}
+
+/* 17 · Licht über der Platte */
+.wf-17{--wf-bg:var(--olivbaum)}
+.wf-17__platte{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(28px,4vw,72px);align-items:center;
+  background:var(--kalk);color:var(--kiefer);border-radius:var(--r2);padding:clamp(30px,3.2vw,52px) clamp(28px,3.6vw,60px)}
+.wf-17__platte::after{content:"";position:absolute;inset:0 -20%;pointer-events:none;background:linear-gradient(100deg,rgba(255,250,238,0) 30%,rgba(255,248,232,.85) 50%,rgba(255,250,238,0) 70%);transform:translateX(-100%)}
+.wf-17__platte.da::after{transform:translateX(100%);transition:transform 3.6s cubic-bezier(.45,.05,.3,1) .5s}
+.wf-17__platte .wf-logo{--wf-lw:220px}
+.wf-17__platte .wf-satz{margin:0 0 8px}
+.wf-17__platte p:not(.wf-satz){font-size:17px;color:var(--olive)}
+.wf-17 .wf-g{margin-top:clamp(48px,5vw,76px)}
+.wf-17 .wf-marke .wf-ort{margin-top:0;color:var(--stein)}
+@media (max-width:1000px){.wf-17__platte{grid-template-columns:auto minmax(0,1fr)}.wf-17__platte .kn{grid-column:2}}
+@media (max-width:640px){.wf-17__platte{grid-template-columns:minmax(0,1fr)}.wf-17__platte .kn{grid-column:auto;justify-self:start}}
+
+/* 18 · Spalten oben, Logo unten */
+.wf-18{--wf-bg:var(--stein)}
+.wf-18 .wf-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,64px)}
+.wf-18__fuss{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(28px,4vw,80px);align-items:end;margin-top:clamp(52px,5.4vw,84px);padding-top:clamp(36px,3.6vw,52px);border-top:1px solid var(--wf-li)}
+.wf-18 .wf-logo{--wf-lw:clamp(220px,20vw,300px)}
+.wf-18__fuss .wf-ort{margin-top:0}
+.wf-18__fuss .wf-satz{margin:0;max-width:18em;text-align:right}
+@media (max-width:1000px){.wf-18__fuss{grid-template-columns:auto minmax(0,1fr)}.wf-18__fuss .wf-satz{grid-column:1/-1;text-align:left;max-width:none}}
+@media (max-width:640px){.wf-18 .wf-g{grid-template-columns:minmax(0,1fr);gap:34px}.wf-18__fuss{grid-template-columns:minmax(0,1fr)}.wf-18__fuss .wf-satz{grid-column:auto}}
+
+/* 19 · Hochformat rechts */
+.wf-19{--wf-bg:var(--grund2)}
+.wf-19 .wf-g{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(32px,4vw,72px);align-items:start}
+.wf-19__kopf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,3vw,56px);align-items:end;padding-bottom:clamp(32px,3.4vw,52px)}
+.wf-19__kopf .wf-ort{margin-top:0}
+.wf-19__sp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.6vw,44px)}
+.wf-19__b{aspect-ratio:4/5;border-radius:var(--r2)}
+@media (max-width:1000px){.wf-19 .wf-g{grid-template-columns:minmax(0,1fr)}.wf-19__b{aspect-ratio:16/10;max-height:380px}}
+@media (max-width:640px){.wf-19__kopf{grid-template-columns:minmax(0,1fr)}.wf-19__sp{grid-template-columns:minmax(0,1fr);gap:34px}}
+
+/* 20 · Tapete gross, Logo darin */
+.wf-20{--wf-bg:var(--stein)}
+.wf-20__band{position:relative;isolation:isolate;text-align:center;background:var(--grund2);padding:calc(var(--ecke) + clamp(48px,5vw,80px)) 0 clamp(44px,4.6vw,70px)}
+.wf-20__band::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.13;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='44' viewBox='0 0 72 44'%3E%3Cpath d='M6 16c7 0 9-8 16-8s9 8 14 8' fill='none' stroke='%23948055' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M42 38c7 0 9-8 16-8s9 8 14 8' fill='none' stroke='%23948055' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");background-size:180px 110px;background-position:center}
+.wf-20__band .wf-logo{--wf-lw:240px;margin:0 auto}
+.wf-20 .wf-in{padding-top:clamp(48px,5vw,76px)}
+.wf-20 .wf-marke .wf-satz{margin-top:0;font-size:clamp(22px,1.7vw,27px)}
+
+@media (prefers-reduced-motion:reduce){
+  .wf-auf .wf-logo svg{clip-path:none!important;transition:none!important}
+  .wf-17__platte::after{display:none}
+  .wf-5__welle.sw{transform:none!important;transition:none!important}
+}

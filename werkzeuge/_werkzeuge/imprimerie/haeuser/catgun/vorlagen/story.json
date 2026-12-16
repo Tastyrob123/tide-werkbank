@@ -1,0 +1,94 @@
+{
+"art": "story",
+"format": "story",
+"vorlagen": [
+{
+"id": "story-001",
+"titel": "Story · Elbzimmer",
+"bereich": "Die Zimmer",
+"vorlage": "buehne",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b05",
+"ueber": "Elbzimmer · 38 m²",
+"titel": "Das Bett zum Fenster gestellt",
+"text": "Freistehende Wanne am Glas.",
+"aktion": "Beispielpreis · ab 390 € die Nacht"
+}
+},
+{
+"id": "story-002",
+"titel": "Story · Das Spa",
+"bereich": "Das Haus",
+"vorlage": "fenster",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b29",
+"ueber": "Das Spa",
+"titel": "Becken unter dem Gewölbe",
+"unter": "Kalkputz",
+"text": "Der Putz nimmt Feuchtigkeit auf und gibt sie wieder ab."
+}
+},
+{
+"id": "story-003",
+"titel": "Story · ARVE",
+"bereich": "ARVE",
+"vorlage": "buehne",
+"ton": "creme",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b26",
+"ueber": "ARVE",
+"titel": "Schokolade zum Schluss",
+"text": "Ein Menü am Abend.",
+"aktion": "Sieben Tische"
+}
+},
+{
+"id": "story-004",
+"titel": "Story · KINILAW",
+"bereich": "KINILAW",
+"vorlage": "fenster",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b34",
+"ueber": "KINILAW",
+"titel": "Tische unter den Arkaden",
+"unter": "Im Sommer auch auf dem Sand",
+"text": ""
+}
+}
+]
+}

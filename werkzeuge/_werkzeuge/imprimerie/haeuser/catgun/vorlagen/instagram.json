@@ -1,0 +1,137 @@
+{
+"art": "instagram",
+"format": "insta",
+"vorlagen": [
+{
+"id": "instagram-001",
+"titel": "Beitrag · Strandterrasse",
+"bereich": "Das Haus",
+"vorlage": "geteilt",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b18",
+"ueber": "Strandterrasse",
+"titel": "Am Abend",
+"text": "Schiffe und Terminal gegenüber sind die ganze Nacht beleuchtet.",
+"aktion": "TIDE · Hamburg"
+}
+},
+{
+"id": "instagram-002",
+"titel": "Beitrag · Steghaus",
+"bereich": "Die Zimmer",
+"vorlage": "buehne",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b25",
+"ueber": "Steghaus · 72 m²",
+"titel": "Glasboden im Wohnraum",
+"text": "Bei Niedrigwasser sieht man den Grund.",
+"aktion": "Beispielpreis · ab 950 € die Nacht"
+}
+},
+{
+"id": "instagram-003",
+"titel": "Beitrag · TUASON",
+"bereich": "KINILAW",
+"vorlage": "ansicht",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b32",
+"titel": "TUASON",
+"unter": "KINILAW · Kurat"
+},
+"format": "ig11"
+},
+{
+"id": "instagram-004",
+"titel": "Beitrag · MARISMA",
+"bereich": "MARISMA",
+"vorlage": "fenster",
+"ton": "dc",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b15",
+"ueber": "MARISMA",
+"titel": "Pulpo a la gallega",
+"unter": "Kartoffel, Pimentón",
+"text": "Tapas an einer langen Theke aus Marmor"
+}
+},
+{
+"id": "instagram-005",
+"titel": "Beitrag · ARVE",
+"bereich": "ARVE",
+"vorlage": "deckel",
+"ton": "gruen",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "ARVE",
+"titel": "Ein Menü am Abend",
+"unter": "Sieben Tische",
+"text": "Käsewagen mit Gruyère und Tête de Moine, Weine vom Genfersee und aus dem Wallis, Schokolade zum Schluss.",
+"fuss": ""
+}
+},
+{
+"id": "instagram-006",
+"titel": "Beitrag · Calamansi",
+"bereich": "Bar am Steg",
+"vorlage": "buehne",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b07",
+"ueber": "Bar am Steg",
+"titel": "Calamansi",
+"text": "Getränke von den Philippinen und aus Hamburg.",
+"aktion": "16 Uhr bis Mitternacht"
+}
+}
+]
+}

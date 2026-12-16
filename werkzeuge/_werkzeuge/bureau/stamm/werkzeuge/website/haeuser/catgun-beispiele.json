@@ -1,0 +1,80 @@
+{
+ "_lies_mich": "Probedaten für Ihre Website (TIDE 13.12.2026, Kopie der Vorlage vom 05.12.2026 über KINILAW). Nur Anzeige im Werkzeug, nie auf der Website. Jeder Eintrag steht als «Beispiel» da. Nur belegte Werte: die Zeiten der Bar am Steg (16 Uhr bis Mitternacht, Hausakte haus.py), die sieben Seiten der Website und ihre Fotos. Keine Telefonnummer, keine Adresse, kein Name einer Person (nicht belegt). Entfernen: «Beispiele entfernen» im Werkzeug oder diese Datei löschen.",
+ "log": [
+  {
+   "zeit": "2026-12-10T18:12:00",
+   "was": "veroeffentlicht",
+   "wer": "",
+   "inhalt": [
+    "Bar schliesst um · 7 Stellen auf 3 Seiten: Mitternacht → 23 Uhr",
+    "Foto auf Startseite geändert"
+   ]
+  },
+  {
+   "zeit": "2026-12-10T17:58:00",
+   "was": "entwurf",
+   "wer": "",
+   "inhalt": [
+    "Foto auf Startseite geändert"
+   ]
+  },
+  {
+   "zeit": "2026-12-10T17:44:00",
+   "was": "entwurf",
+   "wer": "",
+   "inhalt": [
+    "Bar schliesst um · 7 Stellen auf 3 Seiten: Mitternacht → 23 Uhr"
+   ]
+  },
+  {
+   "zeit": "2026-12-09T10:20:00",
+   "was": "zurueckgeholt",
+   "wer": ""
+  },
+  {
+   "zeit": "2026-12-09T10:05:00",
+   "was": "verworfen",
+   "wer": ""
+  },
+  {
+   "zeit": "2026-12-09T09:52:00",
+   "was": "entwurf",
+   "wer": "",
+   "inhalt": [
+    "Foto auf Spa geändert"
+   ]
+  },
+  {
+   "zeit": "2026-12-08T16:30:00",
+   "was": "veroeffentlicht",
+   "wer": "",
+   "inhalt": [
+    "Foto auf Zimmer geändert"
+   ]
+  },
+  {
+   "zeit": "2026-12-08T16:22:00",
+   "was": "entwurf",
+   "wer": "",
+   "inhalt": [
+    "Foto auf Zimmer geändert"
+   ]
+  },
+  {
+   "zeit": "2026-12-07T08:15:00",
+   "was": "entwurf",
+   "wer": "",
+   "inhalt": [
+    "Foto auf Restaurants geändert"
+   ]
+  },
+  {
+   "zeit": "2026-12-06T11:40:00",
+   "was": "entwurf",
+   "wer": "",
+   "inhalt": [
+    "Foto auf Anreise geändert"
+   ]
+  }
+ ]
+}

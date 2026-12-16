@@ -1,0 +1,494 @@
+{
+ "_lies_mich": "Beschreibung des Hauses für das Werkzeug «website» (Ihre Website). TIDE Boutique Hotel Hamburg, Övelgönne, Website deutsch. Jeder Text, jede Zahl, jedes Foto wird aus den gebauten Seiten gelesen (TIDE/website/). Läuft im Rahmen des Hauses: http://127.0.0.1:9800/_werkzeuge/bureau/ (eigener Server 9804). Geschrieben von _werkzeuge/bureau/beschreibung.py, nie von Hand ändern.",
+ "seiten": [
+  {
+   "datei": "index.html",
+   "start": true
+  },
+  {
+   "datei": "zimmer.html"
+  },
+  {
+   "datei": "restaurants.html"
+  },
+  {
+   "datei": "bar.html"
+  },
+  {
+   "datei": "spa.html"
+  },
+  {
+   "datei": "anreise.html"
+  },
+  {
+   "datei": "kontakt.html",
+   "name": "Kontakt"
+  }
+ ],
+ "startname": "Startseite",
+ "sprachen": [],
+ "kopie": {
+  "unter": "website",
+  "ordner": [
+   "assets",
+   "_seiten",
+   "_wahl",
+   "bilder.json",
+   "besuch.js"
+  ]
+ },
+ "nach_kopie": "tide/website_angaben.py",
+ "gesperrt": [
+  {
+   "wahl": ".kin2__liste, .kin2__teller figcaption",
+   "werkzeug": "karten"
+  }
+ ],
+ "frei_links": [],
+ "auslassen": [
+  "video",
+  ".film"
+ ],
+ "vorschau": {
+  "ohne_skripte": [
+   "besuch.js",
+   "assets/besuch.js",
+   "/_unterbau/messung.js",
+   "/tide-werkbank/werkzeuge/_schicht/besuch.js",
+   "/tide-werkbank/werkzeuge/_werkzeuge/reception/chat/chat.js"
+  ],
+  "zusatz_css": "@media (hover:none){[data-ws-e],img[data-ws-b]{cursor:pointer}}"
+ },
+ "bereiche": {
+  "zimmer": {
+   "an": false
+  },
+  "preisstufen": {
+   "an": false
+  },
+  "packages": {
+   "an": false
+  },
+  "saele": {
+   "an": false
+  },
+  "unterlagen": {
+   "an": false
+  },
+  "stellen": {
+   "an": false
+  }
+ },
+ "zahlen": {
+  "muster": "(€|\\d{1,2}[.:]\\d{2}\\s?(?:[–-]|bis)\\s?\\d{1,2}[.:]\\d{2}|\\b\\d{1,2}\\s?[–-]\\s?\\d{1,2}(?:\\s?Uhr)?\\b|\\b\\d{1,2}(?:[:.]\\d{2})?\\s?Uhr\\b|\\d+\\s?(?:Minuten|Min\\.|Stunden|km|Meter|m²|Personen|Plätze|Stufen|Zimmer|%))"
+ },
+ "kleid": {
+  "foto": "b08"
+ },
+ "website": [
+  {
+   "key": "start",
+   "name": "Startseite",
+   "satz": "The first look: the house on the beach, the rooms, the three restaurants, the bar on the jetty and the spa.",
+   "seiten": [
+    "index.html"
+   ],
+   "foto": "b24"
+  },
+  {
+   "key": "zimmer",
+   "name": "Zimmer",
+   "satz": "The four kinds of room with size and price, and the light by day, in the evening and at night.",
+   "seiten": [
+    "zimmer.html"
+   ],
+   "foto": "b19"
+  },
+  {
+   "key": "restaurants",
+   "name": "Restaurants",
+   "satz": "MARISMA, ARVE and KINILAW. The KINILAW dishes come from Menus & price lists.",
+   "seiten": [
+    "restaurants.html"
+   ],
+   "foto": "b34"
+  },
+  {
+   "key": "bar",
+   "name": "Bar",
+   "satz": "The bar at the end of the jetty: opening hours, the counter and the drinks.",
+   "seiten": [
+    "bar.html"
+   ],
+   "foto": "b27"
+  },
+  {
+   "key": "spa",
+   "name": "Spa",
+   "satz": "The pool under the vault, the sauna on the jetty, the six rooms and the stone bathrooms.",
+   "seiten": [
+    "spa.html"
+   ],
+   "foto": "b29"
+  },
+  {
+   "key": "anreise",
+   "name": "Anreise",
+   "satz": "Ferry 62, bus 112 and the walk along the beach, with the map of the shore.",
+   "seiten": [
+    "anreise.html"
+   ],
+   "foto": "b31"
+  },
+  {
+   "key": "kontakt",
+   "name": "Kontakt",
+   "satz": "The request form, and the list with location, arrival, phone, address and opening hours.",
+   "seiten": [
+    "kontakt.html"
+   ],
+   "foto": "b10"
+  }
+ ],
+ "angaben": [
+  {
+   "key": "telefon",
+   "label": "Phone number",
+   "art": "telefon",
+   "wert": "Telefon folgt",
+   "leer": true,
+   "quelle": "website/kontakt.html (Zeile eingesetzt von _werkzeuge/bureau/tide/website_angaben.py, ausgeblendet bis zum ersten Wert)",
+   "link": "tel:",
+   "seiten": [
+    "kontakt.html"
+   ],
+   "wahl": "[data-ws-angaben]"
+  },
+  {
+   "key": "adresse",
+   "label": "Address",
+   "art": "text",
+   "wert": "Adresse folgt",
+   "leer": true,
+   "quelle": "website/kontakt.html (Zeile eingesetzt von _werkzeuge/bureau/tide/website_angaben.py, ausgeblendet bis zum ersten Wert)",
+   "seiten": [
+    "kontakt.html"
+   ],
+   "wahl": "[data-ws-angaben]"
+  },
+  {
+   "key": "auf",
+   "label": "Bar opens at",
+   "art": "text",
+   "uhr": "auf",
+   "wert": "16",
+   "quelle": "website/kontakt.html (Liste «Lage und Anreise»), website/bar.html, website/index.html",
+   "auch": [
+    {
+     "seiten": [
+      "index.html"
+     ],
+     "wahl": ".wb19-fa b:nicht([data-zaehlen])",
+     "als": "stunde",
+     "wert": "16",
+     "teil": "auf"
+    }
+   ]
+  },
+  {
+   "key": "zu",
+   "label": "Bar closes at",
+   "art": "text",
+   "uhr": "zu",
+   "wert": "Mitternacht",
+   "quelle": "website/kontakt.html (Liste «Lage und Anreise»), website/bar.html, website/index.html",
+   "auch": [
+    {
+     "seiten": [
+      "index.html"
+     ],
+     "wahl": ".wb19-fa b:nicht([data-zaehlen])",
+     "als": "stunde",
+     "wert": "24",
+     "teil": "zu"
+    }
+   ]
+  },
+  {
+   "key": "mail",
+   "label": "Email",
+   "art": "mail",
+   "wert": "E-Mail folgt",
+   "leer": true,
+   "quelle": "website/kontakt.html (Zeile eingesetzt von _werkzeuge/bureau/tide/website_angaben.py, ausgeblendet bis zum ersten Wert)",
+   "link": "mailto:",
+   "seiten": [
+    "kontakt.html"
+   ],
+   "wahl": "[data-ws-angaben]"
+  },
+  {
+   "key": "empfang",
+   "label": "Reception hours",
+   "art": "text",
+   "wert": "Empfangszeiten folgen",
+   "leer": true,
+   "quelle": "website/kontakt.html (Zeile eingesetzt von _werkzeuge/bureau/tide/website_angaben.py, ausgeblendet bis zum ersten Wert)",
+   "seiten": [
+    "kontakt.html"
+   ],
+   "wahl": "[data-ws-angaben]"
+  },
+  {
+   "key": "zeit_kinilaw",
+   "label": "Hours KINILAW",
+   "art": "text",
+   "wert": "Zeiten KINILAW folgen",
+   "leer": true,
+   "quelle": "website/kontakt.html (Zeile eingesetzt von _werkzeuge/bureau/tide/website_angaben.py, ausgeblendet bis zum ersten Wert)",
+   "seiten": [
+    "kontakt.html"
+   ],
+   "wahl": "[data-ws-angaben]"
+  },
+  {
+   "key": "zeit_marisma",
+   "label": "Hours MARISMA",
+   "art": "text",
+   "wert": "Zeiten MARISMA folgen",
+   "leer": true,
+   "quelle": "website/kontakt.html (Zeile eingesetzt von _werkzeuge/bureau/tide/website_angaben.py, ausgeblendet bis zum ersten Wert)",
+   "seiten": [
+    "kontakt.html"
+   ],
+   "wahl": "[data-ws-angaben]"
+  },
+  {
+   "key": "zeit_arve",
+   "label": "Hours ARVE",
+   "art": "text",
+   "wert": "Zeiten ARVE folgen",
+   "leer": true,
+   "quelle": "website/kontakt.html (Zeile eingesetzt von _werkzeuge/bureau/tide/website_angaben.py, ausgeblendet bis zum ersten Wert)",
+   "seiten": [
+    "kontakt.html"
+   ],
+   "wahl": "[data-ws-angaben]"
+  }
+ ],
+ "stunden_name": "Bar am Steg",
+ "dash": {
+  "name": "Your website",
+  "oft": [
+   [
+    "text",
+    "Change a text",
+    "Click it on the page",
+    "b14",
+    "text"
+   ],
+   [
+    "foto",
+    "Change a photo",
+    "Choose or upload",
+    "b16",
+    "foto"
+   ],
+   [
+    "uhr",
+    "Phone, address & hours",
+    "Bar am Steg and Kontakt",
+    "b06",
+    "angaben"
+   ],
+   [
+    "megafon",
+    "Notice for guests",
+    "Top of every page, with dates",
+    "b18",
+    "hinweis"
+   ],
+   [
+    "preis",
+    "Times",
+    "Times, sizes, durations",
+    "b13",
+    "zahlen"
+   ],
+   [
+    "verlauf",
+    "Earlier versions",
+    "Every publish is kept",
+    "b36",
+    "verlauf"
+   ]
+  ],
+  "seiten": {
+   "start": [
+    "haus"
+   ],
+   "zimmer": [
+    "schild"
+   ],
+   "restaurants": [
+    "menu",
+    "Dishes & prices in Menus & price lists"
+   ],
+   "bar": [
+    "glas"
+   ],
+   "spa": [
+    "sonne"
+   ],
+   "anreise": [
+    "pin"
+   ],
+   "kontakt": [
+    "tel"
+   ]
+  }
+ },
+ "google": {
+  "an": false
+ },
+ "hochladen": {
+  "an": true,
+  "ordner": "assets/bild"
+ },
+ "funktionen": [
+  "leiste_klar",
+  "team_wer"
+ ],
+ "anleitung": "/tide-werkbank/werkzeuge/_werkzeuge/bureau/anleitung.html",
+ "karten_ziele": [
+  {
+   "seite": "restaurants.html",
+   "karte": "kinilaw"
+  }
+ ],
+ "angaben_fotos": {
+  "auf": "b09",
+  "zu": "b04",
+  "adresse": "b24",
+  "telefon": "b08",
+  "mail": "b30",
+  "empfang": "b10",
+  "zeit_kinilaw": "b34",
+  "zeit_marisma": "b12",
+  "zeit_arve": "b14"
+ },
+ "zeiten_fotos": [],
+ "hinweis_fotos": {
+  "An einem Tag geschlossen": "b02",
+  "Zeiten an Feiertagen": "b08",
+  "Heute früher zu": "b09",
+  "Geschlossene Gesellschaft": "b14",
+  "Bereich geschlossen": "b29",
+  "Anreise": "b31",
+  "Besonderer Abend": "b04",
+  "Neu auf der Karte": "b13"
+ },
+ "zusatz": {
+  "seite": "kontakt.html",
+  "liste": "Lage · Anreise · Bar am Steg"
+ },
+ "karten_listen": [
+  {
+   "wahl": ".kin2__liste"
+  }
+ ],
+ "abschnitt_fotos": {
+  "_lies_mich": "Abschnitte ohne eigenes Foto (Kopf und Menü, Karte aus Karten & Preise, übrige Texte) zeigen in der Liste ein passendes Foto des Hauses (Fotoplätze assets/bild/bNN), das erste, das in der Liste dieser Seite noch nicht steht",
+  "motive": {
+   "b01": "kd-k01",
+   "b02": "k-gastraum",
+   "b03": "m-gambas",
+   "b04": "steghaeuser-nacht",
+   "b05": "elbzimmer",
+   "b06": "strandzimmer",
+   "b07": "calamansi",
+   "b08": "haus",
+   "b09": "bar-steg",
+   "b10": "empfang",
+   "b11": "k-zutaten",
+   "b12": "m-barra",
+   "b13": "kd-k02",
+   "b14": "a-stube",
+   "b15": "m-pulpo",
+   "b16": "m-tapas-tisch",
+   "b17": "a-kaesewagen",
+   "b18": "strandterrasse",
+   "b19": "lotsensuite",
+   "b20": "kd-k03",
+   "b21": "m-croquetas",
+   "b22": "a-fisch",
+   "b23": "kd-k05",
+   "b24": "luftbild",
+   "b25": "steghaus-glas",
+   "b26": "a-schokolade",
+   "b27": "gaeste-steg",
+   "b28": "m-jamon",
+   "b29": "spa-becken",
+   "b30": "garten",
+   "b31": "strand-morgen",
+   "b32": "kd-k06",
+   "b33": "kd-k04",
+   "b34": "k-terrasse",
+   "b35": "m-arroz-negro",
+   "b36": "fruehstueck"
+  },
+  "fest": [
+   "b08",
+   "b24",
+   "b10"
+  ],
+  "karten": [
+   "b01",
+   "b13",
+   "b20"
+  ],
+  "seiten": {
+   "index.html": [
+    "b27",
+    "b19",
+    "b36"
+   ],
+   "zimmer.html": [
+    "b18",
+    "b31",
+    "b08"
+   ],
+   "restaurants.html": [
+    "b16",
+    "b22",
+    "b11"
+   ],
+   "bar.html": [
+    "b07",
+    "b18",
+    "b25"
+   ],
+   "spa.html": [
+    "b31",
+    "b19",
+    "b08"
+   ],
+   "anreise.html": [
+    "b24",
+    "b27",
+    "b08"
+   ],
+   "kontakt.html": [
+    "b24",
+    "b18",
+    "b09"
+   ]
+  },
+  "sonst": [
+   "b31",
+   "b18",
+   "b27",
+   "b36"
+  ]
+ }
+}

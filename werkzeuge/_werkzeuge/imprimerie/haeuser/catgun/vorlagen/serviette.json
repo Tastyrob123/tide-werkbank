@@ -1,0 +1,48 @@
+{
+"art": "serviette",
+"format": "q330",
+"vorlagen": [
+{
+"id": "serviette-001",
+"titel": "Serviette · Kalk",
+"bereich": "Das Haus",
+"vorlage": "deckel",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "",
+"titel": "TIDE",
+"unter": "Övelgönne · Hamburg",
+"fuss": ""
+}
+},
+{
+"id": "serviette-002",
+"titel": "Serviette · Kiefer",
+"bereich": "Das Haus",
+"vorlage": "deckel",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "",
+"titel": "TIDE",
+"unter": "Boutique Hotel · Hamburg",
+"fuss": ""
+}
+}
+]
+}

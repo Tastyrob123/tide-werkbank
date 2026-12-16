@@ -1,0 +1,197 @@
+{
+"art": "aufsteller",
+"format": "tk102",
+"vorlagen": [
+{
+"id": "aufsteller-001",
+"titel": "Tischkarte · KINILAW",
+"bereich": "KINILAW",
+"vorlage": "buehne",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b01",
+"ueber": "KINILAW · Tuba",
+"titel": "CLOUD 9",
+"text": "Roher Fisch aus Nord- und Ostsee",
+"aktion": ""
+},
+"rueck": {
+"vorlage": "karte",
+"inhalt": {
+"ueber": "KINILAW",
+"titel": "Roh",
+"liste": [
+{
+"name": "Kinilaw vom Gelbflossen-Thun",
+"detail": "Calamansi, Kokos, Ingwer",
+"preis": "24"
+},
+{
+"name": "Kingfish",
+"detail": "Grüne Mango, Siling labuyo",
+"preis": "22"
+},
+{
+"name": "Jakobsmuschel",
+"detail": "Kokosessig, Ube",
+"preis": "26"
+}
+],
+"fuss": "Beispielpreise"
+},
+"ton": "hell"
+}
+},
+{
+"id": "aufsteller-002",
+"titel": "Tischkarte · MARISMA",
+"bereich": "MARISMA",
+"vorlage": "buehne",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b28",
+"ueber": "MARISMA",
+"titel": "Jamón ibérico vom Messer",
+"text": "Dazu Sherry aus dem Fass.",
+"aktion": ""
+},
+"rueck": {
+"vorlage": "karte",
+"inhalt": {
+"ueber": "MARISMA",
+"titel": "Tapas",
+"liste": [
+{
+"name": "Pan con tomate",
+"detail": "Tomate, Olivenöl, Meersalz",
+"preis": "7"
+},
+{
+"name": "Croquetas de jamón",
+"detail": "Ibérico, Béchamel",
+"preis": "9"
+},
+{
+"name": "Pimientos de Padrón",
+"detail": "Fleur de Sel",
+"preis": "8"
+}
+],
+"fuss": "Beispielpreise"
+},
+"ton": "hell"
+}
+},
+{
+"id": "aufsteller-003",
+"titel": "Tischkarte · ARVE",
+"bereich": "ARVE",
+"vorlage": "buehne",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b17",
+"ueber": "ARVE",
+"titel": "Der Käsewagen",
+"text": "Mit Gruyère und Tête de Moine.",
+"aktion": ""
+},
+"rueck": {
+"vorlage": "karte",
+"inhalt": {
+"ueber": "ARVE",
+"titel": "Dessert",
+"liste": [
+{
+"name": "Engadiner Nusstorte",
+"detail": "Doppelrahm",
+"preis": "12"
+},
+{
+"name": "Meringue",
+"detail": "Gruyère-Doppelrahm, Beeren",
+"preis": "13"
+}
+],
+"fuss": "Beispielpreise"
+},
+"ton": "hell"
+}
+},
+{
+"id": "aufsteller-004",
+"titel": "Tischkarte · Bar am Steg",
+"bereich": "Bar am Steg",
+"vorlage": "aushang",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Bar am Steg",
+"titel": "16 Uhr bis Mitternacht",
+"text": "Zum Sonnenuntergang schiebt die Bar ihre Glaswände ganz auf.",
+"aktion": "24 Plätze am Tresen aus Teak"
+}
+},
+{
+"id": "aufsteller-005",
+"titel": "Tischkarte · Frühstück",
+"bereich": "Das Haus",
+"vorlage": "deckel",
+"ton": "gruen",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Strandterrasse",
+"titel": "Frühstück",
+"unter": "Franzbrötchen zum Frühstück",
+"fuss": ""
+},
+"rueck": {
+"vorlage": "aushang",
+"inhalt": {
+"ueber": "Frühstück auf der Strandterrasse",
+"titel": "Franzbrötchen",
+"text": "Vor dem Tisch fahren die Schiffe zum Hafen.",
+"aktion": ""
+},
+"ton": "hell"
+}
+}
+]
+}

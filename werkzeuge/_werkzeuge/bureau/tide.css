@@ -1,0 +1,32 @@
+/* tide.css · Ihre Website · TIDE (13.12.2026): Knöpfe im Kleid der TIDE-Zentrale, wie «Ihr Markenbuch» (markenbuch-editor/look/tide.css).
+   Hauptknopf (dx-gold): helle Kalk-Pille, das Zeichen rechts in einer dunklen runden Platte. Übrige Knöpfe: hohl wie .knopf.hohl der Zentrale.
+   Schrift Jost 500 in Versalien mit Abstand, wie die Etiketten der Zentrale. Aufbau und Funktion der Knöpfe bleiben wie in der Vorlage. */
+html body.dx-root .dx-wk{font-family:var(--sans);font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+html body.dx-root .dx-wk.dx-gold{position:relative;overflow:hidden;gap:12px;padding:1px 6px 0 18px;border:0;color:#25210F;
+  background:linear-gradient(180deg,#fcf9f2 0%,#f6f0e5 52%,#eee2ca 100%);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(37,33,15,.28),0 16px 30px -16px rgba(12,10,4,.6),0 3px 8px -3px rgba(12,10,4,.3);
+  transition:transform .5s cubic-bezier(.32,.72,0,1)}
+html body.dx-root .dx-wk.dx-gold::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(246,240,229,.4) 48%,transparent 66%);transform:translateX(-120%);pointer-events:none}
+html body.dx-root .dx-wk.dx-gold:hover{transform:translateY(-2px)}
+html body.dx-root .dx-wk.dx-gold:hover::after{transform:translateX(120%);transition:transform 1.1s cubic-bezier(.32,.72,0,1)}
+html body.dx-root .dx-wk.dx-gold:active{transform:translateY(1px) scale(.985)}
+html body.dx-root .dx-wk.dx-gold>.dx-wk__i,html body.dx-root .dx-wk.dx-gold>svg{order:2;flex:none;box-sizing:border-box;display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;color:#F7EEE0;
+  background:linear-gradient(180deg,#63512F,#474020 50%,#25210F);box-shadow:inset 0 1px 0 rgba(247,238,224,.3),0 6px 12px -6px rgba(0,0,0,.6)}
+html body.dx-root .dx-wk.dx-gold>svg{padding:9px}
+html body.dx-root .dx-wk.dx-gold>.dx-wk__i svg{width:15px;height:15px;color:#F7EEE0;stroke:#F7EEE0}
+html body.dx-root .dx-wk.dx-gold[disabled]{opacity:.5}
+html body.dx-root .dx-wk:not(.dx-gold){background:linear-gradient(180deg,rgba(255,245,225,.14),rgba(255,245,225,.03));border:1px solid rgba(217,199,176,.16);
+  box-shadow:inset 0 1px 0 rgba(255,250,235,.3),0 4px 0 rgba(0,0,0,.4),0 12px 20px -8px rgba(0,0,0,.5);transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s}
+html body.dx-root .dx-wk:not(.dx-gold):not([disabled]):hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,250,235,.35),0 6px 0 rgba(0,0,0,.4),0 20px 28px -10px rgba(0,0,0,.55),0 0 22px rgba(233,200,140,.25)}
+html body.dx-root .dx-wk:not(.dx-gold):active{transform:translateY(2px);box-shadow:inset 0 2px 6px rgba(0,0,0,.35),0 1px 0 rgba(0,0,0,.4)}
+@media (max-width:600px){html body.dx-root .dx-wk{letter-spacing:.04em}}
+@media (prefers-reduced-motion:reduce){html body.dx-root .dx-wk.dx-gold::after{display:none}}
+/* Handy: in der Leiste blendet die Vorlage das Zeichen aus (dx-wleist .dx-wk__i), auch beim Hauptknopf; dort mittig ohne Platte */
+@media (max-width:900px){html body.dx-root .dx-wleist .dx-wk.dx-gold{padding:1px 4px 0;gap:0;justify-content:center}html body.dx-root .dx-wleist .dx-wk.dx-gold>.dx-wk__i{display:none}}
+/* Handy, Leiste unten: drei Knöpfe in 344 px. In Versalien passt «Entwurf & Vergleich» nicht (wurde abgeschnitten); hier Gross- und Kleinschrift wie in der Vorlage */
+@media (max-width:600px){html body.dx-root .dx-wleist .dx-wk{text-transform:none;letter-spacing:0;font-size:13.5px}}
+@media (max-width:600px){
+  .dx-root .dx-wkopf > .dx-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-self:stretch}
+  .dx-root .dx-wkopf > .dx-tabs > .dx-tab{min-width:0;white-space:normal;text-align:center}
+  .dx-root .dx-wkopf > .dx-tabs > .dx-tab:last-of-type:nth-of-type(odd){grid-column:span 2}
+}

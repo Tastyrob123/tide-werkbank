@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="de">
+<head><script src="/tide-werkbank/werkzeuge/_schicht/wechsel.js?v=1797358180"></script>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data: https://ntfy.sh https://get.geojs.io; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">   <!-- Prüfung 07.12.2026, livre-F57: dieselbe Regel wie die Kopfzeile von server.py, gilt auch online ohne Server -->
+<script src="../../_schicht/ts-sicher.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_schicht/sprache.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_haus/demo/demo.js?v=1797358180"></script>   <!-- R25 (SICHER.md), livre-F47: Sicherung zuerst -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anleitung · Logo &amp; Farben · TIDE</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f1c0d">
+<link rel="icon" href="../../_werkzeuge/livre/_ob/kleid/catgun-zeichen.svg" type="image/svg+xml">
+<script src="../../_werkzeuge/livre/_ob/kleid/catgun.js?v=1797358180"></script>
+<script src="wege.js?v=1797358180"></script>
+<link rel="stylesheet" href="oben.css?v=1797358180">
+<link rel="preload" href="../../assets/schrift/Gloock.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Gloock;font-style:normal;font-weight:100 900;font-display:block;src:url('../../assets/schrift/Gloock.woff2') format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url('../../assets/schrift/InstrumentSans-normal-400_600.woff2') format('woff2');size-adjust:106%}
+@font-face{font-family:'DM Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../../assets/schrift/DMMono-normal-400.woff2') format('woff2');size-adjust:106%}
+:root{--nacht:#1f1c0d;--navy:#1f1c0d;--blau:#2a2614;--papier:#f7eee0;--weiss:#fbf7ef;--gold:#c9a15e;--taupe:#63512f;--tinte:#25210f;--blatt:#fbf7ef;--linie:rgba(37,33,15,.14);--leise:#6f6248;
+  --serif:Gloock,Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace;--e1:cubic-bezier(.16,1,.3,1);--e2:cubic-bezier(.32,.72,0,1)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--tinte);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}ol,ul{list-style:none}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,.thema a span{font-family:var(--serif);font-weight:400;letter-spacing:-.005em}
+:focus-visible{outline:1.5px solid var(--taupe);outline-offset:3px;border-radius:6px}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe)}
+.kn{position:relative;display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 6px 0 22px;border-radius:7px;font:13px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:#ffffff;background:linear-gradient(180deg,#474020,#2a2614 46%,#0d0d09);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -3px 0 rgba(0,0,0,.55),0 14px 22px -14px rgba(37,33,15,.55);transition:transform .5s var(--e2)}
+.kn:hover{transform:translateY(-2px)}
+.kn i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#fbf7ef,#efe3cf);color:var(--tinte);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(0,0,0,.22)}
+.kn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.3}
+.kn--hell{background:linear-gradient(180deg,#fbf7ef,#efe3cf 50%,#efe3cf);color:var(--tinte);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -3px 0 rgba(37,33,15,.38),0 14px 22px -14px rgba(0,0,0,.5)}
+.kn--hell i{background:linear-gradient(180deg,#474020,#1f1c0d);color:var(--weiss)}
+/* Kopf */
+.kopf{position:relative;isolation:isolate;color:var(--weiss);background-color:var(--navy);background-image:url('../../_werkzeuge/livre/_ob/kleid/tapete-dunkel.svg');background-size:46px 46px;background-position:0 0;border-radius:0 0 34px 34px;overflow:hidden}
+.kopf::after{content:'';position:absolute;inset:auto 0 0 0;height:60%;z-index:-1;background:linear-gradient(0deg,rgba(37,33,15,.8),transparent)}
+.kopf__in{max-width:1180px;margin:0 auto;padding:36px 28px 74px}
+.kopf nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:56px;font:13px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.kopf nav a:hover{color:#ffffff}
+.kopf h1{font-size:clamp(2.6rem,6vw,5.2rem);line-height:1.02;max-width:14ch}
+/* am Handy bricht der Titel um: Zeilenhöhe mit Luft für Ober- und Unterlängen (Prüfpunkt 21, 390 px) */
+@media (max-width:600px){.kopf h1{line-height:1.14}}.kopf h1 em{font-style:normal;color:var(--gold)}
+.kopf p{margin-top:22px;max-width:56ch;font-size:1.08rem;color:rgba(246,239,229,.84)}
+/* Tor 3 (31.10.2026): Knöpfe als Gruppe, beim Umbruch bündig links und mit normalem Abstand */
+.kopf__kn{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+/* Inhalt */
+main{max-width:1180px;margin:0 auto;padding:0 28px 120px}
+.inhalt{margin:58px 0 70px}
+.inhalt h2{font-size:clamp(2rem,3.6vw,3rem);line-height:1.08;margin:8px 0 8px}.inhalt h2 em{font-style:normal;color:var(--taupe)}
+.inhalt>p{max-width:60ch;color:var(--leise)}
+.themen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}.themen>.thema:last-child:nth-child(odd){grid-column:1/-1}
+.thema{background:var(--blatt);border-radius:22px;box-shadow:inset 0 0 0 1px var(--linie);padding:22px 24px}
+.thema h3{font-size:1.35rem;line-height:1.15;display:grid;gap:3px}.thema h3 small{font:13px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--taupe)}.thema h3 em{font:13px var(--mono);font-style:normal;color:var(--leise)}
+.thema ol{margin-top:12px;display:grid;gap:2px}
+.thema a{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 6px;border-radius:12px;transition:background-color .3s}
+.thema a:hover{background:rgba(255,255,255,.7)}.thema a b{font:13px var(--mono);color:var(--taupe)}.thema a span{font-family:var(--serif)}.thema a i{font:13px var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--leise)}
+/* Kapitel */
+.kap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);align-items:start;padding:54px 0;border-top:1px solid var(--linie);scroll-margin-top:20px}
+.kap:nth-of-type(even) .kap__t{order:2}
+.kap h2{font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1.08;margin:12px 0 14px;text-wrap:balance}
+.einl{color:rgba(37,33,15,.78);max-width:54ch}
+.schritte{display:grid;gap:12px;margin:22px 0}
+.schritte li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:start}
+.schritte li span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--gold);font:13px var(--mono)}
+.schritte p{padding-top:3px}
+.wissen{padding:16px 18px;border-radius:16px;background:rgba(201,161,94,.34);font-size:14.5px;color:var(--tinte)}.wissen b{display:block;margin-bottom:3px;font:13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tinte)}
+.kap__b{position:sticky;top:85px}   /* unter der Kopfleiste mit «To the top» (oben.css, 65 px hoch) stehen bleiben, nie unter ihr */
+.bild{display:block;width:100%;border-radius:20px;overflow:hidden;background:var(--navy);box-shadow:0 30px 50px -28px rgba(37,33,15,.6),inset 0 0 0 1px rgba(201,161,94,.3);cursor:zoom-in;transition:transform .6s var(--e2)}
+.bild:hover{transform:translateY(-3px)}.bild img{display:block;width:100%;height:auto}
+figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font:13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--leise)}
+/* Bild gross */
+.gross{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:3vmin;background:rgba(37,33,15,.88);cursor:zoom-out;animation:auf .35s var(--e1) both}
+.gross[hidden]{display:none}.gross img{width:auto;height:auto;max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 40px 80px -30px #000000}.gross small{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+@keyframes auf{from{opacity:0}}
+.fuss{margin-top:20px;padding:34px 0 0;border-top:1px solid var(--linie);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--leise);font-size:14px}
+@media (max-width:900px){.themen{grid-template-columns:1fr}.kap{grid-template-columns:1fr;padding:40px 0}.kap:nth-of-type(even) .kap__t{order:0}.kap__b{position:static}.kopf__in{padding:26px 18px 54px}.kopf nav{margin-bottom:36px}main{padding:0 18px 80px}}
+/* Auftritte nach TEMPO.md (Oberchat 06.12.2026, nach Robert: «… das passiert alles zu schnell») mit Wiederkehr beim Scrollen (wiederkehr.js, unverändert aus der
+   gemeinsamen Vorlage; Robert: «Ich will, dass es in beide Richtungen immer wieder passiert … auf allen seiten»). Jedes Stück spielt, sobald es ins Bild kommt, nach
+   unten und nach oben; ganz aus dem Bild geht es ohne Übergang auf den Anfang zurück. Kurve (.16,1,.3,1), Staffel 110 ms, Richtung --wk-dir (anleitung.js).
+   Kopf: Zeile, Satz und Knöpfe 32 px, 1,3 s; der grosse Titel und die Kapiteltitel rollen Wort für Wort aus der Maske (105 %, 1,4 s, 110 ms je Zeile, 45 ms je Wort).
+   Inhaltskarten 48 px, .94, Unschärfe 8 px in den ersten 60 % (höchstens acht zugleich), Kapiteltext und Bildtafel 48 px, .94, 1,3 s; das Foto zoomt im Rahmen
+   1,15 → 1 und blendet ein, 1,8 s. Nur translate, scale, opacity, filter; der Platz bleibt. Ohne Skript und bei «weniger Bewegung» steht alles sofort. */
+@keyframes wk-karte{from{opacity:0;translate:0 calc(var(--wk-dir,1) * 48px);scale:.94}}
+@keyframes wk-karte-b{0%{opacity:0;translate:0 calc(var(--wk-dir,1) * 48px);scale:.94;filter:blur(8px)}60%{filter:blur(0)}100%{filter:blur(0)}}
+@keyframes wk-klein{from{opacity:0;translate:0 calc(var(--wk-dir,1) * 32px)}}
+@keyframes wk-bild{from{opacity:0;scale:1.05}}
+@keyframes wk-roll{from{translate:0 calc(var(--wk-dir,1) * 105%)}}
+.an .fd-w{display:inline-block;overflow:hidden;vertical-align:top;margin:-.12em -.06em -.18em}
+.an .fd-w>span{display:inline-block;padding:.12em .06em .18em}
+@media (prefers-reduced-motion:no-preference){
+ .an .wk:not(.da){opacity:0}
+ .an .wk-k.da{animation:wk-klein 1.3s var(--e1) calc(100ms + var(--i,0) * 110ms) both}
+ .an .wk-t.da .fd-w>span{animation:wk-roll 1.4s var(--e1) calc(var(--i,0) * 110ms + var(--z,0) * 110ms + var(--w,0) * 45ms) both}
+ .an .wk-c.da{animation:wk-karte 1.3s var(--e1) calc(var(--i,0) * 110ms) both}
+ .an .wk-c.da.wk-b{animation-name:wk-karte-b}
+ .an .kap__b.da .bild img{animation:wk-bild .9s var(--e1) calc(var(--i,0) * 110ms) both}
+}
+@media print{.wk{opacity:1!important;animation:none!important}.wk *{animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.zurueck{border-bottom:1px solid currentColor}
+/* Messlauf 29.10.2026 (Regel einzelwort): kein einzelnes Wort allein in der letzten Titelzeile */
+h1,h2,h3,h4,figcaption{text-wrap:balance}
+/* Prüfung 23.11.2026: Zeilen berührten sich (Inhaltskarten, Kapiteltitel mit Unterlängen) */.inhalt h2,.kap h2{line-height:1.16}.thema h3{gap:8px}</style>
+<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_schicht/wechsel.css?v=1797358180"></head>
+<body>
+<!-- Guide · Brand book · TIDE (Logo & Farben): gebaut von anleitung_bau.py aus dieser Vorlage (Kopie der Anleitung der Vorlage, Culinarium Hannover) -->
+<header class="kopf"><div class="kopf__in">
+  <nav><span>Guide · TIDE</span><a href="./#start">Open the %%NAME%%</a></nav>
+  <h1>Photos, files <em>and colours.</em></h1>
+  <p>%%ANZAHL%% short chapters. How to get a photo in the right size, where the logo and the colours for a designer are, and how to measure the colours of a draft.</p>
+  <div class="kopf__kn"><a class="kn" href="./#start">Open the %%NAME%%<i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></a><a class="kn kn--hell" href="#inhalt">To the chapters<i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></i></a></div>
+</div></header>
+<main>
+  <section class="inhalt" id="inhalt"><span class="mono">00 · Contents</span><h2 data-sprache-nicht>%%ANZAHL%% Kapitel, <em>fünf Themen.</em></h2><p>Each chapter shows the part and names the steps. A click makes the picture large, a second click or Esc brings it back.</p>
+    <div class="themen">%%INHALT%%</div></section>
+%%KAPITEL%%
+  <div class="fuss"><span><span>%%NAME%%</span><span data-sprache-nicht> · TIDE</span></span><a class="zurueck" href="./#start">Back</a></div>
+</main>
+<div class="gross" id="gross" hidden role="dialog" aria-modal="true" aria-label="Vergrössertes Bild" tabindex="-1" data-sprache-nicht><img alt="" width="1200" height="714"><small>Klicken Sie auf das Bild oder drücken Sie Esc.</small></div>
+<script src="wiederkehr.js?v=1797358180"></script>
+<script src="anleitung.js?v=1797358180"></script>
+<script src="oben.js?v=1797358180" data-titel="Guide"></script>
+<script src="../../_schicht/besuch.js?v=1797358180" defer></script>   <!-- Besuchs-Melder des Hauses (SICHER.md Punkt 6), livre-F21 -->
+</body>
+</html>

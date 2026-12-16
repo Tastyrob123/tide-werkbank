@@ -1,0 +1,56 @@
+/* Edit website · KINILAW: Kopie von auftritt.css aus dem Sticker editor (dd83e989), zu auftritt.js. Kopffoto: Ebene .fd-zb statt img; die Federn ce-feder und
+   ce-zoom stehen hier selbst (im Sticker editor in feder.css). Vorlage: Sticker editor · Auftritte im neuen Look (Robert 05.12.2026). Kurven wie feder.css: Feder 2,7 s für Tafeln, weich auslaufend für Text. */
+/* Robert 05.12.2026, 22:59 (über den Oberchat, gilt für alle Werkzeuge): «Siehst du, wie weit unten diese Buttons sind, die da reinfliegen? Das ist viel zu weit … Ohne jetzt irgendwas an Animation
+   und Effekten zu streichen.» Werte aus der Vorlage Visitors (laden/LADEN.md): jedes Stück startet 16–22 px unter seinem Platz (Titelwörter höchstens 32 px) und ist vorher unsichtbar,
+   so liegt nie ein Stück deckend über einem anderen. Kein Effekt fällt weg, Art, Kurve und Reihenfolge bleiben. */
+/* Robert 05.12.2026, 23:55 (über den Oberchat): «Jetzt fehlen mir schon wieder die ganzen Effekte mit dem Reinfliegen und Reinschweben und Reinzoomen». Die Effekte sind wieder
+   deutlich sichtbar wie in 54dea815: Tafeln 40 px aus der Tiefe mit Verkleinerung .94, Fotos zoomen von 1,1, Titel rollen aus der ganzen Maske, Zeilen schweben herauf. Gegen das
+   Überlappen sorgen Reihenfolge (oben zuerst, Staffel) und Unsichtbarkeit vor dem Auftritt: ein späteres Stück liegt immer tiefer als ein früheres, nichts deckt etwas zu. */
+/* Robert 05.12.2026, «Effekte zurück» (über den Oberchat): «die ganzen geilen Effekte … sind jetzt alle irgendwie wieder teilweise weg … Bitte stell das wieder her», vorher «… so sind sie halt zu langsam … wie so ein edles Apple-Produkt».
+   Die eigenen Effekte von Commit b9a9f954 genau so (Art, Weg, Kurve, Reihenfolge, Aussehen); geändert ist nur die Dauer: jeder Effekt in 0,6–0,8 s fertig, Staffel 40–60 ms. */
+/* Robert 06.12.2026 (über den Oberchat, gleiche Werte in allen neun Werkzeugen): «Der Reinscrollen der ganzen Dinge soll auf jeden Fall auch noch schöner und luxuriöser sein und das
+   Hochzoomen und das Reinrollen der Schriften und der Bilder allgemein, der Kacheln.» Eine Kurve für jeden Auftritt: cubic-bezier(.16,1,.3,1). Titel 1000 ms je Zeile aus ihrer Maske
+   (105 % → 0, 80 ms zwischen den Zeilen), Bilder 1200 ms von unten aufgedeckt mit Zoom 1,15 → 1 im Rahmen (der Zoom läuft 300 ms nach), Tafeln und Kacheln 900 ms: 48 px, .94 → 1,
+   einblenden und Unschärfe 8 px → 0 in den ersten 60 %, Staffel 70 ms Reihe für Reihe, höchstens 500 ms. Zeilen 700 ms. Nur transform, opacity, clip-path und filter;
+   Unschärfe höchstens an acht kleinen Stücken zugleich (LEISTUNG.md Regel 12; danach .fd-scharf / .sw-scharf ohne Unschärfe). */
+/* Robert 06.12.2026 (Wiederkehr, TEMPO.md): der Weg folgt dem Scrollen, --wk-dir 1 von unten, -1 von oben (wiederkehr.js). Bilder: kein Aufdecken mehr (Robert: «Wer hat gesagt,
+   dass die Bilder jetzt so hochfahren sollen, wie so ein Fenster, das sich öffnet?»), das Foto ist ganz zu sehen, zoomt von 1,15 auf 1 und blendet dabei ein, 1,2 s. Titel 80 ms je Zeile + 45 ms je Wort. */
+@keyframes fd-roll{from{translate:0 calc(var(--wk-dir,1)*105%);opacity:0}40%{opacity:1}}
+@keyframes fd-hoch{from{translate:0 calc(var(--wk-dir,1)*48px);opacity:0;filter:blur(8px)}60%{opacity:1;filter:blur(0)}}
+@keyframes fd-hoch-s{from{translate:0 calc(var(--wk-dir,1)*48px);opacity:0}60%{opacity:1}}
+@keyframes ce-feder{from{translate:0 calc(var(--wk-dir,1)*48px);scale:.94;opacity:0;filter:blur(8px)}60%{opacity:1;filter:blur(0)}}
+@keyframes ce-feder-s{from{translate:0 calc(var(--wk-dir,1)*48px);scale:.94;opacity:0}60%{opacity:1}}
+@keyframes ce-zoom{from{scale:1.05;opacity:0}}
+/* Titel: jede Zeile rollt aus ihrer Maske (die Wörter einer Zeile tragen dieselbe Zeilennummer --z, auftritt.js); Polster für Unterlängen und kursive Serifen */
+[data-fd-t] .fd-w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .06em .18em;margin:-.12em -.06em -.18em}
+[data-fd-t] .fd-w>span{display:inline-block}
+[data-fd-t]:not(.da) .fd-w>span{translate:0 calc(var(--wk-dir,1)*105%);opacity:0}
+[data-fd-t].da:not(.gespielt) .fd-w>span{animation:fd-roll 1.4s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(min(var(--i,0),7)*110ms + var(--z,0)*110ms + var(--w,0)*45ms);will-change:translate}
+/* Robert 06.12.2026, 13:3x: «die großen Überschriften brauchen immer einen Moment zu lange … so wie es jetzt ist, dass es von oben oder von unten kommt, ist gut». Die Überschrift im Hero wartete
+   auf ihre Staffelnummer (--i = 3–4, 330–440 ms) und kam rund 350 ms nach dem Hero-Satz. Sie startet jetzt mit dem Hero; Richtung, Weg, Maske, Wort- und Zeilenfolge bleiben. */
+.dx-wkopf [data-fd-t].da:not(.gespielt) .fd-w>span{animation-delay:calc(var(--z,0)*110ms + var(--w,0)*45ms)}
+/* Zurückgesetzt (ganz aus dem Bild gewesen) wartet ein Stück nur unsichtbar an seinem Platz, ohne Verschiebung: seine Lage bleibt messbar gleich, den Weg spielt der
+   Auftritt selbst aus seinem ersten Bild (wie im Brand book editor, 3cb6a1f1). Nie gezeigte Stücke behalten ihre Startlage. */
+[data-fd-t].wk-weg:not(.da) .fd-w>span,[data-fd-a].wk-weg:not(.da),[data-fd-k].wk-weg:not(.da),[data-fd-z].wk-weg:not(.da) > .fd-zb{translate:none;scale:none}
+/* Kopfkarte: Zeile, Satz, Knöpfe steigen */
+[data-fd-a]:not(.da){translate:0 calc(var(--wk-dir,1)*48px);opacity:0}
+[data-fd-a].da:not(.gespielt){animation:fd-hoch 1.3s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(80ms + min(var(--i,0),7)*110ms)}
+[data-fd-a].fd-scharf.da:not(.gespielt){animation-name:fd-hoch-s}
+/* Foto der Kopfkarte: ganz zu sehen, zoomt im Rahmen von 1,15 auf 1 und blendet dabei ein; das Foto liegt dabei nur in der Ebene .fd-zb (auftritt.js gibt ihr das Bild) */
+[data-fd-z]{overflow:hidden}
+[data-fd-z]:not(.gespielt){background-image:none!important}
+[data-fd-z] > .fd-zb{position:absolute;inset:0;z-index:0;background-position:inherit;background-size:inherit;background-repeat:inherit;border-radius:inherit;pointer-events:none}
+[data-fd-z]:not(.da) > .fd-zb{scale:1.05;opacity:0}
+[data-fd-z].da:not(.gespielt) > .fd-zb{animation:ce-zoom .9s cubic-bezier(.16,1,.3,1) backwards;will-change:scale,opacity}
+/* Tafeln */
+[data-fd-k]:not(.da){translate:0 calc(var(--wk-dir,1)*48px);scale:.94;opacity:0}
+[data-fd-k].da:not(.gespielt){animation:ce-feder 1.3s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(min(var(--i,0),7)*110ms)}
+[data-fd-k].fd-scharf.da:not(.gespielt){animation-name:ce-feder-s}
+/* Scrollen ohne Hängen in Safari (07.12.2026): Zeilen der Kopfkarte und Tafeln behalten ihre eigene Ebene, wie [data-sw] in schweben.css (einmal gezeichnet, nicht bei jedem Einflug neu) */
+[data-fd-a]{will-change:translate,opacity,filter}
+[data-fd-k]{will-change:translate,scale,opacity,filter}
+@media (prefers-reduced-motion:reduce){[data-fd-t] .fd-w>span,[data-fd-a],[data-fd-z] > .fd-zb,[data-fd-k]{animation:none!important;translate:none!important;scale:none!important;opacity:1!important;clip-path:none!important;filter:none!important}}
+@media print{[data-fd-t] .fd-w>span,[data-fd-a],[data-fd-z] > .fd-zb,[data-fd-k]{animation:none!important;translate:none!important;scale:none!important;opacity:1!important;clip-path:none!important;filter:none!important}}
+/* Edit website: Zeile, Satz und Knöpfe steigen aus der Unterkante ihres Textblocks (.dx-wki) herauf und liegen dabei nie über der Reiterleiste darunter.
+   Nur während des Auftritts beschnitten, danach wieder offen (Fokusrand, Schatten der Knöpfe). */
+.dx-wki:has(> [data-fd-a]:not(.gespielt)){overflow:hidden}

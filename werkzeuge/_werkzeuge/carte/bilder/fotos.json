@@ -1,0 +1,213 @@
+{
+ "kinilaw": "k-terrasse",
+ "marisma": "m-barra",
+ "arve": "a-stube",
+ "rubriken": {
+  "Die Karte": "k-fisch-schneiden",
+  "Tapas": "m-tapas-tisch",
+  "Del mar": "m-plancha",
+  "Postre": "m-churros",
+  "Vorspeisen": "a-amuse",
+  "Hauptgang": "a-cloche",
+  "Dessert": "a-pralinen"
+ },
+ "gerichte": {
+  "K01": "kd-k01",
+  "K02": "kd-k02",
+  "K03": "kd-k03",
+  "K04": "kd-k04",
+  "K05": "kd-k05",
+  "K06": "kd-k06",
+  "PAN CON TOMATE": "m-pan-tomate",
+  "CROQUETAS DE JAMÓN": "m-croquetas",
+  "PIMIENTOS DE PADRÓN": "m-padron",
+  "PULPO A LA GALLEGA": "m-pulpo",
+  "ARROZ NEGRO": "m-arroz-negro",
+  "CREMA CATALANA": "m-crema-catalana",
+  "ZÜRCHER GESCHNETZELTES": "a-geschnetzeltes",
+  "KÄSEFONDUE MOITIÉ-MOITIÉ": "a-fondue",
+  "MERINGUE": "a-meringue"
+ },
+ "breiten": {
+  "a-amuse": [
+   600,
+   1000,
+   1500
+  ],
+  "a-cloche": [
+   600,
+   1000,
+   1500
+  ],
+  "a-fondue": [
+   640,
+   1200,
+   2000
+  ],
+  "a-geschnetzeltes": [
+   600,
+   1000,
+   1500
+  ],
+  "a-meringue": [
+   600,
+   1000,
+   1500
+  ],
+  "a-pralinen": [
+   600,
+   1000,
+   1500
+  ],
+  "a-saal": [
+   640,
+   1200,
+   2000
+  ],
+  "a-stube": [
+   640,
+   1200,
+   2000
+  ],
+  "calamansi": [
+   600,
+   1000,
+   1500
+  ],
+  "eingang": [
+   640,
+   1200,
+   2000
+  ],
+  "fruehstueck": [
+   640,
+   1200,
+   2000
+  ],
+  "garten": [
+   640,
+   1200,
+   2000
+  ],
+  "k-fisch-schneiden": [
+   600,
+   1000,
+   1500
+  ],
+  "k-gastraum": [
+   640,
+   1200,
+   2000
+  ],
+  "k-gastraum-abend": [
+   640,
+   1200,
+   2000
+  ],
+  "k-terrasse": [
+   640,
+   1200,
+   2000
+  ],
+  "kd-k01": [
+   600,
+   1000,
+   1500
+  ],
+  "kd-k02": [
+   600,
+   1000,
+   1500
+  ],
+  "kd-k03": [
+   600,
+   1000,
+   1500
+  ],
+  "kd-k04": [
+   600,
+   1000,
+   1500
+  ],
+  "kd-k05": [
+   600,
+   1000,
+   1500
+  ],
+  "kd-k06": [
+   600,
+   1000,
+   1500
+  ],
+  "lotsensuite": [
+   640,
+   1200,
+   2000
+  ],
+  "m-arroz-negro": [
+   600,
+   1000,
+   1500
+  ],
+  "m-barra": [
+   640,
+   1200,
+   2000
+  ],
+  "m-churros": [
+   600,
+   1000,
+   1500
+  ],
+  "m-crema-catalana": [
+   600,
+   1000,
+   1500
+  ],
+  "m-croquetas": [
+   600,
+   1000,
+   1500
+  ],
+  "m-gastraum": [
+   640,
+   1200,
+   2000
+  ],
+  "m-padron": [
+   600,
+   1000,
+   1500
+  ],
+  "m-pan-tomate": [
+   600,
+   1000,
+   1500
+  ],
+  "m-plancha": [
+   640,
+   1200,
+   2000
+  ],
+  "m-pulpo": [
+   600,
+   1000,
+   1500
+  ],
+  "m-tapas-tisch": [
+   640,
+   1200,
+   2000
+  ],
+  "steghaus-glas": [
+   640,
+   1200,
+   2000
+  ],
+  "strandterrasse": [
+   640,
+   1200,
+   2000
+  ]
+ }
+}

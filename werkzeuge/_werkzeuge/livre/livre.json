@@ -1,0 +1,61 @@
+{
+ "haus": "TIDE",
+ "namen": {
+  "zentrale": "Control panel",
+  "website": "Edit website",
+  "karten": "Menus & price lists",
+  "gaeste": "Guests",
+  "marke": "Brand book",
+  "markeneditor": "Brand book editor",
+  "sticker": "Sticker editor",
+  "druck": "Print & feed",
+  "besuche": "Visitors"
+ },
+ "kennung": "35e7ca23e84c",
+ "stand": {
+  "fotos": 48,
+  "haus": 48,
+  "hochgeladen": 0,
+  "farben": 6,
+  "dateien": 28,
+  "datum": "2026-12-13"
+ },
+ "farben": [
+  {
+   "k": "kalk",
+   "n": "Kalk",
+   "h": "#f7eee0",
+   "welt": "druck"
+  },
+  {
+   "k": "stein",
+   "n": "Stein",
+   "h": "#d9c7b0",
+   "welt": "druck"
+  },
+  {
+   "k": "olivenholz",
+   "n": "Olivenholz",
+   "h": "#948055",
+   "welt": "druck"
+  },
+  {
+   "k": "olive",
+   "n": "Olive",
+   "h": "#63512f",
+   "welt": "druck"
+  },
+  {
+   "k": "olivbaum",
+   "n": "Olivbaum",
+   "h": "#474020",
+   "welt": "druck"
+  },
+  {
+   "k": "kiefer",
+   "n": "Kiefer",
+   "h": "#25210f",
+   "welt": "druck"
+  }
+ ]
+}

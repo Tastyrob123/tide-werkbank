@@ -1,0 +1,13 @@
+uebersicht | http://127.0.0.1:9729/_werkzeuge/livre/#start | http://127.0.0.1:9800/_werkzeuge/livre/#start
+fotos | http://127.0.0.1:9729/_werkzeuge/livre/#bilder | http://127.0.0.1:9800/_werkzeuge/livre/#bilder
+foto-gross | http://127.0.0.1:9729/_werkzeuge/livre/#bilder/b09 | http://127.0.0.1:9800/_werkzeuge/livre/#bilder/b24
+farbwerte | http://127.0.0.1:9729/_werkzeuge/livre/#farben | http://127.0.0.1:9800/_werkzeuge/livre/#farben
+logo-dateien | http://127.0.0.1:9729/_werkzeuge/livre/#dateien | http://127.0.0.1:9800/_werkzeuge/livre/#dateien
+farbpruefung | http://127.0.0.1:9729/_werkzeuge/livre/#pruefung | http://127.0.0.1:9800/_werkzeuge/livre/#pruefung
+farbpruefung-beispiel | http://127.0.0.1:9729/_werkzeuge/livre/#pruefung (Knopf «View example») | http://127.0.0.1:9800/_werkzeuge/livre/#pruefung (Knopf «Beispiel ansehen»)
+rundgang | http://127.0.0.1:9729/_werkzeuge/livre/?rundgang#start | http://127.0.0.1:9800/_werkzeuge/livre/?rundgang#start
+anleitung | http://127.0.0.1:9729/_werkzeuge/livre/anleitung.html | http://127.0.0.1:9800/_werkzeuge/livre/anleitung.html
+stilguide | http://127.0.0.1:9729/_werkzeuge/livre/stil/ | http://127.0.0.1:9800/_werkzeuge/livre/stil/
+buch | http://127.0.0.1:9729/_werkzeuge/livre/buch.html | http://127.0.0.1:9800/_werkzeuge/livre/buch.html
+nicht-da | http://127.0.0.1:9729/_werkzeuge/livre/gibt-es-nicht | http://127.0.0.1:9800/_werkzeuge/livre/gibt-es-nicht
+handy-uebersicht-390 | http://127.0.0.1:9729/_werkzeuge/livre/#start | http://127.0.0.1:9800/_werkzeuge/livre/#start

@@ -1,0 +1,23 @@
+# name | url-catgun | url-kinilaw   (Ansicht = Reiter in der Kopfkachel / Seitenleiste; #ansicht=… klickt den Reiter, ?bereich=/?art=/?stueck= sind Adressen des Werkzeugs)
+Übersicht | http://127.0.0.1:9729/_werkzeuge/imprimerie/ | http://127.0.0.1:9790/_werkzeuge/imprimerie/
+Bereiche des Hauses | http://127.0.0.1:9729/_werkzeuge/imprimerie/#ansicht=abteilungen | http://127.0.0.1:9790/_werkzeuge/imprimerie/#ansicht=abteilungen
+Bereich (Einzelansicht, Kopf Fassung 4) | http://127.0.0.1:9729/_werkzeuge/imprimerie/?bereich=cafe | http://127.0.0.1:9790/_werkzeuge/imprimerie/?bereich=siargao
+Aushänge im Haus | http://127.0.0.1:9729/_werkzeuge/imprimerie/#ansicht=hinweise | http://127.0.0.1:9790/_werkzeuge/imprimerie/#ansicht=hinweise
+Instagram-Feed | http://127.0.0.1:9729/_werkzeuge/imprimerie/#ansicht=newsletter | http://127.0.0.1:9790/_werkzeuge/imprimerie/#ansicht=newsletter
+Stücke des Hauses | http://127.0.0.1:9729/_werkzeuge/imprimerie/#ansicht=stuecke | http://127.0.0.1:9790/_werkzeuge/imprimerie/#ansicht=stuecke
+Meine Entwürfe | http://127.0.0.1:9729/_werkzeuge/imprimerie/#ansicht=meine | http://127.0.0.1:9790/_werkzeuge/imprimerie/#ansicht=meine
+Freigegeben | http://127.0.0.1:9729/_werkzeuge/imprimerie/#ansicht=freigegeben | http://127.0.0.1:9790/_werkzeuge/imprimerie/#ansicht=freigegeben
+Arten und Vorlagen | http://127.0.0.1:9729/_werkzeuge/imprimerie/#ansicht=neu | http://127.0.0.1:9790/_werkzeuge/imprimerie/#ansicht=neu
+Art (Vorlagen einer Art) | http://127.0.0.1:9729/_werkzeuge/imprimerie/?art=aufsteller | http://127.0.0.1:9790/_werkzeuge/imprimerie/?art=aufsteller
+Fotos des Hauses | http://127.0.0.1:9729/_werkzeuge/imprimerie/#ansicht=fotos | http://127.0.0.1:9790/_werkzeuge/imprimerie/#ansicht=fotos
+Druckfarben & Schriften | http://127.0.0.1:9729/_werkzeuge/imprimerie/#ansicht=marke | http://127.0.0.1:9790/_werkzeuge/imprimerie/#ansicht=marke
+Markenbuch (Ansicht) | http://127.0.0.1:9729/_werkzeuge/imprimerie/#ansicht=livre | http://127.0.0.1:9790/_werkzeuge/imprimerie/#ansicht=livre
+Suche (Übersicht) | http://127.0.0.1:9729/_werkzeuge/imprimerie/#suche=… | http://127.0.0.1:9790/_werkzeuge/imprimerie/#suche=…
+Neu: von null (Schritt für Schritt) | http://127.0.0.1:9729/_werkzeuge/imprimerie/#neu | http://127.0.0.1:9790/_werkzeuge/imprimerie/#neu
+Editor: Stück des Hauses | http://127.0.0.1:9729/_werkzeuge/imprimerie/?stueck=aushang | http://127.0.0.1:9790/_werkzeuge/imprimerie/?stueck=p11
+Editor: Vorlage (Reiter Vorlagen, Text, Foto, Farbe/Brand kit, Ordnen) | http://127.0.0.1:9729/_werkzeuge/imprimerie/#editor | http://127.0.0.1:9790/_werkzeuge/imprimerie/#editor
+Editor: Fenster Speichern (PDF, PNG) | http://127.0.0.1:9729/_werkzeuge/imprimerie/#editor-speichern | http://127.0.0.1:9790/_werkzeuge/imprimerie/#editor-speichern
+Editor: Freigeben / Frühere Fassungen | http://127.0.0.1:9729/_werkzeuge/imprimerie/#editor-freigabe | http://127.0.0.1:9790/_werkzeuge/imprimerie/#editor-freigabe
+Hilfe (Filme) | http://127.0.0.1:9729/_werkzeuge/imprimerie/hilfe/ | http://127.0.0.1:9790/_werkzeuge/imprimerie/hilfe/
+Führung | http://127.0.0.1:9729/_werkzeuge/imprimerie/?hilfe=fuehrung | http://127.0.0.1:9790/_werkzeuge/imprimerie/?hilfe=fuehrung
+Prüfseite | http://127.0.0.1:9729/_werkzeuge/imprimerie/pruefung.html | http://127.0.0.1:9790/_werkzeuge/imprimerie/pruefung.html

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/tide-werkbank/werkzeuge/_schicht/wechsel.js?v=1797358180"></script>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self' https://ntfy.sh https://get.geojs.io; frame-src 'self' blob:; object-src 'self' blob:; base-uri 'self'; form-action 'self'">   <!-- carte-F49: dieselben Regeln wie serve.py, auch ohne Server (GitHub Pages); frame-ancestors geht nur als Kopfzeile -->
+<script src="../../_schicht/ts-sicher.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_schicht/sprache.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_haus/demo/demo.js?v=1797358180"></script>   <!-- carte-F56: Sicherung zuerst (R25) -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karten &amp; Preise · Anleitung · TIDE</title>
+<script src="/tide-werkbank/werkzeuge/_werkzeuge/carte/_ob/kleid/catgun.js?v=1797358180"></script>
+<script src="/tide-werkbank/werkzeuge/_werkzeuge/carte/namen.js?v=1797358180" defer></script>
+
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/tide-werkbank/werkzeuge/_werkzeuge/carte/_ob/kleid/catgun-zeichen.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_werkzeuge/carte/carte.css?v=1797358180">
+<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_werkzeuge/carte/tafel.css?v=1797358180">
+<style>
+body.anl{padding:0}
+.anl main{max-width:860px;margin:0 auto;padding:54px 24px 90px}
+.anl h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,52px);line-height:1.2;color:var(--navy)}
+.anl h1 em{font-style:normal;color:var(--taupe)}
+.anl h2{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--navy);margin:44px 0 12px;padding-top:18px;border-top:1px solid rgba(34,32,23,.35)}
+.anl p,.anl li{max-width:66ch;color:rgba(30,28,20,.8)}
+.anl ol,.anl ul{padding-left:20px;display:grid;gap:8px}
+.anl .stich{display:grid;gap:10px;margin-top:14px}
+.anl .stich div{padding:14px 18px;border-radius:16px;background:var(--platte);box-shadow:var(--platte-s)}
+.anl .stich b{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.16em;color:var(--tief)}
+.anl .stich div:target{box-shadow:0 0 0 2px var(--messing),var(--platte-s)}
+.anl .zuruck{display:inline-flex;margin-bottom:26px}
+/* Robert 29.10.2026: Sperrung nach dem letzten Buchstaben ausgleichen, Schrift optisch mittig (Messlauf text-mitte) */
+.kn--klein.zuruck{padding-left:16.75px}
+/* Messlauf 29.10.2026 (Regel einzelwort): kein einzelnes Wort allein in der letzten Titelzeile */
+h1,h2,h3,h4,figcaption{text-wrap:balance}
+</style>
+<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_werkzeuge/carte/uebergang.css?v=1797358180">
+<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_werkzeuge/carte/einflug.css?v=1797358180">
+<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_werkzeuge/carte/look/leiste-vorlage.css?v=1797358180">
+<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_werkzeuge/carte/look/leiste.css?v=1797358180">
+<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_werkzeuge/carte/look/seite-look.css?v=1797358180">
+<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_werkzeuge/carte/look/oben.css?v=1797358180">   <!-- «To the top» je langem Bereich (Oberchat 06.12.2026) -->
+<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_schicht/wechsel.css?v=1797358180"></head>
+<body class="lc anl cgl">
+<aside class="rail lack6 wo-rand" id="rand" aria-label="Tools of TIDE"></aside>
+<main>
+<a class="kn kn--klein kn--hell zuruck" href="/tide-werkbank/werkzeuge/_werkzeuge/carte/">Back: <span data-wo-name="karten">Menus &amp; price lists</span></a>
+<h1><span data-wo-name="karten">Menus &amp; price lists</span> <em>of TIDE.</em></h1>
+<p style="margin-top:16px">Here you keep the dishes and prices of the three restaurants of TIDE, one menu each, with the same dishes as the website. From the same data come the PDF for the printer and the restaurants page of the website. The prices are example prices until TIDE sets its own.</p>
+<h2>How it works</h2>
+<ol>
+<li><b>Who works?</b> Until handover the log says «Team TIDE», without a login. After that a login comes first: kitchen and service change the menus and print test PDFs, the manager publishes, brings back earlier versions and switches the website link.</li>
+<li><b>The menus:</b> the tool opens with the overview. The three restaurants are the tabs under the title. In a menu the preview on the left shows it as it will be printed, the list is on the right. On the phone the list comes first, the preview below it, and the button at the top right opens the side panel with all tools.</li>
+<li><b>Simple:</b> One click on an item shows it in the list and in the menu at the same height. Double-click or the pencil opens it: number, name, price, kind and description. Copy makes a new item, the eye hides it for a while, the bin takes it away, the arrows change the order. «Add item» adds an item at the end of a section, «New section» a section. Prices are written like on the menu: «24» or «11,50», in euros. A new price changes this menu and the website; a new name or description can change every place.</li>
+<li><b>Advanced:</b> On a computer or tablet only; the phone has «Simple». You design right on the menu. One click picks a text, an item, the logo or the footer. Drag to move, use the corners to make it bigger or smaller, it snaps to edges and centres (guide lines; not with the Alt key held). On the right «Design» opens: font, size, text style (normal or capitals), colour, alignment, line spacing, space before and after. A double-click writes straight into the text. «Menu data» shows the pages of the menu as text.</li>
+<li><b>Menu or website:</b> Switch above the preview. «Website» shows the restaurants page with your draft, the way a guest will see it after publishing.</li>
+<li><b>Draft:</b> Nothing is saved silently. Every change is a draft first (button «Save» below, then green). PDF and website change only when you publish.</li>
+<li><b>Before, after</b> shows each place on the left (today) and on the right (draft), new words marked. <b>Test PDF</b> prints the draft to look at.</li>
+<li><b>Publish</b> prints the PDF, compares it word for word with the data, builds the website pages with the new menu and only then replaces the old version. The last version stays under «Earlier versions».</li>
+</ol>
+<h2>Keys</h2>
+<ul>
+<li><b>⌘Z</b> undoes, <b>⌘⇧Z</b> or <b>⌘Y</b> redoes (also text you wrote).</li>
+<li><b>⌘S</b> saves, also while writing in the menu.</li>
+<li><b>Arrow keys</b> move the chosen part by 0.5 mm, with Shift by 5 mm.</li>
+<li><b>Delete</b> hides the chosen part, <b>Esc</b> unselects.</li>
+</ul>
+<p>«Short tour» in the side panel shows in a few steps where things are.</p>
+<h2>What happens on the website</h2>
+<p>The website is not online yet. Until then <span data-wo-name="karten" data-wo-name-klein>menus &amp; price lists</span> works for itself: «Publish» makes the PDF for the printer and builds the restaurants page of the website with the new menus. This page waits in the tool, ready to go online. The website itself stays as it is. When the website is online, the website link puts it in place in the same step.</p>
+<h2 id="was-tun">What to do if …</h2>
+<p>Every message carries a keyword. Here is what it means and what to do. The state of browser, server, menus and backups is on the <a href="/tide-werkbank/werkzeuge/_werkzeuge/carte/pruefung.html">check page</a>.</p>
+<div class="stich">
+<div id="CONFLICT"><b>CONFLICT</b><p>Someone else changed the menu in the meantime. Reload the page, then look at their change. Your input waits in the tool, marked yellow.</p></div>
+<div id="FIT"><b>FIT</b><p>Not everything fits on the pages. Shorten or hide an item, or move it to another page, then publish again. Nothing was changed.</p></div>
+<div id="PDF"><b>PDF</b><p>A text of the menu is missing in the printed PDF. Nothing was published. The message names the place. The test PDF usually helps.</p></div>
+<div id="PRINT"><b>PRINT</b><p>The PDF could not be printed. Nothing was changed. The <a href="/tide-werkbank/werkzeuge/_werkzeuge/carte/pruefung.html">check page</a> shows what is missing under «Printing and checking the PDF». Try once more. If it stays, call support.</p></div>
+<div id="WEBSITE"><b>WEBSITE</b><p>The restaurants page of the website could not be built with this menu. Nothing was published. Call support.</p></div>
+<div id="RIGHTS"><b>RIGHTS</b><p>This role cannot do this. Please ask the manager.</p></div>
+<div id="ROLE"><b>ROLE</b><p>The tool does not know the role. Reload the page. If it stays, call support.</p></div>
+<div id="CHECK"><b>CHECK</b><p>An input is not allowed, for example program code in a text or a menu without pages. The message says which.</p></div>
+<div id="LIMIT"><b>LIMIT</b><p>Too many requests in a short time. Wait a minute.</p></div>
+<div id="BROKEN"><b>BROKEN</b><p>A file of the menu is damaged and there is no backup. Stop editing this menu and call support. Otherwise the tool brings back the last good version by itself and logs it.</p></div>
+<div id="BUILD"><b>BUILD</b><p>Another menu is being published right now. Wait a moment.</p></div>
+<div id="PUBLISHING"><b>PUBLISHING</b><p>This menu is being published right now. When it is done, Menus loads the new menu by itself and puts your input back, marked yellow. Then save again.</p></div>
+<div id="CONNECTION"><b>CONNECTION</b><p>The browser cannot reach the tool right now (no network or the server is off). Your input is still here. When the network is back, press «Save» again. Do not reload, or unsaved input is lost.</p></div>
+<div id="ORIGIN"><b>ORIGIN</b><p>The change did not come from the tool itself, for example from another page. It was refused. Open the tool directly and change it there.</p></div>
+<div id="HOST"><b>HOST</b><p>The tool was opened under a strange address and did not answer. Use the address from the <span data-wo-name="zentrale">Control panel</span>.</p></div>
+<div id="FORM"><b>FORM</b><p>The request did not have the expected form. Reload the page. If it stays, call support.</p></div>
+<div id="SIZE"><b>SIZE</b><p>The data is bigger than 3 MB and was not accepted. Usually a very long pasted text: shorten it and save again.</p></div>
+<div id="TARGET"><b>TARGET</b><p>This menu does not exist. Pick one of the two menus in the overview.</p></div>
+<div id="FILE"><b>FILE</b><p>The file or version does not exist (or not yet, for example before the first test PDF).</p></div>
+<div id="EMPTY"><b>EMPTY</b><p>A menu has not been read in yet. Call support.</p></div>
+<div id="SCHEMA"><b>SCHEMA</b><p>The menu comes from a newer version of the tool. Change nothing and call support.</p></div>
+<div id="CHECKER"><b>CHECKER</b><p>The program that checks the printed PDF word for word is missing. Nothing is published without this check. Call support.</p></div>
+<div id="LINK"><b>LINK</b><p>The new website pages could not be put on the website unchanged. The menu itself is published. The website still shows the last pages (kept under «Earlier versions»). Open the <a href="/tide-werkbank/werkzeuge/_werkzeuge/carte/pruefung.html">check page</a> and call support.</p></div>
+<div id="DEMO"><b>DEMO</b><p>This comes when the website goes online, for example the website link. Until then the website stays as it is. Everything works in the tool.</p></div>
+<div id="ROUTE"><b>ROUTE</b><p>Unknown request. Reload the page.</p></div>
+<div id="SERVER"><b>SERVER</b><p>Something went wrong in the server. The details are in the error log for support.</p></div>
+</div>
+</main>
+<script src="/tide-werkbank/werkzeuge/_werkzeuge/carte/wiederkehr.js?v=1797358180"></script>
+<script src="/tide-werkbank/werkzeuge/_werkzeuge/carte/einflug.js?v=1797358180" data-seite="anleitung"></script>
+<script src="/tide-werkbank/werkzeuge/_werkzeuge/carte/zur-werkbank.js?v=1797358180" defer data-zw data-hoehe></script><script src="/tide-werkbank/werkzeuge/_werkzeuge/carte/look/leiste.js?v=1797358180"></script>
+<script src="/tide-werkbank/werkzeuge/_werkzeuge/carte/oben.js?v=1797358180"></script>
+<script src="../../_schicht/besuch.js?v=1797358180" defer></script>   <!-- carte-F56: Besuchs-Melder des Hauses -->
+</body>
+</html>

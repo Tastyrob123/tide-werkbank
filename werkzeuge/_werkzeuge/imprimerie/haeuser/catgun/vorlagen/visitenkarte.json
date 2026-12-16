@@ -1,0 +1,62 @@
+{
+"art": "visitenkarte",
+"format": "vk",
+"vorlagen": [
+{
+"id": "visitenkarte-001",
+"titel": "Visitenkarte · Kiefer",
+"bereich": "Das Haus",
+"vorlage": "deckel",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "",
+"titel": "TIDE",
+"unter": "Boutique Hotel · Hamburg",
+"fuss": ""
+},
+"rueck": {
+"vorlage": "rueckseite",
+"inhalt": {
+"text": ""
+},
+"ton": "hell"
+}
+},
+{
+"id": "visitenkarte-002",
+"titel": "Visitenkarte · Kalk",
+"bereich": "Das Haus",
+"vorlage": "deckel",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "einfach",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "",
+"titel": "TIDE",
+"unter": "Övelgönne · Hamburg",
+"fuss": ""
+},
+"rueck": {
+"vorlage": "rueckseite",
+"inhalt": {
+"text": ""
+},
+"ton": "dunkel"
+}
+}
+]
+}

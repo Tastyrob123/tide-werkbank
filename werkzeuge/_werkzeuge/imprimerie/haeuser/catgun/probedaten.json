@@ -1,0 +1,4 @@
+{
+  "beispiele": true,
+  "_hinweis": "Probedaten von Print & feed. false = beim naechsten Oeffnen loescht jeder Browser alle Beispiele (Entwuerfe mit beispiel:true), eigene Entwuerfe bleiben. true = Beispiele wieder anlegen."
+}

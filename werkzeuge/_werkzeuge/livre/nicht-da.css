@@ -1,0 +1,18 @@
+/* nicht-da.html · Kleid der TIDE-Zentrale (13.12.2026): Grund #1F1C0D, helle Tafel in Kalk wie «Etwas machen», Titel Marcellus, Etikett Jost 500 in Versalien,
+   Knopf in Olive mit runder Platte und Pfeil. Die Schriftdateien heissen wie bei der Vorlage (Gloock.woff2 = Marcellus, InstrumentSans… = Jost). */
+@font-face{font-family:'Gloock';font-weight:400;font-display:swap;src:url('/tide-werkbank/werkzeuge/assets/schrift/Gloock.woff2') format('woff2')}
+@font-face{font-family:'Catgun Sans';font-weight:400 600;font-display:swap;src:url('/tide-werkbank/werkzeuge/assets/schrift/InstrumentSans-normal-400_600.woff2') format('woff2')}
+:root{--grund:#1f1c0d;--kalk:#f7eee0;--kiefer:#25210f;--leise:#6f6248;--olive:#63512f}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{display:grid;place-items:center;padding:24px 16px;background:var(--grund);color:var(--kalk);font:400 17px/1.55 'Catgun Sans',system-ui,sans-serif}
+main{width:100%;max-width:560px;padding:40px 36px;border-radius:18px;background:var(--kalk);color:var(--kiefer);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.wm{display:block;width:124px;aspect-ratio:3300/1062;margin-bottom:22px;background:var(--kiefer);-webkit-mask:url(/tide-werkbank/werkzeuge/_werkzeuge/livre/_ob/kleid/catgun-wortmarke.svg) center/contain no-repeat;mask:url(/tide-werkbank/werkzeuge/_werkzeuge/livre/_ob/kleid/catgun-wortmarke.svg) center/contain no-repeat}
+small{display:block;font:500 14px/1.4 'Catgun Sans',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)}
+h1{margin-top:14px;font:400 clamp(30px,6vw,40px)/1.2 'Gloock',Georgia,serif;letter-spacing:0}
+p{margin-top:14px;color:var(--leise)}
+a{display:inline-flex;align-items:center;gap:12px;height:46px;margin-top:26px;padding:0 6px 0 18px;border-radius:10px;background:var(--olive);color:var(--kalk);text-decoration:none;font:500 13px/1 'Catgun Sans',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;transition:transform .5s cubic-bezier(.32,.72,0,1)}
+a i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--kalk);color:var(--kiefer)}
+a svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+a:hover{transform:translateY(-2px)}
+@media (max-width:480px){main{padding:30px 22px}}

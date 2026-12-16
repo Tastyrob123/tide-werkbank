@@ -1,0 +1,46 @@
+/* Seitenleiste wie bei Edit website (Robert 27.11.2026; dash.css .dx-rail.dx-lack6, bureau dash-eigen.css): 280 px; ab 1200 px steht sie fest im Fenster und scrollt für sich (LEISTE-FEST.md).
+   Bausteine der Vorlage: look/vorlage.css im Werkzeug, look/leiste-vorlage.css auf Anleitung und Prüfseite. */
+.cgl .rail{position:relative;align-self:start;line-height:1.55}
+/* Oberchat 06.12.2026 (Robert 01:03: «… ich sehe es nicht mehr in der Seitenleiste, weil ich wieder hochgedrückt werde»): ab 1200 px steht die Leiste fest im Fenster,
+   an derselben Stelle wie bisher (Rand clamp(20px, 2.4vw, 44px), Raster höchstens 1528 px breit), unten mindestens 28 px frei, und scrollt für sich (Scrollbalken unsichtbar).
+   Kein Skript setzt mehr ihre Lage; ein Klick in der Leiste bewegt sie nie. Der Inhalt bleibt in der zweiten Spalte. Unter 1200 px bleibt alles wie bisher. */
+@media (min-width:1200px){
+  .cgl .rail{--nl-rand:clamp(20px,2.4vw,44px);position:fixed;z-index:30;top:var(--nl-rand);left:max(var(--nl-rand),calc((100vw - 1528px) / 2 + var(--nl-rand)));width:280px;
+    max-height:calc(100dvh - var(--nl-rand) - 28px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+  .cgl .rail::-webkit-scrollbar{display:none}
+  .cgl .rail .leiste-kn:not(:hover):not(:focus-visible)::after{display:none}   /* alle-119: das Namensschild des Einklapp-Knopfs gibt es nur beim Zeigen; in Ruhe ragt es nicht über die Leiste, die Leiste lässt sich nicht seitlich schieben */
+  html.cg-leiste-zu .cgl .rail{width:88px}
+  .cg-lay>.haupt,body.anl.cgl>main{grid-column:2}
+}
+.cgl .rail .marke{color:var(--tx)}
+.cgl .rail nav{display:flex;flex-direction:column;gap:0}
+.cgl .rail .marke a,.cgl .rail .marke img{display:block}
+.cgl .rail nav span.wo-aus{display:flex;align-items:center;gap:12px;padding:12px;border-radius:15px;opacity:.5;cursor:default}
+.cgl .rail nav span.wo-aus b{display:block;font-weight:500;font-size:15px;color:var(--tx)}
+.cgl .rail nav span.wo-aus i{display:block;font-style:normal;font-size:13px;color:var(--tx3)}
+.cgl .rail nav span.wo-aus .ico{color:var(--gold1)}
+.cgl .rail nav a:not(.jetzt):hover{background:rgba(250,241,227,.06)}
+.cgl .rail nav a{transition:background-color .3s}
+.cgl .rail nav a span,.cgl .rail nav span.wo-aus span{min-width:0}
+.cgl .rail nav a{color:var(--tx2)}
+.cgl .rail .rhaus{padding:16px 10px 2px;margin-top:14px}
+.cgl .rail .rfuss{display:flex;flex-direction:column;gap:0}
+.cgl .rail .rfuss a:hover{background:rgba(250,241,227,.06)}
+.cgl .rail .rfuss a,.cgl .rail .rfuss span.wo-aus{display:flex;align-items:center;gap:12px;padding:10px;border-radius:13px;color:var(--tx);text-decoration:none}
+.cgl .rail .rfuss .ico{color:var(--gold1)}
+.cgl .rail .rfuss .zustand.rot .ico{color:var(--rot)}
+.cgl .rail .rfuss b{display:block;font-weight:500;font-size:14px;color:var(--tx)}
+.cgl .rail .rfuss span.wo-aus i{display:block;font-style:normal;font-size:13px;color:var(--tx3);margin-top:1px}   /* Abnahme 28.11.2026: Eintrag ohne Link («Control panel», wenn sein Server nicht antwortet) hatte einen kursiven Untertitel */
+.cgl .rail .zustand{height:auto;font:inherit;letter-spacing:0;text-transform:none;box-shadow:none}
+.cgl .rail kbd{font-family:var(--mono)}
+.cgl .rail .rhaus{font-size:13px}
+/* Gemeinsamer Punkt G1 (28.11.2026): Schrift mindestens 13 px auch in «Tools · keys 1–8», Ziffern, Öffnungszeit und Wortmarken-Zeile */
+html body.cgl .rail .mono,html body.cgl .rail .rk span,html body.cgl .rail kbd,html body.cgl .rail em,html body.cgl .rail .rhaus,html body.cgl .rail.lack6 .marke .mono{font-size:13px}
+/* Robert 05.12.2026: Bereiche von Menus links unter «Menus», wie im Brand editor (dunkel.css .dx-rail .dk-unter); eingeklappt ausgeblendet */
+.cgl .rail .r-unter{list-style:none;margin:4px 0 6px 34px;padding:0 0 0 10px;border-left:1px solid rgba(230,209,174,.22);display:flex;flex-direction:column;gap:2px}
+.cgl .rail .r-ur{display:flex;align-items:center;width:100%;min-height:0;padding:9px 12px;border:0;border-radius:15px;background:none;text-align:left;cursor:pointer;font:500 15px/1.3 var(--sans);color:var(--tx2);transition:background-color .3s,color .3s}
+.cgl .rail .r-ur:hover{background:rgba(250,241,227,.06);color:var(--tx)}
+.cgl .rail .r-ur.an{color:var(--tx);background:rgba(250,241,227,.07);box-shadow:inset 0 0 0 1px rgba(230,209,174,.32)}
+/* Anleitung und Prüfseite: der eigene Eintrag unten in der Leiste ist markiert wie ein gewählter Unterpunkt (Vorlage Print & feed, Robert über den Oberchat 06.12.2026) */
+.cgl .rail .rfuss a[aria-current="page"],.cgl .rail .rfuss a[aria-current="page"]:hover{color:var(--tx);background:rgba(250,241,227,.07);box-shadow:inset 0 0 0 1px rgba(230,209,174,.32);border-radius:15px}
+@media (min-width:1200px){html.cg-leiste-zu .cgl .rail .r-unter{display:none}}

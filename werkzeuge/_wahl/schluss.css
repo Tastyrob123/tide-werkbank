@@ -1,0 +1,659 @@
+/* Schluss der Startseite TIDE: 20 Fassungen (Präfix wl-). Nur transform, Deckkraft und clip-path. wl-an setzt _wahl/schluss.js, sobald der Abschnitt im Blick ist. */
+main>.wsek>.wv>section.wl,main>section.wl{background:var(--wl-bg,var(--kalk))}
+.wl{--wl-u:calc(var(--ecke) + clamp(56px,6vw,100px));position:relative;overflow:clip;isolation:isolate}
+.wl-foto{position:absolute;inset:0;margin:0;z-index:-2;background:var(--f,#2b2716)}
+.wl-foto img,.wl-b img{width:100%;height:100%;object-fit:cover}
+.wl-b{position:relative;margin:0;overflow:hidden;background:var(--f,var(--stein))}
+.wl-fahrt img{transform:scale(1.08);transition:transform 3.2s var(--e1)}
+.wl-an .wl-fahrt img{transform:none}
+.wl-titel{font:400 clamp(42px,4.9vw,84px)/1.08 var(--titel);letter-spacing:-.006em;color:var(--kiefer);overflow-wrap:anywhere}
+.wl-satz{font-size:clamp(18px,1.35vw,21px);line-height:1.6;max-width:33em}
+.wl .zt+.wl-satz{margin-top:22px}
+.wl .knoepfe{justify-content:flex-start;margin-top:30px}
+.wl .buchen{margin-top:30px}
+.wl-hell{color:var(--kalk)}
+.wl-hell .wl-titel{color:var(--kalk)}
+.wl-hell .ak{color:var(--stein)}
+.wl .wl-satz{color:inherit}
+/* Leiste als Raster 2 × 2 (für schmale Spalten) */
+.wl .buchen.wl-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;max-width:640px;border-radius:30px;padding:10px;gap:8px}
+.wl .buchen.wl-raster .feld{justify-content:space-between}
+.wl .buchen.wl-raster .kn{margin:0;justify-content:space-between}
+@media (max-width:900px){.wl .buchen.wl-raster{grid-template-columns:minmax(0,1fr)}}
+
+/* 1 · Nebel, Satz oben rechts: dunkle Schrift auf dem Nebel, das Licht in den Bögen legt sich langsam dazu */
+.wl-1{min-height:max(700px,min(100vh,960px));color:var(--kiefer);display:flex}
+.wl-1::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 52% 70% at 80% 30%,rgba(236,232,228,.62),rgba(236,232,228,0) 72%)}
+.wl-1__licht{position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:soft-light;opacity:0;transition:opacity 3s ease .3s;
+  background:radial-gradient(ellipse 40% 34% at 18% 34%,rgba(255,176,80,.9),rgba(255,176,80,0) 70%)}
+.wl-an .wl-1__licht{opacity:1}
+.wl-1__w{width:100%;max-width:var(--breit);margin:0 auto;padding:calc(var(--pol) + 20px) var(--rand) var(--wl-u);display:flex;justify-content:flex-end;align-items:flex-start}
+.wl-1__t{width:min(100%,680px)}
+@media (max-width:900px){.wl-1{min-height:960px}.wl-1 .wl-foto img{object-position:4% 50%}.wl-1::after{background:linear-gradient(0deg,rgba(236,232,228,.92) 0%,rgba(236,232,228,.78) 42%,rgba(236,232,228,0) 66%)}.wl-1__w{align-items:flex-end;padding-top:calc(var(--pol) + 220px)}}
+
+/* 2 · Nachtbild, Laternenreihe: die Laternen gehen nacheinander an */
+.wl-2{--wl-bg:#1f1c10;min-height:max(720px,min(100vh,960px));display:flex;align-items:center;justify-content:center;text-align:center}
+.wl-2::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 50% 56% at 50% 48%,rgba(12,10,4,.62),rgba(12,10,4,.3) 60%,rgba(12,10,4,0) 82%)}
+.wl-2__t{width:min(100%,940px);padding:var(--pol) var(--rand) var(--wl-u)}
+.wl-2 .wl-satz{margin-left:auto;margin-right:auto}
+.wl-2 .knoepfe{justify-content:center}
+.wl-2__steg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;margin:34px auto 0;max-width:680px;font:500 13px/1.3 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--stein)}
+.wl-2__bahn{position:relative;display:flex;justify-content:space-between;align-items:center;height:30px}
+.wl-2__bahn::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(247,238,224,.42);transform:scaleX(0);transform-origin:left;transition:transform 1.8s var(--e1) .2s}
+.wl-an .wl-2__bahn::before{transform:none}
+.wl-2__bahn i{position:relative;width:9px;height:9px;border-radius:50%;background:#ffe3b0;opacity:.22;transform:scale(.7);transition:opacity .9s ease,transform .9s var(--e1);transition-delay:calc(500ms + var(--l)*170ms)}
+.wl-2__bahn i::after{content:"";position:absolute;inset:-15px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,206,130,.7),rgba(255,206,130,0));opacity:0;transform:scale(.4);transition:opacity 1.2s ease,transform 1.2s var(--e1);transition-delay:inherit}
+.wl-an .wl-2__bahn i,.wl-an .wl-2__bahn i::after{opacity:1;transform:none}
+@media (max-width:700px){.wl-2{min-height:860px}.wl-2 .wl-foto img{object-position:50% 60%}.wl-2__steg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:10px}.wl-2__bahn{grid-column:1/3;grid-row:1}.wl-2__steg span:first-child{text-align:left}.wl-2__steg span:last-child{text-align:right}}
+
+/* 3 · Wand aus vier: die Bilder setzen sich nacheinander zu einer Wand, die Tafel steigt darüber */
+.wl-3{--wl-bg:var(--grund2);padding-bottom:var(--wl-u)}
+.wl-3__wand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;height:clamp(520px,56vw,840px)}
+.wl-3__wand .wl-b{border-radius:var(--r3);transform:translateY(60px) scale(.86);transition:transform 1.6s var(--e1);transition-delay:calc(var(--i)*140ms)}
+.wl-3__wand .wl-b img{transform:scale(1.14);transition:transform 2.6s var(--e1);transition-delay:calc(var(--i)*140ms)}
+.wl-an .wl-3__wand .wl-b,.wl-an .wl-3__wand .wl-b img{transform:none}
+.wl-3__tafel{position:relative;z-index:2;width:min(780px,calc(100% - 2 * var(--rand)));margin:calc(-1 * clamp(140px,13vw,220px)) auto 0;background:var(--kalk);border-radius:var(--r1);
+  padding:clamp(32px,4vw,60px);text-align:center;box-shadow:0 40px 80px -40px rgba(37,33,15,.55)}
+.wl-3__tafel .wl-satz{margin-left:auto;margin-right:auto}
+.wl-3__tafel .knoepfe{justify-content:center}
+@media (max-width:760px){.wl-3__wand{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:64vw;height:auto}.wl-3__tafel{margin-top:-90px}}
+
+/* 4 · Bogen mittig, Text beidseits: der Bogen zieht sich von unten auf */
+.wl-4{padding:var(--pol) 0 var(--wl-u)}
+.wl-4__w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr) minmax(0,1.16fr);gap:clamp(24px,3.4vw,64px);align-items:end}
+.wl-4__bogen{height:clamp(560px,50vw,780px);border-radius:999px 999px var(--r2) var(--r2);clip-path:inset(38% 0 0 0);transition:clip-path 2.2s var(--e1)}
+.wl-4__bogen img{transform:scale(1.1);transition:transform 2.8s var(--e1)}
+.wl-an .wl-4__bogen{clip-path:inset(0 0 0 0)}.wl-an .wl-4__bogen img{transform:none}
+.wl-4__l{padding-bottom:8px}
+.wl-4 .wl-titel{font-size:clamp(40px,4.4vw,76px)}
+@media (max-width:900px){.wl-4__w{grid-template-columns:minmax(0,1fr);gap:28px}.wl-4__bogen{height:min(118vw,620px)}}
+
+/* 5 · Oliv links, Bild rechts: Kamerafahrt, warmes Licht legt sich über das Zimmer */
+.wl-5{--wl-bg:var(--olivbaum)}
+.wl-5.tapete::before{opacity:.12;filter:brightness(1.6)}
+.wl-5__w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:min(94vh,900px)}
+.wl-5__t{align-self:center;padding:var(--pol) clamp(28px,4vw,72px) var(--wl-u) max(var(--rand),calc((100vw - var(--breit)) / 2 + var(--rand)))}
+.wl-5__b{position:relative;overflow:hidden}
+.wl-5__b .wl-b{position:absolute;inset:0}
+.wl-5__licht{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:0;transition:opacity 3s ease .4s;background:radial-gradient(ellipse 60% 50% at 34% 64%,rgba(255,170,80,.85),rgba(255,170,80,0) 70%)}
+.wl-an .wl-5__licht{opacity:1}
+@media (max-width:900px){.wl-5__w{grid-template-columns:minmax(0,1fr)}.wl-5__b{order:-1;height:104vw}.wl-5__t{padding:52px var(--rand) var(--wl-u)}}
+
+/* 6 · Tide steigt: eine dunkle Wasserfläche mit Tide-Linie steigt einmal im Bild und bringt den Text mit */
+.wl-6{--wl-bg:#2b2716;min-height:max(720px,min(100vh,960px))}
+.wl-6__flut{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(130px,14vw,220px) 0 var(--wl-u);
+  background:linear-gradient(0deg,rgba(29,26,12,.9) 0%,rgba(29,26,12,.8) 50%,rgba(29,26,12,.4) 78%,rgba(29,26,12,0) 100%);transform:translateY(64%);transition:transform 2.8s cubic-bezier(.22,.8,.2,1)}
+.wl-an .wl-6__flut{transform:none}
+.wl-6__flut::before{content:"";position:absolute;left:0;right:0;top:clamp(78px,9vw,150px);height:1px;background:linear-gradient(90deg,rgba(247,238,224,0),rgba(247,238,224,.55) 18%,rgba(247,238,224,.55) 82%,rgba(247,238,224,0))}
+.wl-6__w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:end}
+@media (max-width:860px){.wl-6{min-height:880px}.wl-6 .wl-foto img{object-position:30% 30%}.wl-6__w{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+/* 7 · Titel über Panorama: das Bild zieht sich vom gerahmten Ausschnitt auf die ganze Breite auf */
+.wl-7{padding-top:var(--pol)}
+.wl-7__kopf{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:end;margin-bottom:clamp(40px,4.4vw,72px)}
+.wl-7 .wl-titel{font-size:clamp(52px,7.4vw,128px)}
+.wl-7__pan{height:clamp(440px,48vw,760px);clip-path:inset(14% var(--rand) 0 var(--rand) round var(--r1));transition:clip-path 2.4s var(--e1)}
+.wl-7__pan img{transform:scale(1.1);transition:transform 3.2s var(--e1)}
+.wl-an .wl-7__pan{clip-path:inset(0 0 0 0 round 0)}.wl-an .wl-7__pan img{transform:none}
+@media (max-width:860px){.wl-7__kopf{grid-template-columns:minmax(0,1fr);gap:4px}.wl-7__pan{height:110vw}}
+
+/* 8 · Drei Abendräume auf Oliv */
+.wl-8{--wl-bg:var(--olivbaum);padding:var(--pol) 0 var(--wl-u)}
+.wl-8.tapete::before{opacity:.12;filter:brightness(1.6)}
+.wl-8__kopf{text-align:center;max-width:900px;margin:0 auto clamp(40px,4.4vw,68px)}
+.wl-8__kopf .wl-satz{margin-left:auto;margin-right:auto}
+.wl-8__reihe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.wl-8__r{display:block;text-decoration:none;color:inherit;transform:translateY(70px);transition:transform 1.6s var(--e1);transition-delay:calc(var(--i)*150ms)}
+.wl-8__r .wl-b{aspect-ratio:4/5;border-radius:var(--r2)}
+.wl-8__r .wl-b img{transform:scale(1.12);transition:transform 2.6s var(--e1);transition-delay:calc(var(--i)*150ms)}
+.wl-an .wl-8__r,.wl-an .wl-8__r .wl-b img{transform:none}
+.wl-8__n{display:block;margin-top:18px;font:400 clamp(26px,2.2vw,36px)/1.1 var(--titel);letter-spacing:.04em}
+.wl-8__k{display:block;margin-top:6px;font:500 14px/1.4 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--stein)}
+.wl-8__fuss{margin-top:clamp(40px,4vw,60px)}.wl-8__fuss .knoepfe{justify-content:center;margin:0}
+@media (max-width:760px){.wl-8__reihe{grid-template-columns:minmax(0,1fr);gap:34px}.wl-8__r .wl-b{aspect-ratio:4/3}}
+
+/* 9 · Grossbild mit Einschub */
+.wl-9{--wl-bg:var(--grund2);padding:var(--pol) 0 var(--wl-u)}
+.wl-9__w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,80px);align-items:center}
+.wl-9__bilder{position:relative;padding:0 0 clamp(40px,4vw,70px) 0}
+.wl-9__gross{height:clamp(520px,46vw,720px);border-radius:var(--r1);clip-path:inset(30% 0 0 0 round var(--r1));transition:clip-path 2.2s var(--e1)}
+.wl-9__gross img{transform:scale(1.1);transition:transform 2.8s var(--e1)}
+.wl-an .wl-9__gross{clip-path:inset(0 0 0 0 round var(--r1))}.wl-an .wl-9__gross img{transform:none}
+.wl-9__klein{position:absolute;left:clamp(-90px,-5vw,-40px);bottom:0;width:32%;aspect-ratio:4/5;border-radius:var(--r2);box-shadow:0 34px 60px -30px rgba(37,33,15,.6);transform:translateY(90px);transition:transform 1.8s var(--e1) .45s}
+.wl-an .wl-9__klein{transform:none}
+@media (max-width:900px){.wl-9__w{grid-template-columns:minmax(0,1fr)}.wl-9__gross{height:96vw}.wl-9__klein{left:auto;right:16px;width:38%}}
+
+/* 10 · Zeichen über dem Titel: das Zeichen steigt aus dem Schlitz */
+.wl-10{--wl-bg:#3a2f22;min-height:max(720px,min(100vh,960px));display:flex;align-items:flex-end}
+.wl-10::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(20,16,8,.72) 0%,rgba(20,16,8,.56) 30%,rgba(20,16,8,.2) 50%,rgba(20,16,8,0) 64%),linear-gradient(0deg,rgba(20,16,8,.34),rgba(20,16,8,0) 40%)}
+.wl-10__w{width:100%;padding-top:var(--pol);padding-bottom:var(--wl-u)}
+.wl-10__t{max-width:660px}
+.wl-10__logo{overflow:hidden;width:clamp(150px,14vw,220px);margin-bottom:30px;color:var(--kalk)}
+.wl-10__logo span{display:block;transform:translateY(110%);transition:transform 1.4s var(--e1)}
+.wl-an .wl-10__logo span{transform:none}
+.wl-10__logo svg{display:block;width:100%;height:auto}
+@media (max-width:760px){.wl-10{min-height:880px}.wl-10 .wl-foto img{object-position:62% 50%}.wl-10::after{background:linear-gradient(0deg,rgba(20,16,8,.78),rgba(20,16,8,.35) 55%,rgba(20,16,8,0) 75%)}}
+
+/* 11 · Abendlicht legt sich, Tafel rechts */
+.wl-11{--wl-bg:#5b4636;min-height:max(720px,min(100vh,960px));display:flex;align-items:flex-end}
+.wl-11__licht{position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:soft-light;opacity:0;transition:opacity 3.2s ease .2s;
+  background:linear-gradient(180deg,rgba(255,150,110,.8) 0%,rgba(255,170,90,.5) 40%,rgba(255,170,90,0) 70%)}
+.wl-an .wl-11__licht{opacity:1}
+.wl-11__w{width:100%;display:flex;justify-content:flex-end;padding-top:var(--pol);padding-bottom:var(--wl-u)}
+.wl-11__tafel{width:min(100%,600px);background:var(--kalk);border-radius:var(--r1);padding:clamp(30px,3.4vw,52px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.wl-11 .wl-titel{font-size:clamp(40px,4vw,68px)}
+@media (max-width:760px){.wl-11{min-height:900px}.wl-11 .wl-foto img{object-position:24% 50%}}
+
+/* 12 · Zwei Hälften, zwei Wege */
+.wl-12{--wl-bg:#3a3022;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(94vh,900px)}
+.wl-12__h{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-start;min-height:640px}
+.wl-12__h .wl-fahrt img{transition-delay:calc(var(--i)*150ms)}
+.wl-12__h::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(20,16,8,.66) 0%,rgba(20,16,8,.3) 40%,rgba(20,16,8,0) 64%)}
+.wl-12__h+.wl-12__h{border-left:3px solid var(--kalk)}
+.wl-12__t{position:relative;padding:calc(var(--pol) + 10px) clamp(24px,4vw,72px) var(--wl-u);max-width:640px}
+.wl-12__k{font:400 clamp(44px,5vw,84px)/1.08 var(--titel);color:var(--kalk)}
+.wl-12__t .zt+.wl-satz{margin-top:16px}
+.wl-12__t .kn{margin-top:26px}
+@media (max-width:800px){.wl-12{grid-template-columns:minmax(0,1fr)}.wl-12__h{min-height:600px}.wl-12__h+.wl-12__h{border-left:0;border-top:3px solid var(--kalk)}.wl-12__h:first-child .wl-12__t{padding-bottom:64px}}
+
+/* 13 · Fünf Bögen, ein Bild: die Bögen steigen nacheinander zu einer Arkade */
+.wl-13{padding:var(--pol) 0 var(--wl-u)}
+.wl-13__reihe{--g:clamp(8px,1vw,16px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g);height:clamp(380px,36vw,560px)}
+.wl-13__bg{--k:var(--n);position:relative;overflow:hidden;border-radius:999px 999px var(--r3) var(--r3);background:var(--f);transform:translateY(26%);transition:transform 1.7s var(--e1);transition-delay:calc(var(--n)*120ms)}
+.wl-an .wl-13__bg{transform:none}
+.wl-13__bg img{position:absolute;top:0;height:100%;max-width:none;width:calc(500% + 4 * var(--g));left:calc(var(--k) * (-100% - var(--g)))}
+.wl-13__t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:end;margin-top:clamp(40px,4.4vw,68px)}
+@media (max-width:760px){.wl-13__reihe{grid-template-columns:repeat(3,minmax(0,1fr));height:96vw}.wl-13__bg:nth-child(1),.wl-13__bg:nth-child(5){display:none}.wl-13__bg{--k:var(--m)}
+  .wl-13__bg img{width:calc(300% + 2 * var(--g))}.wl-13__t{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+/* 14 · Zwei Bilder versetzt */
+.wl-14{padding:var(--pol) 0 var(--wl-u)}
+.wl-14__w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto;gap:clamp(24px,2.6vw,40px) clamp(28px,4vw,72px)}
+.wl-14__a{grid-row:1/3;min-height:clamp(620px,56vw,860px);border-radius:var(--r1)}
+.wl-14__t{align-self:end}
+.wl-14__c{aspect-ratio:4/3;border-radius:var(--r2)}
+.wl-14 .wl-b{transform:translateY(80px);transition:transform 1.6s var(--e1)}
+.wl-14 .wl-b img{transform:scale(1.12);transition:transform 2.6s var(--e1)}
+.wl-14__c,.wl-14__c img{transition-delay:.18s!important}
+.wl-an.wl-14 .wl-b,.wl-an.wl-14 .wl-b img{transform:none}
+@media (max-width:900px){.wl-14__w{grid-template-columns:minmax(0,1fr)}.wl-14__a{grid-row:auto;min-height:0;height:110vw}}
+
+/* 15 · Oliv, Fenster öffnet sich von der Mitte */
+.wl-15{--wl-bg:var(--kiefer);padding:var(--pol) 0 var(--wl-u)}
+.wl-15.tapete::before{opacity:.1;filter:brightness(1.8)}
+.wl-15__w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,96px);align-items:center}
+.wl-15__b{aspect-ratio:4/5;border-radius:var(--r1);clip-path:inset(20% 18% 20% 18% round var(--r1));transition:clip-path 2.2s var(--e1)}
+.wl-15__b img{transform:scale(1.14);transition:transform 2.8s var(--e1)}
+.wl-an .wl-15__b{clip-path:inset(0 0 0 0 round var(--r1))}.wl-an .wl-15__b img{transform:none}
+@media (max-width:900px){.wl-15__w{grid-template-columns:minmax(0,1fr)}.wl-15__b{order:-1}}
+
+/* 16 · Drei gestaffelt */
+.wl-16{--wl-bg:var(--grund2);padding:var(--pol) 0 var(--wl-u)}
+.wl-16__w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4.6vw,88px);align-items:center}
+.wl-16__stapel{position:relative;height:clamp(560px,50vw,760px)}
+.wl-16__stapel .wl-b{position:absolute;border-radius:var(--r2);box-shadow:0 34px 60px -34px rgba(37,33,15,.6);transform:translateY(90px);transition:transform 1.7s var(--e1);transition-delay:calc(var(--i)*160ms)}
+.wl-16__stapel .wl-b img{transform:scale(1.12);transition:transform 2.6s var(--e1);transition-delay:calc(var(--i)*160ms)}
+.wl-an .wl-16__stapel .wl-b,.wl-an .wl-16__stapel .wl-b img{transform:none}
+.wl-16__a{left:0;top:0;width:64%;height:58%}
+.wl-16__b{right:0;top:24%;width:54%;height:50%}
+.wl-16__c{left:12%;bottom:0;width:40%;height:38%}
+@media (max-width:900px){.wl-16__w{grid-template-columns:minmax(0,1fr)}.wl-16__stapel{height:124vw}}
+
+/* 17 · Bild oben, die Tafel mit der Leiste steigt darüber */
+.wl-17{padding-bottom:var(--wl-u)}
+.wl-17__b{height:clamp(480px,50vw,780px)}
+.wl-17__tafel{position:relative;z-index:2;margin-top:calc(-1 * clamp(120px,11vw,190px));background:var(--kalk);border-radius:var(--r1);padding:clamp(30px,3.6vw,56px);box-shadow:0 40px 80px -44px rgba(37,33,15,.55)}
+.wl-17__kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:end}
+.wl-17__kopf .zt+.wl-satz{margin-top:0}
+.wl-17 .buchen{margin-top:clamp(28px,3vw,40px)}
+@media (max-width:860px){.wl-17__kopf{grid-template-columns:minmax(0,1fr);gap:16px}.wl-17__b{height:100vw}.wl-17__tafel{margin-top:-80px}}
+
+/* 18 · Bullauge: das Bild öffnet sich vom runden Fenster aus */
+.wl-18{--wl-bg:var(--kiefer);min-height:max(720px,min(100vh,960px));display:flex;align-items:flex-end}
+.wl-18__b{clip-path:circle(13% at 50% 33%);transition:clip-path 2.6s cubic-bezier(.6,0,.2,1) .2s}
+.wl-18__b img{transform:scale(1.12);transition:transform 3.2s var(--e1) .2s}
+.wl-an .wl-18__b{clip-path:circle(120% at 50% 33%)}.wl-an .wl-18__b img{transform:none}
+.wl-18__w{width:100%;padding-top:var(--pol);padding-bottom:var(--wl-u)}
+.wl-18__tafel{width:min(100%,660px);background:var(--kalk);border-radius:var(--r1);padding:clamp(30px,3.4vw,52px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.wl-18 .wl-titel{font-size:clamp(40px,4vw,68px)}
+@media (max-width:760px){.wl-18{min-height:920px}.wl-18__b{clip-path:circle(22% at 50% 30%)}.wl-an .wl-18__b{clip-path:circle(140% at 50% 30%)}.wl-18 .wl-foto img{object-position:50% 20%}}
+
+/* 19 · Bild rechts angeschnitten, ein Streif Abendlicht zieht einmal darüber, Tafel links */
+.wl-19{--wl-bg:var(--grund2);padding:var(--pol) 0 var(--wl-u)}
+.wl-19__w{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.wl-19__b{grid-column:2;grid-row:1;position:relative;height:clamp(560px,52vw,800px);margin-right:0;border-radius:var(--r1) 0 0 var(--r1);overflow:hidden}
+.wl-19__b .wl-b{position:absolute;inset:0}
+.wl-19__streif{position:absolute;inset:-10% -60%;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(100deg,rgba(255,200,130,0) 30%,rgba(255,200,130,.85) 48%,rgba(255,200,130,0) 66%);transform:translateX(-60%);opacity:0;transition:transform 3.4s cubic-bezier(.4,0,.2,1) .3s,opacity .6s ease .3s}
+.wl-an .wl-19__streif{transform:translateX(60%);opacity:1}
+.wl-19__tafel{grid-column:1/2;grid-row:1;align-self:center;position:relative;z-index:2;margin-left:max(var(--rand),calc((100vw - var(--breit)) / 2 + var(--rand)));margin-right:calc(-1 * clamp(60px,8vw,140px));
+  background:var(--kalk);border-radius:var(--r1);padding:clamp(30px,3.4vw,54px);box-shadow:0 40px 80px -40px rgba(37,33,15,.5)}
+.wl-19 .wl-titel{font-size:clamp(40px,4.2vw,72px)}
+@media (max-width:900px){.wl-19__w{grid-template-columns:minmax(0,1fr)}.wl-19__b{grid-column:1;height:104vw;margin-left:var(--rand)}.wl-19__tafel{grid-column:1;grid-row:2;margin:-70px var(--rand) 0}}
+
+/* 20 · Luftbild, Satz oben, Leiste unten: langsame Fahrt von oben herab */
+.wl-20{--wl-bg:var(--kalk);min-height:max(760px,min(104vh,1000px));display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;color:var(--kiefer)}
+.wl-20 .wl-foto img{transform-origin:60% 70%;transform:scale(1.12);object-position:50% 78%}
+.wl-an.wl-20 .wl-foto img{transform:none}
+.wl-20::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#F7EEE0 0%,rgba(247,238,224,.97) 26%,rgba(247,238,224,.7) 40%,rgba(247,238,224,0) 56%)}
+.wl-20__t{width:min(100%,1180px);padding:calc(var(--pol) + 10px) var(--rand) 0}
+.wl-20__t .wl-satz{margin-left:auto;margin-right:auto}
+.wl-20__u{width:100%;display:flex;justify-content:center;padding:0 var(--rand) var(--wl-u)}
+@media (max-width:760px){.wl-20{min-height:940px}.wl-20 .wl-foto img{object-position:30% 70%}.wl-20::after{background:linear-gradient(180deg,#F7EEE0 0%,rgba(247,238,224,.97) 40%,rgba(247,238,224,.6) 52%,rgba(247,238,224,0) 66%)}}
+
+@media (prefers-reduced-motion:reduce){.wl *,.wl *::before,.wl *::after{transition:none!important;animation:none!important}}
+
+/* ============ Runde 2 (06.12.2026): Fassungen 21–40 im Stil der Seite. Heller Grund mit Tapete, Fotos mit runden Ecken,
+   Kalk-Tafel über der Kante eines grossen Fotos (zg2), Olivbaum-Tafel im Mosaik (wie Hero 9), Bogen sparsam. */
+.wl2{--wl-bg:var(--kalk);padding:var(--pol) 0 var(--wl-u)}
+.wl2-tafel{position:relative;background:var(--kalk);border-radius:var(--r1);padding:clamp(28px,3.2vw,52px);box-shadow:0 30px 60px -30px rgba(37,33,15,.45)}
+.wl2-tafel .wl-titel{font-size:clamp(38px,3.6vw,62px)}
+.wl2-oliv{position:relative;background:var(--olivbaum);color:var(--kalk);overflow:hidden}
+.wl2-oliv.tapete::before{opacity:.12;filter:brightness(1.6)}
+.wl2-oliv .wl-titel{color:var(--kalk)}.wl2-oliv .ak{color:var(--stein)}
+.wl2 .t3{color:var(--kiefer)}
+.wl2 .knoepfe.mitte,.wl2 .wl-mitte .knoepfe{justify-content:center}
+/* Mosaik-Zellen: setzen sich nacheinander zu einer Wand */
+.wl2-m{border-radius:var(--r3);transform:scale(.94);transition:transform 1.6s var(--e1);transition-delay:calc(var(--i,0)*120ms)}
+.wl2-m img{transform:scale(1.12);transition:transform 2.6s var(--e1);transition-delay:calc(var(--i,0)*120ms)}
+.wl-an .wl2-m,.wl-an .wl2-m img{transform:none}
+/* zg2 wie die Zimmer-Seite: grosses Bild, Tafel greift über die Kante, zwei kleine darunter */
+.wl2-zg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.wl2-zg__g{grid-column:1/9;grid-row:1}
+.wl2-zg__g .bild{height:100%;min-height:clamp(560px,48vw,740px);border-radius:var(--r1);box-shadow:0 30px 60px -36px rgba(37,33,15,.45)}
+.wl2-zg__s{grid-column:7/13;grid-row:1;position:relative;z-index:2;display:flex;flex-direction:column;gap:16px;padding-top:clamp(30px,4vw,60px)}
+.wl2-zg__k{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:auto;padding-left:calc(20% + 3px)}
+.wl2-zg__k .bild{aspect-ratio:4/3.2;border-radius:var(--r2);box-shadow:0 20px 40px -28px rgba(37,33,15,.45)}
+.wl2-zg--um .wl2-zg__g{grid-column:5/13}.wl2-zg--um .wl2-zg__s{grid-column:1/7}.wl2-zg--um .wl2-zg__k{padding:0 calc(20% + 3px) 0 0}
+@media (max-width:800px){.wl2-zg{grid-template-columns:minmax(0,1fr)}.wl2-zg__g,.wl2-zg__s{grid-column:1!important;grid-row:auto}.wl2-zg__g .bild{min-height:0;height:76vw}
+  .wl2-zg__s{margin:-48px 12px 0;padding:0}.wl2-zg__k{padding:0!important}}
+
+/* 21 · Grossbild links, Tafel rechts */
+.wl-21{--wl-bg:var(--grund2)}
+
+/* 22 · Mosaik, Olivtafel unten */
+.wl-22{padding:10px 10px calc(var(--ecke) + 10px)}
+.wl-22__m{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:clamp(320px,30vw,500px) auto;gap:10px}
+.wl-22__a{grid-column:1;grid-row:1}.wl-22__b{grid-column:2/4;grid-row:1}.wl-22__c{grid-column:4;grid-row:1}
+.wl-22__d{grid-column:1;grid-row:2}.wl-22__tafel{grid-column:2/4;grid-row:2}.wl-22__e{grid-column:4;grid-row:2}
+.wl-22__tafel{border-radius:var(--r3);padding:clamp(36px,4vw,64px) clamp(30px,3.6vw,60px)}
+@media (max-width:900px){.wl-22__m{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:58vw 44vw auto}
+  .wl-22__b{grid-column:1/3;grid-row:1}.wl-22__a{grid-column:1;grid-row:2}.wl-22__c{grid-column:2;grid-row:2}.wl-22__tafel{grid-column:1/3;grid-row:3}.wl-22__d,.wl-22__e{display:none}}
+
+/* 23 · Bogen links, Tafel greift über */
+.wl-23__w{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto;gap:16px}
+.wl-23__bogen{grid-column:1/7;grid-row:1/3;min-height:clamp(640px,56vw,860px)}
+.wl-23__klein{grid-column:8/13;grid-row:1;aspect-ratio:16/10;border-radius:var(--r2);align-self:start}
+.wl-23__tafel{grid-column:6/13;grid-row:2;align-self:end;z-index:2;margin-bottom:clamp(20px,3vw,48px)}
+@media (max-width:900px){.wl-23__w{grid-template-columns:minmax(0,1fr);gap:0}.wl-23__bogen,.wl-23__klein,.wl-23__tafel{grid-column:1;grid-row:auto}
+  .wl-23__bogen{min-height:0;height:118vw}.wl-23__tafel{margin:-70px 12px 0}.wl-23__klein{order:3;margin-top:16px;aspect-ratio:4/3}}
+
+/* 24 · Zwei Bögen, zwei Wege */
+.wl-24{--wl-bg:var(--grund2)}
+.wl-24__kopf{text-align:center;max-width:900px;margin:0 auto clamp(40px,4.6vw,72px)}
+.wl-24__kopf .wl-satz{margin-left:auto;margin-right:auto}
+.wl-24__wege{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,80px);max-width:1180px;margin:0 auto}
+.wl-24__bogen{aspect-ratio:4/4.6}
+.wl-24__weg h3{margin-top:26px}
+.wl-24__weg .wl-satz{margin-top:12px;font-size:clamp(17px,1.2vw,19px);line-height:1.58}
+.wl-24__weg .kn{margin-top:22px}
+@media (max-width:760px){.wl-24__wege{grid-template-columns:minmax(0,1fr);gap:56px}}
+
+/* 25 · Tafel über zwei Bildern */
+.wl-25__w{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
+.wl-25__l{grid-column:1/6;grid-row:1;height:clamp(560px,50vw,760px);border-radius:var(--r1)}
+.wl-25__r{grid-column:8/13;grid-row:1;height:clamp(440px,38vw,580px);margin-top:clamp(80px,9vw,160px);border-radius:var(--r1)}
+.wl-25__tafel{grid-column:4/10;grid-row:1;align-self:center;z-index:2;text-align:center}
+.wl-25__tafel .wl-satz{margin-left:auto;margin-right:auto}.wl-25__tafel .knoepfe{justify-content:center}
+@media (max-width:900px){.wl-25__w{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wl-25__l{grid-column:1;height:66vw}.wl-25__r{grid-column:2;height:54vw;margin-top:12vw}
+  .wl-25__tafel{grid-column:1/3;grid-row:2;align-self:auto;margin:-60px 10px 0}}
+
+/* 26 · Olivbaum, Satz und Leiste links, Bildpaar rechts */
+.wl-26{--wl-bg:var(--olivbaum)}
+.wl-26.tapete::before{opacity:.12;filter:brightness(1.6)}
+.wl-26__w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,96px);align-items:center}
+.wl-26__paar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.wl-26__paar .bild{aspect-ratio:3/4.4;border-radius:var(--r2)}
+.wl-26 .buchen+.knoepfe{margin-top:16px}
+@media (max-width:900px){.wl-26__w{grid-template-columns:minmax(0,1fr)}.wl-26__paar{gap:12px}}
+
+/* 27 · Titel mittig, drei Fenster darunter */
+.wl-27__kopf{text-align:center;max-width:980px;margin:0 auto clamp(44px,5vw,80px)}
+.wl-27__kopf .wl-satz{margin-left:auto;margin-right:auto}.wl-27__kopf .knoepfe{justify-content:center}
+.wl-27__reihe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:clamp(14px,1.6vw,24px);align-items:end}
+.wl-27__s{height:clamp(340px,30vw,470px);border-radius:var(--r2)}
+.wl-27__m{height:clamp(460px,40vw,620px)}
+@media (max-width:760px){.wl-27__reihe{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wl-27__m{grid-column:1/3;grid-row:1;height:112vw}.wl-27__s{height:58vw}}
+
+/* 28 · Grossbild rechts, Tafel links (MARISMA) */
+
+/* 29 · Mosaik, Olivtafel hoch */
+.wl-29{padding:10px 10px calc(var(--ecke) + 10px)}
+.wl-29__m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(2,clamp(300px,25vw,420px));gap:10px}
+.wl-29__a{grid-column:1;grid-row:1}.wl-29__tafel{grid-column:2;grid-row:1/3}.wl-29__b{grid-column:3/5;grid-row:1}
+.wl-29__c{grid-column:1;grid-row:2}.wl-29__d{grid-column:3;grid-row:2}.wl-29__e{grid-column:4;grid-row:2}
+.wl-29__tafel{border-radius:var(--r3);display:flex;flex-direction:column;justify-content:center;padding:clamp(30px,3vw,52px)}
+.wl-29 .wl-titel{font-size:clamp(38px,3.4vw,58px)}
+.wl-29 .wl-satz{font-size:clamp(17px,1.25vw,20px)}
+.wl-29__kn{flex-direction:column;align-items:flex-start}
+@media (max-width:900px){.wl-29__m{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:58vw auto 44vw}
+  .wl-29__b{grid-column:1/3;grid-row:1}.wl-29__tafel{grid-column:1/3;grid-row:2}.wl-29__a{grid-column:1;grid-row:3}.wl-29__c{grid-column:2;grid-row:3}.wl-29__d,.wl-29__e{display:none}}
+
+/* 30 · Hoher Bogen, Titel, Bildpaar */
+.wl-30{--wl-bg:var(--grund2)}
+.wl-30__w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:clamp(18px,2vw,28px) clamp(28px,4vw,72px)}
+.wl-30__bogen{grid-row:1/3;min-height:680px}
+.wl-30__t{align-self:end;padding-top:clamp(0px,3vw,40px)}
+.wl-30__preis{margin-top:18px;font:500 14px/1.5 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--olive)}
+.wl-30__paar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,1.6vw,22px)}
+.wl-30__paar .bild{aspect-ratio:4/3.4}
+@media (max-width:900px){.wl-30__w{grid-template-columns:minmax(0,1fr)}.wl-30__bogen{grid-row:auto;min-height:0;aspect-ratio:3/3.8}}
+
+/* 31 · Gross, zwei gestapelt, Satz */
+.wl-31__w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);gap:clamp(16px,2vw,28px);align-items:stretch}
+.wl-31__gross{min-height:clamp(560px,46vw,700px);border-radius:var(--r1)}
+.wl-31__mitte{display:grid;grid-template-rows:1fr 1fr;gap:clamp(16px,2vw,28px)}
+.wl-31__mitte .bild{border-radius:var(--r2)}
+.wl-31__t{display:flex;flex-direction:column;justify-content:center;padding-left:clamp(0px,1.6vw,24px)}
+.wl-31 .wl-titel{font-size:clamp(40px,3.8vw,64px)}
+@media (max-width:900px){.wl-31__w{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wl-31__t{grid-column:1/3;order:-1;padding:0 0 12px}
+  .wl-31__gross{grid-column:1/3;min-height:0;aspect-ratio:4/3.4}.wl-31__mitte{grid-column:1/3;grid-template-rows:none;grid-template-columns:1fr 1fr;gap:12px}.wl-31__mitte .bild{aspect-ratio:1}}
+
+/* 32 · Foto im Rahmen, Tafel links, Abendlicht legt sich über das Bild */
+.wl-32{--wl-bg:var(--grund2)}
+.wl-32__w{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.wl-32__b{grid-column:4/13;grid-row:1;position:relative;height:clamp(640px,56vw,820px);border-radius:var(--r1);overflow:hidden;background:var(--stein)}
+.wl-32__b .wl-b{position:absolute;inset:0}
+.wl-32__licht{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:0;transition:opacity 3.2s ease .3s;background:radial-gradient(ellipse 70% 60% at 34% 70%,rgba(255,176,90,.85),rgba(255,176,90,0) 70%)}
+.wl-an .wl-32__licht{opacity:1}
+.wl-32__tafel{grid-column:1/7;grid-row:1;align-self:center;z-index:2}
+.wl-32 .wl-titel{font-size:clamp(36px,3.4vw,56px)}
+.wl-32 .buchen+.knoepfe{margin-top:16px}
+@media (max-width:900px){.wl-32__w{grid-template-columns:minmax(0,1fr);gap:0}.wl-32__b{grid-column:1;height:104vw}.wl-32__tafel{grid-column:1;grid-row:2;margin:-70px 10px 0}}
+
+/* 33 · Kopfzeile, Bild im Rahmen, Leiste auf der Unterkante */
+.wl-33__kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:end;margin-bottom:clamp(36px,4vw,60px)}
+.wl-33__kopf .zt+.wl-satz{margin-top:0}
+.wl-33__bild{position:relative;height:clamp(480px,46vw,700px);border-radius:var(--r1);overflow:hidden;background:var(--stein)}
+.wl-33__bild .wl-b{position:absolute;inset:0}
+.wl-33__leiste{position:relative;z-index:2;display:flex;justify-content:center;margin-top:-40px}
+.wl-33 .wl-33__leiste .buchen{margin-top:0}
+.wl-33__leiste+.knoepfe{justify-content:center!important;margin-top:22px!important}
+@media (max-width:900px){.wl-33__kopf{grid-template-columns:minmax(0,1fr);gap:18px}.wl-33__kopf .zt+.wl-satz{margin-top:0}.wl-33__bild{height:110vw}.wl-33__leiste{margin:-60px 10px 0}}
+
+/* 34 · Olivbaum, Bögen beidseits, Satz in der Mitte */
+.wl-34{--wl-bg:var(--olivbaum)}
+.wl-34.tapete::before{opacity:.12;filter:brightness(1.6)}
+.wl-34__w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:center}
+.wl-34__bogen{height:clamp(520px,44vw,660px)}
+.wl-34__t{text-align:center}
+.wl-34__t .wl-satz{margin-left:auto;margin-right:auto}.wl-34__t .knoepfe{justify-content:center}
+@media (max-width:900px){.wl-34__w{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wl-34__bogen{grid-row:1;height:74vw}.wl-34__t{grid-column:1/3;grid-row:2;padding-top:40px}}
+
+/* 35 · Kopfzeile, Panorama, zwei kleine greifen über die Kante */
+.wl-35__kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,72px);align-items:end;padding-bottom:clamp(30px,3vw,44px);margin-bottom:clamp(36px,4vw,60px);border-bottom:1px solid rgba(37,33,15,.2)}
+.wl-35__kopf .zt+div .wl-satz{margin-top:0}
+.wl-35 .wl-titel{font-size:clamp(46px,5.6vw,96px)}
+.wl-35__gruppe{position:relative;padding-bottom:clamp(60px,6vw,100px)}
+.wl-35__pan{width:82%;height:clamp(460px,44vw,680px);border-radius:var(--r1);clip-path:inset(12% 10% 12% 10% round var(--r1));transition:clip-path 2.4s var(--e1)}
+.wl-35__pan img{transform:scale(1.1);transition:transform 3s var(--e1)}
+.wl-an .wl-35__pan{clip-path:inset(0 0 0 0 round var(--r1))}.wl-an .wl-35__pan img{transform:none}
+.wl-35__paar{position:absolute;right:0;bottom:0;width:34%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.wl-35__k{aspect-ratio:4/5;border-radius:var(--r2);box-shadow:0 30px 50px -30px rgba(37,33,15,.55);transform:translateY(80px);transition:transform 1.7s var(--e1);transition-delay:calc(.5s + var(--i,0)*140ms)}
+.wl-an .wl-35__k{transform:none}
+@media (max-width:900px){.wl-35__kopf{grid-template-columns:minmax(0,1fr);gap:18px}.wl-35__gruppe{padding:0}.wl-35__pan{width:100%;height:96vw}
+  .wl-35__paar{position:relative;width:auto;margin:-64px 16px 0;gap:12px}}
+
+/* 36 · Bogen öffnet sich zum Bild */
+.wl-36{--wl-bg:var(--grund2)}
+.wl-36__kopf{text-align:center;max-width:960px;margin:0 auto clamp(40px,4.6vw,72px)}
+.wl-36__kopf .wl-satz{margin-left:auto;margin-right:auto}
+.wl-36__b{height:clamp(520px,50vw,760px);clip-path:inset(0 34% 0 34% round 16vw 16vw 22px 22px);transition:clip-path 2.6s var(--e1)}
+.wl-36__b img{transform:scale(1.1);transition:transform 3.2s var(--e1)}
+.wl-an .wl-36__b{clip-path:inset(0 0 0 0 round 30px 30px 30px 30px)}.wl-an .wl-36__b img{transform:none}
+.wl .wl-36__kn{justify-content:center;margin-top:clamp(30px,3vw,44px)}
+@media (max-width:760px){.wl-36__b{height:120vw;clip-path:inset(0 20% 0 20% round 32vw 32vw 22px 22px)}}
+
+/* 37 · Satz links, Bild im hohen Bogen läuft zum Rand */
+.wl-37{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:clamp(760px,62vw,940px);padding:0}
+.wl-37__t{align-self:end;justify-self:end;width:100%;max-width:760px;padding:var(--pol) clamp(24px,4vw,64px) var(--wl-u) var(--rand)}
+.wl-37__b{margin:clamp(56px,6vw,96px) 0 0;border-radius:999px 0 0 0}
+.wl-37__b img{position:absolute;inset:0}
+.wl-37 .buchen+.knoepfe{margin-top:16px}
+@media (max-width:900px){.wl-37{grid-template-columns:minmax(0,1fr);min-height:0}.wl-37__b{order:-1;height:110vw;margin:40px 0 0 var(--rand)}.wl-37__t{padding:40px var(--rand) var(--wl-u);justify-self:stretch}}
+
+/* 38 · Olivtafel über Grossbild (ARVE) */
+.wl-38{--wl-bg:var(--grund2)}
+.wl-38__w{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.wl-38__b{grid-column:1/10;grid-row:1;height:clamp(600px,52vw,780px);border-radius:var(--r1)}
+.wl-38__tafel{grid-column:7/13;grid-row:1;align-self:center;z-index:2;border-radius:var(--r1);padding:clamp(30px,3.4vw,54px);box-shadow:0 40px 70px -36px rgba(37,33,15,.6)}
+.wl-38 .wl-titel{font-size:clamp(38px,3.6vw,62px)}
+@media (max-width:900px){.wl-38__w{grid-template-columns:minmax(0,1fr);gap:0}.wl-38__b{grid-column:1;height:100vw}.wl-38__tafel{grid-column:1;grid-row:2;margin:-70px 10px 0}}
+
+/* 39 · Drei Bilder, Tafel unter dem mittleren (Steghäuser) */
+.wl-39__w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto;gap:0 clamp(14px,1.6vw,24px)}
+.wl-39__s{grid-row:1/3;align-self:end;aspect-ratio:3/4.6;border-radius:var(--r2)}
+.wl-39__l{grid-column:1}.wl-39__r{grid-column:3}
+.wl-39__m{grid-column:2;grid-row:1;height:clamp(520px,46vw,700px);border-radius:var(--r1)}
+.wl-39__tafel{grid-column:2;grid-row:2;margin:calc(-1 * clamp(120px,11vw,180px)) clamp(16px,2.2vw,36px) 0;z-index:2;text-align:center}
+.wl-39__tafel .wl-satz{margin-left:auto;margin-right:auto}.wl-39__tafel .knoepfe{justify-content:center}
+.wl-39 .wl-titel{font-size:clamp(36px,3.2vw,54px)}
+@media (max-width:900px){.wl-39__w{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.wl-39__m{grid-column:1/3;height:100vw}.wl-39__tafel{grid-column:1/3;margin:-70px 10px 0}
+  .wl-39__s{grid-row:3;align-self:auto;margin-top:16px;aspect-ratio:3/4}.wl-39__l{grid-column:1}.wl-39__r{grid-column:2}}
+
+/* 40 · Zwei Bilder, Tafel über der Fuge */
+.wl-40__paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.wl-40__b{height:clamp(520px,46vw,720px);border-radius:var(--r1)}
+.wl-40__tafel{z-index:2;width:min(780px,calc(100% - 40px));margin:calc(-1 * clamp(140px,12vw,200px)) auto 0;text-align:center}
+.wl-40__tafel .wl-satz{margin-left:auto;margin-right:auto}.wl-40__tafel .knoepfe{justify-content:center}
+@media (max-width:760px){.wl-40__paar{gap:10px}.wl-40__b{height:72vw}.wl-40__tafel{width:calc(100% - 20px);margin-top:-60px}}
+
+@media (prefers-reduced-motion:reduce){.wl2-m,.wl2-m img,.wl-35__k,.wl-35__pan img,.wl-36__b img{transform:none!important}.wl-35__pan,.wl-36__b{clip-path:none!important;border-radius:var(--r1)}}
+
+/* ============ Runde 3 (06.12.2026): Fassungen 41–60, neue Anordnungen ohne Tafel über Foto und ohne Mosaik. */
+.wl3{--wl-bg:var(--kalk);padding:var(--pol) 0 var(--wl-u)}
+.wl3 .t3,.wl3 .t2{color:var(--kiefer)}
+/* eigenes Formular: Felder untereinander oder im Raster, Knopf darunter */
+.wl3-form{display:grid;gap:8px;margin-top:22px}
+.wl3-form .feld{justify-content:space-between}
+.wl3-form .kn{justify-content:space-between;margin-top:6px}
+
+/* 41 · Titel über die ganze Breite, Bild darunter */
+.wl-41__h{font-size:clamp(54px,9.2vw,168px);line-height:1.02;letter-spacing:-.015em}
+.wl-41__b{height:clamp(440px,50vw,800px);margin-top:clamp(36px,4vw,64px)}
+.wl-41__u{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:center;margin-top:clamp(36px,4vw,60px)}
+.wl .wl-41__u .knoepfe{margin-top:0;justify-content:flex-end}
+@media (max-width:860px){.wl-41__u{grid-template-columns:minmax(0,1fr);gap:0}.wl .wl-41__u .knoepfe{margin-top:26px;justify-content:flex-start}.wl-41__b{height:110vw}}
+
+/* 42 · Ruhige Fläche, ein Hochformat */
+.wl-42{--wl-bg:var(--grund2);padding-top:calc(var(--pol) + 30px)}
+.wl-42__w{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:center}
+.wl-42__t{grid-column:2/7}
+.wl-42__b{grid-column:8/12;aspect-ratio:4/5;border-radius:var(--r1)}
+@media (max-width:900px){.wl-42__w{grid-template-columns:minmax(0,1fr);gap:40px}.wl-42__t,.wl-42__b{grid-column:1}.wl-42__b{order:-1;width:82%;justify-self:center}}
+
+/* 43 · Bogenfenster in der Tapete */
+.wl-43__w{display:flex;flex-direction:column;align-items:center;text-align:center}
+.wl-43__bogen{width:clamp(280px,30vw,460px);aspect-ratio:3/4.1;margin:clamp(36px,4vw,60px) 0 clamp(30px,3vw,44px);box-shadow:inset 0 0 0 1px rgba(37,33,15,.06)}
+.wl-43 .wl-satz{margin-left:auto;margin-right:auto}
+.wl .wl-43 .knoepfe{justify-content:center}
+@media (max-width:760px){.wl-43__bogen{width:78vw}}
+
+/* 44 · Fünf Hochformate schliessen sich zu einer Wand */
+.wl-44__kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:end;margin-bottom:clamp(36px,4vw,60px)}
+.wl-44__kopf .zt+.wl-satz{margin-top:0}
+.wl-44__wand{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;height:clamp(380px,34vw,540px)}
+.wl-44__s{border-radius:var(--r3);transform:scale(.8) translateY(40px);transition:transform 1.7s var(--e1);transition-delay:calc(var(--i)*130ms)}
+.wl-44__s img{transform:scale(1.16);transition:transform 2.6s var(--e1);transition-delay:calc(var(--i)*130ms)}
+.wl-an .wl-44__s,.wl-an .wl-44__s img{transform:none}
+.wl-44__u{display:flex;flex-direction:column;align-items:center;margin-top:clamp(30px,3vw,48px)}
+.wl .wl-44__u .buchen{margin-top:0}.wl .wl-44__u .knoepfe{justify-content:center;margin-top:16px}
+@media (max-width:760px){.wl-44__kopf{grid-template-columns:minmax(0,1fr);gap:18px}.wl-44__wand{grid-template-columns:repeat(3,minmax(0,1fr));height:64vw}.wl-44__s:nth-child(1),.wl-44__s:nth-child(5){display:none}}
+
+/* 45 · Bild links Kante an Kante bis zum Rand */
+.wl-45__w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,96px);align-items:center}
+.wl-45__b{height:clamp(600px,54vw,820px);border-radius:0 var(--r1) var(--r1) 0}
+.wl-45__t{padding-right:max(var(--rand),calc((100vw - var(--breit)) / 2 + var(--rand)))}
+.wl-45 .wl-titel{font-size:clamp(40px,4.2vw,72px)}
+.wl .wl-45 .buchen+.knoepfe{margin-top:16px}
+@media (max-width:900px){.wl-45__w{grid-template-columns:minmax(0,1fr);gap:40px}.wl-45__b{height:104vw;margin-right:var(--rand)}.wl-45__t{padding:0 var(--rand)}}
+
+/* 46 · Olivbaum mit heller Anfrage-Karte */
+.wl-46{--wl-bg:var(--olivbaum)}
+.wl-46.tapete::before{opacity:.12;filter:brightness(1.6)}
+.wl-46__w{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,120px);align-items:center}
+.wl-46 .wl-titel{font-size:clamp(46px,5.6vw,96px)}
+.wl-46__karte{background:var(--kalk);color:var(--kiefer);border-radius:var(--r1);padding:12px 12px clamp(24px,2.6vw,36px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.wl-46__bild{aspect-ratio:16/9;border-radius:var(--r2)}
+.wl-46__form{padding:0 clamp(12px,1.6vw,24px)}
+.wl-46__tisch{padding:0 clamp(12px,1.6vw,24px);margin-top:8px}
+.wl-46__tisch .kn{width:100%;justify-content:space-between;background:none;color:var(--kiefer);box-shadow:inset 0 0 0 1px rgba(37,33,15,.22)}
+@media (max-width:900px){.wl-46__w{grid-template-columns:minmax(0,1fr);gap:40px}}
+
+/* 47 · Zwei gleich gebaute Tafeln: Zimmer und Tisch */
+.wl-47{--wl-bg:var(--grund2)}
+.wl-47__kopf{text-align:center;margin-bottom:clamp(36px,4vw,64px)}
+.wl-47__paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,36px);max-width:1180px;margin:0 auto}
+.wl-47__tafel{background:var(--kalk);border-radius:var(--r1);padding:12px 12px clamp(26px,2.8vw,40px);box-shadow:0 30px 60px -34px rgba(37,33,15,.4)}
+.wl-47__bild{aspect-ratio:16/10;border-radius:var(--r2)}
+.wl-47__in{padding:clamp(20px,2.2vw,30px) clamp(12px,1.8vw,26px) 0}
+.wl-47__s{margin-top:10px;font-size:clamp(17px,1.2vw,19px)}
+.wl-47 .wl3-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.wl-47 .wl3-form .kn{grid-column:1/3;justify-self:start}
+@media (max-width:760px){.wl-47__paar{grid-template-columns:minmax(0,1fr)}.wl-47 .wl3-form{grid-template-columns:minmax(0,1fr)}.wl-47 .wl3-form .kn{grid-column:1;justify-self:stretch}}
+
+/* 48 · Satz links, Bildreihe läuft aus dem rechten Rand */
+.wl-48__w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,72px);align-items:center;padding-left:max(var(--rand),calc((100vw - var(--breit)) / 2 + var(--rand)))}
+.wl-48 .wl-titel{font-size:clamp(40px,4.2vw,70px)}
+.wl-48__reihe{display:flex;gap:16px}
+.wl-48__b{flex:0 0 clamp(280px,22vw,400px);height:clamp(440px,40vw,600px);border-radius:var(--r2)}
+.wl-48__b:nth-child(2){margin-top:clamp(40px,4vw,70px)}
+@media (max-width:900px){.wl-48__w{grid-template-columns:minmax(0,1fr);padding-left:var(--rand);gap:40px}.wl-48__b{flex-basis:70vw;height:92vw}.wl-48__b:nth-child(2){margin-top:0}}
+
+/* 49 · Bildstreifen oben und unten, Satz in der Mitte */
+.wl-49{padding:0}
+.wl-49__streif{height:clamp(220px,22vw,340px)}
+.wl-49__t{text-align:center;max-width:1040px;padding-top:var(--pol);padding-bottom:var(--pol)}
+.wl-49 .wl-satz{margin-left:auto;margin-right:auto}
+.wl .wl-49 .knoepfe{justify-content:center}
+@media (max-width:760px){.wl-49__streif{height:56vw}}
+
+/* 50 · Vollbild, Kalk-Band unten über die ganze Breite */
+.wl-50{padding:0;--wl-bg:var(--kalk)}
+.wl-50__b{height:clamp(520px,56vw,820px)}
+.wl-50__band{position:relative;z-index:2;margin-top:calc(-1 * var(--ecke));border-radius:var(--ecke) var(--ecke) 0 0;background:var(--kalk);padding:clamp(48px,5vw,80px) 0 var(--wl-u)}
+.wl-50__w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,72px);align-items:start}
+.wl-50__w .zt+.wl-satz{margin-top:0;align-self:end;max-width:30em}
+.wl-50__u{grid-column:1/3;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.wl .wl-50__u .buchen{margin-top:0}.wl .wl-50__u .knoepfe{margin-top:0}
+@media (max-width:860px){.wl-50__b{height:100vw}.wl-50__w{grid-template-columns:minmax(0,1fr);gap:18px}.wl-50__u{grid-column:1;margin-top:12px}}
+
+/* 51 · Satz in der Mitte, vier Bilder in den Ecken */
+.wl-51__w{position:relative;min-height:clamp(760px,62vw,900px);display:flex;align-items:center;justify-content:center}
+.wl-51__e{position:absolute;border-radius:var(--r2)}
+.wl-51__a{left:var(--rand);top:0;width:22%;aspect-ratio:4/3}
+.wl-51__b{right:var(--rand);top:8%;width:17%;aspect-ratio:4/5}
+.wl-51__c{left:calc(var(--rand) + 5%);bottom:0;width:17%;aspect-ratio:4/5}
+.wl-51__d{right:var(--rand);bottom:0;width:23%;aspect-ratio:4/3}
+.wl-51__t{position:relative;z-index:1;width:min(640px,50%);text-align:center}
+.wl-51 .wl-titel{font-size:clamp(40px,4.2vw,70px)}
+.wl-51 .wl-satz{margin-left:auto;margin-right:auto}
+.wl .wl-51 .knoepfe{justify-content:center}
+@media (max-width:900px){.wl-51__w{min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wl-51__e{position:relative;left:auto!important;right:auto!important;top:auto;bottom:auto;width:auto;aspect-ratio:4/5!important}
+  .wl-51__t{grid-column:1/3;grid-row:1;width:auto;margin-bottom:28px}}
+
+/* 52 · Tag, Abend, Nacht als ein Band */
+.wl-52__kopf{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,4vw,60px)}
+.wl .wl-52__kopf .knoepfe{margin-top:0}
+.wl-52__band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;height:clamp(420px,38vw,580px);border-radius:var(--r1);overflow:hidden}
+.wl-52__b{transform:translateY(70px);transition:transform 1.6s var(--e1);transition-delay:calc(var(--i)*140ms)}
+.wl-52__b img{transform:scale(1.12);transition:transform 2.6s var(--e1);transition-delay:calc(var(--i)*140ms)}
+.wl-an .wl-52__b,.wl-an .wl-52__b img{transform:none}
+.wl-52__texte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(24px,2.6vw,36px)}
+.wl-52__x p{margin-top:10px;font-size:17px;line-height:1.55}
+@media (max-width:760px){.wl-52__band{grid-template-columns:minmax(0,1fr);height:auto}.wl-52__b{height:60vw}.wl-52__texte{grid-template-columns:minmax(0,1fr);gap:22px}}
+
+/* 53 · Zimmerliste, Hochformat am rechten Rand */
+.wl-53{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,96px);padding-bottom:0}
+.wl-53__t{padding-left:max(var(--rand),calc((100vw - var(--breit)) / 2 + var(--rand)));padding-bottom:var(--wl-u)}
+.wl-53__liste{margin-top:clamp(28px,3vw,44px);border-bottom:1px solid rgba(37,33,15,.2)}
+.wl-53__z{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto 40px;gap:16px;align-items:center;padding:18px 0;border-top:1px solid rgba(37,33,15,.2);text-decoration:none;color:inherit}
+.wl-53__n{font:400 clamp(24px,2vw,32px)/1.1 var(--titel)}
+.wl-53__d{font-size:17px;color:var(--olive)}
+.wl-53__p{font-size:18px;white-space:nowrap}
+.wl-53__z .kn__k{background:linear-gradient(180deg,#76623c,var(--olive))}.wl-53__z .kn__k svg{stroke:var(--kalk)}
+.wl-53__hinweis{margin-top:14px;font-size:16px;color:var(--olive)}
+.wl-53__b{margin-bottom:var(--ecke);border-radius:var(--r1) 0 0 var(--r1);min-height:560px}
+.wl-53__b img{position:absolute;inset:0}
+@media (max-width:900px){.wl-53{grid-template-columns:minmax(0,1fr);padding-top:0}.wl-53__b{order:-1;height:90vw;min-height:0;margin:0 0 40px var(--rand)}.wl-53__t{padding:0 var(--rand) var(--wl-u)}
+  .wl-53__z{grid-template-columns:minmax(0,1fr) auto 40px;row-gap:2px}.wl-53__d{grid-column:1;grid-row:2}.wl-53__p{grid-column:2;grid-row:1/3}.wl-53__z .kn__k{grid-column:3;grid-row:1/3}}
+
+/* 54 · Drei Teller Kante an Kante, Band in Olivbaum */
+.wl-54{--wl-bg:var(--olivbaum);padding:0}
+.wl-54__drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:clamp(420px,40vw,620px)}
+.wl-54__b{border-radius:0}
+.wl-54__b img{transition-delay:calc(var(--i)*140ms)}
+.wl-54__band{position:relative;padding:clamp(52px,5.4vw,88px) 0 var(--wl-u)}
+.wl-54__band.tapete::before{opacity:.12;filter:brightness(1.6)}
+.wl-54__w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:start}
+.wl-54__w .zt+div .wl-satz{margin-top:0}
+.wl-54 .wl-titel{font-size:clamp(40px,4.4vw,74px)}
+@media (max-width:860px){.wl-54__drei{height:56vw}.wl-54__w{grid-template-columns:minmax(0,1fr);gap:18px}}
+
+/* 55 · Der Steg als Linie bis zur Anfrage */
+.wl-55{--wl-bg:var(--grund2)}
+.wl-55__w{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,96px);align-items:stretch}
+.wl-55__b{min-height:clamp(620px,54vw,800px);border-radius:var(--r1)}
+.wl-55__t{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:12px 0 0 clamp(36px,3.4vw,56px)}
+.wl-55__t::before{content:"";position:absolute;left:0;top:18px;bottom:28px;width:2px;border-radius:2px;background:var(--olivholz);transform:scaleY(0);transform-origin:top;transition:transform 2.8s cubic-bezier(.45,0,.2,1) .3s}
+.wl-an .wl-55__t::before{transform:none}
+.wl-55__t .wl-satz+.wl-satz{margin-top:14px}
+.wl-55 .wl-titel{font-size:clamp(44px,5.4vw,92px)}
+@media (max-width:900px){.wl-55__w{grid-template-columns:minmax(0,1fr);gap:40px}.wl-55__b{min-height:0;height:110vw}.wl-55__t .knoepfe{margin-top:36px}}
+
+/* 56 · Zwei Töne, Bildpaar auf der Grenze */
+.wl-56{padding:0 0 var(--wl-u)}
+.wl-56__oben{background:var(--stein);padding:var(--pol) 0 clamp(200px,18vw,300px)}
+.wl-56__kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:end}
+.wl-56__kopf .zt+.wl-satz{margin-top:0}
+.wl-56__paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:calc(-1 * clamp(150px,14vw,240px))}
+.wl-56__b{aspect-ratio:4/3;border-radius:var(--r1);box-shadow:0 30px 60px -36px rgba(37,33,15,.45)}
+.wl .wl-56__kn{justify-content:center;margin-top:clamp(30px,3vw,44px)}
+@media (max-width:760px){.wl-56__kopf{grid-template-columns:minmax(0,1fr);gap:18px}.wl-56__oben{padding-bottom:130px}.wl-56__paar{grid-template-columns:minmax(0,1fr);margin-top:-100px;gap:12px}}
+
+/* 57 · Gewölbe über die ganze Breite */
+.wl-57__kopf{text-align:center;max-width:1000px;margin:0 auto clamp(36px,4vw,64px)}
+.wl-57__kopf .wl-satz{margin-left:auto;margin-right:auto}
+.wl-57__b{height:clamp(480px,46vw,700px);border-radius:50% 50% var(--r2) var(--r2) / 38% 38% var(--r2) var(--r2)}
+.wl .wl-57__kn{justify-content:center;margin-top:clamp(30px,3vw,44px)}
+@media (max-width:760px){.wl-57__b{height:110vw;border-radius:50% 50% var(--r2) var(--r2) / 30% 30% var(--r2) var(--r2)}}
+
+/* 58 · Drei Bildzeilen, Nachbarn */
+.wl-58__w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,5vw,96px);align-items:center}
+.wl-58__zeilen{display:grid;gap:clamp(16px,1.8vw,24px)}
+.wl-58__z{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,2.6vw,40px);align-items:center}
+.wl-58__b{aspect-ratio:3/2;border-radius:var(--r2)}
+.wl-58__z p{margin-top:8px;font-size:17px;line-height:1.55}
+@media (max-width:900px){.wl-58__w{grid-template-columns:minmax(0,1fr);gap:40px}.wl-58__z{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;align-items:start}.wl-58__z .t3{font-size:22px}.wl-58__z p{font-size:16px}}
+
+/* 59 · Satz links, drei schmale Bögen */
+.wl-59__w{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:clamp(32px,5vw,96px);align-items:center}
+.wl-59 .wl-titel{font-size:clamp(36px,3.4vw,58px)}
+.wl-59__reihe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.wl-59__b{height:clamp(460px,42vw,640px)}
+.wl-59__n{display:block;margin-top:14px;text-align:center;font:400 clamp(18px,1.4vw,22px)/1.2 var(--titel);letter-spacing:.06em}
+@media (max-width:900px){.wl-59__w{grid-template-columns:minmax(0,1fr);gap:40px}.wl-59__b{height:62vw}.wl-59__n{font-size:16px}}
+
+/* 60 · Geteilte Fläche, Olivbaum und Kalk, ein Bogen auf der Grenze */
+.wl-60{--wl-bg:linear-gradient(90deg,var(--olivbaum) 50%,var(--kalk) 50%)}
+.wl-60__w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:clamp(24px,3.4vw,60px);align-items:center}
+.wl-60__l{color:var(--kalk)}
+.wl-60__l .wl-titel{color:var(--kalk)}.wl-60__l .ak{color:var(--stein)}
+.wl-60 .wl-titel{font-size:clamp(38px,3.6vw,62px)}
+.wl-60__bogen{height:clamp(520px,44vw,660px);box-shadow:0 40px 70px -40px rgba(0,0,0,.6)}
+@media (max-width:900px){.wl-60{--wl-bg:var(--kalk);padding-top:0}.wl-60__w{grid-template-columns:minmax(0,1fr);gap:0;padding:0}
+  .wl-60__l{background:var(--olivbaum);padding:var(--pol) var(--rand) 150px}.wl-60__bogen{width:72%;height:96vw;justify-self:center;margin-top:-110px}.wl-60__r{padding:40px var(--rand) 0}}
+
+@media (prefers-reduced-motion:reduce){.wl-44__s,.wl-44__s img,.wl-52__b,.wl-52__b img,.wl-55__t::before{transform:none!important}}
+/* 53 · Robert 06.12.2026: Bild mittig in der Höhe, Knöpfe mittig in ihrem Bereich */
+@media (min-width:901px){.wl-53{padding-bottom:calc(var(--pol) + var(--ecke))}.wl-53__t{padding-bottom:0}.wl-53__b{margin-bottom:0}}
+.wl-53 .knoepfe{justify-content:center}

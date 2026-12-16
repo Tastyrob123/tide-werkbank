@@ -1,0 +1,306 @@
+{
+ "_hinweis": "Bildschirme der Werkzeuge für die Geräte in den Sälen (Robert 23.11.2026: Mockups je Abschnitt). Je Eintrag: g = Gerät (lap 1440 × 930, ipad 1180 × 885, tel 390 × 848, je @2x), u = Adresse des laufenden Werkzeugs (TIDE, über das Tor 9800), s = Schritte vor der Aufnahme ([klick, Text, genau, Bereich], [css, Wahl], [fokus, CSS, optionale Oberkante], [roll, px]). sichtbar = CSS der erwarteten Ansicht nach dem Klick. Aufnahme: node _werkzeuge/maison/geraete.js [name …] → roh/<name>.png, danach python3 bau.py.",
+ "bureau-lap": {
+  "g": "lap",
+  "u": "http://127.0.0.1:9800/_werkzeuge/bureau/?seite=index.html",
+  "s": [],
+  "sichtbar": "#ws-mitte iframe"
+ },
+ "bureau-tel": {
+  "g": "tel",
+  "u": "http://127.0.0.1:9800/index.html",
+  "sichtbar": "main .auftakt"
+ },
+ "carte-ipad": {
+  "g": "ipad",
+  "u": "http://127.0.0.1:9800/_werkzeuge/carte/",
+  "s": [
+   [
+    "css",
+    ".tab[data-z=\"kinilaw\"]"
+   ],
+   [
+    "fokus",
+    "#arbeit",
+    145
+   ]
+  ],
+  "sichtbar": "#reiter [data-z=\"kinilaw\"][aria-selected=\"true\"]"
+ },
+ "carte-tel": {
+  "g": "tel",
+  "u": "http://127.0.0.1:9800/restaurants.html",
+  "s": [
+   [
+    "fokus",
+    "#kinilaw",
+    90
+   ]
+  ],
+  "sichtbar": "#kinilaw"
+ },
+ "reception-chat": {
+  "g": "tel",
+  "u": "http://127.0.0.1:9800/_werkzeuge/reception/chat/probe.html",
+  "s": [
+   [
+    "css",
+    ".cc-knopf"
+   ]
+  ],
+  "sichtbar": ".cc-knopf[aria-expanded=\"true\"]"
+ },
+ "reception-tel": {
+  "g": "tel",
+  "u": "http://127.0.0.1:9800/_werkzeuge/reception/",
+  "s": [
+   [
+    "css",
+    ".nl-tab[data-gehe=\"eingang\"]"
+   ],
+   [
+    "roll",
+    180
+   ]
+  ],
+  "sichtbar": ".nl-tab.nl-an[data-gehe=\"eingang\"]"
+ },
+ "livre-lap": {
+  "g": "lap",
+  "u": "http://127.0.0.1:9800/_werkzeuge/livre/",
+  "s": [
+   [
+    "css",
+    ".dx-tab[data-gehe=\"bilder\"]"
+   ]
+  ],
+  "sichtbar": ".dx-tab[aria-current=\"page\"][data-gehe=\"bilder\"]"
+ },
+ "livre-ipad": {
+  "g": "ipad",
+  "u": "http://127.0.0.1:9800/_werkzeuge/livre/",
+  "s": [
+   [
+    "css",
+    ".dx-tab[data-gehe=\"dateien\"]"
+   ]
+  ],
+  "sichtbar": ".dx-tab[aria-current=\"page\"][data-gehe=\"dateien\"]"
+ },
+ "editor-ipad": {
+  "g": "ipad",
+  "u": "http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/",
+  "s": [
+   [
+    "css",
+    ".dk-tab[data-gehe=\"farben\"]"
+   ]
+  ],
+  "sichtbar": ".dk-tab[aria-current=\"page\"][data-gehe=\"farben\"]"
+ },
+ "editor-tel": {
+  "g": "tel",
+  "u": "http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/",
+  "s": [
+   [
+    "css",
+    ".dk-tab[data-gehe=\"schriften\"]"
+   ]
+  ],
+  "sichtbar": ".dk-tab[aria-current=\"page\"][data-gehe=\"schriften\"]"
+ },
+ "editor-tel2": {
+  "g": "tel",
+  "u": "http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/",
+  "s": [
+   [
+    "css",
+    ".dk-tab[data-gehe=\"fotos\"]"
+   ]
+  ],
+  "sichtbar": ".dk-tab[aria-current=\"page\"][data-gehe=\"fotos\"]"
+ },
+ "sticker-lap": {
+  "g": "lap",
+  "u": "http://127.0.0.1:9800/_werkzeuge/sticker/",
+  "s": [
+   [
+    "css",
+    "#msNav [data-ansicht=\"galerie\"]"
+   ],
+   [
+    "fokus",
+    "#galerie",
+    220
+   ]
+  ],
+  "sichtbar": "#galerie .ms-k, #galerie > *"
+ },
+ "imprimerie-ipad": {
+  "g": "ipad",
+  "u": "http://127.0.0.1:9800/_werkzeuge/imprimerie/",
+  "s": [
+   [
+    "css",
+    ".nl-ur[data-ansicht=\"newsletter\"]"
+   ]
+  ],
+  "sichtbar": ".nl-ur.an[data-ansicht=\"newsletter\"]"
+ },
+ "registre-tel": {
+  "g": "tel",
+  "u": "http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1",
+  "s": [
+   [
+    "css",
+    ".tab[data-gehe=\"buchung\"]"
+   ],
+   [
+    "roll",
+    -1000
+   ]
+  ],
+  "sichtbar": ".tab.an[data-gehe=\"buchung\"]"
+ },
+ "registre-tel2": {
+  "g": "tel",
+  "u": "http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1",
+  "s": [
+   [
+    "css",
+    ".tab[data-gehe=\"seiten\"]"
+   ],
+   [
+    "roll",
+    -1000
+   ]
+  ],
+  "sichtbar": ".tab.an[data-gehe=\"seiten\"]"
+ },
+ "registre-tel3": {
+  "g": "tel",
+  "u": "http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1",
+  "s": [
+   [
+    "css",
+    ".tab[data-gehe=\"verlauf\"]"
+   ],
+   [
+    "roll",
+    -1000
+   ]
+  ],
+  "sichtbar": ".tab.an[data-gehe=\"verlauf\"]"
+ },
+ "bureau-ipad": {
+  "g": "ipad",
+  "u": "http://127.0.0.1:9800/_werkzeuge/bureau/?ansicht=entwurf",
+  "sichtbar": "#ws-mitte:has([data-ws-spalte=\"vorher\"] iframe):has([data-ws-spalte=\"nachher\"] iframe)",
+  "s": [
+   [
+    "fokus",
+    "#ws-vergleich",
+    175
+   ]
+  ]
+ },
+ "bureau-tel2": {
+  "g": "tel",
+  "u": "http://127.0.0.1:9800/zimmer.html",
+  "sichtbar": "main .kopf h1"
+ },
+ "reception-lap": {
+  "g": "lap",
+  "u": "http://127.0.0.1:9800/_werkzeuge/reception/",
+  "s": [
+   [
+    "css",
+    ".nl-tab[data-gehe=\"nachgetragen\"]"
+   ]
+  ],
+  "sichtbar": ".nl-tab.nl-an[data-gehe=\"nachgetragen\"]"
+ },
+ "reception-tel2": {
+  "g": "tel",
+  "u": "http://127.0.0.1:9800/_werkzeuge/reception/",
+  "s": [
+   [
+    "css",
+    ".nl-tab[data-gehe=\"gefragt\"]"
+   ]
+  ],
+  "sichtbar": ".nl-tab.nl-an[data-gehe=\"gefragt\"]"
+ },
+ "livre-tel": {
+  "g": "tel",
+  "u": "http://127.0.0.1:9800/_werkzeuge/livre/",
+  "s": [
+   [
+    "css",
+    ".dx-tab[data-gehe=\"pruefung\"]"
+   ],
+   [
+    "roll",
+    330
+   ]
+  ],
+  "sichtbar": "#li-pr"
+ },
+ "livre-tel2": {
+  "g": "tel",
+  "u": "http://127.0.0.1:9800/_werkzeuge/livre/buch.html"
+ },
+ "editor-lap": {
+  "g": "lap",
+  "u": "http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/",
+  "s": [
+   [
+    "css",
+    ".dk-tab[data-gehe=\"texte\"]"
+   ]
+  ],
+  "sichtbar": ".dk-tab[aria-current=\"page\"][data-gehe=\"texte\"]"
+ },
+ "sticker-tel": {
+  "g": "tel",
+  "u": "http://127.0.0.1:9800/_werkzeuge/sticker/",
+  "s": [
+   [
+    "roll",
+    640
+   ]
+  ]
+ },
+ "imprimerie-lap": {
+  "g": "lap",
+  "u": "http://127.0.0.1:9800/_werkzeuge/imprimerie/",
+  "s": [
+   [
+    "css",
+    ".nl-ur[data-ansicht=\"hinweise\"]"
+   ],
+   [
+    "fokus",
+    ".stueck[data-kv=\"0\"]",
+    555
+   ]
+  ],
+  "sichtbar": ".nl-ur.an[data-ansicht=\"hinweise\"]"
+ },
+ "registre-lap": {
+  "g": "lap",
+  "u": "http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1",
+  "s": [
+   [
+    "css",
+    ".tab[data-gehe=\"herkunft\"]"
+   ],
+   [
+    "roll",
+    -1000
+   ]
+  ],
+  "sichtbar": ".tab.an[data-gehe=\"herkunft\"]"
+ },
+ "_bureau": "Vorher und nachher mit einer gespeicherten Textänderung in einer getrennten lokalen TIDE-Prüfkopie aufnehmen."
+}

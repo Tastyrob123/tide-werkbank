@@ -1,0 +1,122 @@
+{
+"art": "untersetzer",
+"format": "r95",
+"vorlagen": [
+{
+"id": "untersetzer-001",
+"titel": "Untersetzer · TIDE",
+"bereich": "Das Haus",
+"vorlage": "rund",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Boutique Hotel",
+"titel": "TIDE",
+"unter": "Övelgönne · Hamburg"
+},
+"rueck": {
+"vorlage": "rundliste",
+"inhalt": {
+"ueber": "Am Tresen",
+"titel": "Bar am Steg",
+"liste": [
+{
+"name": "Calamansi",
+"detail": "",
+"preis": ""
+},
+{
+"name": "Kokoswasser",
+"detail": "",
+"preis": ""
+},
+{
+"name": "Tuba",
+"detail": "",
+"preis": ""
+},
+{
+"name": "Rum",
+"detail": "",
+"preis": ""
+},
+{
+"name": "Bier",
+"detail": "",
+"preis": ""
+}
+]
+},
+"ton": "hell"
+}
+},
+{
+"id": "untersetzer-002",
+"titel": "Untersetzer · Bar am Steg",
+"bereich": "Bar am Steg",
+"vorlage": "rund",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Bar am Steg",
+"titel": "16–24 Uhr",
+"unter": "Unter Reet am Ende des Stegs"
+}
+},
+{
+"id": "untersetzer-003",
+"titel": "Untersetzer · Calamansi",
+"bereich": "Bar am Steg",
+"vorlage": "rund",
+"ton": "gruen",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "Bar am Steg",
+"titel": "Calamansi",
+"unter": "Getränke mit Calamansi"
+}
+},
+{
+"id": "untersetzer-004",
+"titel": "Untersetzer · Steg aus Teak",
+"bereich": "Das Haus",
+"vorlage": "rund",
+"ton": "dc",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"ueber": "80 Meter",
+"titel": "Steg aus Teak",
+"unter": "Ohne Lack verlegt"
+},
+"format": "q93"
+}
+]
+}

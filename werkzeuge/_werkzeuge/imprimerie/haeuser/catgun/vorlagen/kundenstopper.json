@@ -1,0 +1,72 @@
+{
+"art": "kundenstopper",
+"format": "a1h",
+"vorlagen": [
+{
+"id": "kundenstopper-001",
+"titel": "Kundenstopper · Bar am Steg",
+"bereich": "Bar am Steg",
+"vorlage": "buehne",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b09",
+"ueber": "Am Ende des Stegs",
+"titel": "Bar am Steg",
+"text": "24 Plätze am Tresen aus Teak, der zur Elbe zeigt",
+"aktion": "16 Uhr bis Mitternacht"
+}
+},
+{
+"id": "kundenstopper-002",
+"titel": "Kundenstopper · Drei Restaurants",
+"bereich": "Das Haus",
+"vorlage": "buehne",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b02",
+"ueber": "TIDE",
+"titel": "Drei Restaurants",
+"text": "KINILAW, MARISMA und ARVE",
+"aktion": ""
+}
+},
+{
+"id": "kundenstopper-003",
+"titel": "Kundenstopper · Frühstück",
+"bereich": "Das Haus",
+"vorlage": "buehne",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"bild": "b36",
+"ueber": "Strandterrasse",
+"titel": "Frühstück auf der Strandterrasse",
+"text": "Zum Frühstück gibt es Franzbrötchen.",
+"aktion": ""
+}
+}
+]
+}

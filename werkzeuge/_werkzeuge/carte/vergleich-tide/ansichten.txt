@@ -1,0 +1,33 @@
+# name | url-catgun | url-tide   (Karten & Preise · Menus & price lists; Grösse im Namen: @Breite×Höhe, sonst 1440×900; nach «!»: Aktion)
+# Cat & Gun hat drei Karten (Kitchen, Drinks, Coffee & juices), TIDE drei Restaurants (KINILAW, MARISMA, ARVE). Gegenstücke: Kitchen ↔ KINILAW, Drinks ↔ MARISMA, Coffee & juices ↔ ARVE.
+uebersicht | http://127.0.0.1:9729/_werkzeuge/carte/ | http://127.0.0.1:9800/_werkzeuge/carte/
+uebersicht@390x844 | http://127.0.0.1:9729/_werkzeuge/carte/ | http://127.0.0.1:9800/_werkzeuge/carte/
+karte-1 | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9800/_werkzeuge/carte/#kinilaw
+karte-1@390x844 | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9800/_werkzeuge/carte/#kinilaw
+karte-2 | http://127.0.0.1:9729/_werkzeuge/carte/#drinks | http://127.0.0.1:9800/_werkzeuge/carte/#marisma
+karte-2@390x844 | http://127.0.0.1:9729/_werkzeuge/carte/#drinks | http://127.0.0.1:9800/_werkzeuge/carte/#marisma
+karte-3 | http://127.0.0.1:9729/_werkzeuge/carte/#coffee-juices | http://127.0.0.1:9800/_werkzeuge/carte/#arve
+karte-1-website | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9800/_werkzeuge/carte/#kinilaw ! Knopf «Website» über der Vorschau
+karte-1-seite-2 | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9800/_werkzeuge/carte/#kinilaw ! «Seite 2»
+karte-1-punkte | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9800/_werkzeuge/carte/#kinilaw ! Schalter «Punkte»
+karte-1-erweitert | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9800/_werkzeuge/carte/#kinilaw ! «Erweitert», Klick auf einen Namen im Blatt
+karte-1-eintrag | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9800/_werkzeuge/carte/#kinilaw ! Stift an einem Gericht
+karte-1-neu | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9800/_werkzeuge/carte/#kinilaw ! «Eintrag hinzufügen» an einem Abschnitt
+karte-1-ueberall | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9800/_werkzeuge/carte/#kinilaw ! Beschreibung eines Gerichts ändern → «Überall ändern»
+karte-1-vorher-nachher | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9800/_werkzeuge/carte/#kinilaw ! nach einer Änderung «Vorher, nachher»
+karte-1-test-pdf | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9800/_werkzeuge/carte/#kinilaw ! «Test-PDF»
+karte-1-veroeffentlichen | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9800/_werkzeuge/carte/#kinilaw ! «Veröffentlichen»
+karte-1-fassungen | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9800/_werkzeuge/carte/#kinilaw ! «Fassungen» im Kopf, «In den Entwurf legen»
+fassungen | http://127.0.0.1:9729/_werkzeuge/carte/#versionen | http://127.0.0.1:9800/_werkzeuge/carte/#versionen
+fassungen@390x844 | http://127.0.0.1:9729/_werkzeuge/carte/#versionen | http://127.0.0.1:9800/_werkzeuge/carte/#versionen
+rundgang | http://127.0.0.1:9729/_werkzeuge/carte/?rundgang | http://127.0.0.1:9800/_werkzeuge/carte/?rundgang
+anleitung | http://127.0.0.1:9729/_werkzeuge/carte/anleitung.html | http://127.0.0.1:9800/_werkzeuge/carte/anleitung.html
+anleitung@390x844 | http://127.0.0.1:9729/_werkzeuge/carte/anleitung.html | http://127.0.0.1:9800/_werkzeuge/carte/anleitung.html
+pruefung | http://127.0.0.1:9729/_werkzeuge/carte/pruefung.html | http://127.0.0.1:9800/_werkzeuge/carte/pruefung.html
+pruefung@390x844 | http://127.0.0.1:9729/_werkzeuge/carte/pruefung.html | http://127.0.0.1:9800/_werkzeuge/carte/pruefung.html
+pruefung-herunterladen | http://127.0.0.1:9729/_werkzeuge/carte/pruefung.html | http://127.0.0.1:9800/_werkzeuge/carte/pruefung.html ! «Herunterladen» (alle Daten als JSON)
+pdf-1 | http://127.0.0.1:9729/_werkzeuge/carte/api/pdf?z=kitchen | http://127.0.0.1:9800/_werkzeuge/carte/api/pdf?z=kinilaw
+pdf-2 | http://127.0.0.1:9729/_werkzeuge/carte/api/pdf?z=drinks | http://127.0.0.1:9800/_werkzeuge/carte/api/pdf?z=marisma
+karte-3@390x844 | http://127.0.0.1:9729/_werkzeuge/carte/#coffee-juices | http://127.0.0.1:9800/_werkzeuge/carte/#arve
+pdf-3 | http://127.0.0.1:9729/_werkzeuge/carte/api/pdf?z=coffee-juices | http://127.0.0.1:9800/_werkzeuge/carte/api/pdf?z=arve
+website-seite | http://127.0.0.1:9729/_werkzeuge/carte/#kitchen | http://127.0.0.1:9800/_werkzeuge/carte/#arve ! Knopf «Website», Klick auf ein Gericht der Seite Restaurants öffnet die Karte ARVE und das Gericht

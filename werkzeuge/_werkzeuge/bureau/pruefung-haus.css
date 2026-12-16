@@ -1,0 +1,30 @@
+@import url("dash.css");   /* neuer Look wie das Werkzeug (Robert 24.11.2026); @import muss vor allen Regeln stehen */
+/* pruefung-haus.css · Prüfseite des Stamms im Kleid von Culinarium (28.10.2026, aus dem Vorbild Schäfli). Werte nur aus kleid/culinarium.css;
+   hier Grund, Kopf und Schrift der Seite, damit sie aussieht wie das Werkzeug des Hauses und nicht wie der Stamm. */
+body.wsp{margin:0;background-color:var(--wo-papier);background-image:none;color:var(--wo-tinte);font:15px/1.55 var(--wo-sans);-webkit-font-smoothing:antialiased}
+.wsp-kopf{background:var(--wo-tapete);color:#ffffff;border-bottom:1px solid var(--wo-linie-d)}
+.wsp .wsp-kopf .kap,.wsp .wsp-kopf .kap span{color:var(--wo-gold);font-family:var(--wo-mono)}
+.wsp-kopf__titel{color:#ffffff;font-family:var(--wo-titel);font-weight:460;letter-spacing:0}
+.wsp-kopf a:not(.wsp-taste){color:var(--wo-g1)}
+.wsp-kopf .wsp-taste{color:var(--wo-tief)}
+.wsp h2.t-zwischen{font-family:var(--wo-titel);font-weight:460;color:var(--wo-tief)}
+.wsp .kap span{color:var(--wo-akzent)}
+.wsp summary,.wsp b,.wsp strong,.wsp .wsp-punkt__t{font-weight:400}
+.wsp .wsp-lex summary{font-family:var(--wo-titel);font-size:18px;font-variation-settings:"SOFT" 100}
+/* Prüfung 23.11.2026 (Fehlerbuch 10a, keine halb leere Reihe): vier Reparaturen stehen zwei und zwei, nicht drei und eine */
+.wsp .wsp-reparaturen:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.wsp .wsp-reparaturen:has(>:nth-child(4):last-child){grid-template-columns:minmax(0,1fr)}}
+/* Neuer Look (26.11.2026): Glas wie im Werkzeug, Texte hell */
+body.wsp{background:transparent;color:var(--tx)}
+.wsp-kopf{background:rgba(15,14,8,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.wsp h2.t-zwischen{color:var(--tx)}
+.wsp .kap span{color:var(--gold1)}
+.wsp .wsp-satz,.wsp p{color:var(--tx2)}
+.wsp .wsp-punkt__t,.wsp summary,.wsp b{color:var(--tx)}
+.wsp .wsp-kopf .wsp-taste{color:#1a180c}
+/* Abnahme 28.11.2026: Knöpfe der Reparaturen. Helle Schrift auf dem goldenen Knopf war schwach zu lesen, nach dem ersten Klick («Press again to confirm»)
+   stand die Schrift dunkel auf dem dunklen Glas. Dunkel auf Gold wie «Back to the tool», hell auf dem Glas. */
+.wsp .wsp-taste{color:#1a180c}
+.wsp .wsp-taste[data-scharf]{color:var(--tx)}
+/* Oberchat G1 (28.11.2026): Feldtitel «Search the help» 13 px statt 12,5 px */
+.wsp label{font-size:13px}

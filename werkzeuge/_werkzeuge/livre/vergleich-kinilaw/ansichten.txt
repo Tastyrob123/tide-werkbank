@@ -1,0 +1,10 @@
+Übersicht | http://127.0.0.1:9729/_werkzeuge/livre/#start | http://127.0.0.1:9790/_werkzeuge/livre/#start
+Fotos | http://127.0.0.1:9729/_werkzeuge/livre/#bilder | http://127.0.0.1:9790/_werkzeuge/livre/#bilder
+Foto gross (Grössen) | http://127.0.0.1:9729/_werkzeuge/livre/#bilder/b24 | http://127.0.0.1:9790/_werkzeuge/livre/#bilder/b24
+Farbwerte | http://127.0.0.1:9729/_werkzeuge/livre/#farben | http://127.0.0.1:9790/_werkzeuge/livre/#farben
+Logo & Dateien | http://127.0.0.1:9729/_werkzeuge/livre/#dateien | http://127.0.0.1:9790/_werkzeuge/livre/#dateien
+Farbprüfung | http://127.0.0.1:9729/_werkzeuge/livre/#pruefung | http://127.0.0.1:9790/_werkzeuge/livre/#pruefung
+Kurzer Rundgang | http://127.0.0.1:9729/_werkzeuge/livre/?rundgang#start | http://127.0.0.1:9790/_werkzeuge/livre/?rundgang#start
+Anleitung | http://127.0.0.1:9729/_werkzeuge/livre/anleitung.html | http://127.0.0.1:9790/_werkzeuge/livre/anleitung.html
+Stilguide | http://127.0.0.1:9729/_werkzeuge/livre/stil/ | http://127.0.0.1:9790/_werkzeuge/livre/stil/
+Stilguide (alte Adresse) | http://127.0.0.1:9729/_werkzeuge/livre/buch.html | http://127.0.0.1:9790/_werkzeuge/livre/buch.html

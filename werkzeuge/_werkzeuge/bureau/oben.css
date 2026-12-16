@@ -1,0 +1,39 @@
+/* «To the top» je langem Bereich (Oberchat 07.12.2026, Robert: «… ganz oben rechts … To-the-Top, und dann bin ich wieder ganz oben … überall in allen Tools»).
+   Kopie von Menus (carte/look/oben.css). Knopf wie der Eintrag der Seitenleiste: goldener Pfeil nach oben, «To the top» in einer Zeile, 14 px, 500, Textfarbe.
+   Eigener Platz, nie über Inhalt oder einem anderen Knopf (wechsel/ZURUECK.md Regel 1, Prüfpunkt 47). Ablauf in oben.js. */
+.cg-oben-kn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(248,236,217,.18);
+  background:rgba(250,241,227,.06);color:var(--tx,#f6eddf);font-family:var(--sans,inherit);font-weight:500;font-size:14px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;cursor:pointer;
+  transition:background-color .3s,border-color .3s,opacity .25s ease,visibility 0s}
+.cg-oben-kn:hover{background:rgba(250,241,227,.12);border-color:rgba(230,209,174,.38)}
+.cg-oben-kn .ico{width:17px;height:17px;flex:none;fill:none;stroke:var(--gold1,#e6d1ae);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cg-oben-kn.cg-oben-aus{visibility:hidden;opacity:0;pointer-events:none;transition:opacity .25s ease,visibility 0s .25s}   /* Platz bleibt frei: nichts springt */
+@media (max-width:520px){.cg-oben-kn{width:40px;height:40px;padding:0}.cg-oben-kn>span{display:none}}   /* am Handy nur der Pfeil, wie in der Kopfleiste */
+
+/* Seite (ab 901 px): Kopfleiste, die beim Scrollen oben stehen bleibt (deckend, wie die Kopfleiste am Handy), über der Spalte rechts der Seitenleiste; links die Kennzeile */
+.cg-hochleiste{position:fixed;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box;height:64px;padding:10px 10px 10px 22px;
+  border-radius:0 0 22px 22px;border:1px solid rgba(248,236,217,.14);border-top:0;background-color:#15130c;background-image:linear-gradient(170deg,#1e1c13,#12110a 60%,#0f0e08);
+  box-shadow:inset 0 -1px 0 rgba(0,0,0,.3),0 20px 40px -30px rgba(0,0,0,.9);
+  transform:translateY(-8px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .25s ease,opacity .25s ease,visibility 0s .25s}
+.cg-hochleiste.da{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .25s ease,opacity .25s ease,visibility 0s}
+.cg-hochleiste__t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono,ui-monospace,monospace);font-size:13px;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3,rgba(246,237,223,.62))}
+@media (max-width:900px){.cg-hochleiste{display:none}}   /* am Handy steht der Knopf der Seite in der Kopfleiste #ws-oben */
+@media (prefers-reduced-motion:reduce){.cg-hochleiste,.cg-hochleiste.da{transform:none}}
+/* Solange die Kopfleiste steht, halten die stehenden Tafeln Abstand zu ihr (64 px Leiste + 20 px wie bisher), so liegt nie eine darunter */
+.dx-root .ws-vorschau.dx-wfl,.dx-root .ws-stellen.dx-wab{transition:top .25s ease}
+/* Nur stehende (sticky) Tafeln rücken (Robert 07.12.2026, Notice for guests: «… ist der bildschirm jetzt nach unten gegangen und hängt da vollkommen falsch»):
+   Die Vorschau neben einer Form (.ws-hl) und neben den Zeiten (.ws-zk__vs) steht mit position:relative im Fluss; dort hätte top sie um 84 px verschoben. */
+html.dx-hoch-da .dx-root .ws-vorschau.dx-wfl:not(:is(.ws-hl,.ws-zk__vs) > *),html.dx-hoch-da .dx-root .ws-stellen.dx-wab{top:84px}
+html.dx-hoch-da .dx-root .ws-stellen.dx-wab{max-height:calc(100dvh - 204px)}
+
+/* Vorschau: in ihrer Kopfzeile zwischen Titel und Umschalter Computer/Phone, so hoch wie der Umschalter */
+.dx-root .ws-vorschau__k .vsk__oben{margin-left:auto;height:34px}
+.dx-root .ws-vorschau__k .vsk__oben+.ws-wahl2{margin-left:10px}
+@media (max-width:520px){.dx-root .ws-vorschau__k .vsk__oben{width:34px}}   /* am Handy rund wie der Pfeil der Kopfleiste */
+
+/* Liste der Abschnitte: rechts in ihrer Kopfzeile, die dafür beim Scrollen der Liste stehen bleibt (deckend) */
+.dx-root .ws-stellen.mit-oben>.dx-kopf{position:sticky;top:-24px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-24px -22px 0;padding:24px 22px 14px;
+  background:#1e1b10;border-radius:22px 22px 0 0}
+@media (max-width:520px){.dx-root .ws-stellen.mit-oben>.dx-kopf{top:-20px;margin:-20px -16px 0;padding:20px 16px 12px}}
+
+/* Anleitung: in der stehenden Kopfleiste links neben «Back to the tool» */
+.an-kopf__in .an-oben{margin-left:auto}

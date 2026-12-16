@@ -1,0 +1,66 @@
+{
+"art": "etikett",
+"format": "et84",
+"vorlagen": [
+{
+"id": "etikett-001",
+"titel": "Kofferetikett · Övelgönne",
+"bereich": "Das Haus",
+"vorlage": "etikett",
+"ton": "dc",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"titel": "TIDE",
+"text": "Övelgönne\nHamburg",
+"unter": "53°33′ N · 10°00′ E"
+}
+},
+{
+"id": "etikett-002",
+"titel": "Kofferetikett · Steghaus",
+"bereich": "Die Zimmer",
+"vorlage": "etikett",
+"ton": "hell",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"titel": "Steghaus",
+"text": "Am Ende des Stegs",
+"unter": "TIDE"
+}
+},
+{
+"id": "etikett-003",
+"titel": "Kofferetikett · Lotsensuite",
+"bereich": "Die Zimmer",
+"vorlage": "etikett",
+"ton": "dunkel",
+"stil": {
+"ausr": "c",
+"rahmen": "ohne",
+"titel": 1,
+"zeichen": 1,
+"ecke": 2.4,
+"bild": 0.56
+},
+"inhalt": {
+"titel": "Lotsensuite",
+"text": "Oberstes Geschoss",
+"unter": "TIDE"
+}
+}
+]
+}
