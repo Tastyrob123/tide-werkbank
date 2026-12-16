@@ -2058,7 +2058,7 @@ async function neuerStand(fd) {
 function hausAusWebsite() {
   const uhr = z => /^(?:[01]?\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$|^24:00(?::00)?$/.test(z || '') ? z.split(':').slice(0, 2).join(':') : '';
   const woche = new Map([['Monday', 'Mo'], ['Tuesday', 'Di'], ['Wednesday', 'Mi'], ['Thursday', 'Do'], ['Friday', 'Fr'], ['Saturday', 'Sa'], ['Sunday', 'So']]);
-  return fetch(WURZEL + 'index.html', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').then(h => {
+  return fetch('/tide-werkbank/werkzeuge/index.html', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').then(h => {
     const m = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(h); if (!m) return;
     const j = JSON.parse(m[1]);
     const zeiten = [].concat(j.openingHoursSpecification || []).filter(Boolean).map(o => {

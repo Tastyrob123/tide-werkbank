@@ -9,7 +9,7 @@
   var FOTO = { msStart: 'b24', msEvents: 'b31', msAbteilungen: 'b24', msHinweise: 'b08', msNewsletter: 'b22',
     msFotos: 'b19', msMarke: 'b35', msLivre: 'b35', msMeine: 'b16', msFreigegeben: 'b26', msNeu: 'b36', msStuecke: 'b09', weg: 'b07', entwuerfe: 'b36' };
   /* Control panel: lokal auf seinem eigenen Server (Kleid WO_HAUS.wege), online daneben unter /tide-werkbank/werkzeuge/_werkzeuge/maison/ */
-  var REL = function (w) { return typeof w === 'string' && /^\/(?!\/)/.test(w) ? '../..' + w : w; };   /* imprimerie-F32: Wege des Kleids («/_werkzeuge/…») relativ */
+  var REL = function (w) { return typeof w === 'string' && /^\/(?!\/)/.test(w) ? (w.indexOf('/tide-werkbank/werkzeuge/') === 0 ? w : '../..' + w) : w; };   /* imprimerie-F32: Wege des Kleids («/_werkzeuge/…») relativ */
   var MAISON = REL(window.WO_HAUS && WO_HAUS.wege && WO_HAUS.wege.zentrale) || '../maison/';
   /* R05: die Website des Hauses (lokal über den Prüfserver unter /website/, online die Wurzel) */
   var WEBSITE = DS_HAUS.eigenerPort() ? '../../website/' : '../../';   /* imprimerie-F55: eigener Port aus dem Kleid */

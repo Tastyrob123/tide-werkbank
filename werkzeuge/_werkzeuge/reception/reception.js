@@ -111,7 +111,7 @@ function rasterFuellen() {
 let rasterBild = 0;
 addEventListener('resize', () => { if (!rasterBild) rasterBild = requestAnimationFrame(() => { rasterBild = 0; rasterFuellen(); }); });
 /* Prüfung 07.12.2026 reception-F66: Wurzel der Adresse ('/' oder '/<repo>/' unter einer Unteradresse); Bilder der Website und feste Wege hängen daran */
-const W0 = (p => { const i = p.indexOf('/tide-werkbank/werkzeuge/_werkzeuge/'); return i > 0 ? p.slice(0, i + 1) : '/'; })(location.pathname);
+const W0 = (p => { const i = p.indexOf('/tide-werkbank/werkzeuge/_werkzeuge/'); return i >= 0 ? p.slice(0, i + 25) : '/'; })(location.pathname);
 const LOKAL = /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);
 const STUBE = (window.NL_LEISTE && NL_LEISTE.tor) || !LOKAL ? W0 + '_werkzeuge/maison/' : /\/_werkzeuge\//.test(location.pathname) ? 'http://127.0.0.1:' + ((window.WO_HAUS || {}).ports || {}).zentrale + '/tide-werkbank/werkzeuge/_werkzeuge/maison/' : '/maison/';
 const SYM = {

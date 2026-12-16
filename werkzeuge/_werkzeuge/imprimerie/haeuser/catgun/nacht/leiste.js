@@ -19,7 +19,7 @@
   /* gemeinsam-F48 (09.12.2026): Namen der Einträge aus der einen Quelle im Kleid (WO_HAUS.leistennamen) */
   TOOLS.forEach(function (r) { r[1] = ((window.WO_HAUS && WO_HAUS.leistennamen) || {})[{ website: 'bureau', karten: 'carte', gaeste: 'reception', marke: 'livre', markeneditor: 'markenbuch-editor', editor: 'markenbuch-editor', sticker: 'sticker', druck: 'imprimerie', besuche: 'registre' }[r[0]]] || r[1]; });
   /* imprimerie-F32: Wege des Kleids beginnen mit «/» (/tide-werkbank/werkzeuge/_werkzeuge/…); relativ zum Haus gesetzt, damit sie auch unter einer Unteradresse stimmen (lokal gleiche Adresse) */
-  var rel = function (w) { return typeof w === 'string' && /^\/(?!\/)/.test(w) ? '../..' + w : w; };
+  var rel = function (w) { return typeof w === 'string' && /^\/(?!\/)/.test(w) ? (w.indexOf('/tide-werkbank/werkzeuge/') === 0 ? w : '../..' + w) : w; };
   /* Foto, Zeichen und Wortmarke des Kleids ebenso (WO_HAUS.foto, fotoKlein, zeichen, wortmarke); leiste.js läuft gleich nach kleid/catgun.js, vor allen Lesern */
   if (window.WO_HAUS) Object.keys(WO_HAUS).forEach(function (k) { if (typeof WO_HAUS[k] === 'string' && /^\/(assets|_werkzeuge)\//.test(WO_HAUS[k])) WO_HAUS[k] = rel(WO_HAUS[k]); });
   function wege() { var W = (window.WO_HAUS && WO_HAUS.wege) || {}, r = {}; Object.keys(W).forEach(function (k) { r[k] = rel(W[k]); }); return r; }
