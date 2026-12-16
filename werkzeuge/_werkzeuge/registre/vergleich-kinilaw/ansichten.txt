@@ -1,0 +1,24 @@
+# name | url-catgun | url-kinilaw   (Besucher · Visitors, beide mit Beispielzahlen; Grösse im Namen: @Breite×Höhe, sonst 1440×900; nach «!»: Aktion)
+start | http://127.0.0.1:9729/_werkzeuge/registre/#start | http://127.0.0.1:9790/_werkzeuge/registre/#start
+start@390x844 | http://127.0.0.1:9729/_werkzeuge/registre/#start | http://127.0.0.1:9790/_werkzeuge/registre/#start
+besuche | http://127.0.0.1:9729/_werkzeuge/registre/#besuche | http://127.0.0.1:9790/_werkzeuge/registre/#besuche
+besuche@390x844 | http://127.0.0.1:9729/_werkzeuge/registre/#besuche | http://127.0.0.1:9790/_werkzeuge/registre/#besuche
+herkunft | http://127.0.0.1:9729/_werkzeuge/registre/#herkunft | http://127.0.0.1:9790/_werkzeuge/registre/#herkunft
+herkunft@390x844 | http://127.0.0.1:9729/_werkzeuge/registre/#herkunft | http://127.0.0.1:9790/_werkzeuge/registre/#herkunft
+zeit | http://127.0.0.1:9729/_werkzeuge/registre/#zeit | http://127.0.0.1:9790/_werkzeuge/registre/#zeit
+zeit@390x844 | http://127.0.0.1:9729/_werkzeuge/registre/#zeit | http://127.0.0.1:9790/_werkzeuge/registre/#zeit
+seiten | http://127.0.0.1:9729/_werkzeuge/registre/#seiten | http://127.0.0.1:9790/_werkzeuge/registre/#seiten
+seiten@390x844 | http://127.0.0.1:9729/_werkzeuge/registre/#seiten | http://127.0.0.1:9790/_werkzeuge/registre/#seiten
+verlauf | http://127.0.0.1:9729/_werkzeuge/registre/#verlauf | http://127.0.0.1:9790/_werkzeuge/registre/#verlauf
+verlauf@390x844 | http://127.0.0.1:9729/_werkzeuge/registre/#verlauf | http://127.0.0.1:9790/_werkzeuge/registre/#verlauf
+buchung | http://127.0.0.1:9729/_werkzeuge/registre/#buchung | http://127.0.0.1:9790/_werkzeuge/registre/#buchung
+buchung@390x844 | http://127.0.0.1:9729/_werkzeuge/registre/#buchung | http://127.0.0.1:9790/_werkzeuge/registre/#buchung
+zaehlung | http://127.0.0.1:9729/_werkzeuge/registre/#zaehlung | http://127.0.0.1:9790/_werkzeuge/registre/#zaehlung
+zaehlung@390x844 | http://127.0.0.1:9729/_werkzeuge/registre/#zaehlung | http://127.0.0.1:9790/_werkzeuge/registre/#zaehlung
+besuche-filter-unterwegs!filter=buchung | http://127.0.0.1:9729/_werkzeuge/registre/#besuche | http://127.0.0.1:9790/_werkzeuge/registre/#besuche
+besuche-blatt!besuch | http://127.0.0.1:9729/_werkzeuge/registre/#besuche | http://127.0.0.1:9790/_werkzeuge/registre/#besuche
+rundgang!rundgang | http://127.0.0.1:9729/_werkzeuge/registre/?rundgang#start | http://127.0.0.1:9790/_werkzeuge/registre/?rundgang#start
+anleitung | http://127.0.0.1:9729/_werkzeuge/registre/anleitung.html | http://127.0.0.1:9790/_werkzeuge/registre/anleitung.html
+anleitung@390x844 | http://127.0.0.1:9729/_werkzeuge/registre/anleitung.html | http://127.0.0.1:9790/_werkzeuge/registre/anleitung.html
+tabelle!export | http://127.0.0.1:9729/_werkzeuge/registre/#start | http://127.0.0.1:9790/_werkzeuge/registre/#start
+seitenleiste-handy@390x844!rand | http://127.0.0.1:9729/_werkzeuge/registre/#start | http://127.0.0.1:9790/_werkzeuge/registre/#start

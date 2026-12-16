@@ -1,0 +1,143 @@
+/* Heros der Unterseiten (Robert 06.12.2026, gewählt auf wahl/hero/): Overview 3, Colours 2, Fonts 1, Photos 2, Lines 4, Logo & elements 1, Earlier versions 2.
+   Übernommen aus wahl/hero/hero.css (Präfix mh-). Das Bild steht im Kasten des früheren Fotos (.dk-wkb.mb-hero); Lage «rechts» oder «unten» (Band unter dem Text).
+   Auftritte wie auf der Wahlseite, gestartet mit dem Kopf (.mb-fest), jedes Mal; nach einer Eingabe (.steht) steht alles still. Nur transform und opacity. */
+.mb-hero{--mh-gold:#e6d1ae;--mh-tx2:rgba(246,237,223,.72);--mh-li:rgba(248,236,217,.1);--mh-e:cubic-bezier(.16,1,.3,1);
+  --mh-serif:"Gloock",Georgia,serif;--mh-mono:"CG Mono","DM Mono",ui-monospace,monospace;   /* Fehlerjagd 14.12.2026: CG Mono (Jost) zuerst, sonst gewann eine auf dem Rechner installierte DM Mono */ background:none!important;overflow:hidden;container-type:inline-size}
+.mb-hero::after{display:none!important}
+.mb-hero img{display:block}
+.mh-mono{font:400 13px/1.2 var(--mh-mono);letter-spacing:.18em;text-transform:uppercase}
+.mh-papier{background:#f7f0e5;color:#16140e}
+.mh-tinte{background:#16150e;color:#f6efe5}
+.mh-foto{position:relative;overflow:hidden;background:#1f1c11}
+.mh-foto img{width:100%;height:100%;object-fit:cover}
+
+/* Auftritte (Tempo der Wahlseite: Karten 1,3 s, Zeilen 1 s, Fotos 1,8 s Zoom 1,15 → 1, Füllen 1,4 s, Staffel 110 ms) */
+@keyframes mh-k-ein{from{opacity:0;transform:translateY(40px)}}
+@keyframes mh-z-ein{from{opacity:0;transform:translateY(16px)}}
+@keyframes mh-f-ein{from{transform:scale(1.05)}}
+@keyframes mh-k-weg{from{transform:translateY(40px)}}
+@keyframes mh-z-weg{from{transform:translateY(16px)}}
+@keyframes mh-fuellx{from{transform:scaleX(0)}}
+@keyframes mh-lauf{to{transform:translateX(-50%)}}
+@keyframes mh-laufz{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.dk-wkopf:not(.mb-fest):not(.steht) .mb-hero :is(.mh-k,.mh-z){opacity:0}
+/* Bilder nie aus dem Nichts (Oberchat 06.12.2026): Fotos und Karten mit Bild sind ab dem ersten Bild zu sehen, Fotos zoomen nur, Karten mit Bild steigen nur */
+.dk-wkopf:not(.mb-fest):not(.steht) .mb-hero .mh-f{transform:scale(1.05)}
+.dk-wkopf:not(.mb-fest):not(.steht) .mb-hero .mh-k:is(:has(img),.mh-stk:has([data-svg])){opacity:1;transform:translateY(40px)}
+.dk-wkopf:not(.mb-fest):not(.steht) .mb-hero .mh-z:has(img){opacity:1;transform:translateY(16px)}
+.dk-wkopf:not(.mb-fest):not(.steht) .mb-hero .mh-fx{transform:scaleX(0)}
+.dk-wkopf.mb-fest:not(.steht) .mb-hero .mh-k{animation:mh-k-ein 1.3s var(--mh-e) calc(var(--d,0ms) + min(var(--i,0),7) * 110ms) both}
+.dk-wkopf.mb-fest:not(.steht) .mb-hero .mh-k:is(:has(img),.mh-stk:has([data-svg])){animation-name:mh-k-weg}
+.dk-wkopf.mb-fest:not(.steht) .mb-hero .mh-z:has(img){animation-name:mh-z-weg}
+.dk-wkopf.mb-fest:not(.steht) .mb-hero .mh-z{animation:mh-z-ein 1s var(--mh-e) calc(var(--d,0ms) + min(var(--i,0),7) * 110ms) both}
+.dk-wkopf.mb-fest:not(.steht) .mb-hero .mh-f{animation:mh-f-ein .9s var(--mh-e) calc(var(--d,0ms) + min(var(--i,0),7) * 110ms) both}
+.dk-wkopf.mb-fest:not(.steht) .mb-hero .mh-fx{transform-origin:0 50%;animation:mh-fuellx 1.4s var(--mh-e) calc(var(--d,180ms) + min(var(--i,0),7) * 110ms) both}
+/* laufende Bänder (Photos, Lines): eigene Spur, damit der Auftritt des Bands die Laufbewegung nie ersetzt; gegenläufig mit .mh-rueck */
+.mh-spur{display:flex;width:max-content;animation:mh-lauf 70s linear infinite}
+.mh-spur.mh-rueck{animation-name:mh-laufz;animation-duration:80s}
+.mb-hero.mh-ruht .mh-spur{animation-play-state:paused}   /* F48: Kopf aus dem Bild, Bänder stehen */
+/* Die Transformationen in SVG-Zeichnungen gehören zum Motiv. */
+@media (prefers-reduced-motion:reduce){.mb-hero :not(:where(svg,svg *)){animation:none!important;opacity:1!important;transform:none!important}}
+
+/* Overview 3: Markenblatt in vier Feldern */
+.mh-o3{height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+.mh-o3>div{position:relative;border-radius:18px;overflow:hidden}
+.mh-o3 .mh-baender{display:flex;flex-direction:column}
+.mh-o3 .mh-baender i{flex:1;display:flex;align-items:center;padding:0 14px;font:400 13px/1 var(--mh-mono);letter-spacing:.12em;text-transform:uppercase;font-style:normal}
+.mh-o3 .mh-aa{display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px}
+.mh-o3 .mh-aa b{font:400 150px/.9 var(--mh-serif)}
+.mh-o3 .mh-stk{display:grid;place-items:center}
+.mh-o3 .mh-stk [data-svg]{display:block;width:78%}
+.mh-o3 .mh-stk svg{display:block;width:100%;height:auto}
+@container (max-width:440px){.mh-o3 .mh-aa{padding:10px}.mh-o3 .mh-aa b{font-size:64px}.mh-o3 .mh-baender i{padding:0 8px}}
+
+/* Colours 2: die Paletten im Entwurf */
+.mh-c2{height:100%;display:grid;grid-template-columns:repeat(var(--mh-spalten,3),minmax(0,1fr));gap:10px}
+.mh-c2>div{display:flex;flex-direction:column;min-height:0;border-radius:18px;overflow:hidden;border:1px solid var(--mh-li)}
+.mh-c2 header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;background:rgba(10,10,6,.55)}
+.mh-c2 header b{font:400 22px/1 var(--mh-serif)}
+.mh-c2 header span{font:400 13px/1 var(--mh-mono);color:var(--mh-tx2)}
+.mh-c2 i{flex:1;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font:400 13px/1 var(--mh-mono);font-style:normal;min-height:0;overflow:hidden;white-space:nowrap}
+.mh-c2 .dicht i span:last-child{display:none}
+.mh-c2 .weit i{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px}
+@container (max-width:440px){.mh-c2 header b{font-size:15px}.mh-c2 header{padding:8px}.mh-c2 .dicht i span{display:none}.mh-c2 .weit i{padding:0 8px}.mh-c2 .weit i span:last-child{display:none}.mh-c2 .weit i span{white-space:normal;line-height:1.15}}
+
+/* Fonts 1: vier Musterzeilen */
+.mh-s1{height:100%;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));background:#f7f0e5;color:#16140e}
+.mh-s1>div{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 30px;border-bottom:1px solid rgba(22,20,14,.12);min-width:0;overflow:hidden}
+.mh-s1>div:last-child{border-bottom:0}
+.mh-s1 .mh-mono{color:#40391a}
+.mh-s1 .mh-mono em{font-style:normal;color:#6c6960}
+.mh-s1 p{line-height:1.1;margin:0}
+@container (max-width:440px){.mh-s1>div{padding:0 14px;gap:4px}.mh-s1 p{font-size:15px!important;line-height:1.15}.mh-s1 .mh-mono{font-size:13px;letter-spacing:.08em}}
+
+/* Photos 2: Filmstreifen, zwei Bänder gegeneinander */
+.mh-p2{height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:hidden}
+.mh-p2 .mh-spur{gap:12px}
+.mh-p2 figure{flex:none;margin:0}
+.mh-p2 .mh-foto{width:230px;height:128px;border-radius:14px;flex:none}
+@container (max-width:440px){.mh-p2 .mh-foto{width:150px;height:100px}}
+
+/* Lines 4: laufende Zeilen */
+.mh-l4{height:100%;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden}
+.mh-l4 .mh-spur{gap:46px;align-items:center;animation-duration:90s}
+.mh-l4 .mh-spur.mh-rueck{animation-duration:100s}
+.mh-l4 .mh-spur span{font:400 60px/1.15 var(--mh-serif);white-space:nowrap}
+.mh-l4 .mh-spur span:nth-child(3n+2){color:var(--mh-gold)}
+.mh-l4 .mh-spur b{font:400 30px/1 var(--mh-serif);color:#40391a}
+@container (max-width:440px){.mh-l4 .mh-spur span{font-size:30px}.mh-l4 .mh-spur b{font-size:18px}.mh-l4 .mh-spur{gap:20px}}
+
+/* Logo & elements 1: die Wortmarke als Bauplan */
+.mh-e1{height:100%;position:relative;background:#f7f0e5;color:#16140e;display:grid;place-items:center;
+  background-image:linear-gradient(rgba(22,20,14,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(22,20,14,.07) 1px,transparent 1px);background-size:32px 32px}
+.mh-e1 .mh-wm{position:relative;width:calc(54% + 46px);padding-right:46px}
+.mh-e1 .mh-wmbg{display:block;width:100%;aspect-ratio:621/534}
+.mh-e1 .mh-wmbg svg{display:block;width:100%;height:100%}
+.mh-e1 .mh-wm::before{content:'';position:absolute;inset:-14px 32px -14px -14px;border:1px dashed #40391a}
+.mh-e1 .mh-masz{position:absolute;font:400 13px/1 var(--mh-mono);letter-spacing:.14em;color:#40391a;white-space:nowrap}
+.mh-e1 .mh-masz--b{left:calc(50% - 23px);top:-38px;transform:translateX(-50%)}
+.mh-e1 .mh-masz--h{right:0;top:50%;transform:translateY(-50%)}
+.mh-e1 .mh-unten{position:absolute;left:20px;right:20px;bottom:16px;display:flex;justify-content:space-between;font:400 13px/1 var(--mh-mono);letter-spacing:.14em;text-transform:uppercase;color:#6c6960}
+.mh-e1 .mh-unten b{color:#16140e;font-weight:400}
+
+/* Earlier versions 2: der Stapel der Fassungen */
+.mh-v2{height:100%;position:relative;perspective:1400px;background:radial-gradient(circle at 60% 40%,rgba(230,209,174,.1),transparent 60%)}
+.mh-v2 .mh-blatt{position:absolute;left:50%;top:57%;width:64%;height:74%;border-radius:14px;background:#f7f0e5;color:#16140e;padding:20px;display:flex;flex-direction:column;gap:12px;
+  transform:translate(-50%,-50%) translate3d(var(--x),var(--y),var(--zt)) rotate(var(--r));border:1px solid rgba(22,20,14,.18)}
+.mh-v2 .mh-blatt .mh-mono{color:#6c6960}
+.mh-v2 .mh-blatt b{font:400 26px/1 var(--mh-serif)}
+.mh-v2 .mh-blatt .mh-pal{display:flex;height:36px;border-radius:8px;overflow:hidden}
+.mh-v2 .mh-blatt .mh-pal i{flex:1}
+.mh-v2 .mh-blatt .mh-zeile{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;min-height:0}
+.mh-v2 .mh-blatt .mh-zeile .mh-foto{border-radius:8px}
+.mh-v2 .mh-blatt .mh-zeile .mh-wmbg{background:center/contain no-repeat;background-origin:content-box;padding:10px}
+.mh-v2 .mh-blatt.hinten{background:#eee0ca}
+.mh-v2 .mh-blatt.ganzhinten{background:#d9cdb9}
+/* schmal (Handy): Blätter tiefer und etwas breiter, damit das hinterste ganz im Bild steht und keine Kennzeile umbricht */
+@container (max-width:440px){.mh-v2 .mh-blatt{top:62%;width:70%;height:66%;padding:14px;gap:10px}.mh-v2 .mh-blatt .mh-mono{letter-spacing:.06em}.mh-v2 .mh-blatt b{font-size:22px}}
+
+/* ── Lage im Kopf ── Rechner: «rechts» = Bild rechts, 14 px vom Rand, rund, endet 20 px über der Reiterleiste; «unten» = Kennzeile, Titel und Satz
+   nebeneinander, darunter das Band, dann die Reiterleiste. Handy: Bild oben (mindestens so hoch wie auf der Wahlseite), Text und Reiter darunter. */
+html body.cg-dk #ansicht .dk-wkopf>.dk-wkb.mb-hero{-webkit-mask:none;mask:none;clip-path:none}
+@media (min-width:901px){
+  /* Text links in 47 % der Karte (wie auf der Wahlseite .94fr : 1.06fr), das Bild daneben; der Titel wächst mit der Karte bis 124 px */
+  html body.cg-dk #ansicht .dk-wkopf.mh-rechts{container-type:inline-size}
+  html body.cg-dk #ansicht .dk-wkopf.mh-rechts>.dk-wki{width:47%;max-width:none;box-sizing:border-box}
+  html body.cg-dk #ansicht .dk-wkopf.mh-rechts>.dk-wki>.dk-h{font-size:min(124px,9cqw)}
+  html body.cg-dk #ansicht .dk-wkopf.mh-rechts>.dk-wkb.mb-hero{top:14px;right:14px;left:47%;bottom:auto;width:auto;height:calc(var(--dk-ly,700px) - 34px);border-radius:22px}
+  html body.cg-dk #ansicht .dk-wkopf.mh-unten{flex-direction:column}
+  html body.cg-dk #ansicht .dk-wkopf.mh-unten>.dk-wki{order:1;flex:none;width:auto;max-width:none;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"k k" "t s" "st st";column-gap:56px;align-items:end;padding:36px 44px 20px}
+  html body.cg-dk #ansicht .dk-wkopf.mh-unten>.dk-wki>.dk-mono{grid-area:k;margin:0 0 20px}
+  html body.cg-dk #ansicht .dk-wkopf.mh-unten>.dk-wki>.dk-h{grid-area:t;margin:0}
+  html body.cg-dk #ansicht .dk-wkopf.mh-unten>.dk-wki>p{grid-area:s;margin:0 0 10px;max-width:520px}
+  html body.cg-dk #ansicht .dk-wkopf.mh-unten>.dk-wki>.dk-wkst{grid-area:st;margin-top:18px}
+  html body.cg-dk #ansicht .dk-wkopf.mh-unten>.dk-wkb.mb-hero{order:2;position:relative;inset:auto;width:auto;height:auto;flex:1 1 var(--mh-mh,260px);min-height:var(--mh-mh,260px);margin:0 20px 20px;border-radius:22px}   /* F17 (Prüfung 07.12.2026): 20 px über den Reitern wie bei Lage «rechts» (vorher 16) */
+  html body.cg-dk #ansicht .dk-wkopf.mh-unten>.dk-tabs{order:3}
+}
+@media (max-width:900px){
+  html body.cg-dk #ansicht .dk-wkopf:not(.dk-klein)>.dk-wkb.mb-hero{flex:1 0 var(--mh-mh,300px);width:auto;height:auto;margin:8px 8px 0;border-radius:20px}
+}
+
+/* TIDE Titelgrösse (Robert 15.12.2026): ein Mass für den Haupttitel aller Werkzeuge, 100 px bei 1440, im selben Verhältnis bei anderen Breiten, nie unter 52 px (390). */
+/* Ohne !important: titelPassen() in markenbuch.js verkleinert nur, wenn das längste Wort nicht in die Spalte passt. */
+html body.cg-dk #ansicht .dk-wkopf:not(.dk-klein) > .dk-wki > .dk-h.dk-h{font-size:max(52px, 6.9444vw)}

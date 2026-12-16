@@ -1,0 +1,257 @@
+/* Das Besucherbuch · Culinarium Hannover: Anschluss an die Oberfläche der Häuser (28.10.2026, aus der Taverne zum Schäfli übernommen, dort mit den Funden des
+   Demo-Checks 21.10.2026). Rahmen, Kopf, Rand, Leiste und Startbild kommen aus /tide-werkbank/werkzeuge/_werkzeuge/registre/_ob/ (grund.css, rahmen-buehne.css, kleid/culinarium.css).
+   Hier steht nur, was das Besucherbuch darin eigen hat: die Kennzahlen im Startbild wie Zahlen auf einem Plakat (Fraunces, darunter die Marke in DM Mono und
+   Kerzenlicht), der Zeitraum, das «C» der Wortmarke als Zeichen, der Raum ohne eigene Scrollfläche. Geladen nach dem Kleid.
+   Keine Pillen-Reihen: Wahlen und Knöpfe mit der Kante der Website (10 px). Bewegung nur über transform und opacity (Regel 55). */
+
+/* Raum: die Seite scrollt als Ganzes, nie eine Fläche für sich (UMSTELLUNG.md, Prüfen Punkt 3) */
+.rg .flaeche{overflow:visible;position:relative}
+.rg .flaeche:focus{outline:0}
+.rg .in{max-width:none;margin:0;padding:0 0 40px}
+.rg .wo-raum{min-height:60vh}
+
+/* Rand: Titel und Haus unten, sonst wie das Paket */
+.rg .rand__titel{margin:4px 8px 10px;font-size:13px}
+.rg .rand__titel::before{display:none}
+.rg .rand__haus{margin:14px 10px 2px;padding-top:12px}
+
+/* Startbild: das gemeinsame Startbild der Oberfläche, nichts eigen gestaltet. Die vier Kennzahlen stehen wie Zahlen auf einem Plakat des Hauses
+   (Zahl in der Titelschrift, darunter die Marke in Mono und Kerzenlicht), dazu der Zeitraum als Segment-Wahl des Pakets. */
+.wo-sb .wo-sb__kn{align-items:center}
+.wo-sb .buehne__chips{display:flex;flex-wrap:wrap;gap:26px;margin:0 0 0 12px;padding:0;list-style:none}
+.wo-sb .buehne__chips li{display:flex;flex-direction:column;list-style:none}
+.wo-sb .buehne__chips b{order:1;font:var(--wo-titel-g) 24px/1 var(--wo-titel);color:var(--wo-weiss);font-feature-settings:"lnum","tnum"}
+.wo-sb .buehne__chips span{order:2;margin-top:6px;font:400 13px/1.2 var(--wo-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--wo-gold)}
+.wo-sb .zeitraum{order:3}
+.wo-sb .zeitraum button{color:var(--wo-leise)}
+.wo-sb .zeitraum button[aria-pressed="true"]{color:var(--wo-tinte)}
+.rg .wahl3.wo-seg{padding:4px;border-radius:var(--wo-r1);background:linear-gradient(180deg,var(--wo-papier2),var(--wo-papier))}
+.rg .wahl3.wo-seg button{height:auto;padding:9px 16px;border-radius:var(--wo-r2);font:500 13px/1 var(--wo-sans)}
+.rg .wahl3.wo-seg button.an{background:linear-gradient(180deg,var(--wo-weiss),var(--wo-blatt));color:var(--wo-tinte)}
+
+/* Leiste: WO.leiste wie in den anderen Werkzeugen; nur «Dieses Gerät zählt nicht» zeigt gedrückt einen Rand */
+.wo-leiste .wo-kn[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--wo-gold)}
+
+/* Startfehler-Tür */
+.tuer-zu__kn{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+/* Meldungen über der Leiste */
+.rg .meldung{bottom:96px}
+@media (max-width:900px){
+  .rg .meldung{bottom:84px}
+  .wo-sb .buehne__chips{margin:12px 0 0;gap:20px}
+  .wo-sb .buehne__chips b{font-size:21px}
+  .wo-sb .zeitraum{width:100%;display:flex}
+  .wo-sb .zeitraum button{flex:1}
+  .detail{top:76px}
+  .wo-leiste #l-export{display:none}   /* Handy: «Als Tabelle sichern» steht unter der Besuchsliste (wie Carlton und Doldenhorn) */
+}
+
+/* Abstand unter dem Startbild (das Paket setzt keinen) */
+.rg .wo-sb{margin-bottom:34px}   /* Fehlerbuch 10a (20.10.2026): unter der Bühne mindestens 30 px Luft bis zu den ersten Kacheln */
+
+/* Robert 18.10.2026 18:58 «da kann man die texte nicht erkenen»: im Weg zur Buchung lag helle Schrift halb auf dem Balken, halb auf hellem Grund.
+   Jetzt steht die Schrift dunkel auf hellem Grund, der Balken läuft als schmale Spur darunter; lesbar bei 1 % wie bei 100 %. */
+.trichter li{padding:12px 16px 22px!important}
+.trichter li i{inset:auto 16px 9px 16px!important;height:6px!important;border-radius:3px!important;background:var(--nacht)!important}
+.trichter li::after{content:'';position:absolute;left:16px;right:16px;bottom:9px;height:6px;border-radius:3px;background:rgba(30,28,20,.1);z-index:-1}
+.trichter span,.trichter b{color:var(--tinte)!important;mix-blend-mode:normal!important}
+.trichter em{color:rgba(30,28,20,.66)!important;mix-blend-mode:normal!important}
+
+/* Handy: die vier Kennzahlen stehen in einer Reihe wie in der Vorlage (Prüfung 4, Abweichung 1: «On the way» stand allein in einer zweiten Reihe).
+   Die Marken bleiben 13 px, nur Sperrung und Abstand werden enger. Ist selbst das zu breit (unter 380 px), stehen die vier als Raster 2 × 2, nie 3 + 1. */
+@media (max-width:600px){
+  .wo-sb .buehne__chips{flex-wrap:nowrap;gap:14px}
+  .wo-sb .buehne__chips li{flex:0 0 auto}
+  .wo-sb .buehne__chips span{letter-spacing:.06em;white-space:nowrap}
+}
+/* Rechner schmal (901–1199 px, Tablet quer, kleine Laptops): engere Sperrung und kleinerer Abstand, damit die vier Kennzahlen in einer Reihe bleiben wie in der Vorlage
+   (Prüfung 5, Abweichung 2: bei 960–1160 px stand «On the way» allein in einer zweiten Reihe). Die Marken bleiben 13 px.
+   Unter 1000 px ist die Textspalte schmaler als die Reihe; dort stehen die vier als Raster 2 × 2 in der Spalte, nie 3 + 1 und nie über die Spalte hinaus. */
+@media (min-width:1000px) and (max-width:1199px){
+  .wo-sb .buehne__chips{flex-wrap:nowrap;gap:10px}
+  .wo-sb .buehne__chips li{flex:0 0 auto}
+  .wo-sb .buehne__chips span{letter-spacing:.04em;white-space:nowrap}
+}
+@media (min-width:901px) and (max-width:999px){
+  .wo-sb .buehne__chips{display:grid;grid-template-columns:repeat(2,max-content);gap:14px 30px}
+}
+@media (max-width:379px){
+  .wo-sb .buehne__chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 14px}
+}
+
+/* Handy: die Zierzeile «Le Registre · Culinarium» bricht um statt abgeschnitten zu enden (am Rechner passt sie in eine Zeile) */
+@media (max-width:600px){
+  .wo-sb .wo-sb__zier span{white-space:normal;overflow:visible;line-height:1.6}
+  .wo-sb .wo-sb__zier i{display:none}
+}
+
+/* Bilder in jeder Liste in der Grösse aus dem Werkzeug-Master («Bilder in jeder Liste», 20.10.2026): Listenzeile 104 × 78, Handy 72 × 54, nie die alten
+   58 × 46 (das Schlössli stand noch auf 56 × 42). Gilt für Besuche (Seite, auf der der Besuch begann, Land klein darauf), Seiten, Ranglisten und den Weg. */
+.rg .sbild{width:104px;height:78px;border-radius:var(--wo-r2)}
+.rg .mit-bild{gap:16px}
+.rg .weg .sbild{width:72px;height:54px;border-radius:var(--wo-r3)}
+.rg .besuch__b,.rg .besuch__b .sbild{width:104px;height:78px}
+.rg .besuch__b .sbild{border-radius:var(--wo-r2)}
+.rg .besuch{grid-template-columns:104px minmax(0,1fr) auto;gap:22px}   /* Spalte so breit wie das Bild, das Land ragt 8 px hinaus: Luft zum Text */
+@media (max-width:600px){
+  .rg .sbild,.rg .besuch__b,.rg .besuch__b .sbild{width:72px;height:54px}
+  .rg .weg .sbild{width:72px;height:54px}
+  .rg .besuch{grid-template-columns:72px minmax(0,1fr) auto;gap:16px}
+  .rg .mit-bild{gap:12px}
+}
+
+/* Handy: die fünf Wahlen über der Besuchsliste brachen als runder Klumpen um (3 + 2 + 1, abgerundet wie eine Pille). Jetzt ein ruhiges Raster:
+   «Alle» über die ganze Breite, darunter zwei mal zwei gleich breite Felder; Ecken wie die Knöpfe des Hauses (10 px). */
+@media (max-width:700px){
+  .rg .wahl3.wo-seg.wahl3--filter{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:var(--wo-r1)}
+  .rg .wahl3.wo-seg.wahl3--filter button{border-radius:var(--wo-r2);white-space:normal;text-align:center;padding:11px 8px;line-height:1.25}
+  .rg .wahl3.wo-seg.wahl3--filter button:first-child{grid-column:1/-1}
+  /* Weg durch die Website: Bild über dem Namen, damit Namen wie «Dirty Chicken» nie mitten im Wort brechen (Fehlerbuch 10a: Wörter nie mitten getrennt) */
+  .rg .weg .mit-bild{flex-direction:column;align-items:flex-start;gap:8px}
+  .rg .weg .mit-bild>span{overflow-wrap:normal;word-break:normal;hyphens:manual}
+}
+
+/* Verlauf, «Woche für Woche»: bei 920–1180 px (zwei Blätter nebeneinander, Rand offen) war die Zeile 328 px breit und ragte bis zu 59 px aus dem Fenster
+   (selbst gefunden 21.10.2026, auch in der Vorlage des Schlössli). Jetzt rückt «n zum Platz» unter den Balken, nichts ragt hinaus. */
+.rg .zwei>*{min-width:0}
+@media (min-width:701px) and (max-width:1180px){
+  .rg .wochen li{grid-template-columns:96px minmax(24px,1fr) 40px;gap:4px 10px}
+  .rg .wochen li em{grid-column:2/-1;text-align:left}
+}
+
+/* Demo-Check 21.10.2026 (selbst gefunden, Messung + Bild): seit die Listenbilder 104 × 78 gross sind, hatte der Name in den Ranglisten keinen Platz mehr.
+   «Am meisten angesehen» zeigte schon bei 1440 px «Bar & Smoker…», «Gruppen und…», bei 920–1240 px fast nur noch Bilder; «Gekommen über» kürzte auf
+   «Direkt aufg…», «Guide Mich…»; in der Besuchsliste fehlte die Dauer («5 Min. …»). Jetzt brechen Namen um (nie mitten im Wort), die Spalte mit Bild ist breiter,
+   und Blätter mit Bildlisten sowie der Vergleich stehen bei 701–1240 px untereinander (Lösung Schlössli-Demo-Check für den Vergleich). */
+.rg .rang__n{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;word-break:normal;hyphens:manual}
+.rg .rang__n small{overflow:visible;text-overflow:clip}
+.rg .rang__n .mit-bild>span{overflow-wrap:normal;word-break:normal;hyphens:manual}
+.rg .rang li:has(.mit-bild){grid-template-columns:minmax(0,2fr) minmax(48px,1fr) auto 42px}
+.rg .besuch__n b,.rg .besuch__n small{white-space:normal;overflow:visible;text-overflow:clip}
+.rg .besuch__ortende{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+@media (min-width:701px) and (max-width:1240px){
+  .rg .zwei:has(.vergleich),.rg .zwei:has(.rang .mit-bild){grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .rg .rang li:has(.mit-bild){grid-template-columns:minmax(0,1.6fr) minmax(36px,.7fr) auto 34px}
+}
+/* Zierzeile «Das Besucherbuch · Taverne zum Schäfli» endete im Schäfli bei 901–1240 px als «… Taverne zum…» (Demo-Check 21.10.2026): bricht dort um wie am Handy */
+@media (min-width:601px) and (max-width:1240px){
+  .wo-sb .wo-sb__zier span{white-space:normal;overflow:visible;line-height:1.6}
+  .wo-sb .wo-sb__zier i{display:none}
+}
+
+/* Culinarium: das «C» der Wortmarke als Zeichen (fast quadratisch, nicht hoch wie das Lamm der Vorlage) */
+.rg .zt{width:30px;height:32px}
+/* Trichter «Der Weg zum Platz»: Balken in Nacht auf hellem Grund (Linie in Tinte), Text dunkel; Werte nur aus dem Kleid */
+.trichter li::after{background:rgba(30,28,20,.1)}
+.trichter em{color:var(--wo-leise)!important}
+
+/* ===== Abnahme-Tor 6, 30.10.2026 ===== */
+/* 1 «Am meisten angesehen»: Bild links über zwei Zeilen, Seitenname und «im Schnitt» rechts daneben untereinander; Balken und Zahl stehen mittig zu diesem Block */
+.rg .rang__n:has(.mit-bild){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center}
+.rg .rang__n .mit-bild{display:contents}
+.rg .rang__n:has(.mit-bild) .sbild{grid-row:1/3;grid-column:1}
+.rg .rang__n:has(.mit-bild) .mit-bild>span{grid-column:2;align-self:end}
+.rg .rang__n:has(.mit-bild)>small{grid-column:2;align-self:start;margin-top:2px}
+.rg .rang__n:has(.mit-bild):not(:has(>small)) .sbild{grid-row:auto}
+.rg .rang__n:has(.mit-bild):not(:has(>small)) .mit-bild>span{align-self:center}
+@media (max-width:600px){.rg .rang__n:has(.mit-bild){column-gap:12px}}
+/* 2 «So wird gezählt»: beide Karten auf einer Oberkante (der Abstand für untereinander gilt nicht nebeneinander) */
+.rg .zwei>.liste-txt+.liste-txt{margin-top:0}
+/* 3 Kennzahlen bis 1240 px in zwei Reihen: jede Bezeichnung einzeilig, alle Zahlen gleich gross auf einer Linie */
+@media (min-width:601px) and (max-width:1240px){.rg .zahlen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rg .zahlen .mono{white-space:nowrap}
+/* 4 Seiten-Tabelle: Köpfe einzeilig, «Aufrufe» rechtsbündig über seiner Zahlenspalte */
+.rg .zeile--kopf>span{white-space:nowrap}
+.rg .zeile>span:nth-child(2){text-align:right}
+@media (min-width:1241px){.rg .zeile{grid-template-columns:minmax(0,2fr) 76px minmax(60px,1.3fr) 150px 96px}}
+/* Köpfe alle gleich klein (die Zeit- und Platz-Spalte gab ihnen die Grösse der Werte) */
+.rg .zeile--kopf>span{font-size:13px}
+/* 13/21 (cu-messlauf): Zeitwerte nie umbrechen; 621–1240 px ohne Balkenspalte, damit der Seitenname Platz hat (bei 1000 px zerfiel er in Silben) */
+.rg .zeile>span:nth-child(4){white-space:nowrap}
+@media (min-width:621px) and (max-width:1240px){.rg .zeile{grid-template-columns:minmax(0,1fr) 76px 150px 96px}.rg .zeile>span:nth-child(3){display:none}}
+/* Handy: Bild links über zwei Zeilen, rechts daneben Name und «… im Schnitt» untereinander, Aufrufe rechts; Namen brechen nie im Wort */
+@media (max-width:620px){
+  .rg .zeile:not(.zeile--kopf){grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;row-gap:2px}
+  .rg .zeile:not(.zeile--kopf) .zeile__n,.rg .zeile:not(.zeile--kopf) .zeile__n>b,.rg .zeile:not(.zeile--kopf) .mit-bild{display:contents}
+  .rg .zeile:not(.zeile--kopf) .sbild{grid-row:1/3;grid-column:1}
+  .rg .zeile:not(.zeile--kopf) .mit-bild>span{grid-column:2;grid-row:1;align-self:end;overflow-wrap:normal;word-break:normal;hyphens:manual}
+  .rg .zeile:not(.zeile--kopf)>.zeile__z{grid-column:3;grid-row:1/3}
+  .rg .zeile:not(.zeile--kopf)>span:nth-child(4){display:block;grid-column:2;grid-row:2;align-self:start}
+  .rg .zeile:not(.zeile--kopf)>span:nth-child(4)::after{content:'\00a0 average'}
+  .rg .zeile--kopf{grid-template-columns:minmax(0,1fr) auto}
+  .rg .zeile--kopf>span:nth-child(n+3){display:none}
+}
+/* 7 Hero-Satz schmaler, damit er nicht über das Schild im Foto läuft; 8 ausgewogen, kein Wort allein in der letzten Zeile */
+@media (min-width:901px){.rg .wo-sb__satz{max-width:44ch}}
+.rg .wo-sb__satz{text-wrap:pretty}
+/* B5 «Zuletzt zu Besuch» am Handy: Zeit in der ersten Zeile, Seiten und Dauer darunter, nie ein Trenner am Zeilenende */
+.rg .besuch__n small i{font-style:normal}
+@media (max-width:600px){.rg .besuch__n small .besuch__w{display:block}.rg .besuch__n small .besuch__t{display:none}}
+
+/* ===== cu-messlauf, Abnahme-Tor 6 Teil 2/3, 30.10.2026 ===== */
+/* 14 Verlauf am Handy: «3:48 Min.» bleibt in einer Zeile */
+.rg .vergleich .vz>:is(b,em){white-space:nowrap}
+@media (max-width:620px){.rg .vergleich .vz{grid-template-columns:minmax(0,1fr) 80px 80px}}
+/* 16 Kennzahlen-Band am Handy: Etiketten einzeilig, Zahlen auf einer Linie */
+@media (max-width:620px){
+  .rg .band{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);column-gap:14px}
+  .rg .band>div{align-content:space-between}
+  .rg .band .mono{letter-spacing:.08em}   /* Schrift 13 px (Mac-Prüfung 23.11.2026): lange Etiketten «From the Philippines» brechen um */
+}
+/* 17 Besuche-Filter am Handy: eine Leiste zum Wischen, alle Wahlen gleich gebaut, keine ungleichen Reihen */
+@media (max-width:600px){
+  .rg .wahl3.wo-seg.wahl3--filter{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity;max-width:100%}
+  .rg .wahl3.wo-seg.wahl3--filter::-webkit-scrollbar{display:none}
+  .rg .wahl3.wo-seg.wahl3--filter button{flex:none;white-space:nowrap;padding:11px 14px;scroll-snap-align:start}
+  .rg .wahl3.wo-seg.wahl3--filter button:first-child{grid-column:auto}
+}
+/* 15 Besuche-Liste: Zeit in der ersten Zeile, Seiten und Dauer darunter, bei jeder Breite (die Liste ist auch am Rechner schmal); nie ein «·» am Zeilenende */
+.rg .besuch__n small .besuch__w{display:block}.rg .besuch__n small .besuch__t{display:none}
+/* 22 Niedrige Fenster (bis 760 px hoch, z. B. 1000 × 650): die Leiste «Du siehst Beispielwerte» kommt erst nach dem ersten Scrollen, vorher deckte sie Zeitraum-Wahl und Zahlen im Startbild */
+@media (max-height:760px){
+  .rg #leiste{transition:transform .5s var(--wo-feder,cubic-bezier(.2,.8,.2,1))}
+  .rg:not(.rg-gerollt) #leiste{transform:translateY(calc(100% + 40px))}
+}
+/* 23 Ranglisten bei 701–1240 px untereinander wie die Listen mit Bild (nebeneinander war für Name, Balken, Zahl und Anteil kein Platz); die Namensspalte richtet sich nach dem längsten Namen der Liste, Balken danach; kein Name klebt am Balken oder bricht um */
+@media (min-width:701px) and (max-width:1240px){.rg .zwei:has(.rang){grid-template-columns:minmax(0,1fr)}}
+@media (min-width:621px) and (max-width:1240px){
+  .rg .rang:not(:has(.mit-bild)){grid-template-columns:auto minmax(40px,1fr) auto 42px;column-gap:12px}
+  .rg .rang:not(:has(.mit-bild))>li{grid-column:1/-1;grid-template-columns:subgrid}
+  .rg .rang:not(:has(.mit-bild)) .rang__n{white-space:nowrap}
+}
+/* 24 Kennzahlen «Zum Platz» bei 621–1240 px: jedes Etikett hat zwei Zeilen Platz, die Zahlen stehen auf einer Linie */
+@media (min-width:621px) and (max-width:1240px){.rg .werte .wert>.mono{min-height:2lh}}
+/* 6 Während des Rundgangs liegt die Leiste nicht über dem Gezeigten */
+.rg:has(.rdg-karte) #leiste{transform:translateY(calc(100% + 40px))}
+/* Schmale Rundgang-Karte (neben grossem Ziel): die Wegstriche geben nach, «Weiter» bleibt ganz in der Karte */
+.rg .rdg-karte .rdg-weg{min-width:0;flex:1 1 0;overflow:hidden}
+.rg .rdg-karte .rdg-fuss{gap:10px}
+.rg .rdg-karte{container-type:inline-size}
+@container (max-width:290px){.rg .rdg-karte .rdg-weg{display:none}.rg .rdg-karte .rdg-zu{margin-right:auto}}
+/* 25 Leiste: «mit Besuchen aussieht.» bleibt zusammen (festes Leerzeichen; ausgewogener Umbruch hielte es in Safari nicht) */
+.rg #leiste .wo-leiste__t small{text-wrap:wrap}
+/* 27 «Am meisten angesehen»: Seitennamen brechen nie; die Namensspalte richtet sich nach dem längsten Namen der Liste, der Balken nimmt den Rest.
+   «… im Schnitt» bricht höchstens zwischen Dauer und «im Schnitt» (registre.js), nie ein Wort allein */
+.rg .rang:has(.mit-bild){grid-template-columns:fit-content(270px) minmax(60px,1fr) auto 42px;column-gap:12px}
+.rg .rang:has(.mit-bild)>li{grid-column:1/-1;grid-template-columns:subgrid}
+.rg .rang__n:has(.mit-bild) .mit-bild>span{white-space:nowrap}
+@media (max-width:620px){.rg .rang:has(.mit-bild){grid-template-columns:auto minmax(28px,1fr) auto 34px;column-gap:8px}}
+/* 28 Kennzahlen «Zum Platz»: die Etiketten einer Reihe sind gleich hoch (Raster der Reihe), die Zahlen stehen auf einer Linie, auch wenn ein Etikett drei Zeilen braucht */
+@media (min-width:621px){.rg .werte .wert{grid-row:span 3;grid-template-rows:subgrid;row-gap:6px;align-content:normal}.rg .werte .wert>.mono{min-height:0;align-self:start}}
+/* Fund 30: Meldung steht, Rundgang-Schild tritt so lange zurück */
+.rg:has(#meldung .quit) .rdg-schild{visibility:hidden;pointer-events:none}
+/* Tor 6 Fund 31: Etikett aus zwei Teilen («Bar · Dirty Chicken»), am Handy übereinander ohne Trenner */
+.rg .besuch__z .besuch__m+.besuch__m::before{content:'\00a0·\00a0'}
+.rg button.besuch{container-type:inline-size}
+@container (max-width:440px){.rg .besuch__z .besuch__m{display:block}.rg .besuch__z .besuch__m+.besuch__m::before{content:none}}
+/* Seiten und Dauer: jeder Teil bleibt ganz; der Trenner (14 px, vor dem zweiten Teil) wird am Zeilenanfang abgeschnitten,
+   so steht er nur zwischen zwei Teilen derselben Zeile. Bricht die Zeile, stehen die Teile ohne Trenner untereinander. */
+.rg .besuch__n small .besuch__r{display:flex;flex-wrap:wrap;margin-left:-14px;clip-path:inset(-6px -6px -6px 14px)}
+.rg .besuch__n small .besuch__s{white-space:nowrap}
+.rg .besuch__n small .besuch__s::before{content:'·';display:inline-block;width:14px;text-align:center}
+/* Prüfung 22.11.2026, Abweichung 1: lange Angaben ohne Leerzeichen (Herkunft, Ort, Region, unbekannte Seite; registre.js tx) brechen überall um und laufen nie
+   aus dem Blatt, auch wo der Name sonst ganz bleibt (nowrap). Kurze Namen sind davon nicht betroffen. */
+.rg .lang{white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;hyphens:manual}

@@ -1,0 +1,44 @@
+# name | url-catgun | url-tide   (Sticker editor · Ihre Sticker; Ansichten ohne eigene Adresse, nach «!» die Aktion; jede Ansicht auch @390x844)
+# Prüflauf: scratchpad st/rund.js (Chromium und WebKit, 1440 und 390), Funktionen: st/funk.js
+start | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKStart.zeige('start')
+start@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKStart.zeige('start')
+bereiche | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKStart.zeige('bereiche')
+bereiche@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKStart.zeige('bereiche')
+bereich-detail | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! erster Bereich in «Bereiche» angetippt
+bereich-detail@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! erster Bereich in «Bereiche» angetippt
+galerie | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKStart.zeige('galerie')
+galerie@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKStart.zeige('galerie')
+neu | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKStart.zeige('neu')
+neu@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKStart.zeige('neu')
+druckdateien | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKStart.zeige('druck')
+druckdateien@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKStart.zeige('druck')
+markenelemente | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKStart.zeige('elemente')
+markenelemente@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKStart.zeige('elemente')
+farben-schriften | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKStart.zeige('farben')
+farben-schriften@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKStart.zeige('farben')
+schritt-fuer-schritt | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKBau.oeffnen()
+schritt-fuer-schritt@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKBau.oeffnen()
+editor | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKEditor.oeffne(erster Sticker des Hauses)
+editor@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKEditor.oeffne(erster Sticker des Hauses)
+editor-design | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKEditor.zeigeTab('design')
+editor-design@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKEditor.zeigeTab('design')
+editor-vorlagen | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKEditor.zeigeTab('vorlagen')
+editor-vorlagen@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKEditor.zeigeTab('vorlagen')
+editor-elemente | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKEditor.zeigeTab('elemente')
+editor-elemente@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKEditor.zeigeTab('elemente')
+editor-fotos | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKEditor.zeigeTab('fotos')
+editor-fotos@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKEditor.zeigeTab('fotos')
+editor-mehr | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! Reiter «Einfach», Knopf #btnModus
+editor-mehr@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! Reiter «Einfach», Knopf #btnModus
+editor-ebene-gewaehlt | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKEditor.waehle(erste Text- oder Bogen-Ebene)
+editor-ebene-gewaehlt@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! SKEditor.waehle(erste Text- oder Bogen-Ebene)
+fenster-druckpruefung | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! Knopf #btnPruefen
+fenster-druckpruefung@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! Knopf #btnPruefen
+menue-druckdatei | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! Knopf #btnSpeichern
+menue-druckdatei@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! Knopf #btnSpeichern
+fenster-fruehere-fassungen | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! Knopf #btnVerlauf
+fenster-fruehere-fassungen@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! Knopf #btnVerlauf
+fenster-vorher-nachher | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! Knopf #btnVorher
+fenster-vorher-nachher@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/ | http://127.0.0.1:9800/_werkzeuge/sticker/ ! Knopf #btnVorher
+pruefseite | http://127.0.0.1:9729/_werkzeuge/sticker/pruefung.html | http://127.0.0.1:9800/_werkzeuge/sticker/pruefung.html
+pruefseite@390x844 | http://127.0.0.1:9729/_werkzeuge/sticker/pruefung.html | http://127.0.0.1:9800/_werkzeuge/sticker/pruefung.html

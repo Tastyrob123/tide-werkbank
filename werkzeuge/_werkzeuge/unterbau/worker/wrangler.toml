@@ -1,0 +1,95 @@
+# Unterbau · Worker des Beispielhotels TIDE Boutique Hotel Hamburg (Cloudflare, kostenloser Plan, Konto des Hauses; ein Konto gibt es noch nicht).
+# Ohne Angabe gilt die Prüfung am Mac:  npx wrangler@4.170.0 dev --ip 127.0.0.1 --port 9810   (nichts geht in ein Konto, nichts wird hochgeladen)
+# Für das Haus gilt [env.haus]:         npx wrangler@4.170.0 deploy --env haus   (nur auf Roberts Wort, im Konto des Hauses, ANLEITUNG.md)
+
+name = "catgun-unterbau"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+workers_dev = false
+send_metrics = false
+
+# weg.js vor jedem Start und bei jeder Änderung neu bauen (werkzeuge/weg-neu.mjs): die ausgelieferte Fassung kann nie hinter weg/ zurückliegen
+[build]
+command = "node werkzeuge/weg-neu.mjs"
+watch_dir = ["src", "../weg", "../../../website"]
+
+[assets]
+directory = "dev-assets"            # werkzeuge/dev-vorbereiten.mjs legt den Ordner an (Website + _unterbau), nicht im Git
+binding = "ASSETS"
+run_worker_first = true             # jeder Aufruf geht zuerst durch den Worker (Anmeldung, Überlagerung der veröffentlichten Dateien)
+
+[[durable_objects.bindings]]
+name = "HAUS"
+class_name = "Haus"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Haus"]       # SQLite im Durable Object: im kostenlosen Plan enthalten
+
+[vars]
+HAUS_KURZ = "catgun"                # interner Schlüssel des Speichers, unsichtbar (AUFTRAG-TIDE)
+HAUS_NAME = "TIDE"
+HAUS_SPRACHE = "de"                 # Meldungen von weg.js auf Deutsch, wie die Werkzeuge von TIDE
+HAUS_WER = ""                       # keine Ansprechperson belegt (OFFEN-TIDE.md); ohne Anmeldung heisst die Person «Team TIDE»
+ZEITZONE = "Europe/Berlin"
+HOSTS = "127.0.0.1:9810,localhost:9810"
+QUELLE = "proxy"                    # lokal: Werkzeug-Seiten kommen von den Python-Servern 9801–9809 (nur lesen), die Website aus dev-assets
+ZIEL = "lokal"                      # veröffentlichte Website-Dateien liegen im Speicher und überlagern die gebaute Website
+PORTS = "carte:9801,maison:9802,livre:9803,bureau:9804,sticker:9805,reception:9806,registre:9807,markenbuch-editor:9808,imprimerie:9809"
+WEG_FASSUNG = "5e21aa952a"
+GAESTE_JE_TAG = "200"
+SPEICHER_GRENZE_MB = "4000"         # gemeinsam-F42: darüber nimmt der Speicher keine neuen Dateien an (507), kostenloser Plan 5 GB
+# Secrets lokal in .dev.vars (nicht im Git): PASSWORT_HASH. Visitors braucht keine (die Website zählt selbst, src/zaehlung.js).
+
+# ------------------------------------------------------------------------------------------------ Betrieb beim Haus
+[env.haus]
+name = "catgun-unterbau"
+workers_dev = false
+# Nur diese Wege laufen über den Worker; alle anderen Wege liefert Cloudflare Pages als fertige Dateien (kein Programm bei einem Gästebesuch).
+# TIDE (13.12.2026): eine Adresse der Website ist nicht belegt (OFFEN-TIDE.md). Die Routen stehen als Muster mit <adresse>; vor einer Bereitstellung
+# die Adresse einsetzen und die Zeilen wieder einschalten.
+# routes = [
+#   { pattern = "<adresse>/_werkzeuge/*", zone_name = "<adresse>" },
+#   { pattern = "<adresse>/_unterbau/*", zone_name = "<adresse>" },
+#   { pattern = "<adresse>/api/*", zone_name = "<adresse>" },
+#   { pattern = "<adresse>/reception/api/*", zone_name = "<adresse>" },
+#   { pattern = "<adresse>/_haus/*", zone_name = "<adresse>" },
+#   { pattern = "<adresse>/stamm/*", zone_name = "<adresse>" },
+#   { pattern = "<adresse>/werkzeuge/*", zone_name = "<adresse>" },
+#   { pattern = "<adresse>/_schicht/*", zone_name = "<adresse>" },
+#   { pattern = "www.<adresse>/_werkzeuge/*", zone_name = "<adresse>" },
+#   { pattern = "www.<adresse>/_unterbau/*", zone_name = "<adresse>" },
+#   { pattern = "www.<adresse>/api/*", zone_name = "<adresse>" },
+#   { pattern = "www.<adresse>/reception/api/*", zone_name = "<adresse>" },
+#   { pattern = "www.<adresse>/_haus/*", zone_name = "<adresse>" },
+#   { pattern = "www.<adresse>/stamm/*", zone_name = "<adresse>" },
+#   { pattern = "www.<adresse>/werkzeuge/*", zone_name = "<adresse>" },
+#   { pattern = "www.<adresse>/_schicht/*", zone_name = "<adresse>" },
+# ]
+
+[env.haus.assets]
+directory = "haus-assets"           # werkzeuge/haus-vorbereiten.mjs: gebaute Werkzeuge + _unterbau (die Website liegt bei Pages)
+binding = "ASSETS"
+run_worker_first = true
+
+[[env.haus.durable_objects.bindings]]
+name = "HAUS"
+class_name = "Haus"
+
+[env.haus.vars]
+HAUS_ORT = "weur"                    # unterbau-F92: Speicher in der Region Westeuropa, nahe Hamburg (TIDE 13.12.2026); ohne diese Zeile der Speicher ohne Region
+OHNE_ANMELDUNG = "1"                # Robert 10.12.2026: erstes Ansehen ohne Passwort; zum Einrichten des Passworts auf "0" stellen und neu hochladen
+HAUS_KURZ = "catgun"
+HAUS_NAME = "TIDE"
+HAUS_SPRACHE = "de"
+HAUS_WER = ""
+ZEITZONE = "Europe/Berlin"
+HOSTS = "adresse-fehlt.invalid"     # Adresse nicht belegt (OFFEN-TIDE.md): bis dahin antwortet der Worker überall 421; vor der Bereitstellung eintragen
+QUELLE = "assets"
+ZIEL = "pages"
+PAGES_PROJEKT = ""                  # Pages-Projekt im Konto des Hauses, gibt es noch nicht (OFFEN-TIDE.md)
+PAGES_ZWEIG = "main"
+WEG_FASSUNG = "5e21aa952a"
+GAESTE_JE_TAG = "200"
+SPEICHER_GRENZE_MB = "4000"         # gemeinsam-F42: darüber nimmt der Speicher keine neuen Dateien an (507), kostenloser Plan 5 GB
+# Secrets beim Haus (wrangler secret put … --env haus): PASSWORT_HASH, CF_PAGES_TOKEN, CF_ACCOUNT_ID

@@ -1,0 +1,96 @@
+/* Sticker editor · Auftritte im neuen Look (Robert 05.12.2026), zu auftritt.js. Kurven wie feder.css: Feder 2,7 s für Tafeln, weich auslaufend für Text. */
+/* Robert 05.12.2026 (über den Oberchat): «… die ganzen geilen Effekte … Bitte stell das wieder her», vorher «… so sind sie halt zu langsam». Effekte wie in c8dd3436 (Art, Weg, Kurve, Reihenfolge), nur kürzer: jeder in 0,6–0,8 s fertig, Staffel 50 ms. */
+/* Robert 05.12.2026 (über den Oberchat): «… noch zu weit weg … 30% weniger» — jeder Weg beim Auftritt um 30 % kürzer (Verschiebung, Zoom, Maske), Dauer und Kurve wie vorher. */
+@keyframes fd-roll{from{translate:0 75.6%}}
+@keyframes fd-hoch{from{translate:0 23.8px}}
+/* Titel: jedes Wort in seiner Maske (Polster für Unterlängen und kursive Serifen, damit nichts abgeschnitten wird) */
+[data-fd-t] .fd-w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .06em .18em;margin:-.12em -.06em -.18em}
+[data-fd-t] .fd-w>span{display:inline-block}
+[data-fd-t]:not(.da) .fd-w>span{translate:0 75.6%}
+[data-fd-t].da:not(.gespielt) .fd-w>span{animation:fd-roll 1.4s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i,0)*110ms + var(--z,0)*110ms)}
+/* Kopfkarte: Zeile, Satz, Knöpfe steigen */
+[data-fd-a]:not(.da){translate:0 23.8px}
+[data-fd-a].da:not(.gespielt){animation:fd-hoch 1.3s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(110ms + var(--i,0)*110ms)}
+/* Foto der Kopfkarte zoomt in seinem Rahmen */
+[data-fd-z]{overflow:hidden}
+[data-fd-z]:not(.da) img{scale:1.056}
+[data-fd-z].da:not(.gespielt) img{animation:ce-zoom .9s cubic-bezier(.16,1,.3,1) backwards}
+/* Tafeln und Ateliers: dieselbe Feder wie feder.css */
+[data-fd-k]:not(.da){translate:0 clamp(56px,6.3vw,98px);scale:.951}
+[data-fd-k].da:not(.gespielt){animation:ce-feder-o 1.3s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i,0)*110ms)}
+@media (prefers-reduced-motion:reduce){[data-fd-t] .fd-w>span,[data-fd-a],[data-fd-z] img,[data-fd-k]{animation:none!important;translate:none!important;scale:none!important}}
+@media print{[data-fd-t] .fd-w>span,[data-fd-a],[data-fd-z] img,[data-fd-k]{animation:none!important;translate:none!important;scale:none!important}}
+/* Weg kurz (Robert 05.12.2026 22:59, wie feder.css): Kopfzeilen steigen 16 px mit Deckkraft, Tafeln 20 px; Titel-Rollen und Fotozoom bleiben wie sie sind. */
+@keyframes fd-hoch{from{opacity:0;translate:0 16px}}
+[data-fd-a]:not(.da){translate:0 16px;opacity:0}
+[data-fd-k]:not(.da){translate:0 20px;scale:.975;opacity:0}
+
+/* Bewegungsvorgabe 06.12.2026 (feder.css): Titel rollen je Zeile aus ihrer Maske (105 % → 0, 1000 ms, 80 ms je Zeile); Kopfzeilen und Knöpfe steigen 48 px mit
+   Deckkraft (900 ms); Foto der Kopfkarte: Schnitt von unten 1200 ms und Zoom 1,15 → 1 in 1500 ms; Tafeln wie die Karten. Eine Kurve: cubic-bezier(.16,1,.3,1). */
+@keyframes fd-roll{from{translate:0 105%}to{translate:0 0}}
+@keyframes fd-hoch{0%{opacity:0;translate:0 48px}60%{opacity:1}100%{opacity:1;translate:0 0}}
+[data-fd-t]:not(.da) .fd-w>span{translate:0 105%}
+[data-fd-t].da:not(.gespielt) .fd-w>span{animation:fd-roll 1.4s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i,0)*110ms + var(--z,0)*110ms)}
+[data-fd-a]:not(.da){translate:0 48px;opacity:0}
+[data-fd-a].da:not(.gespielt){animation:fd-hoch 1.3s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(110ms + var(--i,0)*110ms)}
+[data-fd-z]:not(.da) img{scale:1.05;opacity:0;clip-path:none}
+[data-fd-z].da:not(.gespielt) img{animation:ce-zoom .9s cubic-bezier(.16,1,.3,1) backwards}
+[data-fd-k]:not(.da){translate:0 48px;scale:.94;opacity:0}
+[data-fd-k].da:not(.gespielt){animation:ce-feder-o 1.3s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i,0)*110ms)}
+[data-fd-k].da.fd-blur:not(.gespielt){animation-name:ce-feder}
+[data-fd-a].da:not(.gespielt),[data-fd-k].da:not(.gespielt),[data-fd-z].da:not(.gespielt) img{will-change:translate,scale,opacity}
+@media (prefers-reduced-motion:reduce){[data-fd-t] .fd-w>span,[data-fd-a],[data-fd-z] img,[data-fd-k]{animation:none!important;translate:none!important;scale:none!important;opacity:1!important;clip-path:none!important;filter:none!important}}
+
+/* Wiederkehr (06.12.2026): Titel rollen in Scrollrichtung aus der Maske, Kopfzeilen und Tafeln kommen von unten (nach unten) oder von oben (nach oben).
+   Kopffoto ohne Aufdecken: ganz zu sehen, Zoom 1,15 → 1 mit Deckkraft, 1,2 s. */
+@keyframes fd-roll{from{translate:0 calc(var(--wk-dir,1)*105%)}to{translate:0 0}}
+@keyframes fd-hoch{0%{opacity:0;translate:0 calc(var(--wk-dir,1)*48px)}60%{opacity:1}100%{opacity:1;translate:0 0}}
+[data-fd-t]:not(.da) .fd-w>span{translate:0 calc(var(--wk-dir,1)*105%)}
+[data-fd-a]:not(.da),[data-fd-k]:not(.da){translate:0 calc(var(--wk-dir,1)*48px)}
+[data-fd-z]:not(.da) img{scale:1.05;opacity:0;clip-path:none}
+[data-fd-z].da:not(.gespielt) img{animation:ce-zoom .9s cubic-bezier(.16,1,.3,1) backwards}
+/* Titelwörter rollen über transform statt translate (gleiche Bewegung): das Prüfskript erkennt so Wörter, die noch auf ihren Auftritt warten, und misst sie nicht als gekappt */
+@keyframes fd-roll{from{translate:none;transform:translateY(calc(var(--wk-dir,1)*105%))}to{translate:none;transform:none}}
+[data-fd-t] .fd-w>span{translate:none!important}
+[data-fd-t]:not(.da) .fd-w>span{transform:translateY(calc(var(--wk-dir,1)*105%))}
+@media (prefers-reduced-motion:reduce){[data-fd-t] .fd-w>span{transform:none!important}}
+@media print{[data-fd-t] .fd-w>span{transform:none!important}}
+
+/* Tempo 1,5-mal langsamer (06.12.2026): Titel 1,4 s mit 110 ms je Zeile, Kopfzeilen und Tafeln 1,3 s, Kopffoto 1,8 s, Staffel 110 ms */
+[data-fd-t].da:not(.gespielt) .fd-w>span{animation-duration:1.4s;animation-delay:calc(var(--i,0)*110ms + var(--z,0)*110ms)}
+[data-fd-a].da:not(.gespielt){animation-duration:1.3s;animation-delay:calc(110ms + var(--i,0)*110ms)}
+[data-fd-z].da:not(.gespielt) img{animation-duration:.9s}
+[data-fd-k].da:not(.gespielt){animation-duration:1.3s;animation-delay:calc(var(--i,0)*110ms)}
+
+/* Leistung 06.12.2026: Unschärfe als eigene Animation, erst ab dem Startzeitpunkt (vorher Deckkraft 0), wie in feder.css */
+[data-fd-k].da.fd-blur:not(.gespielt){animation-name:ce-feder-o,ce-unscharf;animation-fill-mode:backwards,none}
+
+/* Fotos ohne Einblenden (Oberchat 06.12.2026, Auftrag Leerbleiben: «Bilder sind ab dem ersten Bild voll sichtbar und zoomen nur»). Bisher blendeten Kopffoto und
+   Kachelfotos beim Zoom von Deckkraft 0 ein (ce-zoom, [data-fd-z]:not(.da) img), in Safari sah man sie dabei halb eingeblendet. Zoom 1,15 → 1, Dauer 1,8 s
+   und Kurve bleiben. Gilt auch für die Fotos aus feder.css (gleicher Name, diese Datei kommt zuletzt). */
+@keyframes ce-zoom{from{scale:1.05}to{scale:1}}
+[data-fd-z]:not(.da) img{opacity:1}
+/* Kopffoto beim Wechsel der Ansicht: steht ab dem ersten Bild voll da und zoomt nur ([data-fd-z]). Bisher lief darauf zusätzlich das Einblenden des Kopfinhalts
+   (studio.css msAuf, Deckkraft 0 → 1, 12,6 px), das Foto kam dadurch halb durchsichtig herein. Text und Knöpfe der Kopfkarte behalten ihr Einblenden. */
+.start.ms #startWahl>div:not(.sk-nie)>.nl-held>.nl-hfoto{animation:none!important}
+
+/* Karten mit Bild (Oberchat 06.12.2026, Klarstellung zum Auftrag Leerbleiben: «In Karten mit Bild ist das Bild ab dem ersten Bild voll sichtbar und zoomt nur.
+   Einblenden, Steigen und Unschärfe laufen dort auf Rahmen, Text und Knöpfen der Karte, mit gleichem Weg und gleicher Dauer.»). In der Übersicht betrifft das die
+   Tafel «A new sticker»: Bisher blendete die ganze Tafel von Deckkraft 0 ein, die drei Brand elements kamen dabei aus dem Nichts.
+   - Die Tafel steigt und wächst wie bisher (48 px, .94 → 1, 1,3 s, gleiche Kurve und Staffel), als Ganzes: die Bilder sitzen fest an ihrem Platz in der Karte.
+   - Der Rahmen der Tafel und der Knöpfe liegt dafür in einer eigenen Schicht (::before, gleiche Werte wie neu.css .nl-p und .nl-fo, auch beim Überfahren);
+     sie blendet ein wie bisher die Tafel, mit Unschärfe, wenn die Tafel sie hat. Feste Regeln ohne :has(), damit der Browser beim Scrollen nichts nachrechnet.
+   - Titel, Zeilen, die Formen und die Namen unter den Bildern blenden genauso ein. Die Bildfelder (.nl-fo-bild mit hellem Grund) stehen ab dem ersten Bild da. */
+@keyframes fd-steigen{0%{translate:0 calc(var(--wk-dir,1)*48px);scale:.94}100%{translate:0 0;scale:1}}
+@keyframes fd-blende{0%{opacity:0}60%{opacity:1}100%{opacity:1}}
+#start .nl-sneu[data-fd-k]{background:none;border-color:transparent;box-shadow:none;isolation:isolate}
+#start .nl-sneu[data-fd-k]::before{content:'';position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:var(--nl-glas);border:1px solid rgba(248,236,217,.14);box-shadow:var(--nl-glas-s);pointer-events:none}
+#start .nl-sneu[data-fd-k] #nlElemente .nl-fo{background:none;border-color:transparent;position:relative;isolation:isolate}
+#start .nl-sneu[data-fd-k] #nlElemente .nl-fo::before{content:'';position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:var(--feld);border:1px solid var(--li);transition:border-color .3s,background .3s;pointer-events:none}
+#start .nl-sneu[data-fd-k] #nlElemente .nl-fo:hover::before{border-color:rgba(230,209,174,.45);background:rgba(230,209,174,.06)}
+#start .nl-sneu[data-fd-k]:not(.da){opacity:1}
+#start .nl-sneu[data-fd-k].da:not(.gespielt){animation-name:fd-steigen!important;animation-fill-mode:backwards!important}
+#start .nl-sneu[data-fd-k]:not(.da)::before,#start .nl-sneu[data-fd-k]:not(.da) #nlElemente .nl-fo::before,#start .nl-sneu[data-fd-k]:not(.da)>:not(:nth-child(2)),#start .nl-sneu[data-fd-k]:not(.da)>:nth-child(2)>:not(#nlElemente),#start .nl-sneu[data-fd-k]:not(.da) #nlElemente .nl-fo>:not(.nl-fo-bild){opacity:0}
+#start .nl-sneu[data-fd-k].da:not(.gespielt)::before,#start .nl-sneu[data-fd-k].da:not(.gespielt) #nlElemente .nl-fo::before,#start .nl-sneu[data-fd-k].da:not(.gespielt)>:not(:nth-child(2)),#start .nl-sneu[data-fd-k].da:not(.gespielt)>:nth-child(2)>:not(#nlElemente),#start .nl-sneu[data-fd-k].da:not(.gespielt) #nlElemente .nl-fo>:not(.nl-fo-bild){animation:fd-blende 1.3s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i,0)*110ms)}
+#start .nl-sneu[data-fd-k].da.fd-blur:not(.gespielt)::before,#start .nl-sneu[data-fd-k].da.fd-blur:not(.gespielt) #nlElemente .nl-fo::before,#start .nl-sneu[data-fd-k].da.fd-blur:not(.gespielt)>:not(:nth-child(2)),#start .nl-sneu[data-fd-k].da.fd-blur:not(.gespielt)>:nth-child(2)>:not(#nlElemente),#start .nl-sneu[data-fd-k].da.fd-blur:not(.gespielt) #nlElemente .nl-fo>:not(.nl-fo-bild){animation-name:fd-blende,ce-unscharf;animation-fill-mode:backwards,none}
+@media (prefers-reduced-motion:reduce){#start .nl-sneu[data-fd-k] *,#start .nl-sneu[data-fd-k]::before,#start .nl-sneu[data-fd-k] #nlElemente .nl-fo::before{animation:none!important;opacity:1!important}}

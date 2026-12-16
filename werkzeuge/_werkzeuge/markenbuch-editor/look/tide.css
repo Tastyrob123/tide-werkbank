@@ -1,0 +1,62 @@
+/* TIDE (13.12.2026): Knöpfe im Kleid der TIDE-Zentrale («Website ansehen», stil.css Zeile 1590 ff.).
+   Hauptknopf: helle Kalk-Pille, das Zeichen rechts in einer dunklen runden Platte. Zweiter Knopf: hohl wie .knopf.hohl der Zentrale.
+   Schrift Jost 500 in Versalien mit Abstand, wie die Etiketten der Zentrale. Aufbau und Funktion der Knöpfe bleiben wie in der Vorlage. */
+html body.cg-dk .dk-wk,html body.cg-dk .wo-kn--glas,html body.cg-dk .wo-kn--gold{font-family:"CG Sans","Instrument Sans",system-ui,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+html body.cg-dk .dk-wk.dk-gold,html body.cg-dk .wo-kn--gold{position:relative;overflow:hidden;gap:12px;padding:1px 6px 0 18px;border:0;color:#25210F;
+  background:linear-gradient(180deg,#fcf9f2 0%,#f6f0e5 52%,#eee2ca 100%);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(37,33,15,.28),0 16px 30px -16px rgba(12,10,4,.6),0 3px 8px -3px rgba(12,10,4,.3);
+  transition:transform .5s cubic-bezier(.32,.72,0,1)}
+html body.cg-dk .dk-wk.dk-gold::after,html body.cg-dk .wo-kn--gold::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(246,240,229,.4) 48%,transparent 66%);transform:translateX(-120%);pointer-events:none}
+html body.cg-dk .dk-wk.dk-gold:hover,html body.cg-dk .wo-kn--gold:hover{transform:translateY(-2px);background:linear-gradient(180deg,#fcf9f2 0%,#f6f0e5 52%,#eee2ca 100%)}
+html body.cg-dk .dk-wk.dk-gold:hover::after,html body.cg-dk .wo-kn--gold:hover::after{transform:translateX(120%);transition:transform 1.1s cubic-bezier(.32,.72,0,1)}
+html body.cg-dk .dk-wk.dk-gold:active,html body.cg-dk .wo-kn--gold:active{transform:translateY(1px) scale(.985)}
+html body.cg-dk .dk-wk.dk-gold>svg,html body.cg-dk .dk-wk.dk-gold>.dk-ico,html body.cg-dk .wo-kn--gold>svg{order:2;flex:none;box-sizing:border-box;width:34px;height:34px;padding:9px;border-radius:50%;color:#F7EEE0;
+  background:linear-gradient(180deg,#63512F,#474020 50%,#25210F);box-shadow:inset 0 1px 0 rgba(247,238,224,.3),0 6px 12px -6px rgba(0,0,0,.6)}
+html body.cg-dk .dk-wk.dk-gold[disabled],html body.cg-dk .wo-kn--gold[disabled]{opacity:.5}
+html body.cg-dk .dk-wk:not(.dk-gold),html body.cg-dk .wo-kn--glas{background:linear-gradient(180deg,rgba(255,245,225,.14),rgba(255,245,225,.03));border:1px solid rgba(217,199,176,.16);
+  box-shadow:inset 0 1px 0 rgba(255,250,235,.3),0 4px 0 rgba(0,0,0,.4),0 12px 20px -8px rgba(0,0,0,.5);transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s}
+html body.cg-dk .dk-wk:not(.dk-gold):hover,html body.cg-dk .wo-kn--glas:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,250,235,.35),0 6px 0 rgba(0,0,0,.4),0 20px 28px -10px rgba(0,0,0,.55),0 0 22px rgba(233,200,140,.25)}
+html body.cg-dk .dk-wk:not(.dk-gold):active,html body.cg-dk .wo-kn--glas:active{transform:translateY(2px);box-shadow:inset 0 2px 6px rgba(0,0,0,.35),0 1px 0 rgba(0,0,0,.4)}
+html body.cg-dk .dk-wk:not(.dk-gold){padding:0 13px;gap:8px}
+html body.cg-dk .dk-wkst .dk-wk.dk-gold{padding-left:15px;gap:9px}
+html body.cg-dk .dk-wkst{gap:8px}
+html body.cg-dk .dk-wkst .dk-wk{letter-spacing:.04em}
+@media (max-width:600px){html body.cg-dk .dk-wk,html body.cg-dk .wo-kn--glas,html body.cg-dk .wo-kn--gold{letter-spacing:.04em;font-size:13px}}
+@media (prefers-reduced-motion:reduce){html body.cg-dk .dk-wk.dk-gold::after,html body.cg-dk .wo-kn--gold::after{display:none}}
+/* Leiste unten: dieselben Knöpfe (Text in Versalien, beim Hauptknopf das Zeichen rechts in der dunklen Platte) */
+html body.cg-dk .wo-leiste .wo-kn--glas>span,html body.cg-dk .wo-leiste .wo-kn--gold>span{text-transform:uppercase;letter-spacing:.06em;font-size:13px;font-weight:500}
+html body.cg-dk .wo-leiste .wo-kn--gold{flex-direction:row;padding:1px 5px 0 16px;gap:10px}
+html body.cg-dk .wo-leiste .wo-kn--gold>i{order:2;flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#F7EEE0;
+  background:linear-gradient(180deg,#63512F,#474020 50%,#25210F);box-shadow:inset 0 1px 0 rgba(247,238,224,.3),0 6px 12px -6px rgba(0,0,0,.6)}
+html body.cg-dk .wo-leiste .wo-kn--gold>i svg{width:15px;height:15px}
+/* Knöpfe in Fenstern und Tafeln (.kn): gleiche Regel. Gold = Kalk-Pille, Pfeil rechts in der dunklen Platte; Linie = hohl */
+html body.cg-dk .kn{font-family:"CG Sans","Instrument Sans",system-ui,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+html body.cg-dk .kn.kn--gold,html body.cg-dk .wo-kn--gold.mb-datei{flex-direction:row;gap:12px;padding:1px 5px 0 18px;border:0;color:#25210F;
+  background:linear-gradient(180deg,#fcf9f2 0%,#f6f0e5 52%,#eee2ca 100%);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(37,33,15,.28),0 16px 30px -16px rgba(12,10,4,.6),0 3px 8px -3px rgba(12,10,4,.3);transition:transform .5s cubic-bezier(.32,.72,0,1)}
+html body.cg-dk .kn.kn--gold:hover{transform:translateY(-2px);background:linear-gradient(180deg,#fcf9f2 0%,#f6f0e5 52%,#eee2ca 100%)}
+html body.cg-dk .kn.kn--gold:active{transform:translateY(1px) scale(.985)}
+html body.cg-dk .kn.kn--gold>i,html body.cg-dk .wo-kn--gold.mb-datei>i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#F7EEE0;
+  background:linear-gradient(180deg,#63512F,#474020 50%,#25210F);box-shadow:inset 0 1px 0 rgba(247,238,224,.3),0 6px 12px -6px rgba(0,0,0,.6)}
+html body.cg-dk .kn.kn--gold>i svg{width:15px;height:15px;stroke:#F7EEE0}
+html body.cg-dk .kn.kn--linie,html body.cg-dk .kn:not(.kn--gold):not(.kn--linie){background:linear-gradient(180deg,rgba(255,245,225,.14),rgba(255,245,225,.03));border:1px solid rgba(217,199,176,.16);
+  box-shadow:inset 0 1px 0 rgba(255,250,235,.3),0 4px 0 rgba(0,0,0,.4),0 12px 20px -8px rgba(0,0,0,.5);transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s}
+html body.cg-dk .kn.kn--linie:hover{transform:translateY(-2px)}
+html body.cg-dk .kn.kn--linie:active{transform:translateY(2px);box-shadow:inset 0 2px 6px rgba(0,0,0,.35),0 1px 0 rgba(0,0,0,.4)}
+
+/* Fundus-Elemente ohne fremde Kontur (CLAUDE.md Cat & Gun, 23.11.2026) */
+[data-fundus], [data-fundus] svg { stroke: none; stroke-width: 0; }
+
+/* Tapete: die Wellenlinien der Zentrale (img/tapete-*.svg) statt des Zickzack-Gitters der Vorlage, gleiche Kachel 46 px, damit jede Stelle der Vorlage sie ohne Umbau trägt */
+html:root{--tap-nacht:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2246%22%20height%3D%2246%22%20viewBox%3D%220%200%2046%2046%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23D9C7B0%22%20stroke-opacity%3D%220.085%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M0%2011.5%20C%205.75%208.6%2C%2017.25%208.6%2C%2023%2011.5%20S%2040.25%2014.4%2C%2046%2011.5%22%2F%3E%3Cpath%20d%3D%22M0%2034.5%20C%205.75%2031.6%2C%2017.25%2031.6%2C%2023%2034.5%20S%2040.25%2037.4%2C%2046%2034.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--tap-papier:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2246%22%20height%3D%2246%22%20viewBox%3D%220%200%2046%2046%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2363512F%22%20stroke-opacity%3D%220.12%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M0%2011.5%20C%205.75%208.6%2C%2017.25%208.6%2C%2023%2011.5%20S%2040.25%2014.4%2C%2046%2011.5%22%2F%3E%3Cpath%20d%3D%22M0%2034.5%20C%205.75%2031.6%2C%2017.25%2031.6%2C%2023%2034.5%20S%2040.25%2037.4%2C%2046%2034.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--tap-fuss:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2246%22%20height%3D%2246%22%20viewBox%3D%220%200%2046%2046%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23D9C7B0%22%20stroke-opacity%3D%220.07%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M0%2011.5%20C%205.75%208.6%2C%2017.25%208.6%2C%2023%2011.5%20S%2040.25%2014.4%2C%2046%2011.5%22%2F%3E%3Cpath%20d%3D%22M0%2034.5%20C%205.75%2031.6%2C%2017.25%2031.6%2C%2023%2034.5%20S%2040.25%2037.4%2C%2046%2034.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+html body.cg-dk .sw-fam{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2246%22%20height%3D%2246%22%20viewBox%3D%220%200%2046%2046%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2363512F%22%20stroke-opacity%3D%220.14%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M0%2011.5%20C%205.75%208.6%2C%2017.25%208.6%2C%2023%2011.5%20S%2040.25%2014.4%2C%2046%2011.5%22%2F%3E%3Cpath%20d%3D%22M0%2034.5%20C%205.75%2031.6%2C%2017.25%2031.6%2C%2023%2034.5%20S%2040.25%2037.4%2C%2046%2034.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+/* Speichern in allen Zuständen (wartet, fertig) wie die übrigen Knöpfe der Leiste */
+html body.cg-dk .wo-leiste .wo-kn>span{text-transform:uppercase;letter-spacing:.06em;font-size:13px;font-weight:500}
+/* Handy: in der Leiste nur das Zeichen, mittig in der runden Kalk-Fläche */
+@media (max-width:900px){html body.cg-dk .wo-leiste .wo-kn--gold{padding:0;gap:0;justify-content:center}html body.cg-dk .wo-leiste .wo-kn--gold>i{width:34px;height:34px}}
+/* Fehlerjagd 14.12.2026: lange Wörter in Namen (bis 80 Zeichen, z. B. «Restaurantterrassenbeleuchtung» als Name einer Palette) brechen in ihrer Fläche um;
+   vorher wurde bei 390 px die ganze Seite seitlich breiter (Farben ändern, Übersicht) */
+html body.cg-dk .mb-welt__k>div,html body.cg-dk .sw-weg__nav button,html body.cg-dk .sw-weg__nav button>*,html body.cg-dk .dk-et2 .dk-etv,html body.cg-dk .dk-tzeil,html body.cg-dk .dk-tzeil>*,html body.cg-dk .dk-eschr>*,html body.cg-dk .dk-es>*{min-width:0;max-width:100%}
+html body.cg-dk .sw-fakt__k>span{max-width:100%}
+html body.cg-dk .mb-welt__k h3,html body.cg-dk .mb-welt__k .leise,html body.cg-dk .sw-weg__nav button{overflow-wrap:anywhere}
+html body.cg-dk .dk-tzeil,html body.cg-dk .li-f__n,html body.cg-dk .sw-schild,html body.cg-dk .sw-lade,html body.cg-dk .sw-flade,html body.cg-dk .sw-st__t,html body.cg-dk .mb-vl__z,html body.cg-dk .dk-es,html body.cg-dk .sw-fakt__k{overflow-wrap:break-word}

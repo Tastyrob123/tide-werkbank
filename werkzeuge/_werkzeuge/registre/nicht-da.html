@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head><script src="/tide-werkbank/werkzeuge/_schicht/sprache.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_haus/demo/demo.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_schicht/wechsel.js?v=1797358180"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{NAME}} · TIDE</title>
+<!-- Seite des lokalen Servers von Visitors, wenn ein anderes Werkzeug auf diesem Rechner (noch) nicht antwortet (Mac-Prüfung 23.11.2026, Punkt 19):
+     der Knopf führt nie ins Leere. Online liegen alle Werkzeuge im selben Cloudflare-Projekt, dort gibt es diese Seite nicht. -->
+<style>
+@font-face{font-family:'Gloock';font-weight:100 900;font-display:swap;src:url('../../assets/schrift/Gloock.woff2') format('woff2')}
+@font-face{font-family:'Catgun Sans';font-weight:400 600;font-display:swap;src:url('../../assets/schrift/InstrumentSans-normal-400_600.woff2') format('woff2');size-adjust:106%}
+@font-face{font-family:'Catgun Mono';font-weight:400;font-display:swap;src:url('../../assets/schrift/DMMono-normal-400.woff2') format('woff2');size-adjust:106%}
+:root{--tx:#f6eddf;--tx2:rgba(246,237,223,.7);--gold1:#F1DCAA;--gold2:#B98B50}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{display:grid;place-items:center;padding:24px 16px;background:#1F1C0D;color:var(--tx);font:400 17px/1.55 'Catgun Sans',system-ui,sans-serif;position:relative;isolation:isolate}
+body::before{content:'';position:fixed;inset:-60px;z-index:-2;background:url(/tide-werkbank/werkzeuge/_werkzeuge/registre/look/b19-weich.webp) center/cover;filter:blur(22px) saturate(1.1) brightness(.5)}
+body::after{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(110% 70% at 50% 0%,rgba(15,14,8,.1),rgba(15,14,8,.62) 75%)}
+main{width:100%;max-width:600px;padding:40px 40px 36px;border-radius:22px;background:linear-gradient(165deg,rgba(249,238,221,.12),rgba(249,238,221,.035) 45%,rgba(19,17,9,.22));backdrop-filter:blur(30px) saturate(1.35);-webkit-backdrop-filter:blur(30px) saturate(1.35);border:1px solid rgba(248,236,217,.14);box-shadow:inset 0 1px 0 rgba(249,240,226,.2)}
+small{display:block;font:400 13px/1.4 'Catgun Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(246,237,223,.56)}
+h1{margin-top:14px;font:400 clamp(32px,6vw,46px)/1.12 'Gloock',Georgia,serif;letter-spacing:-.01em}
+p{margin-top:14px;color:var(--tx2)}
+a{display:inline-flex;align-items:center;gap:10px;height:46px;margin-top:26px;padding:0 22px;border-radius:999px;background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c;text-decoration:none;font:500 14.5px/1 'Catgun Sans',system-ui,sans-serif}
+a:hover{filter:brightness(1.06)}
+@media (max-width:480px){main{padding:30px 22px}}
+</style>
+<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_schicht/wechsel.css?v=1797358180"></head>
+<body>
+<main>
+  <small>{{NAME}} · TIDE</small>
+  <h1>«{{NAME}}» ist auf diesem Rechner nicht erreichbar.</h1>
+  <p>{{SATZ}}</p>
+  <a href="/tide-werkbank/werkzeuge/_werkzeuge/registre/">Zurück zum Besucherbuch</a>
+</main>
+</body>
+</html>

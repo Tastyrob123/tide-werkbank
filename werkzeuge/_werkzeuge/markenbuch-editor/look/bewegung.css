@@ -1,0 +1,115 @@
+/* Bewegung im Brand book editor (Robert 05.12.2026, über den Oberchat; gemeinsames Muster aller Werkzeuge der KINILAW) */
+
+/* Seitenende: kein Gummiband, kein anderer Ton über das Ende hinaus («… dass man den Hintergrund also sieht, dass es vorbei ist? Lieber nicht») */
+html{background-color:#12110a;overscroll-behavior:none}
+html body.cg-dk.li{background:transparent;overscroll-behavior:none}   /* der Grundton liegt auf html, sonst deckt body das unscharfe Hausfoto (.dk-bg) zu */
+
+/* Werkzeugwechsel: Hintergrund und Seitenleiste stehen sofort, der Inhalt rechts blendet beim Ankommen in 280 ms ein (von 8 px unten), sobald die
+   Bilder des ersten Bilds da sind, und beim Weggehen in 220 ms aus. Nie ein schwarzer oder leerer Bildschirm. */
+/* Robert 05.12.2026: «… dann wird der Bildschirm dunkel …»: das eigene Aus- und Einblenden des Inhalts ist entfernt. Der Wechsel geht als Seitenübergang
+   (look/uebergang.css) oder als normaler Seitenwechsel mit dem Grundton im Kopf; der Inhalt kommt mit seinen Auftritten. */
+
+/* Leisten beim Scrollen: runter weg, hoch wieder da (250 ms) */
+html body.cg-dk .wo-leiste{transition:translate .25s ease,opacity .25s ease}   /* F41: left springt, leisteUm gleitet mit transform */
+html body.cg-dk .wo-leiste.mb-gleitet-weg{translate:0 calc(100% + 40px);opacity:0;pointer-events:none}
+html body.cg-dk #leiste[data-mb-offen]:not([data-mb-offen="0"]),
+html body.cg-dk #leiste:has([data-lage="gespeichert"]){translate:0 0!important;opacity:1;pointer-events:auto}
+@media (max-width:900px){
+  html body.cg-dk .wo-kopf{transition:translate .25s ease}
+  html body.cg-dk .wo-kopf.mb-gleitet-weg{translate:0 -110%}
+}
+
+/* «← Back to <Werkzeug>» rechts in der Kennzeile über dem Titel (Robert 06.12.2026, 23:43): Schrift und Grösse der Kennzeile, Pfeil links, ohne Fläche */
+.dk-mono:has(>.mb-zurueck){flex-wrap:wrap;row-gap:2px}
+.dk-mono>.mb-kenn{flex:1 1 190px;min-width:0}
+.dk-mono>.mb-zurueck{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:6px 0 6px 10px;border:0;background:none;cursor:pointer;
+  font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;white-space:nowrap;transition:color .2s}
+.dk-mono>.mb-zurueck:hover,.dk-mono>.mb-zurueck:focus-visible{color:#f6eddf}
+.dk-mono>.mb-zurueck svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Farbfelder laufen beim Erscheinen von links nach rechts ein, Feld für Feld (Robert 05.12.2026: «… dass die Farbfelder sich auch von links nach rechts
+   jeweils auffüllen»), wie im Brand book: Kopf der Overview, Mosaik der Kachel «Colours», Karten im Bereich Colours. Einmal je Aufruf. */
+@media (prefers-reduced-motion:no-preference){
+  .cg-dk .dk-wkopf[data-r]:not(.da) .sw-fchip i,.cg-dk .dk-et2[data-r]:not(.da) .sw-mosaik i,.cg-dk .sw-pal[data-r]:not(.da) .sw-k__m{clip-path:inset(0 100% 0 0)}
+  .cg-dk .dk-wkopf[data-r].da:not(.steht) .sw-fchip i,.cg-dk .dk-et2[data-r].da:not(.steht) .sw-mosaik i,.cg-dk .sw-pal[data-r].da:not(.steht) .sw-k__m{clip-path:inset(0);transition:clip-path 1.4s cubic-bezier(.16,1,.3,1);transition-delay:calc(.1s + min(var(--i,0),7.9) * 110ms)}
+}
+
+/* «To the top» (ZURUECK.md Regel 3, Oberchat 06.12.2026; Kopie aus Edit website dash-eigen.css): nie als Pille über dem Inhalt. Ab 901 px letzte Zeile der
+   Seitenleiste in der Schrift ihrer Einträge, Pfeil nach oben (unter dem inneren Rahmen; ab 1200 px scrollt nur der Rahmen, er bleibt unten stehen, dunkel.css); darunter in der Kopfleiste neben «Sections». */
+html body.cg-dk .dx-rail>.dx-hoch{flex:none;margin-top:6px}
+html body.cg-dk .dx-rail .dx-hoch{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border:0;border-radius:13px;background:none;color:var(--tx2);font:inherit;text-align:left;cursor:pointer;position:relative;white-space:nowrap;transition:background-color .3s}
+html body.cg-dk .wo-kopf .kopf-hoch[hidden]{display:none}
+html body.cg-dk .dx-rail .dx-hoch:hover{background:rgba(250,241,227,.06)}
+html body.cg-dk .dx-rail .dx-hoch:focus-visible{outline:1px solid var(--gold1);outline-offset:2px}
+html body.cg-dk .dx-rail .dx-hoch b{display:block;font-weight:500;font-size:14px;color:var(--tx)}
+html body.cg-dk .dx-rail .dx-hoch .dx-ico{width:18px;height:18px;flex:none;color:var(--gold1);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html.cg-leiste-zu body.cg-dk .dx-rail .dx-hoch{justify-content:center;align-self:center;width:52px;height:48px;padding:0;border-radius:15px}
+html.cg-leiste-zu body.cg-dk .dx-rail .dx-hoch>span{display:none}
+@media (max-width:900px){
+  html body.cg-dk .dx-rail .dx-hoch{display:none}   /* in der Schublade steht er in der Kopfleiste */
+  html body.cg-dk .wo-kopf{grid-template-columns:minmax(0,1fr) auto auto;column-gap:8px}
+  html body.cg-dk .wo-kopf>.wo-marke-w{margin-right:12px}
+  html body.cg-dk .wo-kopf>.kopf-hoch{grid-column:2;white-space:nowrap;flex:none}
+  html body.cg-dk .wo-kopf>.wo-kopf__ber:not(.kopf-hoch){grid-column:3}
+  html body.cg-dk .wo-kopf .kopf-hoch svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+}
+/* «To the top» oben rechts am Rechner (markenbuch.js hochLeiste, Oberchat 06.12.2026): eigene Leiste über dem Raum, gleich breit und gleich gebaut wie die Leiste unten,
+   erscheint ab 400 px und geht wie diese mit .25 s nach oben weg. Knopf wie Menus .cg-hoch: Pfeil in Gold, «To the top» in einer Zeile, 14 px, Gewicht 500, Textfarbe. */
+.mb-hochleiste{display:none}
+@media (min-width:901px){
+  html body.cg-dk .mb-hochleiste{display:flex;align-items:center;gap:16px;position:fixed;z-index:25;top:16px;left:calc(max(0px,(100vw - 1528px) / 2) + clamp(16px,2.4vw,44px) + 302px);right:calc(max(0px,(100vw - 1528px) / 2) + clamp(16px,2.4vw,44px));
+    padding:8px 8px 8px 26px;border-radius:var(--wo-rk,22px);background:var(--glas),rgba(23,21,12,.55);backdrop-filter:blur(30px) saturate(1.35);-webkit-backdrop-filter:blur(30px) saturate(1.35);
+    border:1px solid rgba(248,236,217,.16);box-shadow:var(--glas-rand),0 24px 40px -18px rgba(0,0,0,.7);color:var(--tx);
+    translate:0 calc(-100% - 40px);opacity:0;pointer-events:none;transition:translate .25s ease,opacity .25s ease}
+  html body.cg-dk .mb-hochleiste.da{translate:none;opacity:1;pointer-events:auto}
+  html body.cg-dk .mb-hochleiste.mb-gleitet-weg{translate:0 calc(-100% - 40px);opacity:0;pointer-events:none}
+  html.cg-leiste-zu body.cg-dk .mb-hochleiste{left:calc(max(0px,(100vw - 1528px) / 2) + clamp(16px,2.4vw,44px) + 110px)}
+  html body.cg-dk .mb-hochleiste__t{flex:1 1 auto;min-width:0;margin:0;display:flex;align-items:baseline;gap:12px}
+  html body.cg-dk .mb-hochleiste__t b{font:400 19px/1.2 var(--serif);color:var(--tx);white-space:nowrap}
+  html body.cg-dk .mb-hochleiste__t small{font-size:13px;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html body.cg-dk .mb-hochleiste__k{flex:none;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 16px 0 14px;border:0;border-radius:13px;background:none;cursor:pointer;
+    color:var(--tx);font:500 14px/1 var(--sans);white-space:nowrap;transition:background-color .3s}
+  html body.cg-dk .mb-hochleiste__k:hover{background:rgba(250,241,227,.06)}
+  html body.cg-dk .mb-hochleiste__k:focus-visible{outline:1px solid var(--gold1);outline-offset:2px}
+  html body.cg-dk .mb-hochleiste__k svg{width:18px;height:18px;flex:none;color:var(--gold1);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  html:has(body.cg-dk){scroll-padding-top:96px}   /* Sprünge enden unter der Leiste oben */
+}
+/* schmal: der Name des Werkzeugs darf neben «To the top» auf zwei Zeilen gehen, statt in den Knopf zu laufen */
+@media (max-width:520px){html body.cg-dk .wo-kopf>.wo-marke-w b{white-space:normal;line-height:1.15}html body.cg-dk .wo-kopf .kopf-hoch{width:40px;padding:0;justify-content:center}html body.cg-dk .wo-kopf .kopf-hoch span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+
+/* Bewegung des Kleids (bewegung.js: Zwischentitel steigen Zeile für Zeile, Karten schweben, Fotos zoomen) wie im Stand 4776962a, nur kürzer
+   (Robert 05.12.2026: «so sind sie halt zu langsam … wie so ein edles Apple-Produkt»): 0,7 s statt 1,25 s, Fotos 0,8 s statt 2,2 s, Staffel 50 ms */
+html body.li [data-wo-bw].wo-bw-da{animation-duration:1s;animation-delay:calc(min(var(--wo-bw-i,0),7) * 110ms)}
+html body.li [data-wo-bw="t"].wo-zl.wo-bw-da{animation:none}
+html body.li [data-wo-bw="t"].wo-zl.wo-bw-da .wo-w{animation-duration:.7s;animation-delay:calc(var(--wo-bw-i,0) * 50ms + var(--z,0) * 55ms)}
+html body.li [data-wo-bw="k"].wo-bw-da img{animation-duration:.8s;animation-delay:calc(var(--wo-bw-i,0) * 50ms)}
+/* Bewegung des Kleids nach der gemeinsamen Vorgabe (Robert 06.12.2026: «… schöner und luxuriöser …»): Stücke aus 48 px und .94 mit Deckkraft, 900 ms expo-out;
+   Titel rollen Zeile für Zeile hinter ihrer Maske hoch (mb-zeile in markenbuch.css), 1000 ms, 80 ms je Zeile */
+html body.li [data-wo-bw]{--wo-bw-weg:48px;--wo-bw-kl:.94}
+html body.li [data-wo-bw]:not(.wo-bw-da):not(.wo-zl):not([data-wo-bw="z"]):not([data-wo-bw="t"]){opacity:0}
+html body.li [data-wo-bw]:not([data-wo-bw="z"]):not([data-wo-bw="t"]).wo-bw-da{animation:wo-bw-hoch 1.3s cubic-bezier(.16,1,.3,1) backwards,mb-karte-ein .78s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(min(var(--wo-bw-i,0),7) * 110ms)}
+html body.li [data-wo-bw="t"]:not(.wo-zl):not(.wo-bw-da){translate:0 105%;scale:none;clip-path:inset(-125% -10% 85% -10%)}
+html body.li [data-wo-bw="t"]:not(.wo-zl).wo-bw-da{animation:mb-zeile 1.4s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(min(var(--wo-bw-i,0),7) * 110ms)}
+html body.li [data-wo-bw="t"].wo-zl:not(.wo-bw-da) .wo-w{translate:0 105%;clip-path:inset(-125% -10% 85% -10%)}
+html body.li [data-wo-bw="t"].wo-zl.wo-bw-da .wo-w{animation:mb-zeile 1.4s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(min(var(--wo-bw-i,0),7) * 110ms + var(--z,0) * 110ms)}
+html body.li [data-wo-bw="k"].wo-bw-da img{animation:mb-bild-zoom .9s cubic-bezier(.16,1,.3,1) backwards,mb-bild-ein .9s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(min(var(--wo-bw-i,0),7) * 110ms)}
+@media (prefers-reduced-motion:reduce){html body.li [data-wo-bw],html body.li [data-wo-bw] .wo-w,html body.li [data-wo-bw] img{opacity:1!important;clip-path:none!important}}
+
+/* Kleid-Auftritte in beide Richtungen (Robert 06.12.2026): oben hinaus gegangen, kommt beim Hochscrollen von oben */
+html body.li [data-wo-bw].mb-oben{--wo-bw-weg:-48px}
+html body.li [data-wo-bw="t"]:not(.wo-zl).mb-oben:not(.wo-bw-da){clip-path:inset(85% -10% -125% -10%)}
+html body.li [data-wo-bw="t"]:not(.wo-zl).mb-oben.wo-bw-da{animation-name:mb-zeile-o}
+html body.li [data-wo-bw="t"].wo-zl.mb-oben:not(.wo-bw-da) .wo-w{clip-path:inset(85% -10% -125% -10%)}
+html body.li [data-wo-bw="t"].wo-zl.mb-oben.wo-bw-da .wo-w{animation-name:mb-zeile-o}
+html body.li [data-wo-bw].mb-weg:not(.wo-bw-da),html body.li [data-wo-bw="t"].mb-weg:not(.wo-bw-da),html body.li [data-wo-bw="t"].wo-zl.mb-weg:not(.wo-bw-da) .wo-w{translate:none;scale:none}
+
+/* F21 (Prüfung 07.12.2026): ohne Grafikkarte (html.mb-leicht, gesetzt in start.js) blenden Karten und Stücke nur ein, Fotos und Kopf-Fotos zoomen nicht,
+   Leisten, Karten und das Fenster rechnen keine Unschärfe. Gemessen in Chromium ohne Grafikkarte, 1440: Scrollen Photos, Farb- und Foto-Fenster 0 % Bilder über 20 ms. */
+html.mb-leicht body.li :is(.li-f,.li-tafel)[data-r] img,html.mb-leicht body.li .wo-ag[data-r] .wo-ag__b>img,html.mb-leicht body.li .dk-ez2[data-r] .dk-ezb2 img,
+html.mb-leicht body.li .dk-wkopf>.dk-wkb,html.mb-leicht body.li .mb-hero .mh-f,html.mb-leicht body.li .li-hero__b,html.mb-leicht body.li [data-wo-bw="k"] img{animation:none!important;transform:none!important}
+html.mb-leicht body.li [data-r]:not(.da):not(.dk-wkopf),html.mb-leicht body.li [data-r].mb-weg:not(.da):not(.dk-wkopf){transform:none!important}
+html.mb-leicht body.li [data-r].da:not(.dk-wkopf){animation:mb-karte-ein .6s cubic-bezier(.16,1,.3,1) calc(min(var(--i,0),7.9) * 70ms) backwards!important;filter:none!important}
+html.mb-leicht body.li [data-wo-bw]:not([data-wo-bw="z"]):not([data-wo-bw="t"]).wo-bw-da{animation:mb-karte-ein .6s cubic-bezier(.16,1,.3,1) calc(min(var(--wo-bw-i,0),7) * 70ms) backwards!important}
+html.mb-leicht body.cg-dk :is(.wo-leiste,.mb-hochleiste,.wo-kopf,.dk-p,.dk-sek,.dk-glk,.dk-tabs,.dk-pill,.platte,.li-farbe,.li-tafel){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.mb-leicht body.cg-dk :is(.wo-leiste,.mb-hochleiste){background:rgba(26,23,12,.96)!important}
+html.mb-leicht body.cg-dk .fenster{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(9,8,4,.86)!important}

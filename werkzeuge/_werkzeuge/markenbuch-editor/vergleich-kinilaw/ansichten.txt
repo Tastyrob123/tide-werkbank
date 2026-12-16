@@ -1,0 +1,9 @@
+Übersicht | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#start | http://127.0.0.1:9790/_werkzeuge/markenbuch-editor/#start
+Farben ändern | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#farben | http://127.0.0.1:9790/_werkzeuge/markenbuch-editor/#farben
+Schriften | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#schriften | http://127.0.0.1:9790/_werkzeuge/markenbuch-editor/#schriften
+Fotos | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#fotos | http://127.0.0.1:9790/_werkzeuge/markenbuch-editor/#fotos
+Sätze | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#texte | http://127.0.0.1:9790/_werkzeuge/markenbuch-editor/#texte
+Logo & Elemente | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#elemente | http://127.0.0.1:9790/_werkzeuge/markenbuch-editor/#elemente
+Frühere Fassungen | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#verlauf | http://127.0.0.1:9790/_werkzeuge/markenbuch-editor/#verlauf
+Anleitung | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/anleitung.html | http://127.0.0.1:9790/_werkzeuge/markenbuch-editor/anleitung.html
+Markenfundus Musterseite | http://127.0.0.1:9729/_werkzeuge/fundus/probe.html | http://127.0.0.1:9790/_werkzeuge/fundus/probe.html

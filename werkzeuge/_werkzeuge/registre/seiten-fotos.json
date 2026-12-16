@@ -1,0 +1,78 @@
+{
+ "index.html": [
+  "assets/img/lotsen-dach-640.webp",
+  "assets/img/a-tete-de-moine-600.webp",
+  "assets/img/k-eingang-640.webp",
+  "assets/img/k-getraenke-600.webp",
+  "assets/img/k-nische-640.webp",
+  "assets/img/kd-70-600.webp",
+  "assets/img/treppe-640.webp",
+  "assets/img/a-fenster-nacht-640.webp",
+  "assets/img/a-kaesewagen-640.webp",
+  "assets/img/a-wein-600.webp",
+  "assets/img/bar-innen-640.webp",
+  "assets/img/lounge-640.webp",
+  "assets/img/steghaeuser-nacht-640.webp",
+  "assets/img/steghaus-becken-640.webp",
+  "assets/img/yoga-640.webp",
+  "assets/img/elbzimmer-640.webp",
+  "assets/img/strandzimmer-640.webp"
+ ],
+ "zimmer.html": [
+  "assets/img/flur-640.webp",
+  "assets/img/capiz-600.webp",
+  "assets/img/fensterbank-600.webp",
+  "assets/img/kopfteil-600.webp",
+  "assets/img/steghaus-schlafen-640.webp",
+  "assets/img/suite-sauna-640.webp",
+  "assets/img/zimmerservice-640.webp",
+  "assets/img/a-fenster-nacht-640.webp",
+  "assets/img/lotsen-dach-640.webp",
+  "assets/img/lounge-640.webp",
+  "assets/img/steghaus-becken-640.webp",
+  "assets/img/steghaus-glas-640.webp",
+  "assets/img/elbzimmer-640.webp",
+  "assets/img/strandzimmer-640.webp"
+ ],
+ "restaurants.html": [
+  "assets/img/k-terrasse-640.webp",
+  "assets/img/a-tisch-600.webp",
+  "assets/img/k-tresen-640.webp",
+  "assets/img/kd-k01-600.webp",
+  "assets/img/m-croquetas-600.webp",
+  "assets/img/m-eingang-640.webp",
+  "assets/img/m-gambas-600.webp",
+  "assets/img/m-jamon-600.webp",
+  "assets/img/m-sherry-640.webp",
+  "assets/img/a-kaesewagen-640.webp",
+  "assets/img/a-wein-600.webp",
+  "assets/img/k-gastraum-640.webp"
+ ],
+ "bar.html": [
+  "assets/img/bar-innen-640.webp",
+  "assets/img/steghaeuser-nacht-640.webp"
+ ],
+ "spa.html": [
+  "assets/img/ruheraum-640.webp",
+  "assets/img/aussenbad-640.webp",
+  "assets/img/behandlung-640.webp",
+  "assets/img/fitness-640.webp",
+  "assets/img/sauna-steg-640.webp",
+  "assets/img/seife-600.webp",
+  "assets/img/steinbad-640.webp",
+  "assets/img/steindusche-600.webp",
+  "assets/img/waschtisch-600.webp",
+  "assets/img/yoga-640.webp"
+ ],
+ "anreise.html": [
+  "assets/img/faehre-640.webp",
+  "assets/img/eingang-640.webp"
+ ],
+ "kontakt.html": [
+  "assets/img/elbzimmer-640.webp",
+  "assets/img/willkommen-600.webp",
+  "assets/img/k-gastraum-640.webp",
+  "assets/img/steghaus-glas-640.webp",
+  "assets/img/strandzimmer-640.webp"
+ ]
+}

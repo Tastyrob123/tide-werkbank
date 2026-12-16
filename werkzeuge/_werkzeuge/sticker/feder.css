@@ -1,0 +1,73 @@
+/* Sticker editor · KINILAW: Kopie von haeuser/catgun/feder.css aus Print & feed (23.11.2026, Effekte-Standard; Kern Schlössli imprimerie). Farbfeld des Sticker editor = runder Punkt (span).
+   leicht federnd» wie die Carlton-Seiten). Rezeptur aus Carlton-Europe/assets/css/seitenbau.css (ce-feder) und main.js (Foto-Zoom).
+   Vor dem Auftritt liegt das Teil tiefer und etwas kleiner, aber deckend; sobald es am unteren Rand auftaucht, setzt feder.js .da:
+   es fährt in 2,7 s mit leichter Feder an seinen Platz, das Foto darin zoomt in 2,8 s von 1,08 auf 1. Ein Abschnitt startet gemeinsam,
+   Staffel 100 ms. Nur translate und scale. Einmal gespielt, bleibt es ruhig (auch beim Wiederzeigen einer Ansicht). Ersetzt schweben.css.
+   05.12.2026: dieser Kopf war nach der ersten Zeile schon zu, der Rest fiel samt @keyframes ce-feder als ungültige Regel weg (Tafeln sprangen statt zu schweben). */
+/* Robert 05.12.2026 (über den Oberchat): «… die ganzen geilen Effekte … Bitte stell das wieder her», vorher «… so sind sie halt zu langsam». Effekte wie in c8dd3436 (Art, Weg, Kurve, Reihenfolge), nur kürzer: jeder in 0,6–0,8 s fertig, Staffel 50 ms. */
+/* Robert 05.12.2026 (über den Oberchat): «… noch zu weit weg … 30% weniger» — jeder Weg beim Auftritt um 30 % kürzer (Verschiebung, Zoom, Maske), Dauer und Kurve wie vorher. */
+@keyframes ce-feder{from{translate:0 clamp(56px,6.3vw,98px);scale:.951}}
+@keyframes ce-zoom{from{scale:1.05}}
+[data-fd]:not(.da){translate:0 clamp(56px,6.3vw,98px);scale:.951;animation:none!important}
+[data-fd].da{animation:ce-feder .8s cubic-bezier(.28,1.42,.42,1) backwards!important;animation-delay:calc(var(--i,0)*50ms)!important}
+[data-fd].da .wo__bild,[data-fd].da>.ms-bue__foto img,[data-fd].da .fg-abt__foto{animation:ce-zoom .9s cubic-bezier(.16,1,.3,1) backwards!important;animation-delay:calc(var(--i,0)*110ms)!important}
+[data-fd].gespielt,[data-fd].gespielt .wo__bild,[data-fd].gespielt>.ms-bue__foto img{animation:none!important}
+@media (prefers-reduced-motion:reduce){[data-fd],[data-fd] *{animation:none!important;translate:none!important;scale:none!important}}
+
+/* Effekte-Standard 23.11.2026 (Print & feed, effekte-brief): Fotos zoomen in ihren Rahmen (wie .wo__bild), Farbfelder füllen sich von links nach rechts
+   (clip-path inset(0 100% 0 0) → inset(0), 1 s, Staffel 90 ms, Muster Schlössli livre/buch.js). Nur clip-path und scale, einmal; .gespielt bleibt ruhig. */
+@keyframes fd-fuell{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+[data-fd]:not(.da) [data-fd-farben]>*>span{clip-path:inset(0 100% 0 0)}
+[data-fd].da [data-fd-farben]>*>span{animation:fd-fuell .7s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(.15s + var(--i,0)*50ms + var(--j,0)*40ms)}
+[data-fd].gespielt [data-fd-farben]>*>span,[data-fd].gespielt img{animation:none!important;clip-path:none}
+@media (prefers-reduced-motion:reduce){[data-fd-farben]>*>span{clip-path:none!important;animation:none!important}}
+@media print{[data-fd],[data-fd] *{translate:none!important;scale:none!important;clip-path:none!important;animation:none!important}}
+/* Robert 05.12.2026 22:59 (über den Oberchat): «… wie weit unten diese Buttons sind, die da reinfliegen? Das ist viel zu weit … ohne … irgendwas an Animation
+   und Effekten zu streichen». Feder bleibt (Kurve, Dauer, Staffel), nur der Weg ist kurz: 20 px statt 56–98 px, Verkleinerung .975, dazu Deckkraft. Vor dem
+   Auftritt ist das Stück unsichtbar an seinem Platz, so liegt nichts über einem anderen Stück. Reihenfolge wie bisher: oben zuerst, dann links nach rechts. */
+@keyframes ce-feder{from{opacity:0;translate:0 20px;scale:.975}}
+[data-fd]:not(.da){translate:0 20px;scale:.975;opacity:0}
+/* Titelzeilen der Bereiche (06.12.2026): voller Weg wie alle Stücke (20 px). Die Grössenzeile darunter tritt jetzt selbst auf, 50 ms nach ihrem Titel und bis dahin
+   unsichtbar; so streift der Titel beim Hereinkommen nie sichtbare Schrift. */
+
+/* Bewegungsvorgabe für alle Werkzeuge (Robert 06.12.2026 über den Oberchat: «Der Reinscrollen der ganzen Dinge soll … schöner und luxuriöser sein und das Hochzoomen
+   und das Reinrollen der Schriften und der Bilder allgemein, der Kacheln»). Eine weiche Kurve für jeden Auftritt: cubic-bezier(.16,1,.3,1), kein Federn mehr.
+   Karten und Kacheln 900 ms: 48 px hoch, .94 → 1, Deckkraft und Unschärfe (8 px, nur auf den ersten Stücken je Schub) in den ersten 60 %. Listenzeilen 700 ms.
+   Staffel 70 ms, höchstens 490 ms. Bilder: Schnitt von unten (1200 ms), dazu Zoom 1,15 → 1, der 300 ms länger ausklingt. Platz steht von Anfang an fest. */
+@keyframes ce-feder{0%{opacity:0;translate:0 48px;scale:.94;filter:blur(8px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
+@keyframes ce-feder-o{0%{opacity:0;translate:0 48px;scale:.94}60%{opacity:1}100%{opacity:1;translate:0 0;scale:1}}
+/* Aufdecken der Bilder (ce-bild) entfernt 06.12.2026: Bilder nur Zoom 1,15 → 1 mit Einblenden */
+@keyframes ce-zoom{from{scale:1.05}to{scale:1}}
+[data-fd]:not(.da){translate:0 48px;scale:.94;opacity:0}
+[data-fd].da{animation:ce-feder-o .9s cubic-bezier(.16,1,.3,1) backwards!important;animation-delay:calc(var(--i,0)*70ms)!important}
+[data-fd].da.fd-blur{animation-name:ce-feder!important}
+[data-fd].da.ms-zeile,[data-fd].da.sk-leerhinweis,[data-fd].da.ms-leise{animation-duration:.7s!important}
+[data-fd].da:not(.gespielt){will-change:translate,scale,opacity}
+[data-fd].da .wo__bild,[data-fd].da>.ms-bue__foto img,[data-fd].da .fg-abt__foto{animation:ce-zoom .9s cubic-bezier(.16,1,.3,1) backwards!important;animation-delay:calc(var(--i,0)*110ms)!important}
+[data-fd].gespielt,[data-fd].gespielt .wo__bild,[data-fd].gespielt>.ms-bue__foto img,[data-fd].gespielt .fg-abt__foto{animation:none!important;will-change:auto}
+
+/* Wiederkehr und Bilder (Oberchat 06.12.2026, nach Robert): Weg in Scrollrichtung, calc(var(--wk-dir) * 48px) (nach unten steigt es, nach oben sinkt es).
+   Bilder ohne Aufdecken («Wer hat gesagt, dass die Bilder jetzt so hochfahren sollen, wie so ein Fenster, das sich öffnet?»): ganz zu sehen, zoomen im Rahmen
+   1,15 → 1 und blenden dabei ein, 1,2 s. */
+@keyframes ce-feder{0%{opacity:0;translate:0 calc(var(--wk-dir,1)*48px);scale:.94;filter:blur(8px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
+@keyframes ce-feder-o{0%{opacity:0;translate:0 calc(var(--wk-dir,1)*48px);scale:.94}60%{opacity:1}100%{opacity:1;translate:0 0;scale:1}}
+@keyframes ce-zoom{from{scale:1.05;opacity:0}to{scale:1;opacity:1}}
+[data-fd]:not(.da){translate:0 calc(var(--wk-dir,1)*48px)}
+[data-fd].da .wo__bild,[data-fd].da>.ms-bue__foto img,[data-fd].da .fg-abt__foto{animation:ce-zoom .9s cubic-bezier(.16,1,.3,1) backwards!important;animation-delay:calc(var(--i,0)*110ms)!important}
+
+/* Tempo etwa 1,5-mal langsamer (Robert 06.12.2026: «Diese ganzen Effekte mit dem Auffüllen der Farben, dem Hochschweben der Fotos und so und der Kacheln,
+   das passiert alles zu schnell.»). Nur Dauer und Staffel: Karten und Kacheln 1,3 s, Zeilen 1 s, Fotos 1,8 s, Farbfelder 1,4 s, Staffel 110 ms (höchstens 770 ms).
+   Wege, Zoom, Unschärfe und Kurve bleiben. */
+[data-fd].da{animation-duration:1.3s!important;animation-delay:calc(var(--i,0)*110ms)!important}
+[data-fd].da.ms-zeile,[data-fd].da.sk-leerhinweis,[data-fd].da.ms-leise{animation-duration:1s!important}
+[data-fd].da .wo__bild,[data-fd].da>.ms-bue__foto img,[data-fd].da .fg-abt__foto{animation-duration:1.8s!important;animation-delay:calc(var(--i,0)*110ms)!important}
+[data-fd].da [data-fd-farben]>*>span{animation-duration:1.4s;animation-delay:calc(.22s + var(--i,0)*110ms + var(--j,0)*60ms)}
+
+/* Leistung (Oberchat 06.12.2026, jeder Wechsel unter 50 ms je Bild): Die Unschärfe läuft als eigene Animation mit gleicher Dauer, Staffel und Kurve
+   (0 % blur 8 px, 60 % blur 0). Sie beginnt erst zum Startzeitpunkt der Karte; vorher ist die Karte ganz durchsichtig (Deckkraft 0), man sieht keinen
+   Unterschied. Gemessen in WebKit: Bisher malte der Browser alle unscharfen Karten schon im ersten Bild der Ansicht unscharf, das kostete rund 20 ms. */
+@keyframes ce-unscharf{0%{filter:blur(8px)}60%{filter:blur(0)}100%{filter:blur(0)}}
+[data-fd].da.fd-blur{animation-name:ce-feder-o,ce-unscharf!important;animation-fill-mode:backwards,none!important}
+/* Leistung 06.12.2026: In der Übersicht kein Ebenen-Hinweis (will-change) auf den Karten, Kacheln und Fotos. Gemessen in WebKit: Mit dem Hinweis legte der
+   Browser im zweiten Bild nach dem Wechsel für jede Karte im Bild sofort eine eigene Ebene an und malte sie (46–71 ms); ohne ihn 34–40 ms. Die Bewegung bleibt gleich. */
+#startWahl [data-fd].da:not(.gespielt),#startWahl [data-fd-a].da:not(.gespielt),#startWahl [data-fd-k].da:not(.gespielt),#startWahl [data-fd-z].da:not(.gespielt) img{will-change:auto!important}

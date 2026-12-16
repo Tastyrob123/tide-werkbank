@@ -1,0 +1,71 @@
+/* Haptik der Leisten (Robert 05.12.2026, über den Oberchat; Vorlage haptischer Schalter im Backoffice und Print & feed, alle neun Werkzeuge gleich).
+   «… in so einer Mulde drin irgendwie, in so einer richtigen 3D-Strukturmulde» · «Aber bitte nicht mit diesem schwarzen Kasten-Hintergrund noch zusätzlich» ·
+   «… so richtig flüssig, so wie Liquid … von links nach rechts … überall, wo ich diese Mulde habe».
+   Das Material der freistehenden Knöpfe ist wieder entfernt («das sieht nicht so schön aus … wenn das so weiß ist …, das beißt sich so sehr»): sie sind wie vorher. */
+
+/* ---- Mulden: kein Kasten; jeder Reiter eine kleine eingeprägte Mulde, der gewählte ein erhabener Goldknopf (.mb-knopf), der wie ein Tropfen gleitet (markenbuch.js) */
+html body.cg-dk :is(.dk-tabs,.wo-seg).mb-mulde{position:relative;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}
+html body.cg-dk .dk-tabs.mb-mulde{gap:8px}
+html body.cg-dk .wo-seg.mb-mulde{gap:6px}
+html body.cg-dk :is(.dk-tabs,.wo-seg).mb-mulde>button{position:relative;z-index:1;border:0;color:var(--tx2);
+  background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.2));box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06)}
+html body.cg-dk :is(.dk-tabs,.wo-seg).mb-mulde>button:hover{background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.14));color:#ffffff}
+html body.cg-dk .dk-tabs.mb-mulde>button.dk-an,html body.cg-dk .wo-seg.mb-mulde>button[aria-pressed="true"]{z-index:3;background:transparent;box-shadow:none;color:#1e1b0e}
+html body.cg-dk .mb-mulde>.mb-knopf{position:absolute;left:0;top:0;z-index:2;border-radius:999px;pointer-events:none;will-change:transform,width,height;
+  background:repeating-linear-gradient(45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),linear-gradient(150deg,#e6d1ae,#927d50);
+  box-shadow:0 2px 4px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+@media (max-width:640px){html body.cg-dk .dk-tabs.mb-mulde>button{border-radius:14px}}
+
+/* ---- Foto im Kopf: endet 20 px über der Reiterleiste und behält eine durchgehend runde Kante bis unten, nie eine gerade Schnittkante
+   («… die Buttons viel zu nah an dem Bild … wo meist abgeschnitten ist, sieht richtig scheisse aus»). Am Handy steht das Foto über dem Text, weit weg von der Leiste. */
+html body.cg-dk .dk-wkb::after{display:none}
+@media (min-width:901px){
+  html body.cg-dk .dk-wkb.mb-foto-ab{bottom:auto;height:calc(var(--dk-ly) - 20px);border-radius:0 22px 0 0;
+    -webkit-mask-image:radial-gradient(94% 100% at 100% 0%,#000000 99.3%,transparent 100%);mask-image:radial-gradient(94% 100% at 100% 0%,#000000 99.3%,transparent 100%)}
+}
+
+/* ---- Photos: «In use / Added / Hidden» als drei Knöpfe in derselben Mulde, die Zahl rechts auf der Höhe von «Show» (Robert 05.12.2026) */
+html body.cg-dk .li-wahl--kn{flex-wrap:nowrap;gap:18px;margin:4px 0 6px}
+html body.cg-dk .li-wahl--kn>.mono{min-width:0;flex:none}
+html body.cg-dk .li-wahl--kn .wahl2.mb-mulde{position:relative;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:0;clip-path:none;padding:0;background:none}
+html body.cg-dk .li-wahl--kn .wahl2.mb-mulde>button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border-radius:999px;border:0;text-decoration:none;
+  font:500 14px/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--tx2);
+  background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.2));box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06)}
+html body.cg-dk .li-wahl--kn .wahl2.mb-mulde>button::before{content:none;display:none}
+html body.cg-dk .li-wahl--kn .wahl2.mb-mulde>button:hover{background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.14));color:#ffffff}
+html body.cg-dk .li-wahl--kn .wahl2.mb-mulde>button[aria-pressed="true"]{z-index:3;background:transparent;box-shadow:none;color:#1e1b0e}
+html body.cg-dk .li-wahl--kn .li-treffer{margin:0 2px 0 auto;flex:none;font-size:13px;letter-spacing:.14em;color:var(--tx2)}
+@media (max-width:640px){
+  html body.cg-dk .li-wahl--kn{display:grid;grid-template-columns:1fr auto;gap:12px 10px}
+  html body.cg-dk .li-wahl--kn>.mono{width:auto}
+  html body.cg-dk .li-wahl--kn .wahl2.mb-mulde{grid-column:1/-1;grid-row:2}
+  html body.cg-dk .li-wahl--kn .wahl2.mb-mulde>button{flex:1;padding:0 10px}
+  html body.cg-dk .li-wahl--kn .li-treffer{grid-column:2;grid-row:1;margin:0}
+}
+/* Formen-Filter bei Lines mit dem Goldknopf (goldtropfen.js, Robert 05.12.2026): der gewählte Knopf ohne eigene dunkle Fläche, nur die Schrift wird dunkel auf Gold */
+html body.cg-dk .sw-formen.mb-mulde{position:relative}
+html body.cg-dk .sw-formen.mb-mulde>.sw-form{position:relative;z-index:1}
+html body.cg-dk .sw-formen.mb-mulde>.sw-form.sw-an{z-index:3;background:transparent;box-shadow:none;color:#1e1b0e}
+html body.cg-dk .sw-formen.mb-mulde>.sw-form.sw-an b{color:#1e1b0e}
+/* Schrift des neuen Knopfs erst dunkel, wenn das Gold ankommt (EINBAU.md «Empfohlen»); bei den Formen ist die Schrift vorher schon dunkel */
+@keyframes mk-schrift{from{color:var(--tx2)}}
+html body.cg-dk .mb-mulde>.mk-spaet{animation:mk-schrift .1s ease .3s backwards}
+html body.cg-dk .sw-formen.mb-mulde>.mk-spaet{animation:none}
+
+/* Das Gold trägt immer seine Schrift (Robert 06.12.2026, 00:05: nie eine leere Goldfläche): die dunkle Mulde jedes Knopfs liegt unter dem Gold (::before),
+   die Schrift aller Knöpfe über dem Gold, auch während es fliesst */
+html body.cg-dk .mb-mulde{isolation:isolate}
+html body.cg-dk .mb-mulde>.mb-knopf{z-index:0}
+html body.cg-dk :is(.dk-tabs,.wo-seg).mb-mulde>button,html body.cg-dk .li-wahl--kn .wahl2.mb-mulde>button,
+html body.cg-dk .dk-tabs.mb-mulde>button.dk-an,html body.cg-dk .wo-seg.mb-mulde>button[aria-pressed="true"],html body.cg-dk .li-wahl--kn .wahl2.mb-mulde>button[aria-pressed="true"]{z-index:auto;background:none;box-shadow:none}
+html body.cg-dk :is(.dk-tabs,.wo-seg).mb-mulde>button::before,html body.cg-dk .li-wahl--kn .wahl2.mb-mulde>button::before{content:"";display:block;position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.2));box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06)}
+html body.cg-dk :is(.dk-tabs,.wo-seg).mb-mulde>button:hover::before,html body.cg-dk .li-wahl--kn .wahl2.mb-mulde>button:hover::before{background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.14))}
+html body.cg-dk .dk-tabs.mb-mulde>button.dk-an::before,html body.cg-dk .wo-seg.mb-mulde>button[aria-pressed="true"]::before,html body.cg-dk .li-wahl--kn .wahl2.mb-mulde>button[aria-pressed="true"]::before{background:none;box-shadow:none}
+html body.cg-dk .sw-formen.mb-mulde>.sw-form,html body.cg-dk .sw-formen.mb-mulde>.sw-form.sw-an{z-index:auto}
+/* helle Schrift trägt einen dunklen Rand: lesbar auf der dunklen Mulde und auf dem Gold, während es darüber fliesst */
+html body.cg-dk :is(.dk-tabs,.wo-seg).mb-mulde>button,html body.cg-dk .li-wahl--kn .wahl2.mb-mulde>button{text-shadow:0 0 1px rgba(15,14,7,.9),0 1px 3px rgba(15,14,7,.75)}
+html body.cg-dk .dk-tabs.mb-mulde>button.dk-an,html body.cg-dk .wo-seg.mb-mulde>button[aria-pressed="true"],html body.cg-dk .li-wahl--kn .wahl2.mb-mulde>button[aria-pressed="true"]{text-shadow:none}
+/* Robert 10.12.2026 (00:19, Schrift auf dem fliegenden Gold): liegt Gold über einem Reiter (.nl-da aus goldtropfen.js), steht seine Schrift dunkel und ohne Schatten wie beim gewählten Reiter */
+html body.cg-dk .dk-tabs.mb-mulde>button.nl-da{color:#1e1b0e;text-shadow:none}
+html body.cg-dk .dk-tabs.mb-mulde>button.dk-tab{transition:background-color .3s}   /* verlässt das Gold einen Reiter, springt seine Schrift ohne 0,3 s Zwischengrau zurück */

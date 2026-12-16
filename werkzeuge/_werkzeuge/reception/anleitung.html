@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-wo-titel="Guide · {name} · TIDE">
+<head><script src="/tide-werkbank/werkzeuge/_schicht/wechsel.js?v=1797358180"></script>
+<meta charset="utf-8">
+<script src="../../_schicht/ts-sicher.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_schicht/sprache.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_haus/demo/demo.js?v=1797358180"></script>
+<style id="nl-erst">/* Erster Stil, vor jedem Skript (Robert 05.12.2026: «nie schwarz» beim Werkzeugwechsel, «diese Kante, wenn ich hochziehe»): Grund und Foto des Werkzeugs liegen schon auf html und body, das Gummiband am Seitenende ist aus */html,body{overscroll-behavior:none;background-color:#0d0d09}html{background:#0d0d09}body{background:linear-gradient(180deg,rgba(15,14,8,.7),rgba(15,14,8,.15) 18%,rgba(15,14,8,.35) 70%,rgba(15,14,8,.85)),radial-gradient(110% 70% at 50% 0%,rgba(15,14,8,.1),rgba(15,14,8,.62) 75%),#0d0d09 url(neu/b14-weich.webp) center/cover no-repeat fixed}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide · Guests · TIDE</title>
+<meta name="description" content="Anleitung zum TIDE Anfragen-Postfach. Lesen Sie, wie Sie Fragen bearbeiten und Antworten für den Chat veröffentlichen.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0d09">
+<link rel="icon" href="../../_werkzeuge/reception/_ob/kleid/catgun-zeichen.svg?v=4dc79ff15a">
+<link rel="preload" href="neu/b14-weich.webp?v=2669414e05" as="image">
+<link rel="preload" href="../../assets/schrift/Gloock.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Gloock';font-style:normal;font-weight:100 900;font-display:swap;src:url('../../assets/schrift/Gloock.woff2') format('woff2')}
+@font-face{font-family:'Instrument Sans';font-weight:400 600;font-display:swap;src:url('../../assets/schrift/InstrumentSans-normal-400_600.woff2') format('woff2');size-adjust:106%}
+@font-face{font-family:'DM Mono';font-weight:400;font-display:swap;src:url('../../assets/schrift/DMMono-normal-400.woff2') format('woff2');size-adjust:106%}
+:root{--navy:#28261a;--nacht:#181710;--papier:#e9e3d9;--weiss:#f7f4ee;--gold:#e2caa3;--messing:#b09058;--taupe:#826f3e;--tinte:#181710;--serif:'Gloock',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.65 var(--sans);color:var(--tinte);background:linear-gradient(rgba(233,227,217,.86),rgba(233,227,217,.86)),var(--papier)}
+a{color:inherit}
+.kopf{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:18px;padding:14px clamp(18px,4vw,56px);background:linear-gradient(180deg,#393525,#28261a 60%,#181710);color:var(--weiss);box-shadow:0 0 0 1px rgba(226,202,163,.4),0 14px 30px -18px rgba(24,23,16,.7)}
+.kopf b{font:400 13px var(--serif);letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.kopf nav{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.kopf a.kn{display:inline-flex;align-items:center;padding:9px 18px;border-radius:999px;font:500 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--weiss);box-shadow:inset 0 0 0 1px rgba(226,202,163,.4)}
+.kopf a.gold{background:linear-gradient(180deg,#e5d0ad,#b09058);color:var(--nacht);box-shadow:none}
+.hero{position:relative;overflow:hidden;color:var(--weiss);padding:clamp(48px,7vw,96px) clamp(22px,6vw,90px);background:linear-gradient(90deg,rgba(24,23,16,.96),rgba(24,23,16,.7)),url('../../assets/bild/b24-1200.webp') center/cover,var(--navy)}
+.hero span.m{font:13px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font:400 clamp(36px,5.6vw,68px)/1.06 var(--serif);margin:14px 0 16px;max-width:15em}
+.hero h1 em{color:var(--gold)}
+.hero p{max-width:56ch;color:#e3d7c4}
+main{max-width:1060px;margin:0 auto;padding:46px clamp(18px,4vw,40px) 90px}
+.inhalt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px}
+@media (max-width:1200px){.inhalt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.inhalt{grid-template-columns:minmax(0,1fr)}}
+.inhalt a{display:flex;gap:12px;align-items:baseline;padding:14px 18px;border-radius:16px;background:var(--weiss);text-decoration:none;box-shadow:0 0 0 1px rgba(130,111,62,.25),0 12px 24px -18px rgba(24,23,16,.5)}
+.inhalt a b{font:400 13px var(--mono);letter-spacing:.14em;color:var(--taupe)}
+.k{margin-top:60px;padding-top:22px;border-top:1px solid rgba(130,111,62,.4)}
+.k .m{font:13px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--taupe)}
+.k h2{font:400 clamp(28px,3.6vw,40px)/1.1 var(--serif);color:var(--navy);margin:6px 0 12px}
+.k h2 em{color:var(--taupe)}
+.k p.s{max-width:68ch;color:rgba(24,23,16,.82)}
+.k ol{list-style:none;counter-reset:z;display:grid;gap:10px;margin:16px 0;max-width:72ch}
+.k ol li{counter-increment:z;position:relative;padding:12px 16px 12px 52px;border-radius:14px;background:rgba(247,244,238,.8);box-shadow:inset 0 0 0 1px rgba(130,111,62,.2)}
+.k ol li::before{content:counter(z);position:absolute;left:14px;top:11px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:500 13px var(--sans);color:var(--nacht);background:linear-gradient(180deg,#e5d0ad,#b09058)}
+.k .gut{margin:14px 0 18px;max-width:72ch;padding:14px 18px;border-radius:14px;background:linear-gradient(180deg,#3a3727,#28261a);color:var(--weiss);box-shadow:inset 0 0 0 1px rgba(226,202,163,.35)}
+.k .gut b{display:block;font:400 13px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+figure{margin:22px 0 4px}
+figure img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 0 0 1px rgba(130,111,62,.3),0 30px 50px -30px rgba(24,23,16,.7);cursor:zoom-in}
+figcaption{font:13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);margin-top:8px}
+.gross{position:fixed;inset:0;z-index:20;background:rgba(24,23,16,.88);display:none;place-items:center;padding:24px;cursor:zoom-out}
+.gross.auf{display:grid}.gross img{max-width:min(1400px,100%);max-height:100%;border-radius:12px}
+.hilfe{display:grid;gap:10px;margin-top:16px}
+.hilfe div{padding:14px 18px;border-radius:14px;background:var(--weiss);box-shadow:inset 0 0 0 1px rgba(130,111,62,.25)}
+.hilfe b{font:500 13px var(--mono);letter-spacing:.16em;color:var(--taupe)}
+/* Messlauf 29.10.2026 (Regel einzelwort): kein einzelnes Wort allein in der letzten Titelzeile */
+h1,h2,h3,h4,figcaption{text-wrap:balance}
+.zs{white-space:nowrap}
+</style>
+<script src="../../_werkzeuge/reception/_ob/kleid/catgun.js?v=1797358180"></script>
+<script src="../../_werkzeuge/reception/_ob/oberflaeche.js?v=1797358180" defer></script>
+<script src="studio/namen.js?v=1797358180" defer></script>
+<link rel="stylesheet" href="studio/auftritte.css?v=1797358180">
+<link rel="stylesheet" href="neuer-look.css?v=1797358180">
+<link rel="stylesheet" href="neuer-look-seiten.css?v=1797358180">
+<script src="../../_schicht/goldtropfen.js?v=1797358180"></script>
+<script src="haus.js?v=1797358180"></script>   <!-- reception-F72: Name, Themen, Fotos aus der Hausdatei; TIDE: vor der Leiste (Lage und Fähre im Fuss der Leiste) -->
+<script src="neu/leiste.js?v=1797358180"></script>
+<link rel="expect" href="#rand-da" blocking="render">
+<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_schicht/wechsel.css?v=1797358180"></head>
+<body class="nl-seiten">
+<div class="nl-lay nl-lay--seite">
+<aside class="nl-rail" id="rand" aria-label="Tools" data-nl-selbst></aside>
+<script>/* Leiste schon im ersten Bild (Seitenübergang, Robert 05.12.2026) */NL_LEISTE.fuelle(document.getElementById('rand'), NL_LEISTE.html({}));</script><i id="rand-da" hidden></i>
+<div class="nl-seite">
+<header class="kopf"><b>Guide · <span data-wo-name="gaeste">Guests</span></b><nav><a class="kn" href="#kapitel">Chapters</a><a class="kn gold" href="./">Open the tool</a></nav></header>
+<section class="hero"><span class="m">Questions of guests, step by step</span>
+<h1>What guests ask, <em>and your answer.</em></h1>
+<p>How a question from the website chat reaches you, how you answer it once for every guest, and how «Publish» gives the chat its new answers. Twelve short chapters. Every picture gets bigger with a click.</p></section>
+<main id="kapitel">
+<div class="inhalt">
+<a href="#k1"><b>01</b>Overview</a><a href="#k2"><b>02</b>Inbox</a><a href="#k3"><b>03</b>Personal reply</a><a href="#k4"><b>04</b>Questions</a><a href="#k5"><b>05</b>Answer for every guest</a><a href="#k6"><b>06</b>Publish</a><a href="#k7"><b>07</b>Earlier versions</a><a href="#k8"><b>08</b>Your answers</a><a href="#k9"><b>09</b>What the chat knows</a><a href="#k10"><b>10</b>Something new</a><a href="#k11"><b>11</b>How the chat works</a><a href="#k12"><b>12</b>Try the chat</a>
+</div>
+
+<section class="k" id="k1"><span class="m">01 · Overview</span><h2>How the tool <em>is built.</em></h2>
+<p class="s">This is where you see what guests ask the chat on the website when it has no answer, and where you give the chat new answers.</p>
+<ol><li>At the top, how many guests left a contact and how many questions wait for an answer, the buttons «Reply now», «Try the chat» and «Publish», and on the right the chat as a guest sees it. Below: «Waiting for you», «How a question travels» and the areas of «What the chat knows».</li><li>Under the big title, the six sections: «Overview», «Inbox», «Questions», «Your answers», «What the chat knows» and «How the chat works». The number on a section shows what waits for you. On the left, the tools of the house as in the control panel; on the phone, «Tools» opens the list and «Control panel» leads back.</li><li>The bar at the bottom says whether changes wait in the draft. «Before, after» shows them, «Earlier versions» lists what was published before, «Publish» gives the chat its new answers.</li></ol>
+<figure><img src="bilder/cg-uebersicht.jpg?v=e142b792f7" alt="Overview" width="2880" height="1800" loading="lazy"><figcaption><span data-wo-name="gaeste">Guests</span> · Overview</figcaption></figure></section>
+<section class="k" id="k2"><span class="m">02 · Inbox</span><h2>Guests who <em>want a reply.</em></h2>
+<p class="s">When a guest sends a question from the chat and leaves a name, phone number or email, it is in the inbox.</p>
+<ol><li>Open «Inbox». At the top, «All», «New», «Open» and «Done». The inquiries are sorted by day (Today, Yesterday, weekday, Earlier). New ones are marked; opening one marks it as read.</li><li>Click an inquiry. Below the list: the question in the guest’s words, the contact, when it was sent and from which page; on the right, the sheet for your reply.</li><li>When everything is answered, press «Done». The inquiry stays in the list, paler, and «Open again» brings it back.</li><li><b>Delete:</b> inquiries contain names and contacts and are kept for twelve months. If a guest asks for it, open the inquiry, press «Delete for good» and confirm.</li></ol>
+<figure><img src="bilder/cg-eingang.jpg?v=2ab1614551" alt="Inbox" width="2880" height="1800" loading="lazy"><figcaption><span data-wo-name="gaeste">Guests</span> · Inbox</figcaption></figure></section>
+<section class="k" id="k3"><span class="m">03 · Personal reply</span><h2>A reply <em>for one guest.</em></h2>
+<p class="s">Under the question there is a sheet with the logo for a personal reply. Nothing is sent from here, and no mail program opens.</p>
+<ol><li>Write the reply into the sheet, the way you would tell the guest.</li><li>«Save reply» (or Ctrl+S, on a Mac ⌘S) keeps it with the inquiry. Unsaved text stays in the draft in this browser if its storage is available.</li><li>«Text kopieren» legt die Antwort in die Zwischenablage. Antworten Sie über den Kontakt, den der Gast hinterlassen hat.</li></ol>
+<div class="gut"><b>Good to know</b>If the same inquiry is open in two windows and both save, the second one gets the message «changed in another window». Nothing is overwritten; your text stays in the window.</div>
+<figure><img src="bilder/cg-antwort.jpg?v=4b9ff88052" alt="Personal reply" width="2880" height="1800" loading="lazy"><figcaption><span data-wo-name="gaeste">Guests</span> · Personal reply</figcaption></figure></section>
+<section class="k" id="k4"><span class="m">04 · Questions</span><h2>What guests <em>want to know.</em></h2>
+<p class="s">Every question guests sent from the chat, by topic: rooms, the restaurants, getting here, the bar and the jetty, the spa, booking and prices and more.</p>
+<ol><li>Open «Questions». At the top the numbers: all questions, without answer, answers by you, with contact.</li><li>«Without answer» shows only the questions that still need you.</li><li>If a question does not fit the house, «Mark as done without answer». It stays in the list without the mark.</li></ol>
+<figure><img src="bilder/cg-gefragt.jpg?v=75e8aa78cb" alt="Questions" width="2880" height="1800" loading="lazy"><figcaption><span data-wo-name="gaeste">Guests</span> · Questions</figcaption></figure></section>
+<section class="k" id="k5"><span class="m">05 · Answer for every guest</span><h2>Write the answer <em>once.</em></h2>
+<p class="s">What one guest asks, others ask too. Write the answer once; after «Publish» the chat gives it to everyone.</p>
+<ol><li>At the question, press «Answer for every guest».</li><li>Keep the question or make it shorter. Write the answer as you would say it on the phone.</li><li>«Other ways guests ask»: words guests might use instead, with commas (for example: toilet, restroom). The chat already knows many words that mean the same and finds small typos.</li><li>«Valid until»: for answers that only hold for a while. After that day the chat no longer says it. Leave it empty for no end.</li><li>«Add to the draft». The question is then marked as answered.</li></ol>
+<figure><img src="bilder/cg-nachtragen.jpg?v=a7e93ac834" alt="Answer for every guest" width="2880" height="1800" loading="lazy"><figcaption><span data-wo-name="gaeste">Guests</span> · Answer for every guest</figcaption></figure></section>
+<section class="k" id="k6"><span class="m">06 · Publish</span><h2>Give the chat <em>its new answers.</em></h2>
+<p class="s">Everything you save goes into the draft first. Guests see it only after «Publish». So nothing goes online by mistake.</p>
+<ol><li>The bar at the bottom shows «Draft: n changes wait».</li><li>«Before, after» lists each change: new, changed, removed or hidden, with the old and the new text.</li><li>«Publish» opens a window with the list and a field for a note. «Publish now» writes the answers file of the chat again; the website pages stay as they are. The steps show while it runs.</li><li>When it is done: «It is online.» If something goes wrong, the old answers file stays and the message says why.</li></ol>
+<figure><img src="bilder/cg-veroeffentlichen.jpg?v=1898af8b64" alt="Publish" width="2880" height="1800" loading="lazy"><figcaption><span data-wo-name="gaeste">Guests</span> · Publish</figcaption></figure></section>
+<section class="k" id="k7"><span class="m">07 · Earlier versions</span><h2>Bring back <em>what was before.</em></h2>
+<p class="s">Every publishing is kept. You can put an earlier version back into the draft.</p>
+<ol><li>In the bar at the bottom, «Earlier versions».</li><li>Each version shows its date, the number of answers and your note. At the very bottom, «Original state»: the answers from the website without any of your changes.</li><li>«Put in the draft» changes nothing on the website. Check with «Before, after», then «Publish».</li></ol>
+<figure><img src="bilder/cg-verlauf.jpg?v=db2d5396cb" alt="Earlier versions" width="2880" height="1800" loading="lazy"><figcaption><span data-wo-name="gaeste">Guests</span> · Earlier versions</figcaption></figure></section>
+<section class="k" id="k8"><span class="m">08 · Your answers</span><h2>What the chat <em>knows from you.</em></h2>
+<p class="s">Under «Your answers» are all answers you wrote, as cards.</p>
+<ol><li>When something changes, press «Change» on the card.</li><li>«Remove» takes it out of the draft; after «Publish» the chat no longer knows it, and the question comes back to you when a guest asks.</li><li>At the top, «Add an answer» if you want to give the chat something before anyone asks.</li></ol>
+<figure><img src="bilder/cg-nachgetragen.jpg?v=eb062faf04" alt="Your answers" width="2880" height="1800" loading="lazy"><figcaption><span data-wo-name="gaeste">Guests</span> · Your answers</figcaption></figure></section>
+<section class="k" id="k9"><span class="m">09 · What the chat knows</span><h2>Everything the chat <em>knows about the house.</em></h2>
+<p class="s">The chat only answers with what is here: lines from the website (rooms and prices, the three restaurants, the bar on the jetty, the spa, the jetty, getting here) and lines you added.</p>
+<ol><li>On the left, the areas; on the right, the lines of the chosen area. Each line from the website shows where it is written.</li><li><b>Change a line:</b> tap it, change the text, «Save». The website itself stays as it is; only the chat says it differently after «Publish».</li><li><b>Hide a line:</b> tick «Hidden». The chat then does not say it. <b>«As on the website»</b> brings back the original line.</li><li><b>Valid until:</b> a date after which the chat no longer says the line, for example for a holiday time.</li><li><b>Search:</b> the field searches all areas. If nothing is found, you can write the answer right there.</li><li><b>Test the chat:</b> «Ask, like a guest» answers from the draft. This question is not saved.</li></ol>
+<figure><img src="bilder/cg-wissen.jpg?v=a492ef7b36" alt="What the chat knows" width="2880" height="1800" loading="lazy"><figcaption><span data-wo-name="gaeste">Guests</span> · What the chat knows</figcaption></figure></section>
+<section class="k" id="k10"><span class="m">10 · Something new</span><h2>Add a <em>new line.</em></h2>
+<p class="s">For everything the chat did not know yet: a new event, a holiday closing, a special.</p>
+<ol><li>Under «Something new», write a title the way a guest would ask, and the text with date, time and price if known.</li><li>Pick the area. «Add a photo» if you like, for example the poster of an event. Large photos are made smaller in your browser; a photo under 600 px works but looks soft. Files that are not photos are refused with a message.</li><li>«Add to the draft». After «Publish» the chat answers with it and shows the photo.</li><li>The same works with «Add a line» at the top, where you can also set «Valid until» and words guests might use.</li></ol>
+<figure><img src="bilder/cg-neu.jpg?v=523248beff" alt="Something new" width="2880" height="1800" loading="lazy"><figcaption><span data-wo-name="gaeste">Guests</span> · Something new</figcaption></figure></section>
+<section class="k" id="k11"><span class="m">11 · How the chat works</span><h2>From a question <em>to an answer for everyone.</em></h2>
+<p class="s">«How the chat works» shows the way of a question in eight steps, with the numbers of today.</p>
+<ol><li>The chat on the website searches the answers file in the guest’s browser. There is no AI and no cost per question.</li><li>The chat answers only when a line covers what the question is about. Everyday words such as «today» or «serve» don’t count. A word no line knows, such as «parking» or «dog», means no answer.</li><li>If it has no answer, the guest can send the question to you. Name and contact are optional and marked that way.</li><li>You write the answer once, press «Publish», and from then on every guest gets it.</li></ol>
+<figure><img src="bilder/cg-so.jpg?v=f1e30627dc" alt="How the chat works" width="2880" height="1800" loading="lazy"><figcaption><span data-wo-name="gaeste">Guests</span> · How the chat works</figcaption></figure></section>
+<section class="k" id="k12"><span class="m">12 · Try the chat</span><h2>How a guest <em>asks.</em></h2>
+<p class="s">Here you see how the chat answers a guest, with your draft.</p>
+<ol><li>«Try the chat» (in the big title of the overview, or on the left) opens a window: on the left four questions to tap, on the right the chat as a guest sees it on the phone.</li><li>Without an answer it offers «Send to the house». Sent from here, the question lands in the inbox as an example.</li><li>«The chat as on the website» on the left opens a test page with the chat as it will sit on the website. It uses the published answers.</li></ol>
+<figure><img src="bilder/cg-probe.jpg?v=49ec8ba26e" alt="Try the chat" width="2880" height="1800" loading="lazy"><figcaption><span data-wo-name="gaeste">Guests</span> · Try the chat</figcaption></figure></section>
+</main>
+</div>
+</div>
+<div class="gross" id="gross" role="dialog" aria-label="Picture large"><img alt=""></div>
+<script src="studio/anleitung.js?v=1797358180"></script>
+<script src="studio/auftritte.js?v=1797358180" data-alles></script>
+<script src="../../_schicht/besuch.js?v=1797358180" defer></script>   <!-- Besuchs-Melder des Hauses (SICHER.md Punkt 6, reception-F17) -->
+</body>
+</html>

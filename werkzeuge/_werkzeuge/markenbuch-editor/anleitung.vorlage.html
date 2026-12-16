@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+<head><script src="/tide-werkbank/werkzeuge/_schicht/wechsel.js?v=1797358180"></script>
+<meta charset="utf-8">
+<script src="../../_schicht/ts-sicher.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_schicht/sprache.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_haus/demo/demo.js?v=1797358180"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anleitung · %%NAME%% · TIDE</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16150e">
+<link rel="icon" href="/tide-werkbank/werkzeuge/_werkzeuge/markenbuch-editor/_ob/kleid/catgun-zeichen.svg" type="image/svg+xml">
+<script src="/tide-werkbank/werkzeuge/_werkzeuge/markenbuch-editor/_ob/kleid/catgun.js?v=1797358180"></script>
+<link rel="preload" href="/tide-werkbank/werkzeuge/assets/schrift/Gloock.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Gloock;font-style:normal;font-weight:100 900;font-display:block;src:url('/tide-werkbank/werkzeuge/assets/schrift/Gloock.woff2') format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url('/tide-werkbank/werkzeuge/assets/schrift/InstrumentSans-normal-400_600.woff2') format('woff2');size-adjust:106%}
+@font-face{font-family:'DM Mono';font-style:normal;font-weight:400;font-display:swap;src:url('/tide-werkbank/werkzeuge/assets/schrift/DMMono-normal-400.woff2') format('woff2');size-adjust:106%}
+:root{--nacht:#16150e;--navy:#16150e;--blau:#222017;--papier:#f7f1e8;--weiss:#f6efe5;--gold:#c9ad7f;--taupe:#827043;--filz:#40391a;--tinte:#1e1c14;--blatt:#fcf8f2;--linie:rgba(30,28,20,.14);--leise:#6a6559;
+  --serif:Gloock,Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace;--e1:cubic-bezier(.16,1,.3,1);--e2:cubic-bezier(.32,.72,0,1)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--tinte);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}ol,ul{list-style:none}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,.thema a span{font-family:var(--serif);font-weight:400;letter-spacing:-.006em}
+:focus-visible{outline:1.5px solid var(--taupe);outline-offset:3px;border-radius:6px}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe)}
+.kn{position:relative;display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 6px 0 22px;border-radius:999px;font:11px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:#ffffff;background:linear-gradient(180deg,#2e2b1e,#16150e 46%,#0c0b07);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -3px 0 rgba(0,0,0,.55),0 14px 22px -14px rgba(22,21,14,.55);transition:transform .5s var(--e2)}
+.kn:hover{transform:translateY(-2px)}
+.kn i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#f6efe5,#e3cca8);color:var(--tinte);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(0,0,0,.22)}
+.kn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.3}
+.kn--hell{background:linear-gradient(180deg,#fcf8f2,#efe5d6 50%,#efe5d6);color:var(--tinte);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -3px 0 rgba(30,28,20,.3),0 14px 22px -14px rgba(0,0,0,.5)}
+.kn--hell i{background:linear-gradient(180deg,#2e2b1e,#16150e);color:var(--weiss)}
+/* Kopf */
+.kopf{position:relative;isolation:isolate;color:var(--weiss);background-color:var(--navy);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%2256%22%20viewBox%3D%220%200%20180%2056%22%3E%3Cpath%20d%3D%22M0%2014%20C%2022.5%205%2C%2067.5%205%2C%2090%2014%20S%20157.5%2023%2C%20180%2014%22%20fill%3D%22none%22%20stroke%3D%22rgba%28217%2C199%2C176%2C0.085%29%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M0%2042%20C%2022.5%2033%2C%2067.5%2033%2C%2090%2042%20S%20157.5%2051%2C%20180%2042%22%20fill%3D%22none%22%20stroke%3D%22rgba%28217%2C199%2C176%2C0.085%29%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E");background-size:180px 56px;border-bottom:2px solid var(--filz);background-position:0 0;border-radius:0 0 34px 34px;overflow:hidden}
+.kopf::after{content:'';position:absolute;inset:auto 0 0 0;height:60%;z-index:-1;background:linear-gradient(0deg,rgba(22,21,14,.8),transparent)}
+.kopf__in{max-width:1180px;margin:0 auto;padding:36px 28px 74px}
+.kopf nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:56px;font:10.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.kopf nav a:hover{color:#ffffff}
+.kopf h1{font-size:clamp(2.6rem,6vw,5.2rem);line-height:1.02;max-width:14ch}.kopf h1 em{font-style:normal;color:var(--gold)}
+.kopf p{margin-top:22px;max-width:56ch;font-size:1.08rem;color:rgba(246,239,229,.84)}
+/* Tor 3 (31.10.2026): Knöpfe als Gruppe, beim Umbruch bündig links und mit normalem Abstand */
+.kopf__kn{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+/* Inhalt */
+main{max-width:1180px;margin:0 auto;padding:0 28px 120px}
+.inhalt{margin:58px 0 70px}
+.inhalt h2{font-size:clamp(2rem,3.6vw,3rem);line-height:1.08;margin:8px 0 8px}.inhalt h2 em{font-style:normal;color:var(--taupe)}
+.inhalt>p{max-width:60ch;color:var(--leise)}
+.themen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}.themen>.thema:last-child:nth-child(odd){grid-column:1/-1}
+.thema{background:var(--blatt);border-radius:22px;box-shadow:inset 0 0 0 1px var(--linie);padding:22px 24px}
+.thema h3{font-size:1.35rem;line-height:1.15;display:grid;gap:3px}.thema h3 small{font:10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--taupe)}.thema h3 em{font:11px var(--mono);font-style:normal;color:var(--leise)}
+.thema ol{margin-top:12px;display:grid;gap:2px}
+.thema a{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 6px;border-radius:12px;transition:background-color .3s}
+.thema a:hover{background:rgba(255,255,255,.7)}.thema a b{font:12px var(--mono);color:var(--taupe)}.thema a span{font-family:var(--serif)}.thema a i{font:10px var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--leise)}
+/* Kapitel */
+.kap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);align-items:start;padding:54px 0;border-top:1px solid var(--linie);scroll-margin-top:20px}
+.kap:nth-of-type(even) .kap__t{order:2}
+.kap h2{font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1.08;margin:12px 0 14px;text-wrap:balance}
+/* Beim Auftritt bleiben die Titel oberhalb des folgenden Absatzes. */
+main h2[data-wo-bw="t"],main h2[data-wo-bw="t"] .wo-w{--wo-bw-weg:calc(.2em * var(--wo-bw-dir,1))!important}
+main h2[data-wo-bw="t"].wo-zl:not(.wo-bw-da) .wo-w{translate:0 var(--wo-bw-weg)}
+.thema[data-wo-bw],.kap__b[data-wo-bw]{--wo-bw-weg:calc(38px * var(--wo-bw-dir,1))}
+.einl{color:rgba(22,21,14,.78);max-width:54ch}
+.schritte{display:grid;gap:12px;margin:22px 0}
+.schritte li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:start}
+.schritte li span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--gold);font:12px var(--mono)}
+.schritte p{padding-top:3px}
+.wissen{padding:16px 18px;border-radius:16px;background:rgba(201,173,127,.26);font-size:14.5px;color:var(--tinte)}.wissen b{display:block;margin-bottom:3px;font:10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tinte)}
+.kap__b{position:sticky;top:20px}
+.bild{display:block;width:100%;border-radius:20px;overflow:hidden;background:var(--navy);box-shadow:0 30px 50px -28px rgba(22,21,14,.6),inset 0 0 0 1px rgba(201,173,127,.3);cursor:zoom-in;transition:transform .6s var(--e2)}
+.bild:hover{transform:translateY(-3px)}.bild img{display:block;width:100%;height:auto}
+figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--leise)}
+/* Bild gross */
+.gross{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:3vmin;background:rgba(22,21,14,.88);cursor:zoom-out;animation:auf .35s var(--e1) both}
+.gross[hidden]{display:none}.gross img{width:auto;height:auto;max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 40px 80px -30px #000000}.gross small{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+@keyframes auf{from{opacity:0}}
+.fuss{margin-top:20px;padding:34px 0 0;border-top:1px solid var(--linie);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--leise);font-size:14px}
+@media (max-width:900px){.themen{grid-template-columns:1fr}.kap{grid-template-columns:1fr;padding:40px 0}.kap:nth-of-type(even) .kap__t{order:0}.kap__b{position:static}.kopf__in{padding:26px 18px 54px}.kopf nav{margin-bottom:36px}main{padding:0 18px 80px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.zurueck{border-bottom:1px solid currentColor}
+/* Help (Brand book editor): ein Absatz je Meldung, Ziel von «What to do?» */
+.hilfe{padding:54px 0;border-top:1px solid var(--linie);scroll-margin-top:20px}.hilfe h2{font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1.08;margin:12px 0 10px}.hilfe h2 em{font-style:normal;color:var(--taupe)}.hilfe>p{color:var(--leise);max-width:60ch}
+.lexe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}.lex{padding:18px 20px;border-radius:16px;background:var(--blatt);box-shadow:inset 0 0 0 1px var(--linie);scroll-margin-top:20px}.lex b{display:block;font:400 1.2rem/1.2 var(--serif);margin-bottom:6px}.lex p{font-size:15px;color:rgba(30,28,20,.8)}.lex:target{box-shadow:inset 0 0 0 2px var(--filz)}
+@media (max-width:900px){.lexe{grid-template-columns:1fr}}
+/* Messlauf 29.10.2026 (Regel einzelwort): kein einzelnes Wort allein in der letzten Titelzeile */
+h1,h2,h3,h4,figcaption{text-wrap:balance}
+/* Mac-Prüfung 23.11.2026 (oberflaeche_pruefen.js): Schrift ab 13 px, Luft zwischen den Zeilen, Themen untereinander (Tafeln mit ungleich vielen Kapiteln nie nebeneinander) */
+.mono,.kn,.kopf nav,.thema h3 small,.thema h3 em,.thema a b,.thema a i,.wissen b,figcaption,.gross small,.schritte li span{font-size:13px}
+.mono,.kopf nav,.thema h3 small,.thema a i,.wissen b,figcaption{letter-spacing:.1em}
+.thema h3{line-height:1.25;gap:6px}.thema h3 small,.thema h3 em{display:block;line-height:1.5}
+.thema a span{line-height:1.3}.kopf h1{line-height:1.08}.kap h2,.hilfe h2,.inhalt h2{line-height:1.14}
+.themen{grid-template-columns:minmax(0,1fr)}
+/* Neuer Look wie das Control panel (26.11.2026): dunkler Raum, Rauchglas-Tafeln, Gold (Bausteine aus _entwurf-dashboard, wie der Editor) */
+:root{--papier:#12110a;--tinte:#f6eddf;--blatt:rgba(249,238,221,.06);--linie:rgba(248,236,217,.14);--leise:rgba(246,237,223,.62);--taupe:#e6d1ae;--gold:#e6d1ae}
+body{background:radial-gradient(110% 60% at 50% 0%,rgba(146,125,80,.14),transparent 60%),#12110a}
+.kopf{box-shadow:none!important;border-bottom:1px solid rgba(230,209,174,.22)}
+.einl{color:rgba(246,237,223,.78)}
+.thema,.lex{background:linear-gradient(165deg,rgba(249,238,221,.1),rgba(249,238,221,.03) 45%,rgba(19,17,9,.22));box-shadow:inset 0 0 0 1px rgba(248,236,217,.14),inset 0 1px 0 rgba(249,240,226,.16)}
+.thema a:hover{background:rgba(250,241,227,.07)}
+.wissen{background:rgba(230,209,174,.12);box-shadow:inset 0 0 0 1px rgba(230,209,174,.28)}
+.schritte li span{background:linear-gradient(150deg,#e6d1ae,#927d50);color:#1a180c}
+.kn{background:rgba(250,241,227,.06);color:#f6eddf;box-shadow:inset 0 0 0 1px rgba(248,236,217,.2)}
+.kn i{background:linear-gradient(150deg,#e6d1ae,#927d50);color:#1a180c;box-shadow:none}
+.kn--hell{background:linear-gradient(150deg,#e6d1ae,#927d50);color:#1a180c;box-shadow:none}
+.kn--hell i{background:#1a180c;color:#e6d1ae}
+.bild{box-shadow:0 30px 50px -28px #000000,inset 0 0 0 1px rgba(230,209,174,.3)}
+/* KINILAW (11.12.2026): deutsche Kapiteltitel sind länger; am Handy steht der Bereich unter dem Titel, lange Wörter trennen */
+@media (max-width:600px){.thema a{grid-template-columns:30px minmax(0,1fr)}.thema a i{grid-column:2}.thema a span{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}}
+</style>
+<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_schicht/wechsel.css?v=1797358180"></head>
+<body data-sprache-nicht>
+<!-- Anleitung · Ihr Markenbuch · TIDE (Kopie der KINILAW-Fassung): gebaut von anleitung_bau.py aus dieser Vorlage (Aufbau wie die Anleitung von Le Livre der Vorlage) -->
+<header class="kopf"><div class="kopf__in">
+  <nav><span>Anleitung · TIDE</span><a href="./">«%%NAME%%» öffnen</a></nav>
+  <h1>Farben, Schriften <em>und Fotos.</em></h1>
+  <p>%%ANZAHL%% kurze Kapitel. Wie Sie eine Farbe ändern, eine Schrift oder ein Foto tauschen und wie eine Änderung zu «Ihre Sticker», «Druck &amp; Instagram» und «Logo &amp; Farben» kommt.</p>
+  <div class="kopf__kn"><a class="kn" href="./">Werkzeug öffnen<i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></a><a class="kn kn--hell" href="#inhalt">Zu den Kapiteln<i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></i></a></div>
+</div></header>
+<main>
+  <section class="inhalt" id="inhalt"><span class="mono">00 · Inhalt</span><h2>%%ANZAHL%% Kapitel, <em>fünf Themen.</em></h2><p>Jedes Kapitel zeigt den Bereich und nennt die Schritte. Ein Tippen zeigt das Bild gross, ein zweites Tippen oder Esc bringt es zurück.</p>
+    <div class="themen">%%INHALT%%</div></section>
+%%KAPITEL%%
+  <section class="hilfe" id="hilfe"><span class="mono">Hilfe</span><h2>Wenn ein Hinweis <em>erscheint.</em></h2><p>Jeder Hinweis in «%%NAME%%» hat «Was tun?». Er führt hierher.</p><div class="lexe">%%HILFE%%</div></section>
+  <div class="fuss"><span>%%NAME%% · TIDE, Övelgönne · Hamburg</span><a class="zurueck" href="./">Zurück</a></div>
+</main>
+<div class="gross" id="gross" hidden role="dialog" aria-modal="true" aria-label="Bild gross"><img alt="" width="1200" height="714"><small>Tippen oder Esc zum Schliessen</small></div>
+<script src="wiederkehr.js?v=1797358180"></script>
+<script src="anleitung.js?v=1797358180"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+/* Ihre Sticker · TIDE (13.12.2026) · Knöpfe im Kleid der TIDE-Zentrale, zuletzt geladen.
+   AUFTRAG-TIDE.md: «Knöpfe als helle Kalk-Pille mit dunklem Rundteller und Pfeil wie ‹Website ansehen›», Etiketten Jost 500 in Versalien mit .1em.
+   Vorlage: _Zentrale-Luxushotel/universal/stil.css (.wahlleiste>.wl-website, .knopf, .knopf.hohl). Der Rundteller ist dort Tablea-braun, hier Olive/Kiefer.
+   Nur Aussehen; Aufbau, Grössen der Leisten und Funktionen bleiben wie in der Vorlage. */
+html.nl{--tide-kalk:linear-gradient(180deg,#fcf9f2 0%,#f6f0e5 52%,#eee2ca 100%);--tide-teller:linear-gradient(180deg,#7a7052,#474020 50%,#25210f);
+  --tide-pfeil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f7eee0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")}
+
+/* «Website ansehen» oben rechts: Kalk-Pille, Rundteller mit Pfeil (Zentrale) */
+html.nl .ms-kopf a.ws-web{height:46px!important;padding:1px 5px 0 18px!important;gap:12px!important;border-radius:10px!important;background:var(--tide-kalk)!important;color:#25210f!important;
+  font:500 13px/1 var(--sans)!important;letter-spacing:.1em!important;text-transform:uppercase;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(37,33,15,.18),0 10px 22px -12px rgba(0,0,0,.75)!important}
+html.nl .ms-kopf a.ws-web:hover{background:var(--tide-kalk)!important;transform:translateY(-1px)}
+html.nl .ms-kopf a.ws-web span{color:#25210f!important}
+html.nl .ms-kopf a.ws-web i{width:36px!important;height:36px!important;background:var(--tide-teller)!important;color:#f7eee0!important;box-shadow:inset 0 1px 0 rgba(247,238,224,.3),0 6px 12px -6px rgba(0,0,0,.6)!important}
+html.nl .ms-kopf a.ws-web i svg{color:#f7eee0!important;stroke:#f7eee0!important;width:15px;height:15px}
+
+/* Hauptknöpfe (bisher Goldverlauf): Kalk-Pille; im Kopf der Übersicht Text in Versalien und rechts der Rundteller mit Pfeil.
+   In der Leiste unten bleibt «Veröffentlichen» so breit wie in der Vorlage (sonst kürzt die Leiste «Entwurf · 7 Änderungen»). */
+html.nl .nl-wk.gold,html.nl .nl-wk[data-akt="neu"],html.nl .sk-l-kn--haupt{background:var(--tide-kalk)!important;color:#25210f!important;border:0!important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(37,33,15,.18),0 10px 22px -12px rgba(0,0,0,.75)!important}
+html.nl .nl-wk.gold,html.nl .nl-wk[data-akt="neu"]{padding-right:5px!important}
+html.nl .nl-wk.gold .nl-ico,html.nl .nl-wk[data-akt="neu"] .nl-ico{color:#25210f!important}
+html.nl .nl-wk.gold::after,html.nl .nl-wk[data-akt="neu"]::after{content:"";flex:none;width:36px;height:36px;border-radius:50%;margin-left:4px;
+  background:var(--tide-pfeil) center/15px no-repeat,var(--tide-teller);box-shadow:inset 0 1px 0 rgba(247,238,224,.3),0 6px 12px -6px rgba(0,0,0,.6)}
+html.nl .sk-l-kn--haupt::before{background:#25210f!important}
+
+/* Beschriftung der Kalk-Pillen und der Knöpfe im Kopf der Übersicht: Jost 500 in Versalien wie in der Zentrale (.knopf); die Leiste unten behält ihre Breiten */
+html.nl .nl-wk span,html.nl .ms-kopf a.ws-web span{text-transform:uppercase!important;letter-spacing:.1em!important;font-weight:500!important;font-size:13px!important}
+
+html.nl .insel__zeichen img{filter:brightness(0) invert(.9)}
+html.nl .sk-schnitt{stroke:#63512f}
+@media (max-width:900px){
+  html.nl .nl-reiter3{scroll-margin-top:78px}
+}
+/* Fehlerjagd 14.12.2026: nur ein Bereich (nach beispiele_entfernen.py) stand als halbe Kachel allein in der Reihe; jetzt über die ganze Breite */
+.ev-raster .wo--voll{grid-column:1/-1}
+.ev-raster .wo--voll .wo__k{aspect-ratio:16/6}
+@media (max-width:700px){.ev-raster .wo--voll .wo__k{aspect-ratio:16/9.4}}

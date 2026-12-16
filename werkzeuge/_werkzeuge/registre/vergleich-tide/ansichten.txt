@@ -1,0 +1,25 @@
+# name | url-catgun | url-tide      (Grösse im Namen: @Breite×Höhe, sonst 1440×900; Aktion nach «!»: rand = Rand am Handy öffnen, rundgang = Rundgang offen, besuch = vierten Besuch wählen, scroll = 600 px tiefer)
+# Cat & Gun = Funktion (Vorlage 1:1), TIDE = Kleid der Zentrale, Inhalt TIDE, Sprache Deutsch (Sie). Beide mit Beispielzahlen.
+start | http://127.0.0.1:9729/_werkzeuge/registre/?beispiel=1&gruss=tag#start | http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1&gruss=tag#start
+start-tiefer!scroll | http://127.0.0.1:9729/_werkzeuge/registre/?beispiel=1&gruss=tag#start | http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1&gruss=tag#start
+besuche!besuch | http://127.0.0.1:9729/_werkzeuge/registre/?beispiel=1&gruss=tag#besuche | http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1&gruss=tag#besuche
+besuche-unterwegs | http://127.0.0.1:9729/_werkzeuge/registre/?beispiel=1&gruss=tag#besuche | http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1&gruss=tag#besuche
+herkunft | http://127.0.0.1:9729/_werkzeuge/registre/?beispiel=1&gruss=tag#herkunft | http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1&gruss=tag#herkunft
+herkunft-tiefer!scroll | http://127.0.0.1:9729/_werkzeuge/registre/?beispiel=1&gruss=tag#herkunft | http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1&gruss=tag#herkunft
+zeit | http://127.0.0.1:9729/_werkzeuge/registre/?beispiel=1&gruss=tag#zeit | http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1&gruss=tag#zeit
+seiten | http://127.0.0.1:9729/_werkzeuge/registre/?beispiel=1&gruss=tag#seiten | http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1&gruss=tag#seiten
+verlauf | http://127.0.0.1:9729/_werkzeuge/registre/?beispiel=1&gruss=tag#verlauf | http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1&gruss=tag#verlauf
+unterwegs | http://127.0.0.1:9729/_werkzeuge/registre/?beispiel=1&gruss=tag#buchung | http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1&gruss=tag#buchung
+unterwegs-tiefer!scroll | http://127.0.0.1:9729/_werkzeuge/registre/?beispiel=1&gruss=tag#buchung | http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1&gruss=tag#buchung
+so-zaehlen-wir | http://127.0.0.1:9729/_werkzeuge/registre/?beispiel=1&gruss=tag#zaehlung | http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1&gruss=tag#zaehlung
+rundgang-fenster!rundgang | http://127.0.0.1:9729/_werkzeuge/registre/?beispiel=1&gruss=tag&rundgang#start | http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1&gruss=tag&rundgang#start
+start-1280@1280x800 | http://127.0.0.1:9729/_werkzeuge/registre/?beispiel=1&gruss=tag#start | http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1&gruss=tag#start
+start-1920@1920x1080 | http://127.0.0.1:9729/_werkzeuge/registre/?beispiel=1&gruss=tag#start | http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1&gruss=tag#start
+handy-start@390x844 | http://127.0.0.1:9729/_werkzeuge/registre/?beispiel=1&gruss=tag#start | http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1&gruss=tag#start
+handy-rand@390x844!rand | http://127.0.0.1:9729/_werkzeuge/registre/?beispiel=1&gruss=tag#start | http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1&gruss=tag#start
+handy-besuche@390x844 | http://127.0.0.1:9729/_werkzeuge/registre/?beispiel=1&gruss=tag#besuche | http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1&gruss=tag#besuche
+handy-unterwegs@390x844!scroll | http://127.0.0.1:9729/_werkzeuge/registre/?beispiel=1&gruss=tag#buchung | http://127.0.0.1:9800/_werkzeuge/registre/?beispiel=1&gruss=tag#buchung
+anleitung | http://127.0.0.1:9729/_werkzeuge/registre/anleitung.html | http://127.0.0.1:9800/_werkzeuge/registre/anleitung.html
+anleitung-kapitel-09 | http://127.0.0.1:9729/_werkzeuge/registre/anleitung.html#k09 | http://127.0.0.1:9800/_werkzeuge/registre/anleitung.html#k09
+ohne-parameter | http://127.0.0.1:9729/_werkzeuge/registre/?gruss=tag#start | http://127.0.0.1:9800/_werkzeuge/registre/?gruss=tag#start
+nicht-da | http://127.0.0.1:9729/_werkzeuge/registre/../livre/ (Werkzeug aus) | http://127.0.0.1:9800/_werkzeuge/registre/../livre/ (Werkzeug aus)

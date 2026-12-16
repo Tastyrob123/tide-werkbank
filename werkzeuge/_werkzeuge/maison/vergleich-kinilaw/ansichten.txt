@@ -1,0 +1,10 @@
+Kontrollpanel (Empfang, Dashboard, Website-Vorschau, Akademie) | http://127.0.0.1:9729/_werkzeuge/maison/ | http://127.0.0.1:9790/_werkzeuge/maison/
+Kontrollpanel, Online-Fassung | http://127.0.0.1:9729/_werkzeuge/maison/online/ | http://127.0.0.1:9790/_werkzeuge/maison/online/
+Kurzer Rundgang (erster Besuch, ohne gespeicherten Rundgang) | http://127.0.0.1:9729/_werkzeuge/maison/ | http://127.0.0.1:9790/_werkzeuge/maison/
+Gruss am Morgen | http://127.0.0.1:9729/_werkzeuge/maison/?gruss=morgen | http://127.0.0.1:9790/_werkzeuge/maison/?gruss=morgen
+Gruss am Abend | http://127.0.0.1:9729/_werkzeuge/maison/?gruss=abend | http://127.0.0.1:9790/_werkzeuge/maison/?gruss=abend
+Website-Kopie Start (Fenster «Gerade live») | http://127.0.0.1:9729/_werkzeuge/maison/ansicht/index.html | http://127.0.0.1:9790/_werkzeuge/maison/ansicht/index.html
+Website-Kopie Menu → Karte | http://127.0.0.1:9729/_werkzeuge/maison/ansicht/menu.html | http://127.0.0.1:9790/_werkzeuge/maison/ansicht/karte.html
+Website-Kopie Visit → Siargao | http://127.0.0.1:9729/_werkzeuge/maison/ansicht/visit.html | http://127.0.0.1:9790/_werkzeuge/maison/ansicht/siargao.html
+Website-Kopie Pool & Bar → Hamburg | http://127.0.0.1:9729/_werkzeuge/maison/ansicht/pool.html | http://127.0.0.1:9790/_werkzeuge/maison/ansicht/hamburg.html
+Website-Kopie Super Juices → Geschichte | http://127.0.0.1:9729/_werkzeuge/maison/ansicht/juices.html | http://127.0.0.1:9790/_werkzeuge/maison/ansicht/geschichte.html

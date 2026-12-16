@@ -1,0 +1,596 @@
+/* Sticker editor · Ergänzungen zu studio.css/ms-bureau.css der Vorlage, nur wo der Auftrag Neues verlangt (Leiste R08 mit Speichern/Veröffentlichen,
+   Sticker als SVG, Farbwahl mit Pipette, einfacher/erweiterter Modus, Galerie mit Favorit). Farben nur aus dem Kleid (catgun.css). */
+:root{--sk-leiste:64px;
+  /* Kleid: Tapete mit festem Weg (in catgun.css relativ, im Werkzeug-Ordner sonst 404; gemeldet unter «Für das Kleid») */
+  --wo-tapete:#16150e url('/tide-werkbank/werkzeuge/_werkzeuge/sticker/_ob/kleid/tapete-dunkel.svg') 0 0/46px 46px;--wo-tapete-hell:#f7f1e8 url('/tide-werkbank/werkzeuge/_werkzeuge/sticker/_ob/kleid/tapete-hell.svg') 0 0/46px 46px;--wo-tapete-fein:var(--wo-tapete)}
+@font-face{font-family:'DM Serif Display Ganz';src:url('schriften/DMSerifDisplay-ganz.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block}
+/* Sticker-SVG: die Werkzeug-Regel svg{fill:none;stroke:currentColor} der Vorlage gilt nicht für Sticker (sonst Linien um jede Form) */
+svg[data-sticker],svg[data-sticker] svg,.sk-mini--el svg,.sk-element__bild svg,.sk-element__bild svg svg,.sk-mini--el svg svg,.sk-vn svg svg{fill:#000000;stroke:none;stroke-width:1}
+body{padding-bottom:0}
+.studio{height:calc(100vh - 72px - var(--sk-leiste))}
+#start{bottom:0!important}   /* 06.12.2026 (LEISTE-FEST.md «keine leeren Balken»): nichts hält unten den Platz der Speicherleiste frei, wenn sie wegfährt; der Inhalt hat unten genug Polster */
+
+/* ---------- Leiste unten (R08) ---------- */
+.sk-leiste{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--sk-leiste);display:flex;align-items:center;gap:10px;padding:0 18px;
+  background:var(--wo-tief) url('/tide-werkbank/werkzeuge/_werkzeuge/sticker/_ob/kleid/tapete-dunkel.svg') 0 0/46px 46px;box-shadow:0 -1px 0 rgba(201,173,127,.35),0 -12px 30px -18px rgba(0,0,0,.6);color:var(--wo-g1)}
+.sk-leiste__text{flex:1;min-width:0;font:400 14px/1.3 var(--wo-sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-leiste[data-z="gelb"] .sk-leiste__text{color:#e6be7d}
+.sk-leiste[data-z="entwurf"] .sk-leiste__text{color:var(--wo-gold)}
+.sk-l-kn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border:0;border-radius:999px;font:400 10px/1 var(--wo-mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;white-space:nowrap;text-decoration:none;transition:transform .4s var(--wo-e2),background .3s,color .3s}
+.sk-l-kn svg{width:15px;height:15px;stroke:currentColor;stroke-width:2;fill:none;display:none}
+.sk-l-kn:hover:not(:disabled){transform:translateY(-1px)}
+.sk-l-kn:disabled{opacity:.42;cursor:default}
+.sk-l-kn--leicht{background:rgba(246,239,229,.08);color:var(--wo-g1);box-shadow:inset 0 0 0 1px rgba(201,173,127,.38)}
+#start .sk-l-kn--leicht,.sk-druck .sk-l-kn--leicht{background:var(--wo-blatt);color:var(--wo-tinte);box-shadow:inset 0 0 0 1px rgba(130,112,67,.35)}
+.sk-l-kn--speichern[data-z="grau"]{background:rgba(246,239,229,.14);color:rgba(246,239,229,.7)}
+.sk-l-kn--speichern[data-z="gelb"]{background:#e6be7d;color:var(--wo-tief);box-shadow:0 0 0 3px rgba(230,190,125,.25)}
+.sk-l-kn--speichern[data-z="gruen"]{background:#948568;color:#ffffff}
+.sk-l-kn--speichern[data-z="gruen"] svg{display:block}
+.sk-l-kn--haupt{background:linear-gradient(180deg,#eee0ca,#c9ad7f);color:var(--wo-tief);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.sk-l-kn .sk-ic{display:none}
+/* Handy: «Earlier versions» und «Before, after» bleiben da, als runde Knöpfe mit Zeichen (R08, R14) */
+@media (max-width:900px){.sk-leiste{gap:6px;padding:0 8px}.sk-l-kn{padding:0 11px;font-size:9px;letter-spacing:.08em}.sk-leiste__text{font-size:12px;white-space:normal;line-height:1.2}
+  .sk-l-kn--ic{width:40px;padding:0;flex:none}.sk-l-kn--ic>span{display:none}.sk-l-kn--ic .sk-ic{display:block;width:18px;height:18px}}
+/* Handy: Arbeitsfläche samt Format- und Zoomleiste endet über der Leiste unten (Fehlerbuch 10a) */
+@media (max-width:820px){.mitte{height:calc(78vh - var(--sk-leiste))}}
+/* Handy, «More tools»: Werkzeugleiste in einer Zeile über die ganze Breite, nur Symbole; «Simple» darunter (Fehlerbuch 21.10.2026) */
+@media (max-width:820px){
+  body.sk-erweitert .werkzeug{flex-wrap:wrap;gap:8px}
+  body.sk-erweitert .werkzeug .insel{flex:1 1 100%;max-width:100%;overflow:visible;justify-content:space-between}
+  body.sk-erweitert .werkzeug .insel button{flex:1 1 0;min-width:0;padding:0}
+  body.sk-erweitert .werkzeug .insel__trenn{flex:none;margin:0 1px}
+}
+/* Am Handy: «Back to the sticker» im Fach statt im Kopf */
+.sk-zum-sticker[hidden]{display:none!important}
+@media (min-width:901px){.sk-zum-sticker{display:none!important}}
+@media (max-width:900px){#start #startZu{display:none!important}}
+
+/* ---------- Quittung (R11) ---------- */
+/* Ein geöffnetes Dialogfenster hat Vorrang vor der Quittung des letzten Speicherns. */
+#dialog{z-index:70}
+.meldung{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:max-content;max-width:min(640px,calc(100vw - 32px));box-sizing:border-box;bottom:calc(var(--sk-leiste) + 16px)!important}
+.meldung .sk-q__t{flex:1 1 auto;min-width:0}   /* eine Zeile, solange der Satz passt, in Chrome, Safari und Firefox (Prüfung 22.11.2026, Punkt 5) */
+.meldung .sk-q__k{border:0;background:none;color:var(--wo-gold);font:400 13px var(--wo-mono);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px}
+.meldung .sk-q__zu{border:0;background:none;color:inherit;font-size:20px;line-height:1;cursor:pointer;padding:0 4px;opacity:.7}
+.meldung.sk-q--fehler{box-shadow:0 0 0 1px var(--wo-filz),0 20px 40px -20px rgba(0,0,0,.8)}
+/* Fehler tragen ein Ausrufezeichen statt des Häkchens von «Saved» */
+.meldung.sk-q--fehler::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5f1ea' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 6.5v7M12 17.5v.01'/%3E%3C/svg%3E") center/16px no-repeat,linear-gradient(180deg,#c4474c,#40391a 60%,#248f27);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 0 1px rgba(52,181,56,.45)}
+
+/* ---------- Blatt (SVG) ---------- */
+.wirt{overflow:visible!important;background:none!important;box-shadow:none!important}
+/* Sticker liegen ohne Schatten (Fehlerbuch 10a, 19.11.2026), im Editor und in jeder Karte */
+.sk-blatt{filter:none}
+.sk-blatt>svg{display:block;overflow:visible}
+.sk-blatt [data-ebene]{cursor:move}
+.ohneHilfen .sk-schnitt{display:none}
+.sk-dreh{background:linear-gradient(180deg,#c9ad7f,#827043)!important;cursor:grab}
+.sk-dreh-stiel{position:absolute;width:1px;height:14px;background:#c9ad7f;pointer-events:none}
+.griff[data-griff="nw"],.griff[data-griff="se"]{cursor:nwse-resize}.griff[data-griff="ne"],.griff[data-griff="sw"]{cursor:nesw-resize}
+body.sk-pipette-an .sk-blatt,body.sk-pipette-an .sk-blatt *,body.sk-pipette-an img[data-pipette-bild]{cursor:crosshair!important}
+body.sk-pipette-an .sk-blatt{outline:2px dashed var(--wo-gold);outline-offset:6px}
+
+/* Einfache und erweiterte Fassung */
+body:not(.sk-erweitert) .sk-erw,body:not(.sk-erweitert) .sk-erw-g{display:none!important}
+.sk-modus{height:38px;padding:0 18px;border:0;border-radius:999px;font:400 10px var(--wo-mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;color:var(--wo-g1);background:linear-gradient(180deg,#40391a,#16150e);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1px rgba(201,173,127,.45)}
+.sk-modus[aria-pressed="true"]{background:linear-gradient(180deg,#eee0ca,#c9ad7f);color:var(--wo-tief)}
+
+/* ---------- Kleine Sticker in Karten und Listen ---------- */
+.sk-mini{position:relative;display:inline-block;flex:none;filter:none}
+.sk-karte .stueck__satz::before,#start .stueck__satz::before{display:none}
+.sk-mini>svg{display:block;width:100%;height:100%;overflow:visible}
+.sk-mini--el{width:110px;height:110px;display:grid;place-items:center}
+.sk-mini--el>img{width:110px;height:110px;object-fit:contain;display:block}
+.sk-karte .stueck__satz{display:flex;align-items:center;justify-content:center}
+.sk-karte{position:relative}
+.sk-karte.sk-hinten{opacity:.62}
+.sk-stern{position:absolute;right:10px;top:8px;width:22px;height:22px;color:#e6be7d}
+.sk-stern svg{width:100%;height:100%;fill:currentColor;stroke:var(--wo-tief);stroke-width:1}
+.sk-aktionen{position:absolute;left:0;right:0;top:6px;z-index:6;display:flex;justify-content:center;gap:6px;opacity:0;transition:opacity .3s;pointer-events:none}
+.sk-karte:hover .sk-aktionen button,.sk-karte:focus-within .sk-aktionen button{pointer-events:auto}   /* über dem Sticker-Bild, sonst öffnet ein Klick auf «to the back» den Editor (Prüfung 22.11.2026, Punkt 1) */
+.sk-karte:hover .sk-aktionen,.sk-karte:focus-within .sk-aktionen{opacity:1}
+@media (hover:none){.sk-aktionen{opacity:1;position:static;margin-top:8px}.sk-aktionen,.sk-aktionen button{pointer-events:auto}}
+.sk-aktionen button{width:32px;height:32px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:var(--wo-blatt);color:var(--wo-tinte);box-shadow:0 0 0 1px rgba(130,112,67,.3),0 6px 10px -6px rgba(0,0,0,.5)}
+.sk-aktionen button svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.8;fill:none}
+.sk-aktionen button.an{background:var(--wo-tief);color:#e6be7d}
+.sk-aktionen button[data-akt="fav"].an svg{fill:currentColor}
+.sk-stand{font-style:normal}.sk-stand--changed{color:var(--wo-akzent)}.sk-stand--not-published{color:var(--wo-leise)}
+.sk-plus{width:96px;height:96px;border-radius:50%!important;background:linear-gradient(180deg,#fcf8f2,#f7f1e8)}
+.sk-wo__sticker{position:absolute;left:14px;bottom:12px;display:flex;gap:6px;align-items:flex-end;z-index:2}
+.sk-format{margin:-6px 0 22px}
+.sk-leerhinweis{max-width:70ch;margin:8px 0 18px}
+
+/* ---------- Druckdateien ---------- */
+.sk-druckliste{display:grid;gap:10px;margin-bottom:32px}
+.sk-druck{display:flex;align-items:center;gap:16px;padding:12px 16px;border-radius:16px;background:var(--wo-blatt);box-shadow:0 0 0 1px rgba(130,112,67,.18),0 10px 20px -16px rgba(0,0,0,.5)}
+.sk-druck>span:not(.sk-mini){flex:1;min-width:0}
+.sk-druck b{display:block;font:400 18px/1.2 var(--wo-titel);color:var(--wo-tinte)}
+.sk-druck small{display:block;font:400 12.5px/1.4 var(--wo-sans);color:var(--wo-leise)}
+.sk-druck em{color:var(--wo-akzent);font-style:normal}
+.sk-druck .sk-mini{width:64px;height:64px;display:grid;place-items:center}
+@media (max-width:700px){.sk-druck{flex-wrap:wrap}.sk-druck .sk-l-kn{width:100%}}
+
+/* ---------- Farben & Schriften ---------- */
+.sk-welt{margin-bottom:30px}
+.sk-welt h3{font:400 22px/1.2 var(--wo-titel);margin:0 0 8px;color:var(--wo-tinte)}
+.sk-farbfelder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.links .sk-farbfelder{grid-template-columns:repeat(2,1fr)}
+.sk-farbfeld{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:8px 10px;border:0;border-radius:12px;background:var(--wo-blatt);box-shadow:0 0 0 1px rgba(130,112,67,.18);cursor:pointer}
+.sk-farbfeld span{grid-row:1/3;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.sk-farbfeld b{font:500 13px/1.2 var(--wo-sans);color:var(--wo-tinte);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk-farbfeld small{font:400 10px var(--wo-mono);letter-spacing:.08em;color:var(--wo-leise)}
+.sk-schriftproben{display:grid;gap:12px;margin-bottom:12px}
+.sk-probe{padding:14px 16px;border-radius:14px;background:var(--wo-blatt);box-shadow:0 0 0 1px rgba(130,112,67,.18)}
+.sk-probe span{display:block;font-size:28px;line-height:1.15;color:var(--wo-tinte);overflow-wrap:anywhere}
+.sk-probe small{display:block;margin-top:6px;font:400 10px var(--wo-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--wo-leise)}
+
+/* ---------- Linke Platte ---------- */
+.sk-feld{display:block;margin:0 0 12px;font:400 10px var(--wo-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--wo-leise)}
+.sk-feld textarea,.sk-feld input{display:block;width:100%;margin-top:6px;resize:vertical;min-height:42px;font:400 16px/1.35 var(--wo-sans);letter-spacing:0;text-transform:none;color:var(--wo-tinte)}
+.sk-schnellfarbe{margin:0 0 8px}
+.sk-schnellfarbe summary{display:flex;align-items:center;gap:10px;font:500 14px var(--wo-sans)}
+.sk-schnellfarbe>div{padding:10px 2px 6px}
+.sk-motiv{margin:16px 0;padding:12px 14px;border-radius:14px;background:rgba(201,173,127,.14);box-shadow:inset 0 0 0 1px rgba(130,112,67,.3)}
+.sk-motiv b{display:block;font:400 10px var(--wo-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--wo-akzent);margin-bottom:6px}
+.sk-motiv p{margin:4px 0;font:400 13px/1.45 var(--wo-sans);color:var(--wo-tinte)}
+.sk-motiv a{color:var(--wo-akzent)}
+.sk-vorbild{display:block;max-width:160px;margin-top:6px;border-radius:8px}
+.sk-vorlagen{display:grid;gap:8px}
+.sk-vorlage{display:flex;align-items:center;gap:12px;padding:8px 10px;border:0;border-radius:14px;background:var(--wo-blatt);box-shadow:0 0 0 1px rgba(130,112,67,.18);cursor:pointer;text-align:left}
+.sk-vorlage:hover{box-shadow:0 0 0 1.5px var(--wo-akzent)}
+.sk-vorlage .sk-mini{width:70px;height:70px;display:grid;place-items:center}
+.sk-vorlage .sk-mini>svg{width:auto;height:auto;max-width:70px;max-height:70px}
+.sk-vorlage b{display:block;font:500 14px/1.25 var(--wo-sans);color:var(--wo-tinte)}
+.sk-vorlage small{display:block;font:400 12px var(--wo-sans);color:var(--wo-leise)}
+/* Robert 24.11.2026 («ich will links auch nicht diesen raum haben wo ich mich drin bewegen kann»): zwei Karten passen genau in die Leiste,
+   Bild oben, Name darunter; nichts lässt sich seitlich verschieben. Bleibt eine Karte allein, liegt sie über beide Spalten (keine halbe Reihe). */
+.vorlagen.sk-vorlagen{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sk-vorlagen .sk-vorlage{min-width:0;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:8px;padding:14px 10px 12px}
+.sk-vorlagen .sk-vorlage>span{min-width:0;max-width:100%}
+.sk-vorlagen .sk-vorlage>.sk-mini{flex:none;width:70px!important;height:70px!important;display:grid;place-items:center}
+.sk-vorlagen .sk-vorlage>.sk-mini>svg{width:100%;height:100%}
+.sk-vorlagen .sk-vorlage b,.sk-vorlagen .sk-vorlage small{overflow-wrap:anywhere;hyphens:auto}
+.sk-vorlagen .sk-vorlage:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;justify-content:center;text-align:left;gap:14px}
+.sk-elemente{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.sk-element{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;border:0;border-radius:14px;background:var(--wo-blatt);box-shadow:0 0 0 1px rgba(130,112,67,.18);cursor:pointer}
+.sk-element:hover{box-shadow:0 0 0 1.5px var(--wo-akzent)}
+.sk-element__bild{height:64px;display:grid;place-items:center}
+.sk-element__bild{width:100px}.sk-element__bild>img{width:100px;height:64px;object-fit:contain;display:block}
+.sk-element b{font:500 12.5px/1.2 var(--wo-sans);color:var(--wo-tinte);text-align:center}
+.sk-element small{font:400 11px var(--wo-sans);color:var(--wo-leise)}
+.sk-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sk-foto{padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:var(--wo-papier2)}
+.sk-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.sk-profil{display:flex;gap:12px;align-items:flex-start;margin:12px 0 16px;padding:10px;border-radius:14px;background:var(--wo-blatt);box-shadow:0 0 0 1px rgba(130,112,67,.18)}
+.sk-profil img{width:84px;height:84px;object-fit:cover;border-radius:10px;flex:none}
+.sk-profil b{display:block;font:500 13px var(--wo-sans);margin-bottom:8px}
+.hochladen.ueber{box-shadow:0 0 0 2px var(--wo-akzent)}
+
+/* ---------- Farbwahl ---------- */
+.sk-farbwahl .farben{gap:8px}
+.sk-farbwahl .farben button{width:26px;height:26px}
+.sk-wert{display:flex;align-items:center;gap:8px;margin-top:10px}
+.sk-wert__probe{flex:none;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.sk-wert input{flex:1;min-width:0;height:36px;padding:0 10px;font:400 13px var(--wo-mono);letter-spacing:.08em;text-transform:uppercase}
+.sk-pip{flex:none;width:36px;height:36px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--wo-g1);background:linear-gradient(180deg,#40391a,#16150e);box-shadow:0 0 0 1px rgba(201,173,127,.45)}
+.sk-pip svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.7;fill:none}
+.sk-farbname{display:block;margin-top:6px;font:400 10px var(--wo-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--wo-leise)}
+.sk-pip-hinweis{margin-top:6px!important;font-size:11.5px!important}
+.sk-teil{margin-bottom:14px}
+.sk-teil .unter{display:block;margin-bottom:6px}
+.sk-ebenenname{margin-top:-6px!important}
+.sk-schriften{flex-wrap:wrap}
+.sk-schriften button{flex:1 1 45%;font-size:15px!important;letter-spacing:0!important;text-transform:none!important}
+.sk-formwahl{flex-wrap:wrap}.sk-formwahl button{flex:1 1 30%}
+.sk-ebenen{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.sk-ebenen li{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;background:var(--wo-blatt);box-shadow:0 0 0 1px rgba(130,112,67,.14);cursor:pointer}
+.sk-ebenen li.aus{opacity:.5}
+.sk-ebenen li b{flex:1;min-width:0;font:400 13px var(--wo-sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk-ebenen__mini{width:20px;text-align:center;font:400 12px var(--wo-mono);color:var(--wo-akzent)}
+.sk-ebenen button{border:0;background:none;cursor:pointer;color:var(--wo-akzent);font-size:15px}
+
+/* ---------- Dialoge ---------- */
+.sk-liste,.sk-pruefliste,.sk-verlauf{list-style:none;margin:12px 0;padding:0;display:grid;gap:6px;max-height:46vh;overflow:auto}
+.sk-liste li,.sk-pruefliste li{font:400 14px/1.4 var(--wo-sans)}
+.dialog__karte,.sk-verlauf small,.sk-q__t{overflow-wrap:anywhere}
+.sk-liste b,.sk-pruefliste b{display:inline-block;min-width:70px;font:400 10px var(--wo-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--wo-akzent)}
+.sk-pruefliste li.fehler b{color:var(--wo-filz)}
+.sk-verlauf li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--wo-papier);box-shadow:0 0 0 1px rgba(130,112,67,.16)}
+.sk-verlauf li>span{flex:1;min-width:0}
+.sk-verlauf b{display:block;font:500 14px var(--wo-sans)}
+.sk-verlauf small{display:block;font:400 12px var(--wo-sans);color:var(--wo-leise)}
+.sk-verlauf__ur{box-shadow:0 0 0 1px var(--wo-akzent)!important}
+.sk-schritte{margin:14px 0;padding-left:22px;font:400 15px/1.8 var(--wo-sans);color:var(--wo-leise)}
+.sk-schritte li.fertig{color:var(--wo-tinte)}.sk-schritte li.fertig::marker{content:'✓  '}
+.sk-schritte li.jetzt{color:var(--wo-akzent);font-weight:600}
+.sk-vn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.sk-vn figure{margin:0;padding:12px;border-radius:14px;background:var(--wo-papier2);display:grid;place-items:center;gap:8px}
+.sk-vn figcaption{font:400 10px var(--wo-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--wo-leise)}
+.sk-vn figure>svg{width:100%;max-height:200px}
+.sk-vn-liste{max-height:58vh;overflow:auto}
+.dialog__karte{max-height:calc(100vh - 120px);overflow:auto}
+.sk-chips-titel{align-self:center;margin-right:6px;font:400 10px var(--wo-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--wo-leise)}
+.sk-startknoepfe{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Handy (R07): Bereiche-Knopf öffnet die Leiste als Fach und schliesst sie nach der Wahl */
+@media (max-width:900px){
+  .studio{height:auto;min-height:calc(100vh - 64px - var(--sk-leiste));padding-bottom:calc(var(--sk-leiste) + 12px)}
+  .sk-vn{grid-template-columns:1fr}
+}
+
+.sk-nur-handy{display:none!important}
+@media (max-width:820px){.sk-nur-handy{display:flex!important}}
+
+/* Rundgang (R18) */
+.sk-rundgang{position:fixed;inset:0;z-index:90}
+.sk-rundgang__kegel{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgba(13,13,9,.62),0 0 0 2px var(--wo-gold);transition:all .5s var(--wo-e1);pointer-events:none}
+.sk-rundgang__karte{position:fixed;width:min(320px,calc(100vw - 32px));padding:18px 20px;border-radius:18px;background:var(--wo-blatt);color:var(--wo-tinte);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.sk-rundgang__karte small{font:400 13px var(--wo-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--wo-akzent)}
+.sk-rundgang__karte b{display:block;margin:6px 0 4px;font:400 22px/1.2 var(--wo-titel);color:#28261a!important}   /* G2 28.11.2026: der neue Look färbt Titel hell, auf der hellen Karte bleibt er dunkel */
+.sk-rundgang__karte p{margin:0 0 14px;font:400 14px/1.5 var(--wo-sans)}
+.sk-rundgang__karte div{display:flex;justify-content:flex-end;gap:8px}
+.sk-rundgang__karte button{height:38px;padding:0 16px;border:0;border-radius:999px;font:400 13px var(--wo-mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;background:var(--wo-papier2);color:var(--wo-tinte)}
+.sk-rundgang__karte button.an{background:var(--wo-tief);color:var(--wo-g1)}
+/* Quittung: mehrzeilig als Platte mit runden Ecken statt Pille (am Handy sonst ein Klumpen) */
+.meldung{border-radius:18px!important}
+@media (max-width:700px){.meldung{left:16px!important;right:16px;width:auto;transform:none!important;max-width:none;padding:10px 14px}}
+/* Suchfeld: WebKit hält rechts Platz für seinen Löschknopf frei und schneidet «Search» ab; das Feld leert man mit der Löschtaste */
+#startSuche::-webkit-search-cancel-button,#startSuche::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+@media (max-width:600px){#formatInfo .sk-fi-rest,#formatInfo .sk-fi-art{display:none}#formatInfo{text-overflow:clip;flex:none;overflow:visible;width:max-content}#formatInfo,#zoomWert{letter-spacing:.01em!important}}   /* am Handy nur die Masse (13 px Schrift) */
+
+/* Reihen gleichmässig, letzte Reihe mittig (reihen.js; Fehlerbuch 10a 20.10.2026) */
+.sk-vert{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:stretch}
+.sk-vert>*{box-sizing:border-box;flex:0 0 calc((100% - (var(--sk-sp,4) - 1) * var(--sk-gap,0px)) / var(--sk-sp,4))!important;width:auto!important;min-width:0!important;max-width:none!important}
+.sk-vert>p,.sk-vert>.sk-leerhinweis{flex-basis:100%!important}
+.sk-vert>.sk-fueller-weg{display:none!important}
+.sk-vert>.sk-kurz-a{margin-left:calc((100% + var(--sk-gap,0px)) / var(--sk-sp,4) / 2 - .5px)!important}
+.sk-vert>.sk-kurz-z{margin-right:calc((100% + var(--sk-gap,0px)) / var(--sk-sp,4) / 2 - .5px)!important}
+/* Übersicht: Abstand zwischen den Bereich-Karten und dem nächsten Titel wie zwischen den Abschnitten der Vorlage (.ms-wochen 62 px) */
+#startBereiche{margin-bottom:62px!important}
+/* Farbnamen ganz (kein «The Purple Poti…»), notfalls in zwei Zeilen */
+.sk-farbfeld b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+/* Quittung im Editor über der Format- und Zoomleiste, nicht halb darauf (Vorlage: .meldung über ihrer Fussleiste) */
+@media (min-width:821px){body:not(.startoffen) .meldung{bottom:calc(var(--sk-leiste) + 66px)!important}}
+
+/* Mindestschrift 13 px (Robert 09.11.2026, Prüfskript Punkt 17, 23.11.2026). Die kleinen Etiketten der Vorlage (8,5–12 px) auf 13 px,
+   gesperrte Mono-Etiketten mit engerem Abstand, damit Knöpfe und Inseln nicht aus der Zeile laufen. */
+.sk-l-kn,.sk-l-kn span,#leisteText,.ms-kn-gold span,.ms-nav em,.ms-wege a,#startOrt,.wo-marke-w small,.ms-suche kbd,#startZu span,.ws-web span,
+.wo-sb__zier span,.sk-startknoepfe .kn span,#msAlle span,.ms-zeile .ms-lnk span,.wo__n small,.stueck__format,.stueck__format .sk-stand,#galerieFilter button,
+#neuBereich button,.sk-chips-titel,.links .reiter button,.sk-farbname,.sk-motiv b,.sk-motiv small,.sk-modus span,.ausgabe .nb,.ausgabe .nk,#formatInfo,
+#formatInfo span,#zoomWert,.insel button span,.insel .schalter span,.kopf__werk .kn span,.sk-druck a,.sk-farbfeld small,.sk-probe small,#btnFertig span,
+.sk-feld,.kopf__marke small{font-size:13px!important}
+.sk-l-kn span,.ms-kn-gold span,#startZu span,.ws-web span,.wo-sb__zier span,.sk-startknoepfe .kn span,#msAlle span,.ms-zeile .ms-lnk span,.stueck__format,
+#galerieFilter button,#neuBereich button,.sk-chips-titel,.links .reiter button,.sk-motiv b,.sk-modus span,.ausgabe .nb,.ausgabe .nk,#formatInfo,#formatInfo span,
+#zoomWert,.insel button span,.insel .schalter span,.kopf__werk .kn span,.sk-druck a,.sk-probe small,#btnFertig span,.sk-feld,.wo-marke-w small,.kopf__marke small{letter-spacing:.05em!important}
+#start .ms-fuss .ms-wege{gap:4px;padding-right:0}
+#start .ms-fuss .ms-wege a{font-size:13px!important;padding:0 8px}
+/* Mindestschrift 13 px auch in den Platten, Fenstern und Listen des Editors */
+.regler output,.zeile2 label,.rechts .gruppe label,.rechts__kopf small,.dialog__knoepfe button,.sk-pruefliste b,.sk-verlauf button,.groesse span,.sk-element small,
+.dialog__karte button>span>small,.hochladen small,.sk-vorlage small,.sk-verlauf small,.sk-ebenen__mini,.gruppe .segment button,.gruppe .knoepfe button,.masse label,
+.links .gruppe label,.menue button small{font-size:13px!important}
+.regler output,.zeile2 label,.rechts .gruppe label,.rechts__kopf small,.dialog__knoepfe button,.sk-pruefliste b,.sk-verlauf button,.groesse span,.gruppe .segment button,
+.gruppe .knoepfe button,.masse label,.links .gruppe label{letter-spacing:.04em!important}
+.gruppe .segment button{padding-left:4px!important;padding-right:4px!important;min-width:0}
+
+/* Alle Bereiche auf einer Seite (Robert 05.12.2026): Abstand zwischen den Bereichen wie zwischen den Abschnitten der Übersicht */
+#bereichListe .sk-bereich+.sk-bereich{margin-top:56px}
+#bereichListe .sk-bereich .ms-zeile .ms-leise{margin-left:12px}
+#bereichListe .sk-bereich .ms-zeile .ms-lnk{margin-left:auto}
+/* Eigene Fotos entfernen (Robert 05.12.2026 über den Oberchat): × oben rechts auf jedem Foto */
+.sk-foto-w{position:relative;display:block}
+.sk-foto-w .sk-foto{width:100%}
+.sk-foto__weg{position:absolute;top:6px;right:6px;width:28px;height:28px;display:grid;place-items:center;padding:0;border:1px solid rgba(230,209,174,.35);border-radius:50%;
+  background:rgba(21,19,11,.78);color:#f6eddf;cursor:pointer;transition:background .2s,color .2s}
+.sk-foto__weg svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.sk-foto__weg:hover,.sk-foto__weg:focus-visible{background:#c29649;color:#ffffff;border-color:transparent}
+/* Eigene Bereiche: «Add an area» am Ende der Bereiche, «Remove area» in der Zeile eines eigenen Bereichs */
+.sk-bereich-neu{display:inline-flex;align-items:center;gap:8px;margin-top:6px}
+.sk-bereich-neu svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+
+/* Bereichswahl unter «New sticker» als kleine Ateliers (Robert 05.12.2026): Tisch mit Mini-Stickern, Name, Anzahl; gewählt = Goldkante und Haken */
+#start .sk-ateliers{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin:26px 0 34px}
+#start .sk-ateliers__kopf{grid-column:1/-1}
+#start .sk-atelier{grid-column:span var(--s4,3);position:relative;display:flex;flex-direction:column;gap:0;padding:0;margin:0;border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;
+  background:linear-gradient(165deg,rgba(249,238,221,.09),rgba(249,238,221,.025) 55%,rgba(13,12,6,.35));border:1px solid rgba(230,209,174,.18);color:#f6eddf;
+  transition:border-color .3s,transform .45s cubic-bezier(.16,1,.3,1),background .3s}
+#start .sk-atelier__tisch{position:relative;height:104px;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(250,241,227,.10),rgba(250,241,227,0) 70%),rgba(8,8,4,.28);border-bottom:1px solid rgba(230,209,174,.12)}
+#start .sk-atelier__st{display:block;margin:0 -7px;transform:rotate(var(--r));transition:transform .5s cubic-bezier(.16,1,.3,1)}
+#start .sk-atelier__st .sk-mini{display:block}
+#start .sk-atelier__st .sk-mini>svg{display:block;overflow:visible;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}   /* Schatten im Bild, nicht auf der drehenden Ebene (Prüfpunkt 39) */
+#start .sk-atelier__leer{width:46px;height:46px;border-radius:50%;border:1px dashed rgba(230,209,174,.45);display:grid;place-items:center;color:#e6d1ae}
+#start .sk-atelier__leer svg{width:16px;height:16px}
+#start .sk-atelier__txt{display:flex;flex-direction:column;gap:3px;padding:12px 16px 14px}
+#start .sk-atelier__txt b{font:500 15px/1.3 var(--sans,inherit);color:#f6eddf}
+#start .sk-atelier__txt small{font:400 13px/1.3 var(--wo-mono,monospace);letter-spacing:.05em;color:rgba(246,237,223,.6)}
+#start .sk-atelier__haken{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;opacity:0;transform:scale(.7);
+  background:linear-gradient(150deg,#e6d1ae,#927d50);color:#1a180c;transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1)}
+#start .sk-atelier__haken svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#start .sk-atelier.an{border-color:#e6d1ae;background:linear-gradient(165deg,rgba(230,209,174,.22),rgba(230,209,174,.06) 55%,rgba(13,12,6,.3))}
+#start .sk-atelier.an .sk-atelier__haken{opacity:1;transform:none}
+#start .sk-atelier:focus-visible{outline:1px solid #e6d1ae;outline-offset:3px}
+@media (hover:hover){#start .sk-atelier:hover{border-color:rgba(230,209,174,.5);transform:translateY(-2px)}
+  #start .sk-atelier:hover .sk-atelier__st:nth-child(1){transform:rotate(-10deg) translateX(-4px)}#start .sk-atelier:hover .sk-atelier__st:nth-child(3){transform:rotate(7deg) translateX(4px)}}
+@media (max-width:1279px){#start .sk-atelier{grid-column:span var(--s3,4)}}
+@media (max-width:820px){#start .sk-ateliers{gap:10px}#start .sk-atelier{grid-column:span var(--s2,6)}#start .sk-atelier__tisch{height:88px}#start .sk-atelier__txt{padding:10px 12px 12px}}
+
+/* «New sticker» füllt den Rest der letzten Reihe (reihen.js --sk-span) */
+.sk-vert>.sk-neu{flex-basis:calc((100% - (var(--sk-sp,4) - 1) * var(--sk-gap,0px)) / var(--sk-sp,4) * var(--sk-span,1) + (var(--sk-span,1) - 1) * var(--sk-gap,0px))!important}
+
+/* Robert 05.12.2026: «Das geht gar nicht, dass der da so weit unten … hängt und so klein ist», «viele Sticker [haben] die Tendenz zu weit unten zu hängen».
+   Die Bildfläche der Vorlage stellt ihren Inhalt unten auf (align-items:flex-end, 17 px Rand unten). In jeder Sticker-Kachel steht der Sticker jetzt mittig
+   mit gleichem Rand ringsum und füllt die Fläche: breite füllen die Breite, hohe die Höhe (Grösse aus dem Seitenverhältnis --ar, Masse der Fläche cqw/cqh). */
+#start .sk-karte .stueck__buehne{align-items:center!important;justify-content:center!important;padding:18px!important;box-sizing:border-box}
+#start .sk-karte .stueck__satz{width:100%;height:100%;display:flex;align-items:center;justify-content:center;container-type:size}
+#start .sk-karte .stueck__satz .sk-mini{width:min(100cqw,calc(100cqh * var(--ar,1)))!important;height:min(100cqh,calc(100cqw / var(--ar,1)))!important;flex:none}
+#start .sk-karte .stueck__satz .sk-mini>svg{display:block;width:100%;height:100%}
+#start .sk-karte.sk-neu .stueck__satz{container-type:normal}
+
+/* Herunterladen: ein Knopf, kleine Auswahl darunter */
+.sk-ladewahl{position:fixed;z-index:60;display:flex;flex-direction:column;gap:4px;padding:6px;min-width:240px;border-radius:16px;
+  background:linear-gradient(165deg,#2c291a,#17150d);border:1px solid rgba(230,209,174,.32);box-shadow:0 18px 40px -16px rgba(0,0,0,.85);animation:skLw .18s ease}
+@keyframes skLw{from{opacity:0;transform:translateY(-2.8px)}to{opacity:1;transform:none}}
+.sk-ladewahl button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px;border:0;border-radius:11px;background:none;color:#f6eddf;cursor:pointer;text-align:left}
+.sk-ladewahl button b{font:500 14px/1.3 var(--sans,inherit)}
+.sk-ladewahl button small{font:400 13px/1.3 var(--sans,inherit);color:rgba(246,237,223,.62)}
+.sk-ladewahl button:hover,.sk-ladewahl button:focus-visible{background:rgba(230,209,174,.14);outline:none}
+
+/* «Make your own sticker» oben in der Übersicht: breite Tafel mit drei leeren Formen, Titel, Satz und Goldpfeil */
+#start .sk-eigen{display:flex;align-items:center;gap:22px;width:100%;margin:26px 0 8px;padding:20px 24px;border-radius:22px;cursor:pointer;text-align:left;color:#f6eddf;
+  background:linear-gradient(120deg,rgba(230,209,174,.20),rgba(230,209,174,.06) 55%,rgba(13,12,6,.35));border:1px solid rgba(230,209,174,.42);
+  box-shadow:inset 0 1px 0 rgba(249,240,226,.18);transition:border-color .3s,transform .45s cubic-bezier(.16,1,.3,1)}
+#start .sk-eigen__formen{position:relative;flex:none;width:112px;height:72px}
+#start .sk-eigen__formen i{position:absolute;display:block;border:1.5px dashed rgba(230,209,174,.75);background:rgba(250,241,227,.06)}
+#start .sk-eigen__formen .r{left:0;top:6px;width:58px;height:58px;border-radius:50%;transform:rotate(-8deg)}
+#start .sk-eigen__formen .o{left:40px;top:0;width:62px;height:40px;border-radius:50%;transform:rotate(6deg)}
+#start .sk-eigen__formen .s{left:62px;top:30px;width:40px;height:40px;border-radius:10px;transform:rotate(-4deg)}
+#start .sk-eigen__txt{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+#start .sk-eigen__txt b{font:400 30px/1.1 var(--serif,'Gloock',serif);letter-spacing:-.01em}
+#start .sk-eigen__txt small{font:400 15px/1.45 var(--sans,inherit);color:rgba(246,237,223,.72)}
+#start .sk-eigen__pfeil{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#e6d1ae,#927d50);color:#1a180c}
+#start .sk-eigen__pfeil svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){#start .sk-eigen:hover{border-color:#e6d1ae;transform:translateY(-2px)}}
+#start .sk-eigen:focus-visible{outline:1px solid #e6d1ae;outline-offset:3px}
+@media (max-width:820px){#start .sk-eigen{gap:14px;padding:16px}#start .sk-eigen__formen{display:none}#start .sk-eigen__txt b{font-size:24px}#start .sk-eigen__pfeil{width:44px;height:44px}}
+/* «New sticker» so hoch wie die Nachbarkachel: die Bildfläche mit dem Plus wächst mit (keine Leerfläche darunter, Prüfpunkt 10) */
+.sk-vert>.sk-neu{display:flex!important;flex-direction:column}
+.sk-vert>.sk-neu.sk-fueller-weg{display:none!important}   /* Areas: geht die Reihe nur ohne «New sticker» auf, steht die Karte dort nicht (reihen.js) */
+.sk-vert>.sk-neu .stueck__buehne{flex:1 1 auto;height:auto!important;min-height:154px}
+/* Leerer eigener Bereich in der Bereichswahl: Foto des Hauses über die ganze Tischfläche statt gestricheltem Plus */
+#start .sk-atelier__foto{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.85}
+/* Knöpfe «kn» ohne runden Pfeil rechts (Overview, Print check, Back to the sticker): rechts gleich viel Luft wie links, Schrift mittig
+   (Robert über den Oberchat 05.12.2026, Vorlage Print & feed da707889) */
+html.nl .ms-kopf .kn:not(:has(> i)),html.nl .kopf__werk .kn:not(:has(> i)),.kn.kn--klein:not(:has(> i)){padding-right:14px!important}
+
+/* Eigener Sticker Schritt für Schritt (baukasten.js, Robert 05.12.2026) */
+body.sk-bau-offen{overflow:hidden}
+.sk-bau{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;background:rgba(8,8,4,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:skLw .2s ease}
+.sk-bau__karte{width:min(1080px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column;border-radius:26px;overflow:hidden;color:#f6eddf;
+  background:linear-gradient(165deg,#2d2a1b,#16140c 70%);border:1px solid rgba(230,209,174,.32);box-shadow:0 30px 70px -30px rgba(0,0,0,.9)}
+.sk-bau__kopf{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:26px 30px 8px}
+.sk-bau__kicker{font:400 13px var(--wo-mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:rgba(246,237,223,.6)}
+.sk-bau__kopf h2{margin:6px 0 0;font:400 40px/1.05 var(--serif,'Gloock',serif);color:#f6eddf}
+.sk-bau__zu{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;background:rgba(250,241,227,.06);border:1px solid rgba(230,209,174,.3);color:#f6eddf}
+.sk-bau__zu svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.sk-bau__schritte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 30px 0;padding:6px;border-radius:999px;background:rgba(8,8,4,.4);border:1px solid rgba(230,209,174,.16)}
+.sk-bau__schritte button{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 12px;border:0;border-radius:999px;background:none;color:rgba(246,237,223,.7);font:400 14px var(--sans,inherit);cursor:pointer}
+.sk-bau__schritte i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:500 13px var(--wo-mono,monospace);font-style:normal;border:1px solid rgba(230,209,174,.4)}
+.sk-bau__schritte button.fertig i{background:rgba(230,209,174,.18)}
+.sk-bau__schritte button.an{background:linear-gradient(150deg,#e6d1ae,#927d50);color:#1a180c;font-weight:500}
+.sk-bau__schritte button.an i{border-color:rgba(26,24,12,.4)}
+.sk-bau__leib{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px;padding:22px 30px;overflow:auto;min-height:0}
+.sk-bau__vorschau{display:flex;flex-direction:column;align-items:center;gap:10px}
+.sk-bau__bild{width:100%;aspect-ratio:1;border-radius:20px;display:grid;place-items:center;padding:30px;box-sizing:border-box;container-type:size;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(250,241,227,.12),rgba(250,241,227,0) 70%),#ece2d3}
+.sk-bau__bild .sk-bau__mini{display:block;width:min(100cqw,calc(100cqh * var(--ar,1)));height:min(100cqh,calc(100cqw / var(--ar,1)))}
+.sk-bau__mini>svg{display:block;width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.28))}
+.sk-bau__vorschau small{font:400 13px var(--wo-mono,monospace);letter-spacing:.08em;color:rgba(246,237,223,.62)}
+.sk-bau__inhalt h3{margin:0 0 6px;font:400 28px/1.15 var(--serif,'Gloock',serif)}
+.sk-bau__satz{margin:0 0 18px;font:400 15px/1.45 var(--sans,inherit);color:rgba(246,237,223,.72)}
+.sk-bau__formen{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.sk-bau__form{grid-column:span 2;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px 12px;border-radius:16px;cursor:pointer;color:#f6eddf;background:rgba(250,241,227,.05);border:1px solid rgba(230,209,174,.18)}
+.sk-bau__form:nth-child(n+4){grid-column:span 3}
+.sk-bau__fbild{width:100%;height:84px;display:grid;place-items:center;container-type:size;margin-bottom:6px}
+.sk-bau__fbild .sk-bau__mini{display:block;width:min(100cqw,calc(100cqh * var(--ar,1)));height:min(100cqh,calc(100cqw / var(--ar,1)))}
+.sk-bau__form b{font:500 15px var(--sans,inherit)}
+.sk-bau__form small{font:400 13px var(--wo-mono,monospace);color:rgba(246,237,223,.6)}
+.sk-bau__form.an{border-color:#e6d1ae;background:rgba(230,209,174,.16)}
+.sk-bau__gruppe{margin-bottom:18px}
+.sk-bau__gruppe>label{display:block;margin-bottom:10px;font:400 13px var(--wo-mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:rgba(246,237,223,.6)}
+.sk-bau__gruppe .farben{gap:8px}
+.sk-bau__gruppe .farben button{width:30px;height:30px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:0 0 0 1px rgba(248,236,217,.3)}
+.sk-bau__gruppe .farben button.an{box-shadow:0 0 0 2px #1c190d,0 0 0 3.5px #e6d1ae}
+.sk-bau__name{display:block;margin-top:8px;font:400 13px var(--sans,inherit);color:rgba(246,237,223,.7)}
+.sk-bau__merkmale{display:flex;flex-direction:column;gap:10px}
+.sk-bau__mk{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:rgba(250,241,227,.05);border:1px solid rgba(230,209,174,.18);cursor:pointer}
+.sk-bau__mk>span{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.sk-bau__mk b{font:500 15px var(--sans,inherit)}
+.sk-bau__mk small{font:400 13px var(--sans,inherit);color:rgba(246,237,223,.62)}
+.sk-bau__mk input[type=checkbox]{width:20px;height:20px;accent-color:#c9ad7f;flex:none;order:-1}
+.sk-bau__mk input[type=text]{flex:1 1 46%;min-width:0;height:40px;padding:0 12px;border-radius:11px;border:1px solid rgba(230,209,174,.28);background:rgba(8,8,4,.36);color:#f6eddf;font:400 14px var(--sans,inherit)}
+.sk-bau__mk.aus{opacity:.5;cursor:default}
+.sk-bau__mk--zeichen{flex-wrap:wrap;cursor:default}
+.sk-bau__zeichen{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:6px;flex:1 1 100%}
+.sk-bau__zeichen button{padding:9px 6px;border-radius:999px;border:1px solid rgba(230,209,174,.28);background:none;color:#f6eddf;font:400 13px var(--sans,inherit);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-bau__zeichen button.an{background:linear-gradient(150deg,#e6d1ae,#927d50);color:#1a180c;border-color:transparent}
+.sk-bau__fuss{display:flex;align-items:center;gap:10px;padding:16px 30px 22px;border-top:1px solid rgba(230,209,174,.14)}
+.sk-bau__platz{flex:1}
+.sk-bau__fuss .sk-l-kn{height:44px;padding:0 22px;font-size:13px!important}
+.sk-bau__gold{background:linear-gradient(150deg,#e6d1ae,#927d50)!important;color:#1a180c!important}
+@media (max-width:820px){
+  .sk-bau{padding:10px}.sk-bau__karte{max-height:calc(100vh - 20px)}
+  .sk-bau__kopf{padding:18px 18px 4px}.sk-bau__kopf h2{font-size:30px}
+  .sk-bau__schritte{margin:10px 18px 0}.sk-bau__schritte button{padding:8px 6px;gap:6px}
+  .sk-bau__leib{grid-template-columns:1fr;gap:16px;padding:16px 18px}
+  .sk-bau__bild{aspect-ratio:auto;height:200px;padding:20px}
+  .sk-bau__mk--text{flex-wrap:wrap}.sk-bau__mk input[type=text]{flex-basis:100%}
+  .sk-bau__fuss{padding:12px 18px 16px}
+}
+.sk-bau [hidden]{display:none!important}
+.sk-bau__inhalt h3{color:#f6eddf!important}
+.sk-bau__vorschau{position:sticky;top:0;align-self:start}
+.sk-bau__mk,.sk-bau__mk b,.sk-bau__mk small{text-transform:none!important;letter-spacing:0!important}
+.sk-bau__mk b{font:500 15px var(--sans,inherit)!important;color:#f6eddf!important}
+.sk-bau__mk small{font:400 13px var(--sans,inherit)!important;color:rgba(246,237,223,.62)!important}
+html.nl .sk-bau .sk-bau__fuss [hidden],.sk-bau .sk-bau__fuss [hidden]{display:none!important}
+.sk-bau__zeichen button{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
+.sk-bau__mk--text{flex-wrap:wrap}
+.sk-bau__mk--text input[type=text]{flex-basis:100%!important}
+@media (max-width:820px){.sk-bau__vorschau{position:static}}
+/* Farbpunkte im Aufbau zeigen ihre Farbe (die Regel «html.nl .sk-farbwahl button:not([data-fw])» färbte sie dunkel, sichtbar erst nach dem Klick) */
+html.nl .sk-bau .sk-farbwahl .farben button,.sk-bau .sk-farbwahl .farben button{background:var(--bau-f,#000000)!important;border:0!important;box-shadow:0 0 0 1px rgba(248,236,217,.3)!important}
+html.nl .sk-bau .sk-farbwahl .farben button.an,.sk-bau .sk-farbwahl .farben button.an{box-shadow:0 0 0 2px #1c190d,0 0 0 3.5px #e6d1ae!important}
+/* Beispiel-Fotos: Schild «Beispiel» unten links (KINILAW: per CSS, darum deutsch im Code) */
+.sk-foto-w--beispiel::after{content:'Beispiel';position:absolute;left:6px;bottom:6px;padding:3px 8px;border-radius:999px;background:rgba(21,19,11,.8);color:#f6eddf;font:400 13px/1.2 var(--sans,inherit);pointer-events:none}
+
+/* Übergang zwischen den Werkzeugen: macht die Schicht am Tor (06.12.2026); hier kein eigenes Ein- und Ausblenden mehr */
+/* Seitenende (Robert 05.12.2026: «ich will nicht, dass ich das noch so weit hochziehen kann»): kein Gummiband, auch nicht in der Übersicht mit eigener Rolle */
+#start .ms-haupt,.links,.rechts{overscroll-behavior:none}
+/* Letzte Reihe, wenn keine Spaltenzahl aufgeht (reihen.js sk-dehn): die Stücke teilen sich die volle Breite */
+.sk-vert>.sk-dehn{flex:1 1 0!important}
+/* sticker-F21 (Robert 08.12.2026): Sticker-Raster der Übersicht füllen von links, die letzte Reihe darf kürzer sein */
+#start .ms-raster.sk-vert{justify-content:flex-start!important}
+
+/* Knopfreihe der Sticker-Kacheln unter der Bildfläche (Robert 05.12.2026: «Ich finde es nicht schön, dass diese Symbole da so drin sind und in den Sticker
+   reinragen. Kannst du die unterhalb machen und dann irgendwie schöner?»). Ruhige Reihe unter Name und Format, immer sichtbar, kleine runde Knöpfe mit feinem
+   Rand und gleichen Abständen, Namensschild beim Darüberfahren; die Reihe sitzt unten in der Kachel, so enden alle Kacheln einer Reihe gleich. */
+#start .sk-karte.stueck--doc{display:flex!important;flex-direction:column}
+#start .sk-karte .sk-aktionen,html.nl #start .sk-karte .sk-aktionen{position:static!important;opacity:1!important;pointer-events:auto!important;display:flex;justify-content:center;gap:8px!important;
+  margin:auto 0 0!important;padding:14px 0 4px;border-top:1px solid rgba(230,209,174,.12)}
+#start .sk-karte .sk-aktionen button,html.nl #start .sk-karte .sk-aktionen button{position:relative;width:30px!important;height:30px!important;pointer-events:auto;
+  background:transparent!important;border:1px solid rgba(230,209,174,.32)!important;color:rgba(246,237,223,.82)!important;box-shadow:none!important;transition:background .2s,color .2s,border-color .2s}
+#start .sk-karte .sk-aktionen button svg{width:14px!important;height:14px!important;stroke-width:1.6}
+@media (hover:hover){#start .sk-karte .sk-aktionen button:hover,html.nl #start .sk-karte .sk-aktionen button:hover{background:rgba(230,209,174,.16)!important;border-color:#e6d1ae!important;color:#f6eddf!important}}
+html.nl #start .sk-karte .sk-aktionen button.an{background:linear-gradient(150deg,#e6d1ae,#927d50)!important;border-color:transparent!important;color:#1a180c!important}
+#start .sk-karte .sk-aktionen button::after{content:attr(aria-label);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);opacity:0;pointer-events:none;white-space:nowrap;
+  padding:5px 10px;border-radius:9px;background:#1e1c13;border:1px solid rgba(230,209,174,.35);color:#f6eddf;font:400 13px/1.3 var(--sans,inherit);transition:opacity .15s,transform .15s;z-index:8}
+#start .sk-karte .sk-aktionen button:hover::after,#start .sk-karte .sk-aktionen button:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+@media (max-width:820px){#start .sk-karte .sk-aktionen,html.nl #start .sk-karte .sk-aktionen{gap:6px!important}#start .sk-karte .sk-aktionen button::after{display:none}}
+
+/* Bereichswahl über «All stickers»: kompakte Ateliers (Mini-Sticker links, voller Name und Anzahl rechts) */
+#start .sk-ateliers--filter{margin:18px 0 30px;gap:10px}
+#start .sk-ateliers--filter .sk-atelier{flex-direction:row;align-items:stretch;min-height:78px}
+#start .sk-ateliers--filter .sk-atelier__tisch{flex:0 0 112px;height:auto;border-bottom:0;border-right:1px solid rgba(230,209,174,.12)}
+#start .sk-ateliers--filter .sk-atelier__st{margin:0 -9px}
+#start .sk-ateliers--filter .sk-atelier__txt{justify-content:center;padding:10px 40px 10px 14px;min-width:0}
+#start .sk-ateliers--filter .sk-atelier__txt b{font-size:14px!important;letter-spacing:0!important;line-height:1.3}
+#start .sk-ateliers--filter .sk-atelier__haken{top:50%;transform:translateY(-50%) scale(.7)}
+#start .sk-ateliers--filter .sk-atelier.an .sk-atelier__haken{transform:translateY(-50%)}
+@media (max-width:820px){#start .sk-ateliers--filter .sk-atelier__tisch{flex-basis:72px}#start .sk-ateliers--filter .sk-atelier__txt{padding:8px 32px 8px 10px}#start .sk-ateliers--filter .sk-atelier__txt b{font-size:13px!important}}
+#start .sk-ateliers--filter .sk-atelier__tisch{flex-basis:124px}
+@media (max-width:820px){
+  #start .sk-ateliers--filter .sk-atelier{flex-direction:column;min-height:0}
+  #start .sk-ateliers--filter .sk-atelier__tisch{flex:none;height:64px;border-right:0;border-bottom:1px solid rgba(230,209,174,.12)}
+  #start .sk-ateliers--filter .sk-atelier__txt{padding:8px 12px 10px}
+  #start .sk-ateliers--filter .sk-atelier__haken{top:8px;right:8px;transform:scale(.7)}
+  #start .sk-ateliers--filter .sk-atelier.an .sk-atelier__haken{transform:none}
+}
+
+/* Leisten beim Scrollen (leisten.js): untere Leiste nach unten, Suchleiste der Übersicht nach oben, 250 ms */
+#leiste,#start .ms-kopf{transition:transform .25s ease,opacity .25s ease}
+html.sk-leisten-weg #leiste{transform:translateY(calc(100% + 40px))!important}
+/* 06.12.2026: die Kopfleiste der Übersicht bleibt beim Scrollen stehen, rechts steht «To the top» (ZURUECK.md Regel 3 Nachtrag, Regel 4: «Kopfleiste, die beim Scrollen stehen bleibt»); die untere Leiste gleitet weiter weg */
+/* «← Back to …» (Oberchat 06.12.2026, wechsel/ZURUECK.md): rechts in der Kennzeile über dem Titel, gleiche Schrift und Grösse wie die Kennzeile, Pfeil links,
+   Gold wie in Visitors. Steht im Fluss der Zeile (nie fixed oder sticky); am Handy rückt er in die zweite Zeile der Kennzeile. */
+.sk-zurueck{position:static;margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;
+  font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--gold1,#e6d1ae);white-space:nowrap;transition:color .2s}
+.sk-zurueck[hidden]{display:none}
+.sk-zurueck svg{flex:none;width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.sk-zurueck:hover{color:var(--tx,#f6eddf)}}
+.nl-mono:has(>.sk-zurueck:not([hidden])){flex-wrap:wrap;row-gap:4px;column-gap:9px}
+/* in der Kopfkarte darf die Kennzeile mit Knopf bis an den Rand ihres Felds reichen (das Foto beginnt erst danach), so steht er ab 1440 px in derselben Zeile */
+@media (min-width:821px){.nl-hi>.nl-mono:has(>.sk-zurueck:not([hidden])){align-self:stretch;margin-right:-44px}}
+/* Im Editor (Robert 06.12.2026): Pille wie «New sticker» (nl-wk, neu.css), Text in normaler Schreibung, Pfeil davor, bündig mit der Textkante über der Kennzeile.
+   Lange Namen brechen am Handy in eine zweite Zeile um, statt über den Rand zu laufen. */
+.sk-zurueck.nl-wk{align-self:flex-start;margin:0 0 18px;height:auto;min-height:46px;max-width:100%;padding:11px 20px 11px 16px;gap:10px;border:1px solid var(--li2);border-radius:999px;
+  background:rgba(250,241,227,.06);font:500 14.5px/1.3 var(--sans);letter-spacing:normal;text-transform:none;color:var(--tx);white-space:normal;text-align:left;
+  transition:background .2s,border-color .2s}
+.sk-zurueck.nl-wk[hidden]{display:none}
+.sk-zurueck.nl-wk svg{width:17px;height:17px;color:var(--gold1)}
+@media (hover:hover){.sk-zurueck.nl-wk:hover{background:rgba(250,241,227,.12);border-color:rgba(230,209,174,.4);color:var(--tx)}}
+/* «To the top» an festem Platz (06.12.2026, wechsel/ZURUECK.md): letzte Zeile der Seitenleiste in der Schrift der Einträge, Pfeil nach oben, eine Zeile;
+   in der Übersicht unter 901 px als runder Knopf neben «Sections». Nie schwebend über Inhalt. */
+.sk-hoch{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0 0;padding:9px 12px;border:0;border-radius:12px;background:none;color:#f6eddf;
+  font:500 15px/19.5px var(--sans,'Instrument Sans',system-ui,sans-serif);text-align:left;white-space:nowrap;cursor:pointer;flex-shrink:0;transition:color .3s}
+.sk-hoch[hidden]{display:none}
+.sk-hoch svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.sk-hoch:hover{color:var(--gold1,#e6d1ae)}}
+.sk-hoch.rund{width:42px;height:42px;margin:0;padding:0;justify-content:center;border-radius:999px}
+.sk-hoch.rund span{display:none}
+/* Seitenleiste (ab 901 px): der Rahmen mit den Einträgen scrollt für sich, «To the top» steht fest darunter und ist immer zu sehen (06.12.2026, Oberchat: «Eintrag unten links … unsichtbar») */
+@media (min-width:901px){
+  html.nl .nl-rail--ed,html.nl #start .ms-leiste.nl-rail{overflow-y:hidden!important}
+  html.nl .dx-rail.dx-lack6>.dx-s6rahmen{min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+  html.nl .dx-rail.dx-lack6>.dx-s6rahmen::-webkit-scrollbar{display:none}
+  html.nl .dx-rail .dx-s6rahmen>.sk-hoch{flex:none;margin:6px 0 0;padding:10px 12px;font-size:14px;position:sticky;bottom:0;z-index:2;background:#100f09;box-shadow:0 -14px 14px -6px #100f09,0 9px 0 0 #100f09}   /* sticker-F20: wie Menus .r-hoch */
+  html.nl .dx-rail .dx-s6rahmen>.sk-hoch:not([hidden]){display:flex}
+  html.nl .dx-rail .dx-s6rahmen>.sk-hoch svg{color:var(--gold1,#e6d1ae)}
+  @media (hover:hover){html.nl .dx-rail .dx-s6rahmen>.sk-hoch:hover{background:#1d1b13}}
+  html.nl.leiste-zu .dx-rail .dx-s6rahmen>.sk-hoch{width:52px;height:52px;padding:0;justify-content:center;align-self:center}
+  html.nl.leiste-zu .dx-rail .dx-s6rahmen>.sk-hoch>span{display:none}
+}
+/* «To the top» rechts in der Kopfleiste der Übersicht (06.12.2026, wie Menus .cg-hoch): Pfeil in Gold, ein Wort in einer Zeile, Schrift der Einträge (14 px, 500), Fläche der Leiste */
+.sk-hoch-kopf{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 12px;margin:0;border:0;border-radius:999px;background:none;color:var(--tx,#f6eddf);
+  font:500 14px/1 var(--sans,'Instrument Sans',system-ui,sans-serif);white-space:nowrap;cursor:pointer;flex:none;transition:color .3s,background .3s}
+.sk-hoch-kopf svg{width:16px;height:16px;flex:none;stroke:var(--gold1,#e6d1ae);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sk-hoch-kopf.sk-aus{visibility:hidden;pointer-events:none}
+@media (hover:hover){.sk-hoch-kopf:hover{background:rgba(250,241,227,.07)}}
+@media (max-width:520px){.sk-hoch-kopf{width:40px;padding:0;justify-content:center}.sk-hoch-kopf span{display:none}}
+
+/* Handy (06.12.2026): Bei offener Übersicht scrollt nur ihr Kasten; der body war trotzdem so hoch wie der verborgene Editor dahinter (2199 px, nicht scrollbar).
+   Er ist jetzt so hoch wie das Fenster. */
+@media (max-width:820px){html.nl:has(>body.startoffen){overflow:hidden;height:100dvh}html.nl body.startoffen{height:100dvh;overflow:hidden}}
+
+/* Keine leeren Streifen (Oberchat 06.12.2026, LEISTE-FEST.md): Fahren Suchleiste und Speicherleiste beim Scrollen weg, läuft der Inhalt bis an die Ränder.
+   Die Suchleiste liegt über dem Inhalt (eigene Reihe bleibt für ihre Höhe), der Inhalt beginnt oben in derselben Reihe mit ihrem Abstand (--sk-kopf, leisten.js):
+   beim Ankommen steht alles am selben Platz wie bisher. */
+html.nl #start.start.ms .ms-kopf{z-index:3}
+html.nl #start.start.ms .start__in{grid-row:1/3!important;padding-top:calc(var(--sk-kopf,0px) + 18px)!important}
+@media (max-width:820px){html.nl #start.start.ms .start__in{padding-top:calc(var(--sk-kopf,0px) + 14px)!important}}
+/* Suchleiste als gefüllte Leiste (LEISTE-FEST.md): sie liegt jetzt über dem durchlaufenden Inhalt; derselbe Glanz wie bisher auf einem deckenden Grund im Ton
+   des Hintergrunds, damit beim Hochscrollen nichts durchscheint */
+html.nl #start.start.ms .ms-kopf{background:linear-gradient(165deg,rgba(249,238,221,.12),rgba(249,238,221,.04)),linear-gradient(165deg,#262314,#16140b)!important}
+
+/* Ruhende Sticker-Vorschau (minis.js): Vektorbild aus, Platz bleibt (feste Breite und Höhe) */
+/* Karten ruhen in verborgenen Ansichten (karten.js, 06.12.2026): der Inhalt ist aus, die Karte behält Platz und Grösse */
+#startWahl .ms-raster>.sk-ruht>*,#startWahl .ms-wochen>.sk-ruht>*{display:none!important}
+
+/* Wechsel der Ansicht (Oberchat 06.12.2026, FLUESSIG.md): die alte blendet in 160 ms aus; Zustände als data-Merkmale (eine Klassenänderung rechnet wegen grund.css alle Teile darunter neu); die neue liegt so lange unsichtbar im selben Feld bereit (karten.js bereite).
+   Alle Ansichten teilen sich ein Rasterfeld (Ränder sind überall 0, gleiche Lage wie vorher); beim Tausch bleibt die neue, wo sie ist, und wird nur sichtbar. */
+#startWahl{display:grid;grid-template-columns:minmax(0,1fr);position:relative}
+#startWahl>div{grid-area:1/1;min-width:0}
+#startWahl>[data-sk-bereit]{opacity:0}
+#startWahl[data-sk-wechselt]::after{content:'';position:absolute;inset:0;z-index:9}   /* Klicks ruhen während des Wechsels (eine Deckschicht, kein pointer-events auf der Ansicht: das würde jedes Teil neu rechnen) */
+#startWahl>div>[data-sk-zu]{display:none!important}
+.start.ms #startWahl>div>[data-sk-halt],.start.ms #startWahl>div>.nl-held>[data-sk-halt]{animation:none!important}
+#startWahl [data-sk-schicht]:is([data-sk-schicht],#sk-nie){will-change:translate,scale,opacity!important}   /* Ebene schon beim Vorbereiten (karten.js), kurz nach dem Tausch wieder weg */   /* Auftritt der Teile erst beim Tausch (karten.js bereite) */
+.start.ms #startWahl>[data-sk-raus]>*,.start.ms #startWahl>[data-sk-raus]>.nl-held>*{animation:none!important}   /* die ausblendende Ansicht spielt nichts mehr */
+/* nur der Inhalt blendet aus (160 ms): Kopfkarte, Foto und Reiter bleiben stehen, nie ein dunkles Loch */
+.start.ms #startWahl>[data-sk-raus]>:not(.nl-held),.start.ms #startWahl>[data-sk-raus]>.nl-held>.nl-hi{animation:sk-raus .16s cubic-bezier(.16,1,.3,1) forwards!important}
+/* die neue Kopfkarte steht beim Tausch sofort; ihr Fotokasten trägt das alte Foto (start.js), das neue zoomt und blendet darüber ein */
+.start.ms #startWahl>[data-sk-weich]>.nl-held>.nl-hfoto{animation:none!important}
+#startWahl>[data-sk-raus][hidden]{display:block!important;opacity:0}   /* nach dem Tausch noch vier Bilder gerendert, dann abgebaut (start.js) */
+@keyframes sk-raus{to{opacity:0}}
+
+/* Kopfleiste im Editor am Handy (Oberchat 07.12.2026, leisten.js edKopf): Bauart der Kopfleiste der Übersicht am Handy (html.nl #start .ms-kopf, sticker.css 542 und
+   neu.css: Grund, Rand, Rundung 16 px, Unschärfe dahinter, 54 px hoch, 12 px vom oberen Rand, 16 px seitlich), rechts nur der Pfeil (.sk-hoch-kopf, am Handy ohne
+   Wort). Erscheint ab 400 px Scrollweg mit derselben Blende wie die Kopfleiste der Übersicht (.25 s). */
+.sk-ed-kopf{position:fixed;top:12px;left:16px;right:16px;z-index:30;box-sizing:border-box;height:54px;padding:5px;display:flex;align-items:center;justify-content:flex-end;
+  border:1px solid rgba(249,240,226,.16);border-radius:16px;background:linear-gradient(165deg,rgba(249,238,221,.12),rgba(249,238,221,.04)),linear-gradient(165deg,#262314,#16140b);
+  -webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);transition:opacity .25s ease,visibility .25s}
+.sk-ed-kopf.sk-aus{opacity:0;visibility:hidden;pointer-events:none}
+@media (min-width:901px){.sk-ed-kopf{display:none}}
+@media print{.sk-ed-kopf{display:none}}
+/* sticker-F34 (Prüfung 07.12.2026): die Suche in «All stickers» blendet Karten aus, statt die Galerie neu zu bauen */
+#galerie > .sk-such-weg,#start #galerie > .sk-karte.stueck--doc.sk-such-weg{display:none!important}
+/* sticker-F11 / F12 (Prüfung 07.12.2026, alle-041, sticker-025): die Atelier-Kacheln über «All stickers» standen unter 1440 px mit Bild links und Text rechts;
+   bei 1024 px brach der Name Wort für Wort um, bei 1440 px die Zahl («4 / stickers»). Unter 1440 px steht das Bild über dem Text wie am Handy;
+   ab 1440 px ist das Bild schmaler und die Zahl bleibt in einer Zeile. */
+#start .sk-ateliers--filter .sk-atelier__txt small{white-space:nowrap}
+@media (min-width:1440px){#start .sk-ateliers--filter .sk-atelier__tisch{flex-basis:100px}#start .sk-ateliers--filter .sk-atelier__txt{padding:10px 34px 10px 12px}}
+@media (min-width:821px) and (max-width:1439px){
+  #start .sk-ateliers--filter .sk-atelier{flex-direction:column;min-height:0}
+  #start .sk-ateliers--filter .sk-atelier__tisch{flex:none;height:72px;border-right:0;border-bottom:1px solid rgba(230,209,174,.12)}
+  #start .sk-ateliers--filter .sk-atelier__txt{padding:10px 14px 12px}
+  #start .sk-ateliers--filter .sk-atelier__haken{top:8px;right:8px;transform:scale(.7)}
+  #start .sk-ateliers--filter .sk-atelier.an .sk-atelier__haken{transform:none}
+}

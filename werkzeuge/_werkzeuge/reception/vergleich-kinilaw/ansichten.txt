@@ -1,0 +1,24 @@
+# name | url-catgun | url-kinilaw   (Ansicht = Reiter im Kopf / Seitenleiste; #<ansicht> öffnet den Reiter; «Fenster» = Knopf in der Ansicht, Name in Klammern)
+Übersicht | http://127.0.0.1:9729/_werkzeuge/reception/ | http://127.0.0.1:9790/_werkzeuge/reception/
+Eingang | http://127.0.0.1:9729/_werkzeuge/reception/#eingang | http://127.0.0.1:9790/_werkzeuge/reception/#eingang
+Eingang: Anfrage mit persönlicher Antwort (Klick auf eine Anfrage) | http://127.0.0.1:9729/_werkzeuge/reception/#eingang | http://127.0.0.1:9790/_werkzeuge/reception/#eingang
+Fragen | http://127.0.0.1:9729/_werkzeuge/reception/#gefragt | http://127.0.0.1:9790/_werkzeuge/reception/#gefragt
+Fenster: Antwort für jeden Gast (Fragen → «Antwort für jeden Gast») | http://127.0.0.1:9729/_werkzeuge/reception/#gefragt | http://127.0.0.1:9790/_werkzeuge/reception/#gefragt
+Ihre Antworten | http://127.0.0.1:9729/_werkzeuge/reception/#nachgetragen | http://127.0.0.1:9790/_werkzeuge/reception/#nachgetragen
+Fenster: Antwort hinzufügen / ändern / entfernen | http://127.0.0.1:9729/_werkzeuge/reception/#nachgetragen | http://127.0.0.1:9790/_werkzeuge/reception/#nachgetragen
+Was der Chat weiss (Bereiche, Zeilen, Vorschläge im Chat, Letzte Änderungen, Etwas Neues, Chat testen) | http://127.0.0.1:9729/_werkzeuge/reception/#wissen | http://127.0.0.1:9790/_werkzeuge/reception/#wissen
+Fenster: Zeile ändern / ausblenden / Gültig bis (Klick auf eine Zeile) | http://127.0.0.1:9729/_werkzeuge/reception/#wissen | http://127.0.0.1:9790/_werkzeuge/reception/#wissen
+So funktioniert der Chat | http://127.0.0.1:9729/_werkzeuge/reception/#chat | http://127.0.0.1:9790/_werkzeuge/reception/#chat
+Fenster: Chat ausprobieren (Übersicht → «Chat ausprobieren») | http://127.0.0.1:9729/_werkzeuge/reception/?probe | http://127.0.0.1:9790/_werkzeuge/reception/?probe
+Fenster: Veröffentlichen (Leiste unten) | http://127.0.0.1:9729/_werkzeuge/reception/ | http://127.0.0.1:9790/_werkzeuge/reception/
+Fenster: Frühere Fassungen (Leiste unten) | http://127.0.0.1:9729/_werkzeuge/reception/ | http://127.0.0.1:9790/_werkzeuge/reception/
+Fenster: Vorher, nachher (Leiste unten, nur mit Entwurf) | http://127.0.0.1:9729/_werkzeuge/reception/ | http://127.0.0.1:9790/_werkzeuge/reception/
+Letzte Änderungen (in «Was der Chat weiss») | http://127.0.0.1:9729/_werkzeuge/reception/#wissen | http://127.0.0.1:9790/_werkzeuge/reception/#wissen
+Der Chat, wie ihn ein Gast sieht (Testseite) | http://127.0.0.1:9729/_werkzeuge/reception/chat/probe.html | http://127.0.0.1:9790/_werkzeuge/reception/chat/probe.html
+Anleitung | http://127.0.0.1:9729/_werkzeuge/reception/anleitung.html | http://127.0.0.1:9790/_werkzeuge/reception/anleitung.html
+Prüfseite | http://127.0.0.1:9729/_werkzeuge/reception/pruefung.html | http://127.0.0.1:9790/_werkzeuge/reception/pruefung.html
+Chat auf der Website: Start | http://127.0.0.1:9729/index.html | http://127.0.0.1:9790/index.html
+Chat auf der Website: Karte | http://127.0.0.1:9729/menu.html | http://127.0.0.1:9790/karte.html
+Chat auf der Website: Ort | http://127.0.0.1:9729/visit.html | http://127.0.0.1:9790/siargao.html
+Chat auf der Website: zweite Seite | http://127.0.0.1:9729/pool.html | http://127.0.0.1:9790/hamburg.html
+Chat auf der Website: Geschichte | http://127.0.0.1:9729/juices.html | http://127.0.0.1:9790/geschichte.html

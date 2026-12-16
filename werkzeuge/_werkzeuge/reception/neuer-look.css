@@ -1,0 +1,1174 @@
+/* Neuer Look wie das Control panel (26.11.2026).
+   Vorlage: _entwurf-dashboard/guests-bereich (guests.css) mit runde2/stil.css und runde3/zusatz.css; Seitenleiste «lack6» wie maison/dash.css.
+   Wird als letztes geladen. Teil 1: Bausteine des Entwurfs (Klassen «nl-»). Teil 2: die bisherigen Teile des Werkzeugs im dunklen Glas. */
+
+/* ================= Teil 1 · Grund ================= */
+body.bu.re.nl{
+  --serif:"Gloock",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;
+  --gold1:#e6d1ae;--gold2:#927d50;--rot:#c29649;--gruen:#c29649;
+  --tx:#f6eddf;--tx2:rgba(246,237,223,.72);--tx3:rgba(246,237,223,.5);--li:rgba(248,236,217,.1);--li2:rgba(248,236,217,.18);--akz:var(--gold1);--feld:rgba(0,0,0,.22);
+  --glas:linear-gradient(165deg,rgba(249,238,221,.12),rgba(249,238,221,.035) 45%,rgba(19,17,9,.22));
+  --glas-s:inset 0 1px 0 rgba(249,240,226,.2),inset 0 -1px 0 rgba(0,0,0,.3);
+  /* Werte der bisherigen Teile auf Dunkel */
+  --raum:#0d0d09;--navy:#f6eddf;--tinte:#f6eddf;--leise:rgba(246,237,223,.66);--taupe-tief:#e6d1ae;--taupe:rgba(230,209,174,.75);--messing:#e6d1ae;--gold:#e6d1ae;--goldhell:#e6d1ae;
+  --platte:var(--glas);--platte-s:var(--glas-s),0 0 0 1px rgba(248,236,217,.14);--kuhle:rgba(0,0,0,.24);--kuhle-s:inset 0 0 0 1px rgba(248,236,217,.16);--papier:#1b1911;
+  --kante:rgba(248,236,217,.14);--licht:rgba(250,241,227,.06);--insel:var(--glas);--insel-s:var(--platte-s);--kopf:0px;--leiste:0px;
+  --wo-tinte:#f6eddf;--wo-leise:rgba(246,237,223,.66);--wo-linie:rgba(248,236,217,.14);--wo-papier:#1b1911;--wo-papier2:#15140d;--wo-blatt:#1b1911;
+  background:#0d0d09;color:var(--tx);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+  display:block;min-height:100vh;padding:0;margin:0;overflow-x:hidden}
+body.nl .nl-bg{position:fixed;inset:0;z-index:-2;background:#0d0d09 url(neu/b14-weich.webp) center/cover no-repeat}
+body.nl .nl-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(110% 70% at 50% 0%,rgba(15,14,8,.1),rgba(15,14,8,.62) 75%),linear-gradient(180deg,rgba(15,14,8,.7),rgba(15,14,8,.15) 18%,rgba(15,14,8,.35) 70%,rgba(15,14,8,.85))}
+body.nl ::selection{background:rgba(230,209,174,.35);color:#ffffff}
+.nl-lay{max-width:1440px;margin:0 auto;padding:44px 44px 48px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:start}
+.nl-main{display:flex;flex-direction:column;gap:18px;min-width:0;padding:0!important;margin:0!important;background:none!important}
+#ansicht{display:flex;flex-direction:column;gap:18px;min-width:0}
+#ansicht>*{margin-top:0!important;margin-bottom:0!important}
+.nl-p{position:relative;border-radius:22px;background:var(--glas);border:1px solid rgba(248,236,217,.14);box-shadow:var(--glas-s)}
+.nl-mono{font-family:var(--mono);font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--tx3);display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.nl-ico{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nl-mi{width:14px;height:14px;stroke:var(--akz);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nl-ck{width:15px;height:15px;stroke:var(--gruen);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nl-pf{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c;box-shadow:0 6px 14px -8px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+.nl-pf .nl-ico{width:13px;height:13px;stroke-width:2}
+.nl-leise{font-size:14px;line-height:1.5;color:var(--tx2)}
+body.nl h1,body.nl h2,body.nl h3,body.nl h4{font-family:var(--serif);font-weight:400;letter-spacing:-.005em;color:var(--tx)}
+body.nl h2 em,body.nl h3 em,body.nl h1 em{font-style:normal;color:var(--gold1)}
+body.nl :focus-visible{outline:2px solid var(--gold1);outline-offset:3px}
+
+/* Knöpfe des Entwurfs */
+.nl-wk{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--li2);background:rgba(250,241,227,.06);font-family:var(--sans);font-size:14.5px;font-weight:500;color:var(--tx);cursor:pointer;white-space:nowrap;transition:background .3s,border-color .3s}
+.nl-wk .nl-ico{width:17px;height:17px;color:var(--gold1)}
+.nl-wk:hover{background:rgba(250,241,227,.12);border-color:rgba(230,209,174,.4)}
+.nl-wk--gold{background:linear-gradient(150deg,var(--gold1),var(--gold2));border-color:transparent;color:#1a180c}
+.nl-wk--gold .nl-ico{color:#1a180c}
+.nl-wk--gold:hover{background:linear-gradient(150deg,#f0d7ae,#af9260)}
+.nl-wk:disabled{opacity:.45;cursor:default;background:rgba(250,241,227,.04)}
+.nl-wk:disabled:hover{border-color:var(--li2)}
+.nl-knopf{display:inline-flex;align-items:center;gap:12px;padding:5px 5px 5px 16px;border-radius:999px;border:1px solid var(--li2);background:rgba(250,241,227,.05);font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx);white-space:nowrap;cursor:pointer}
+.nl-knopf--gold{background:linear-gradient(150deg,var(--gold1),var(--gold2));border-color:transparent;color:#1a180c}
+.nl-knopf--gold .nl-pf{background:#1a180c;color:var(--gold1)}
+.nl-link{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.nl-link .nl-pf{width:24px;height:24px}.nl-link .nl-pf .nl-ico{width:11px;height:11px}
+.nl-pill{display:inline-flex;align-items:center;gap:9px;height:42px;padding:0 16px;border-radius:999px;font-size:13.5px;color:#f6eddf;background:rgba(19,17,9,.6);border:1px solid rgba(248,236,217,.2);text-decoration:none;cursor:pointer}
+.nl-pill .nl-ico{width:16px;height:16px;color:var(--gold1)}
+
+/* ================= Seitenleiste «lack6» (Control panel) ================= */
+.nl-rail{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(230,209,174,.35) transparent;display:flex;flex-direction:column;padding:8px;border-radius:30px;background:linear-gradient(170deg,#1e1c13,#12110a 60%,#0f0e08);border:1px solid rgba(230,209,174,.35);box-shadow:0 40px 80px -50px rgba(0,0,0,.95);
+  --li:rgba(230,209,174,.16);--li2:rgba(230,209,174,.32);color:var(--tx)}
+.nl-s6{flex:1;display:flex;flex-direction:column;border:1px solid rgba(230,209,174,.22);border-radius:23px;padding:20px 8px 12px}
+.nl-marke{display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 0 20px;border-bottom:1px solid var(--li);text-decoration:none}
+.nl-marke img{width:118px;height:auto}
+.nl-marke .nl-mono{font-size:13px;letter-spacing:.22em;color:var(--tx3)}
+.nl-rail .nl-rk{justify-content:space-between;padding:16px 10px 8px;color:rgba(230,209,174,.7);flex-wrap:nowrap}
+.nl-rail .nl-rk span{letter-spacing:.08em}
+.nl-rail nav{display:flex;flex-direction:column;gap:2px}
+.nl-rail nav a,.nl-rfuss a,.nl-rfuss button,.nl-zp{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:15px;color:var(--tx2);text-decoration:none;position:relative;background:none;border:0;text-align:left;width:100%;cursor:pointer}
+.nl-rail nav a:hover,.nl-rfuss a:hover,.nl-rfuss button:hover,.nl-zp:hover{background:rgba(250,241,227,.06)}
+.nl-rail nav a b,.nl-rfuss b,.nl-zp b{display:block;font-weight:500;font-size:15px;color:var(--tx);line-height:1.25}
+.nl-rail nav a i,.nl-rfuss i,.nl-zp i{display:block;font-style:normal;font-size:13px;color:var(--tx2);margin-top:1px;line-height:1.3}
+.nl-rail nav a .nl-ico,.nl-rfuss .nl-ico,.nl-zp .nl-ico{color:var(--gold1)}
+.nl-rail kbd{font-family:var(--mono);font-size:13px;width:24px;height:24px;border-radius:6px;border:1px solid var(--li2);display:grid;place-items:center;color:var(--tx3);flex:none}
+.nl-rail nav a.nl-da b{color:#1a180c}.nl-rail nav a.nl-da i{color:rgba(26,24,12,.72)}
+.nl-rail nav a.nl-da kbd{color:#1a180c;border-color:rgba(26,24,12,.35)}
+.nl-rail nav a.nl-da .nl-ico{color:#1a180c}
+.nl-rail em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:13px;min-width:22px;height:22px;border-radius:999px;display:grid;place-items:center;background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c;padding:0 6px}
+.nl-rail nav a.nl-da em{background:#1a180c;color:var(--gold1)}
+.nl-rail a.wo-fehlt{opacity:.45;cursor:default}
+.nl-zp{margin-top:10px}
+.nl-rhaus{margin-top:14px;border-top:1px solid var(--li);padding:16px 10px 4px;display:flex;flex-direction:column;gap:9px;font-size:13px;color:var(--tx2)}
+.nl-rhaus span{display:flex;gap:9px;align-items:center}.nl-rhaus .nl-ico{width:14px;height:14px;color:var(--gold1)}
+.nl-rhaus[hidden]{display:none}
+.nl-rfuss{margin-top:12px;border-top:1px solid var(--li);padding-top:10px;display:flex;flex-direction:column;gap:2px}
+.nl-rfuss .rdg-wieder{font-size:13px}
+
+/* Kopf am Handy und Tablet */
+.nl-kopf{display:none}
+
+/* ================= Hero (gheld) ================= */
+.nl-held{min-height:610px;display:flex;overflow:hidden;isolation:isolate}
+.nl-held__b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;border-radius:inherit;z-index:0}
+/* Abdunkeln über eine Fläche statt eines Filters auf dem grossen Foto (Safari fror ein, Robert 06.12.2026): dieselbe Helligkeit wie brightness(.75) */
+.nl-held::after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;border-radius:inherit;background:rgba(0,0,0,.25);z-index:0;pointer-events:none}
+.nl-held::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1;background:linear-gradient(95deg,rgba(15,14,8,.94) 0%,rgba(15,14,8,.78) 34%,rgba(15,14,8,.15) 62%,rgba(15,14,8,0) 80%),linear-gradient(0deg,rgba(15,14,8,.8),transparent 35%)}
+.nl-held__i{position:relative;z-index:2;padding:48px 52px 30px;display:flex;flex-direction:column;max-width:880px;min-width:0}
+.nl-held .nl-mono{color:rgba(246,237,223,.62)}
+.nl-held__i{container-type:inline-size}
+.nl-h{font-size:min(150px,27cqi);line-height:1;margin:16px 0 18px;letter-spacing:-.025em;color:#f6eddf}
+.nl-held__s{font-family:var(--serif);font-size:34px;line-height:1.15;color:#f6eddf;max-width:560px}
+.nl-held__s b{font-weight:400;color:var(--gold1)}
+.nl-wkst{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.nl-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-top:34px;align-self:flex-start;padding:5px;border-radius:999px;background:rgba(15,14,8,.55);border:1px solid rgba(248,236,217,.16)}
+.nl-tab{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:999px;border:0;background:none;font-size:14.5px;color:rgba(246,237,223,.82);cursor:pointer;white-space:nowrap}
+.nl-tab:hover{color:#ffffff;background:rgba(250,241,227,.08)}
+.nl-tab.nl-an{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c}
+.nl-tab em,.nl-tab i{font-style:normal;font-family:var(--mono);font-size:13px;padding:1px 8px;border-radius:999px;background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c}
+.nl-tab.nl-an em,.nl-tab.nl-an i{background:#1a180c;color:var(--gold1)}
+.nl-held--klein{min-height:420px}
+.nl-held--klein .nl-held__b,.nl-held--klein::after{left:30%;width:70%;border-radius:0 22px 22px 0}
+.nl-held--klein::before{background:linear-gradient(90deg,rgba(19,17,10,.97) 0%,rgba(19,17,10,.95) 38%,rgba(19,17,10,.4) 55%,rgba(19,17,10,0) 72%)}
+.nl-held--klein .nl-h{font-size:min(130px,22cqi)}
+.nl-held--klein .nl-h--lang{font-size:min(104px,14cqi)}
+.nl-held--klein .nl-h--lang2{font-size:min(88px,11.5cqi);line-height:1}
+.nl-held--klein .nl-held__s{font-family:var(--sans);font-size:19px;line-height:1.5;max-width:600px;color:rgba(246,237,223,.86)}
+/* Übersicht: links Text, rechts das Handy; die sechs Reiter darunter über die ganze Breite */
+.nl-held--start{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+.nl-held--start .nl-held__i{max-width:none;padding-bottom:0}
+.nl-held--start .nl-held__s{max-width:600px}
+.nl-held--start .nl-tabr{grid-column:1/-1;position:relative;z-index:2;padding:0 52px 30px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nl-held--start .nl-tabs{margin-top:0}
+/* Handy im Kopf der Übersicht */
+.nl-ghphone{position:relative;z-index:3;margin:36px 52px 18px 0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.nl-hdy{position:relative;height:600px;aspect-ratio:640/1122;filter:drop-shadow(0 40px 40px rgba(0,0,0,.55))}
+/* Safari (Abnahme 28.11.2026): die Breite des Handys ausgeschrieben (600 px × 640/1122). Ohne sie rechnet Safari die Spalte mit den 640 px des Bildes,
+   die Textspalte der Übersicht fiel auf 262 px zusammen (Titel klein, Satz in acht Zeilen, Knöpfe untereinander). In Chrome ändert sich nichts. */
+.nl-hdy{width:calc(600px * 640 / 1122)}
+.nl-hdy__s{position:absolute;left:16.769%;top:9.372%;width:66.067%;height:81.282%;overflow:hidden;border-radius:7%/3.6%}
+.nl-hdy__g{position:relative;width:100%;height:100%;display:block;pointer-events:none}
+.nl-cph{background:#f7f0e5;display:flex;flex-direction:column;gap:8px;padding:44px 10px 12px;font-size:12px;line-height:1.35;color:#1b1911}
+.nl-cphk{display:flex;align-items:center;gap:9px;padding:0 2px 10px;border-bottom:1px solid rgba(27,25,17,.12)}
+.nl-cphk img{width:22px;height:22px;padding:4px;border-radius:7px;background:#1b1911}
+.nl-cphk b{font-family:var(--serif);font-weight:400;font-size:14px}
+.nl-bub{max-width:84%;padding:7px 10px;border-radius:14px;overflow-wrap:anywhere}
+.nl-bub--g{align-self:flex-end;background:#1b1911;color:#f7f0e5;border-bottom-right-radius:4px}
+.nl-bub--h{align-self:flex-start;background:#ffffff;border:1px solid rgba(27,25,17,.1);border-bottom-left-radius:4px}
+.nl-bub--offen span{display:block;margin-top:8px;padding:6px 8px;border-radius:999px;text-align:center;background:#40391a;color:#ffffff}
+.nl-cphf{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+.nl-cphf span{padding:7px 9px;border-radius:10px;border:1px solid rgba(27,25,17,.14);color:rgba(27,25,17,.6);background:#ffffff}
+.nl-ghlabel{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#f6eddf;padding:9px 14px;border-radius:999px;background:rgba(19,17,9,.6);border:1px solid rgba(248,236,217,.2);text-decoration:none}
+
+/* Abschnittstitel */
+.nl-stitel{display:flex;align-items:center;gap:18px;margin:22px 2px 0!important}
+.nl-snr{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(230,209,174,.35);background:rgba(230,209,174,.06);flex:none}
+.nl-snr .nl-ico{width:22px;height:22px;color:var(--gold1)}
+.nl-stitel h2{font-size:32px;line-height:1}
+.nl-stitel .nl-mono{margin-top:6px}
+
+/* Waiting for you */
+.nl-gw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.nl-gw--untereinander{grid-template-columns:minmax(0,1fr)}
+.nl-gwk{overflow:hidden;display:grid;grid-template-columns:170px minmax(0,1fr)}
+.nl-gwf{position:relative;min-height:100%;overflow:hidden}
+.nl-gwf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nl-aufsym{position:absolute;top:18px;left:18px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(19,17,9,.6);border:1px solid rgba(248,236,217,.25);color:var(--gold1)}
+.nl-aufsym .nl-ico{width:22px;height:22px}
+.nl-gwi{padding:26px 26px 24px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.nl-gwi h3{font-size:34px;line-height:1.05}
+.nl-gwi>p{font-size:14.5px;line-height:1.5;color:var(--tx2);margin-bottom:6px}
+.nl-gwi .nl-knopf{align-self:flex-start;margin-top:10px}
+.nl-wz2{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;background:rgba(250,241,227,.04);border:1px solid var(--li);text-align:left;cursor:pointer;width:100%;min-width:0}
+.nl-wz2:hover{border-color:rgba(230,209,174,.35)}
+.nl-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(230,209,174,.12);border:1px solid rgba(230,209,174,.3);color:var(--gold1)}
+.nl-av .nl-ico{width:17px;height:17px}
+.nl-av--gr{width:48px;height:48px}
+.nl-lzt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.nl-lzt b{font-weight:500;font-size:15px;line-height:1.3;color:var(--tx);overflow-wrap:break-word}
+.nl-lzt small{font-size:13px;line-height:1.4;color:var(--tx2);overflow-wrap:break-word}
+.nl-neu{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px;color:var(--gold1);border:1px solid rgba(230,209,174,.35);white-space:nowrap;flex:none}
+
+/* How a question travels */
+.nl-gweg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:30px 26px 28px}
+.nl-wline{position:absolute;left:12%;right:12%;top:96px;height:2px;background:linear-gradient(90deg,var(--gold2),var(--gold1),var(--gold2))}
+.nl-ws{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.nl-wsf{width:132px;height:132px;border-radius:50%;background-size:cover;background-position:center;border:3px solid var(--gold1);position:relative;box-shadow:0 0 0 8px rgba(230,209,174,.08)}
+.nl-wsn{position:absolute;right:-4px;top:-4px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:18px;background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c}
+.nl-wsi{margin-top:-20px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#1c190d;border:1px solid rgba(230,209,174,.4);color:var(--gold1);position:relative}
+.nl-ws b{font-family:var(--serif);font-weight:400;font-size:23px;margin-top:6px;color:var(--tx)}
+.nl-ws i{font-style:normal;font-size:13.5px;color:var(--tx2);max-width:200px;line-height:1.4}
+
+/* What the chat knows */
+.nl-gwis{display:grid;gap:14px}
+.nl-gwis--4{grid-template-columns:repeat(4,minmax(0,1fr))}.nl-gwis--3{grid-template-columns:repeat(3,minmax(0,1fr))}.nl-gwis--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nl-gwis--2>:last-child:nth-child(odd){grid-column:1/-1}
+.nl-wk2{overflow:hidden;min-height:210px;display:flex;flex-direction:column;justify-content:flex-end;color:#f6eddf;text-align:left;cursor:pointer;padding:0}
+.nl-wk2b{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.nl-wk2:hover .nl-wk2b{transform:scale(1.04)}
+.nl-wk2::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(13,12,6,.15),rgba(13,12,6,.35) 40%,rgba(13,12,6,.95))}
+.nl-ski{position:absolute;z-index:2;top:16px;left:16px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(19,17,9,.55);border:1px solid rgba(248,236,217,.22);color:#f6eddf}
+.nl-wk2t{position:relative;z-index:2;padding:16px 18px;display:block}
+.nl-wk2t b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.1}
+.nl-wk2t i{display:block;font-style:normal;font-size:13.5px;color:rgba(246,237,223,.85);margin-top:3px;line-height:1.35}
+
+/* drei Wege unten */
+.nl-gunten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.nl-wve{padding:24px 24px 22px;display:flex;flex-direction:column}
+.nl-wve h4{font-size:25px;line-height:1.1;margin:12px 0 8px}
+.nl-wve p{font-size:14px;line-height:1.5;color:var(--tx2);margin-bottom:16px}
+.nl-wve .nl-link{margin-top:auto}
+
+/* Leiste unten */
+.nl-leiste{position:sticky;bottom:16px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 12px 12px 24px;border-radius:999px;
+  background:linear-gradient(165deg,rgba(42,39,24,.96),rgba(23,21,12,.97))!important;box-shadow:inset 0 1px 0 rgba(249,240,226,.16),0 24px 40px -20px rgba(0,0,0,.8)!important;margin:0!important}
+.nl-stp{display:flex;align-items:center;gap:12px;min-width:0}
+.nl-stp b{display:block;font-weight:500;font-size:15px;color:var(--tx)}
+.nl-stp small{display:block;font-size:13px;line-height:1.4;color:var(--tx2)}
+.nl-pt{width:9px;height:9px;border-radius:50%;flex:none;background:var(--gold1);box-shadow:0 0 0 4px rgba(230,209,174,.2)}
+.nl-wr{display:flex;gap:8px;flex:none}
+.nl-wr .nl-wk{height:44px;padding:0 18px;font-size:14px}
+
+/* ================= Posteingang ================= */
+.re-eingang{display:flex!important;flex-direction:column;gap:18px;grid-template-columns:none!important}
+.nl-filter{display:flex;flex-wrap:wrap;gap:4px;align-self:flex-start;padding:5px;border-radius:999px;background:rgba(15,14,8,.55);border:1px solid rgba(248,236,217,.16)}
+body.nl .nl-filter.re-filter{background:rgba(15,14,8,.55)!important;box-shadow:none!important;margin:0!important}
+body.nl .nl-filter.re-filter button.nl-tab{flex:none;padding:0 16px;letter-spacing:0;color:rgba(246,237,223,.82);background:none;box-shadow:none}
+body.nl .nl-filter.re-filter button.nl-tab[aria-pressed="true"]{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c;box-shadow:none}
+body.nl .nl-filter.re-filter i{opacity:1}
+.nl-envs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.nl-envs>:last-child:nth-child(3n+1){grid-column:span 3}
+.nl-envs>:last-child:nth-child(3n+2){grid-column:span 2}
+.nl-env{display:flex!important;align-items:center;gap:14px;padding:18px 16px!important;text-align:left;cursor:pointer;width:100%;min-width:0;margin:0!important;color:var(--tx)}
+.nl-env:hover{border-color:rgba(230,209,174,.35)}
+.nl-env.aktiv{background:linear-gradient(150deg,rgba(230,209,174,.2),rgba(146,125,80,.08))!important;border-color:rgba(230,209,174,.5)!important}
+.nl-env.erledigt{opacity:.72}
+.nl-env__k{font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold1);display:flex;flex-wrap:wrap;column-gap:0}
+.nl-env__k,.nl-glr{margin-left:-1.6em;clip-path:inset(-4px -4px -4px 1.6em)}
+.nl-env__k .re-gl::before,.nl-glr .re-gl::before{color:var(--tx3)}
+/* Ein Glied, das breiter ist als die Karte (Handy, «Other questions» neben «Reply ready»), bricht um statt am Rand abgeschnitten zu werden (Abnahme 28.11.2026) */
+.nl-env__k .re-gl{white-space:normal;max-width:100%;padding-left:1.6em;text-indent:-1.6em}   /* zweite Zeile eines Glieds beginnt hinter dem Platz des Punkts, der am Zeilenanfang weggeschnitten wird */
+.nl-env__k .re-gl::before{text-indent:0}
+.nl-env.neu .nl-neu{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c;border-color:transparent}
+.nl-env .nl-lzt small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.re-detail{min-height:0!important;position:static!important;top:auto!important}
+.nl-gsp{padding:26px 28px 28px}
+.nl-gspk{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.nl-gspk h2{font-size:34px;line-height:1.1;margin-top:10px;overflow-wrap:anywhere}
+.nl-wr2{display:flex;gap:8px;flex-wrap:wrap}
+.nl-wr2 .nl-wk{height:44px;padding:0 18px;font-size:14px}
+.nl-gspg{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr);gap:10px;align-items:start;margin-top:22px}
+.nl-links{padding-top:20px;min-width:0}
+.nl-gbub{display:flex;gap:14px;align-items:flex-end}
+.nl-gbt{flex:1;min-width:0;margin:0;padding:22px;border-radius:24px 24px 24px 6px;background:rgba(250,241,227,.08);border:1px solid rgba(248,236,217,.16);font-family:var(--serif);font-size:24px;line-height:1.3;color:var(--tx);overflow-wrap:anywhere;quotes:none}
+.nl-gbt::before,.nl-gbt::after{content:none!important}
+.nl-gbt span{display:block}
+.nl-mchips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0 62px}
+.nl-mchip{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:18px;border:1px solid var(--li2);font-size:13.5px;line-height:1.35;color:var(--tx);min-width:0;max-width:100%;flex-wrap:wrap}
+.nl-mchip .nl-ico{width:15px;height:15px;color:var(--gold1)}
+.nl-mchip i{font-style:normal;color:var(--tx3)}
+.nl-mchip>span{min-width:0;overflow-wrap:anywhere}
+.nl-mchip small{color:var(--tx3);font-size:13px}
+.nl-mchip .re-mail{user-select:all}
+.nl-alle{margin:18px 0 0 62px;padding:18px 20px;border-radius:18px;background:rgba(0,0,0,.2);border:1px solid var(--li);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.nl-alle b{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.2;color:var(--tx)}
+.nl-alle p{font-size:14px;line-height:1.5;color:var(--tx2)}
+.nl-alle .nl-knopf,.nl-alle .nl-link{margin-top:6px}
+.nl-abf{display:flex;align-items:center;gap:10px;margin:18px 0 0 62px;font-size:13.5px;color:var(--tx2)}
+.nl-pfeilm{display:grid;place-items:center;color:var(--gold1);padding-top:110px}
+.nl-pfeilm .nl-ico{width:34px;height:34px}
+.nl-rechts{min-width:0}
+.nl-blatt3{padding:24px 26px 18px!important;border-radius:6px!important;background:#f7f0e5!important;color:#1b1911;transform:rotate(-1.2deg);filter:drop-shadow(0 26px 28px rgba(0,0,0,.5));box-shadow:none!important;border:0!important;margin:0!important;max-width:none!important}
+.nl-blatt3 .brief__marke{width:92px!important;height:auto!important;display:block;margin:0!important}
+.nl-an:not(nav a){margin:14px 0 0;font-size:13.5px;color:rgba(27,25,17,.7)}
+.nl-an div{display:flex;gap:10px;flex-wrap:wrap}.nl-an dt{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#827043}
+.nl-an dd{margin:0;overflow-wrap:anywhere}.nl-an small{color:rgba(27,25,17,.6);font-size:13px}
+.nl-schreib{margin:14px 0 14px}
+body.nl .nl-blatt3::before,body.nl .nl-blatt3::after{content:none!important;display:none!important}
+body.nl .nl-schreib textarea{display:block;width:100%;min-height:200px;resize:vertical;padding:14px;border-radius:8px;border:1px dashed rgba(27,25,17,.3)!important;background:transparent!important;font:15px/1.55 var(--sans);color:#1b1911!important;box-shadow:none!important}
+.nl-schreib textarea::placeholder{color:rgba(27,25,17,.5)}
+body.nl .nl-schreib textarea:focus{outline:none;border-color:#827043!important;border-style:solid!important}
+.nl-blf{display:flex;gap:10px;flex-wrap:wrap}
+.nl-blf .nl-wk{height:42px;padding:0 16px;font-size:14px;color:#1b1911;border-color:rgba(27,25,17,.22);background:transparent}
+.nl-blf .nl-wk .nl-ico{color:#927d50}
+.nl-blf .nl-wk:hover{background:rgba(27,25,17,.05)}
+.nl-estand{margin-top:10px!important;font-size:13px!important;color:rgba(27,25,17,.62)!important}
+.nl-kanal{display:flex;align-items:center;gap:10px;margin-top:26px;flex-wrap:wrap}
+.nl-kanal .nl-mono{width:100%}
+.nl-kanal>span:not(.nl-mono){display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--li2);font-size:13.5px;color:var(--tx)}
+.nl-kanal .nl-ico{width:15px;height:15px;color:var(--gold1)}
+.nl-kanal p{width:100%;font-size:13.5px;line-height:1.5;color:var(--tx2)}
+.nl-ohne{padding:22px;border-radius:18px;border:1px dashed var(--li2);display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.nl-ohne p{font-size:15px;line-height:1.5;color:var(--tx2)}
+.nl-leer{padding:44px 30px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.nl-envs .nl-leer{grid-column:1/-1}
+.nl-leer img{width:40px;height:auto;opacity:.8}
+.nl-leer b{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--tx)}
+.nl-leer p{font-size:15px;color:var(--tx2);max-width:460px;line-height:1.5}
+
+/* ================= Teil 2 · bisherige Teile im dunklen Glas ================= */
+body.nl .platte,body.nl .re-f,body.nl .re-n,body.nl .gr.re-gr,body.nl .sb-idx,body.nl .sb-t,body.nl .wi-neu,body.nl .wi-probe,body.nl .sb-verlauf,body.nl .so-chat,body.nl .re-zahlen,body.nl .re-leer,body.nl .sb-fehlt{
+  background:var(--glas)!important;border:1px solid rgba(248,236,217,.14)!important;box-shadow:var(--glas-s)!important;color:var(--tx);border-radius:22px}
+body.nl .re-zahlen b,body.nl .re-zahlen span{color:var(--tx)}
+body.nl .re-zahlen span{color:var(--tx3)}
+body.nl .mono,body.nl .wo-mk{color:var(--tx3)}
+body.nl p,body.nl small{color:inherit}
+body.nl .leise{color:var(--tx2)!important}
+/* Knöpfe */
+body.nl .kn{background:rgba(250,241,227,.06)!important;border:1px solid var(--li2)!important;color:var(--tx)!important;box-shadow:none!important;border-radius:999px}
+body.nl .kn i{background:linear-gradient(150deg,var(--gold1),var(--gold2))!important;color:#1a180c!important}
+body.nl .kn i svg{stroke:#1a180c}
+body.nl .kn--gold{background:linear-gradient(150deg,var(--gold1),var(--gold2))!important;border-color:transparent!important;color:#1a180c!important}
+body.nl .kn--gold i{background:#1a180c!important;color:var(--gold1)!important}
+body.nl .kn--gold i svg{stroke:var(--gold1)}
+body.nl .kn--gefahr{background:#40391a!important;border-color:transparent!important;color:#ffffff!important}
+body.nl .kn--gefahr i{background:rgba(255,255,255,.2)!important;color:#ffffff!important}
+body.nl .kn--gefahr i svg{stroke:#ffffff}
+body.nl .kn:disabled{opacity:.45}
+body.nl .link{color:var(--tx)!important;border-color:rgba(230,209,174,.45)!important}
+body.nl .link.rot{color:#f08a83!important}
+body.nl .rund{background:rgba(250,241,227,.06)!important;border:1px solid var(--li2)!important;color:var(--gold1)!important;box-shadow:none!important}
+body.nl .rund svg{stroke:var(--gold1)}
+body.nl .wahl2{background:rgba(15,14,8,.55)!important;border:1px solid rgba(248,236,217,.16)!important;box-shadow:none!important}
+body.nl .wahl2 button{color:rgba(246,237,223,.82)!important;background:none!important;box-shadow:none!important}
+body.nl .wahl2 button[aria-pressed="true"]{background:linear-gradient(150deg,var(--gold1),var(--gold2))!important;color:#1a180c!important}
+/* Felder */
+body.nl .feld span,body.nl .feld>span{color:var(--tx2)!important}
+body.nl .feld small{color:var(--tx3)!important}
+body.nl input:not([type=checkbox]):not([type=radio]):not([type=file]),body.nl textarea,body.nl select,body.nl .sel{background:rgba(0,0,0,.28)!important;border:1px solid rgba(248,236,217,.18)!important;color:var(--tx)!important;box-shadow:none!important}
+body.nl input::placeholder,body.nl textarea::placeholder{color:rgba(246,237,223,.45)!important}
+body.nl input:focus,body.nl textarea:focus,body.nl select:focus{border-color:rgba(230,209,174,.6)!important;outline:none}
+body.nl input[type=date]{color-scheme:dark}
+body.nl input[type=checkbox]{accent-color:#c9ad7f}
+body.nl .suche{background:rgba(0,0,0,.28)!important;border:1px solid rgba(248,236,217,.18)!important;color:var(--tx)!important;box-shadow:none!important}
+body.nl .suche input{background:none!important;border:0!important}
+body.nl .suche svg{stroke:var(--gold1);color:var(--gold1)}
+/* Questions */
+body.nl .gr.re-gr summary{color:var(--tx)}
+body.nl .gr.re-gr summary b{color:var(--tx);font-family:var(--serif);font-weight:400}
+body.nl .gr.re-gr summary small{color:var(--tx3)}
+body.nl .gr.re-gr summary::after,body.nl .gr.re-gr summary::before{filter:invert(1) sepia(.4)}
+body.nl .re-f{border-radius:18px!important;background:rgba(250,241,227,.04)!important;box-shadow:none!important;border-color:var(--li)!important}
+body.nl .re-f__q{color:var(--tx)!important}
+body.nl .re-f__k em{color:var(--gold1)!important;border-color:rgba(230,209,174,.35)!important;background:none!important}
+body.nl .re-f.luecke .re-f__k em{color:#1a180c!important;background:linear-gradient(150deg,var(--gold1),var(--gold2))!important;border-color:transparent!important}
+body.nl .re-f__antw summary{color:var(--gold1)}
+body.nl .re-chat-antwort{background:rgba(0,0,0,.22)!important;color:var(--tx)!important;border-color:var(--li)!important}
+body.nl .re-chat-antwort img{filter:invert(1)}
+/* Your answers */
+body.nl .re-n{color:var(--tx)}
+body.nl .re-n__q,body.nl .re-n__a{color:var(--tx)!important}
+body.nl .re-n__l,body.nl .re-n__kopf span{color:var(--tx3)!important}
+body.nl .re-n__zier i{background:var(--li2)!important}
+body.nl .re-n__zier img{filter:invert(1);opacity:.6}
+body.nl .re-n__kn{border-color:var(--li)!important}
+body.nl .re-n__k{color:var(--tx)!important;background:none!important;border-color:var(--li2)!important}
+body.nl .re-n__k svg{stroke:var(--gold1)}
+body.nl .re-n__k--weg{color:#f08a83!important}
+body.nl .re-n__k--weg svg{stroke:#f08a83}
+body.nl .re-n--beispiel .re-n__a{color:var(--tx3)!important}
+/* What the chat knows */
+body.nl .sb-i{color:var(--tx)!important;background:none!important;border-color:var(--li)!important}
+body.nl .sb-i b{color:var(--tx)!important}
+body.nl .sb-i small{color:var(--tx3)!important}
+body.nl .sb-i[aria-current="true"]{background:linear-gradient(150deg,var(--gold1),var(--gold2))!important;box-shadow:none!important}
+body.nl .sb-i[aria-current="true"] b,body.nl .sb-i[aria-current="true"] small{color:#1a180c!important}
+body.nl .sb-t__k h2{color:var(--tx)!important}
+body.nl .sb-t__k small,body.nl .sb-g__n{color:var(--tx3)!important}
+body.nl .sb-z{color:var(--tx)!important;background:rgba(250,241,227,.04)!important;border-color:var(--li)!important;box-shadow:none!important}
+body.nl .sb-z:hover{border-color:rgba(230,209,174,.35)!important}
+body.nl .sb-z__was{color:var(--tx)!important}
+body.nl .sb-z__angabe{color:var(--tx2)!important}
+body.nl .sb-z__angabe small{color:var(--tx3)!important}
+body.nl .sb-z em{color:var(--gold1)!important;border-color:rgba(230,209,174,.35)!important;background:none!important}
+body.nl .sb-z.aus{opacity:.6}
+body.nl .wi-neu h2,body.nl .wi-probe h2,body.nl .sb-fehlt h2{color:var(--tx)!important}
+body.nl .wi-neu p,body.nl .wi-probe p,body.nl .sb-fehlt p,body.nl .wi-neu__hinweis{color:var(--tx2)!important}
+body.nl .wi-neu__feld{background:rgba(0,0,0,.22)!important;border-color:rgba(248,236,217,.16)!important;box-shadow:none!important}
+body.nl .wi-neu__feld input,body.nl .wi-neu__feld textarea{background:none!important;border:0!important}
+body.nl .wi-neu__leiste{border-color:var(--li)!important}
+body.nl .wi-antwort{background:rgba(0,0,0,.22)!important;color:var(--tx)!important;border-color:var(--li)!important}
+body.nl .wi-antwort *{color:inherit}
+body.nl .wi-d{background:rgba(250,241,227,.06)!important;color:var(--tx)!important}
+body.nl .sb-verlauf li{border-color:var(--li)!important}
+body.nl .sb-verlauf b{color:var(--tx)!important}
+body.nl .sb-verlauf p{color:var(--tx2)!important}
+body.nl .sb-fehlt__w{background:rgba(0,0,0,.2)!important;border-color:var(--li)!important}
+body.nl .sb-fehlt__w b{color:var(--tx)!important}
+/* How the chat works */
+body.nl .so-chat li{border-color:var(--li)!important}
+body.nl .so-chat b{color:var(--tx)!important;font-family:var(--serif);font-weight:400}
+body.nl .so-chat p{color:var(--tx2)!important}
+body.nl .so-chat__n{color:#1a180c!important;background:linear-gradient(150deg,var(--gold1),var(--gold2))!important;border-color:transparent!important}
+/* Fenster (Dialoge) und Meldungen */
+body.nl .fenster{background:rgba(9,8,4,.72)!important;backdrop-filter:none!important}
+body.nl .fenster>*{background:linear-gradient(170deg,#262316,#17150e 60%,#13120b)!important;color:var(--tx)!important;border:1px solid rgba(230,209,174,.3)!important;box-shadow:0 40px 80px -30px rgba(0,0,0,.9)!important}
+body.nl .fenster h2{color:var(--tx)!important}
+body.nl .fenster p{color:var(--tx2)}
+body.nl .fenster .vl,body.nl .fenster .ae{background:rgba(250,241,227,.04)!important;border-color:var(--li)!important;color:var(--tx)}
+body.nl .fenster .vl b{color:var(--tx)!important}
+body.nl .fenster .vl span,body.nl .fenster .ae small{color:var(--tx3)!important}
+body.nl .fenster .ae .vor{color:var(--tx2)!important}
+body.nl .fenster .ae .nach{color:var(--tx)!important}
+body.nl .fenster .schalter-z,body.nl .fenster .re-beide{color:var(--tx2)!important}
+body.nl .meldung>*{background:linear-gradient(165deg,#2c291a,#17150e)!important;color:var(--tx)!important;border:1px solid rgba(230,209,174,.3)!important;box-shadow:0 30px 60px -24px rgba(0,0,0,.9)!important}
+body.nl .meldung b{color:var(--tx)!important}
+body.nl .meldung p,body.nl .meldung small{color:var(--tx2)!important}
+body.nl .start-tuer{color:var(--tx)}
+
+/* ================= kleinere Bildschirme ================= */
+@media (max-width:1180px){
+  .nl-lay{grid-template-columns:minmax(0,1fr);padding:16px 20px 32px}
+  .nl-kopf{display:flex;position:sticky;top:0;z-index:40;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px;background:linear-gradient(180deg,rgba(13,13,9,.94),rgba(13,13,9,.7))}
+  .nl-kopf__t{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
+  .nl-kopf__t b{font-family:var(--serif);font-weight:400;font-size:19px;color:#f6eddf}
+  .nl-kopf__t i{font-style:normal;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+  .nl-rail{position:fixed;top:70px;left:12px;z-index:60;width:300px;max-width:calc(100vw - 24px);max-height:calc(100vh - 84px);visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .3s,transform .4s cubic-bezier(.16,1,.3,1),visibility 0s .4s}
+  html.nl-rand-auf .nl-rail{visibility:visible;opacity:1;transform:none;transition:opacity .3s,transform .4s cubic-bezier(.16,1,.3,1)}
+  .nl-ghphone,.nl-ghchat{display:none}
+  .nl-gweg{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .nl-wsf{width:96px;height:96px}.nl-wline{top:78px}
+  .nl-gspg{grid-template-columns:minmax(0,1fr)}
+  .nl-pfeilm{display:none}
+  .nl-mchips,.nl-alle,.nl-abf{margin-left:0}
+  .nl-rechts{margin-top:10px}
+  .nl-blatt3{transform:none}
+}
+@media (max-width:1000px){
+  .nl-gw{grid-template-columns:minmax(0,1fr)}
+  .nl-gwis--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nl-gunten{grid-template-columns:minmax(0,1fr)}
+  .nl-envs{grid-template-columns:minmax(0,1fr)}
+  .nl-envs>:last-child:nth-child(n){grid-column:auto}
+  .nl-gweg{grid-template-columns:minmax(0,1fr);gap:18px;padding:24px}
+  .nl-wline{display:none}
+  .nl-ws{flex-direction:row;text-align:left;align-items:center;gap:16px;flex-wrap:wrap}
+  .nl-wsf{width:72px;height:72px;flex:none}.nl-wsn{width:26px;height:26px;font-size:14px}
+  .nl-wsi{display:none}
+  .nl-ws b{margin:0;font-size:21px;flex:1;min-width:0}
+  .nl-ws i{flex-basis:100%;max-width:none;padding-left:88px;margin-top:-10px}
+}
+@media (max-width:700px){
+  .nl-lay{padding:12px 16px 28px}
+  .nl-kopf{padding:10px 16px}
+  .nl-pill{height:40px;padding:0 13px}
+  .nl-held,.nl-held--klein{min-height:0}
+  .nl-held__i{padding:28px 22px 22px}
+  .nl-h,.nl-held--klein .nl-h{font-size:72px}
+  .nl-held--klein .nl-h--lang{font-size:56px}
+  .nl-held--klein .nl-h--lang2{font-size:46px}
+  .nl-held__s{font-size:24px}
+  .nl-held--klein .nl-held__s{font-size:16px}
+  .nl-held::before,.nl-held--klein::before{background:linear-gradient(180deg,rgba(15,14,8,.55),rgba(15,14,8,.88) 45%,rgba(15,14,8,.96))}
+  .nl-held--klein .nl-held__b,.nl-held--klein::after{left:0;width:100%;border-radius:inherit}
+  .nl-tabs{border-radius:20px;flex-wrap:wrap}
+  .nl-tab{height:38px;padding:0 13px;font-size:14px}
+  .nl-wkst .nl-wk{height:44px;padding:0 16px}
+  .nl-gwk{grid-template-columns:minmax(0,1fr)}
+  .nl-gwf{min-height:180px}
+  .nl-gwi{padding:22px 18px}
+  .nl-gwi h3{font-size:28px}
+  .nl-gwis--4,.nl-gwis--3,.nl-gwis--2{grid-template-columns:minmax(0,1fr)}
+  .nl-wk2{min-height:170px}
+  .nl-stitel h2{font-size:26px}
+  .nl-leiste{flex-direction:column;align-items:stretch;border-radius:22px;padding:14px;bottom:10px}
+  .nl-wr{flex-wrap:wrap}
+  .nl-wr .nl-wk{flex:1 1 auto;justify-content:center;padding:0 12px}
+  .nl-gsp{padding:22px 18px}
+  .nl-gspk h2{font-size:28px}
+  .nl-gbt{font-size:20px;padding:18px}
+  .nl-gbub .nl-av{display:none}
+  .nl-blatt3{padding:20px 18px 16px!important}
+}
+@media (prefers-reduced-motion:reduce){.nl-rail,.nl-wk2b{transition:none}}
+
+/* ================= Nachtrag: volle Breite, Auswahl, Felder (26.11.2026) ================= */
+#ansicht>*,body.nl .re-gr,body.nl .re-zahlen,body.nl .sb,body.nl .wi-oben,body.nl .wi-such,body.nl .sb-verlauf,body.nl .re-nliste,body.nl .so-chat,body.nl .so-chat__kn,body.nl .filter{margin-left:0!important;margin-right:0!important;max-width:none!important}
+body.nl .re-gr{width:auto!important}
+body.nl .wi-such{width:100%!important}
+body.nl .suche.wi-such{background:#15140e!important}   /* TIDE: die mitlaufende Suche deckt den Text darunter ab (vorher halb durchsichtig, Schrift schien durch) */
+body.nl .re-f__k em{border-radius:999px!important;padding:4px 10px!important;font-style:normal}
+body.nl .suche input:not([type=checkbox]):not([type=radio]):not([type=file]),body.nl .wi-neu__feld input:not([type=checkbox]):not([type=radio]):not([type=file]),body.nl .wi-neu__feld textarea{background:none!important;border:0!important;box-shadow:none!important}
+body.nl .wi-neu__titel{border-bottom:1px solid var(--li)!important}
+body.nl .nl-schreib textarea::placeholder{color:rgba(27,25,17,.5)!important}
+body.nl .ws-wahl{background:rgba(0,0,0,.28)!important;border:1px solid rgba(248,236,217,.18)!important;color:var(--tx)!important;box-shadow:none!important}
+body.nl .ws-wahl span{color:var(--tx)!important}
+body.nl .ws-wahl i{border-color:var(--gold1)!important}
+body.nl .ws-wahl__l{background:#1e1c13!important;box-shadow:0 0 0 1px rgba(230,209,174,.3),0 24px 40px -18px rgba(0,0,0,.9)!important}
+body.nl .ws-wahl__l>button{color:var(--tx)!important}
+body.nl .ws-wahl__l>button:hover{background:rgba(250,241,227,.08)!important}
+body.nl .ws-wahl__l>button[aria-selected="true"]{background:linear-gradient(150deg,var(--gold1),var(--gold2))!important;color:#1a180c!important}
+body.nl .ws-kal{background:#1e1c13!important;color:var(--tx)!important;box-shadow:0 0 0 1px rgba(230,209,174,.3),0 24px 40px -18px rgba(0,0,0,.9)!important}
+body.nl .ws-kal button{color:var(--tx)!important}
+body.nl .ws-kal__k,body.nl .ws-kal__k *{color:var(--tx)!important}
+body.nl .ws-kal [aria-selected="true"],body.nl .ws-kal [aria-pressed="true"]{background:linear-gradient(150deg,var(--gold1),var(--gold2))!important;color:#1a180c!important}
+.nl-rfuss .rdg-wieder{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:15px;font-size:15px;font-weight:500;color:var(--tx)!important;background:none;border:0;width:100%;text-align:left;cursor:pointer}
+.nl-rfuss .rdg-wieder:hover{background:rgba(250,241,227,.06)}
+@media (min-width:1181px){.nl-tabs{flex-wrap:nowrap}.nl-held--klein .nl-held__i{max-width:none}}
+.nl-cph{font-size:13px}
+/* Kopf klein: Foto erst rechts der Schrift */
+@media (min-width:701px){
+  .nl-held--klein .nl-held__b,.nl-held--klein::after{left:42%;width:58%}
+  .nl-held--klein::before{background:linear-gradient(90deg,rgba(19,17,10,.97) 0%,rgba(19,17,10,.95) 50%,rgba(19,17,10,.45) 64%,rgba(19,17,10,0) 80%)}
+  .nl-held--klein .nl-held__s{max-width:560px}
+}
+.nl-pill{white-space:nowrap;flex:none}
+@media (max-width:700px){
+  .nl-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:22px;align-self:stretch;margin-top:26px}
+  .nl-held--start .nl-tabr{padding:0 22px 22px}
+  .nl-tab{justify-content:center;white-space:normal;text-align:center;line-height:1.2;min-height:40px;height:auto;padding:6px 10px}
+  body.nl .nl-filter.re-filter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-self:stretch;border-radius:22px}
+  body.nl .nl-filter.re-filter button.nl-tab{padding:0 6px;gap:5px}
+  .nl-kopf__t i{max-width:34vw}
+}
+/* Try the chat: links dunkel wie die Fenster, rechts das Handy so, wie Gäste den Chat sehen */
+
+body.nl .probe__k{background:linear-gradient(170deg,#262316,#17150e 60%,#13120b)!important;border:1px solid rgba(230,209,174,.3)!important;box-shadow:0 40px 80px -30px rgba(0,0,0,.9)!important}
+body.nl .probe__links{background:none!important;border-color:var(--li)!important;color:var(--tx)}
+body.nl .probe__links h2{color:var(--tx)!important}
+body.nl .probe__links p{color:var(--tx2)!important}
+body.nl .probe__fragen button{background:rgba(250,241,227,.05)!important;border:1px solid var(--li2)!important;color:var(--tx)!important;box-shadow:none!important}
+body.nl .probe__fragen button span{color:var(--tx)!important}
+body.nl .probe__fragen button i{background:rgba(230,209,174,.14)!important;color:var(--gold1)!important}
+body.nl .probe__fragen button i svg{stroke:var(--gold1)}
+body.nl .probe__rechts{background:radial-gradient(70% 60% at 50% 45%,rgba(248,236,217,.08),transparent 70%)!important}
+body.nl .ws-handy input:not([type=checkbox]):not([type=radio]):not([type=file]),body.nl .ws-handy textarea{background:#f5efe5!important;border:1px solid rgba(24,22,15,.12)!important;color:#18160f!important}
+body.nl .ws-handy textarea::placeholder,body.nl .ws-handy input::placeholder{color:rgba(24,22,15,.5)!important}
+body.nl .ws-handy__feld textarea{border:0!important}
+body.nl .ws-handy .ws-weiter b,body.nl .ws-handy .ws-weiter span{color:#18160f!important}
+body.nl .ws-handy .ws-weiter em{color:rgba(24,22,15,.55)!important}
+body.nl .ws-handy .rund{background:#565143!important;color:#ffffff!important;border:0!important}
+body.nl .ws-handy .rund svg{stroke:#ffffff}
+body.nl .ws-handy p,body.nl .ws-handy li,body.nl .ws-bl{color:#18160f}
+body.nl .ws-handy__kopf b,body.nl .ws-handy__kopf small{color:inherit}
+body.nl .probe__zu{z-index:2}
+.nl-gwf img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover}
+@media (max-width:1340px){.nl-gw{grid-template-columns:minmax(0,1fr)}.nl-gwk{grid-template-columns:240px minmax(0,1fr)}}
+@media (max-width:700px){.nl-gwk{grid-template-columns:minmax(0,1fr)}}
+.nl-held--start .nl-held__i{align-self:stretch}
+.nl-held--start .nl-wkst{margin-top:auto;padding-top:30px}
+@media (max-width:700px){
+  .nl-tabs{width:100%;box-sizing:border-box}
+  .nl-kopf__t i{white-space:normal;overflow:visible;text-overflow:clip;max-width:none;text-align:center;line-height:1.25}
+  .nl-kopf__t{flex:1}
+}
+.nl-held--klein .nl-held__i{flex:1 1 auto;width:100%}
+@media (max-width:700px){.nl-h,.nl-held--klein .nl-h{font-size:min(72px,20cqi)}.nl-held--klein .nl-h--lang{font-size:min(56px,15cqi)}.nl-held--klein .nl-h--lang2{font-size:min(46px,13cqi)}}
+
+/* Kalender und Meldungen */
+body.nl .ws-kal__k b{color:var(--tx)!important}
+body.nl .ws-kal__k button{background:rgba(250,241,227,.08)!important;color:var(--tx)!important}
+body.nl .ws-kal__g i{color:var(--tx3)!important}
+body.nl .ws-kal__g button{color:var(--tx)!important;background:none!important}
+body.nl .ws-kal__g button:hover{background:rgba(250,241,227,.1)!important}
+body.nl .ws-kal__g button[aria-pressed="true"]{background:linear-gradient(150deg,var(--gold1),var(--gold2))!important;color:#1a180c!important}
+body.nl .ws-kal__g button:disabled{opacity:.35}
+/* Kalender (Abnahme 28.11.2026): Monate mit sechs Wochen ganz zeigen (vorher war «No end date» abgeschnitten), «No end date» lesbar im dunklen Look (war hell auf hell), ein Rahmen statt zwei */
+.ws-wahl__l--kal{max-height:none!important;overflow:visible!important}
+body.nl .ws-wahl__l--kal .ws-kal{width:auto;min-width:252px;background:none!important;box-shadow:none!important}
+body.nl .ws-kal__leer{background:rgba(250,241,227,.08)!important;color:var(--tx)!important}
+body.nl .ws-kal__leer:hover{background:rgba(250,241,227,.14)!important}
+body.nl .quit{background:linear-gradient(165deg,#2c291a,#17150e)!important;border:1px solid rgba(230,209,174,.3);box-shadow:0 30px 60px -24px rgba(0,0,0,.9)!important;color:var(--tx)}
+body.nl .quit b{color:var(--tx)!important}
+body.nl .quit span{color:var(--tx2)!important}
+body.nl .quit.fehl{border-color:rgba(194,150,73,.6)}
+body.nl .quit.fehl b{color:#f2a49e!important}
+body.nl .quit button{background:linear-gradient(150deg,var(--gold1),var(--gold2))!important;color:#1a180c!important;box-shadow:none!important}
+body.nl .quit button:last-child{background:rgba(250,241,227,.08)!important;color:var(--gold1)!important;box-shadow:inset 0 0 0 1px rgba(230,209,174,.3)!important}
+body.nl .meldung{left:max(16px,calc((100vw - 1440px)/2 + 346px));bottom:110px;right:auto}
+@media (max-width:1180px){body.nl .meldung{left:16px;right:16px;bottom:120px}}
+@media (max-width:700px){body.nl .meldung{bottom:190px}}
+.nl-tab,.nl-wz2,.nl-env,.nl-wk2,.nl-rfuss button,.nl-pill{font-family:var(--sans)}
+/* Leiste wie im Entwurf am Ende der Ansicht (mitlaufend verdeckte sie am ersten Bildschirm die Knöpfe und Reiter) */
+.nl-leiste{position:relative!important;bottom:auto!important}
+.nl-tab{margin:0!important}
+@media (max-width:1400px){.nl-tab{padding:0 11px;font-size:14px}}
+@media (max-width:1340px){.nl-envs{grid-template-columns:minmax(0,1fr)}.nl-envs>:last-child:nth-child(n){grid-column:auto}}
+@media (min-width:1181px) and (max-width:1300px){.nl-held__i{padding-left:40px;padding-right:40px}}
+
+/* ================= Seitenleiste wie Edit website (Robert 27.11.2026) =================
+   Masse aus bureau dash.css / dash-eigen.css («dx-rail dx-lack6»), gemessen bei 1440 × 900: 280 px breit, 35 px vom Rand, Schrift 15 px mit Zeilenhöhe 1.55.
+   Beim Scrollen fährt sie mit (neu/leiste.js «mitfahren»), darum ohne eigene Scrollleiste. */
+:root{--nl-rand:35px}
+.nl-lay{padding:var(--nl-rand) var(--nl-rand) 48px}
+.nl-rail{position:sticky;top:var(--nl-rand);align-self:start;max-height:none;overflow:visible;font-size:15px;line-height:1.55;font-family:var(--sans)}
+.nl-s6{padding:20px 8px 14px}
+.nl-marke{padding:6px 0 22px}
+.nl-marke a{display:block}.nl-marke img{display:block}
+.nl-rail .nl-rk{padding:18px 10px 8px}
+.nl-rail nav{gap:0}
+.nl-rail nav a{padding:12px}
+.nl-rail nav a b,.nl-rfuss b{line-height:1.55}
+.nl-rail nav a b{font-size:15px}
+.nl-rail nav a i,.nl-rfuss i{font-size:13px;line-height:1.55;color:var(--tx3);margin-top:0}
+.nl-rail nav a.nl-da i{color:rgba(26,24,12,.7)}
+.nl-rhaus{padding:16px 10px 2px}
+.nl-rfuss{margin-top:8px;gap:0;padding-top:10px}
+.nl-rfuss a,.nl-rfuss button{padding:10px;border-radius:13px;font-size:15px}
+.nl-rfuss b{font-size:14px}
+.nl-rfuss a.rdg-wieder{font-size:15px;font-weight:400;color:var(--tx2)!important}
+.nl-rfuss a[aria-current="page"]{background:rgba(250,241,227,.07)}
+@media (max-width:1180px){.nl-rail{position:fixed;top:70px}}
+@media (max-width:700px){.nl-lay{padding:12px 16px 28px}}
+.nl-rail{--tx2:rgba(246,237,223,.7);--tx3:rgba(246,237,223,.46)}.nl-rail nav a i,.nl-rfuss i{margin-top:1px}
+
+/* Seitenende wie Edit website: unter der Leiste 28 px (Robert 27.11.2026) */
+.nl-lay{padding-bottom:28px}
+@media (max-width:700px){.nl-lay{padding-bottom:28px}}
+/* Questions am Handy (Abnahme 28.11.2026): die Knopfreihe bekommt die ganze Kartenbreite, sonst war «Answer for every guest» rechts abgeschnitten (Pfeil fehlte) */
+@media (max-width:600px){body.nl .re-f .re-f__kn{grid-column:1/-1}}
+
+/* Seitenleiste einklappen (Robert 03.12.2026, gleich in allen neun Werkzeugen): eingeklappt 88 px, nur Symbole, Name als kleiner Hinweis beim Darüberfahren, 250 ms.
+   Knopf wie in der internen Zentrale (Robert 05.12.2026, Vorlage zentrale.css «m-leiste__klapp»): rund 30 px ohne Rand und Schatten, Weiss 7 % / 14 %, Linienpfeil 14 px,
+   aufgeklappt rechts neben der Wortmarke, eingeklappt mittig oben. Unter 1200 px bleibt alles wie vorher (Knopf weg). Zustand und Taste [ in neu/leiste.js. */
+.nl-klapp{display:none}
+.nl-marke__w{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+@media (min-width:1200px){
+  .nl-rail{z-index:5}
+  .nl-marke{display:grid;grid-template-columns:30px minmax(0,1fr) 30px;align-items:center;row-gap:12px}
+  .nl-marke__w{display:contents}
+  .nl-marke__w>a{grid-column:2;grid-row:1;justify-self:center}
+  .nl-marke__w>.nl-mono{grid-column:1/-1;grid-row:2;justify-self:center}
+  .nl-klapp{grid-column:3;grid-row:1;display:grid;place-items:center;position:relative;flex:none;width:30px;height:30px;padding:0;border:0;border-radius:50%;box-shadow:none;cursor:pointer;color:color-mix(in srgb,var(--tx) 76%,transparent);background:color-mix(in srgb,white 7%,transparent)}
+  .nl-klapp .nl-ico{width:14px;height:14px;color:inherit}
+  .nl-klapp:hover{color:var(--tx);background:color-mix(in srgb,white 14%,transparent)}
+  .nl-klapp:focus-visible{outline:2px solid var(--gold1);outline-offset:2px}
+  .nl-klapp:not(:hover):not(:focus-visible)::after{display:none}   /* alle-119: das Namensschild des Einklapp-Knopfs gibt es nur beim Zeigen; in Ruhe ragt es nicht über die Leiste, die Leiste lässt sich nicht seitlich schieben */
+  html.nl-leiste-zu .nl-lay,html.nl-leiste-zu .nl-lay--seite{grid-template-columns:88px minmax(0,1fr)}
+  html.nl-leiste-zu .nl-marke{display:flex;justify-content:center;padding:0 0 14px}
+  html.nl-leiste-zu .nl-marke__w,html.nl-leiste-zu .nl-rail .nl-rk,html.nl-leiste-zu .nl-rhaus,html.nl-leiste-zu .nl-rail kbd,html.nl-leiste-zu .nl-rail em,
+  html.nl-leiste-zu .nl-rail nav a>span,html.nl-leiste-zu .nl-rfuss a>span,html.nl-leiste-zu .nl-rfuss button>span{display:none}
+  html.nl-leiste-zu .nl-s6{padding:14px 8px}
+  html.nl-leiste-zu .nl-rail nav{margin-top:8px}
+  html.nl-leiste-zu .nl-rfuss{margin-top:10px}
+  html.nl-leiste-zu .nl-rail nav a,html.nl-leiste-zu .nl-rfuss a,html.nl-leiste-zu .nl-rfuss button{justify-content:center;gap:0;padding:12px 0}
+  html.nl-leiste-zu .nl-rail [data-tip]::after,.nl-klapp[data-tip]::after{content:attr(data-tip);position:absolute;left:calc(100% + 18px);top:50%;transform:translate(-4px,-50%);white-space:nowrap;padding:6px 10px;border-radius:9px;background:#17150d;border:1px solid rgba(230,209,174,.35);color:var(--tx);font:500 13px/1.3 var(--sans);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:7}
+  html.nl-leiste-zu .nl-rail [data-tip]:hover::after,html.nl-leiste-zu .nl-rail [data-tip]:focus-visible::after,.nl-klapp[data-tip]:hover::after,.nl-klapp[data-tip]:focus-visible::after{opacity:1;transform:translate(0,-50%)}
+  html.nl-leiste-gleitet .nl-lay,html.nl-leiste-gleitet .nl-lay--seite{transition:grid-template-columns .25s ease}
+  html.nl-leiste-gleitet .nl-s6{overflow:hidden}
+  html.nl-leiste-gleitet .nl-rail span,html.nl-leiste-gleitet .nl-rail b,html.nl-leiste-gleitet .nl-rail i,html.nl-leiste-gleitet .nl-rk{white-space:nowrap}
+}
+@media (min-width:1200px) and (prefers-reduced-motion:reduce){html.nl-leiste-gleitet .nl-lay,html.nl-leiste-gleitet .nl-lay--seite{transition:none}}
+
+/* Reiter-Leiste über dem Foto deckend, in der Form des Fotos (Robert 05.12.2026): Ebenen baut reception.js (.nl-deck in Fotoform, darin die Fläche unter der Leiste).
+   Über dem Foto und seinem Verlauf, unter dem Inhalt. Farbe wie der Grund neben dem Foto, so sieht die Leiste links und rechts gleich aus. */
+.nl-held{--nl-deck-farbe:#121009}
+.nl-deck{position:absolute;z-index:1;overflow:hidden;pointer-events:none}
+.nl-deck>i{position:absolute;display:block;background:var(--nl-deck-farbe)}
+
+/* Hero der Übersicht: der Chat als Blasen auf dem Foto, nacheinander mit Tipp-Punkten (Robert 05.12.2026, Wahlseite Hero Fassung 2; vorher das Handy) */
+.nl-held--start .nl-h{font-size:min(150px,30cqi)}
+.nl-ghchat{position:relative;z-index:3;grid-column:2;grid-row:1;align-self:center;margin:0 52px 18px 0;width:360px;display:flex;flex-direction:column;align-items:center;gap:14px;font-family:var(--sans)}
+.nl-ghbl{display:flex;flex-direction:column;gap:10px;width:100%}
+.nl-ghb{max-width:88%;padding:12px 16px;border-radius:18px;font-size:17px;line-height:1.45;overflow-wrap:anywhere;box-shadow:0 18px 30px -18px rgba(0,0,0,.8);animation:nl-ghauf .5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i) * 1.1s + .3s)}
+.nl-ghb p{margin:0}
+.nl-ghb--g{align-self:flex-end;background:rgba(21,19,12,.9);color:#f7f0e5;border:1px solid rgba(248,236,217,.18);border-bottom-right-radius:5px}
+.nl-ghb--h{align-self:flex-start;background:rgba(254,253,250,.95);color:#1b1911;border-bottom-left-radius:5px;animation-delay:calc(var(--i) * 1.1s + 1.1s)}
+.nl-ghb span{display:block;margin-top:10px;padding:8px 16px;border-radius:999px;background:#40391a;color:#ffffff;font:500 14px/1.3 var(--sans);text-align:center}
+.nl-ghtippt{align-self:flex-start;display:flex;gap:5px;padding:14px 16px;border-radius:18px 18px 18px 5px;background:rgba(254,253,250,.95);overflow:hidden;animation:nl-ghpunkte .8s both;animation-delay:calc(var(--i) * 1.1s + .3s)}
+.nl-ghtippt i{width:7px;height:7px;border-radius:50%;background:#827043;animation:nl-ghhupf .9s infinite}
+.nl-ghtippt i:nth-child(2){animation-delay:.15s}.nl-ghtippt i:nth-child(3){animation-delay:.3s}
+.nl-ghchat .nl-ghlabel{white-space:nowrap}
+@keyframes nl-ghauf{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes nl-ghpunkte{0%{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-bottom:-10px}12%,88%{opacity:1;max-height:40px;padding-top:14px;padding-bottom:14px;margin-bottom:0}100%{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-bottom:-10px}}
+@keyframes nl-ghhupf{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.nl-ghb,.nl-ghtippt{animation:none}.nl-ghtippt{display:none}}
+
+/* Übersicht enger (Robert 05.12.2026: «zu viele Leerräume zwischen überall»): die Ränder aus dem gemeinsamen Kleid an Überschriften und Absätzen fallen weg */
+.nl-held--start{padding-bottom:0}
+.nl-held--start .nl-h{margin:14px 0 0}
+.nl-held--start .nl-held__s{margin:20px 0 0}
+.nl-held--start .nl-wkst{padding-top:26px}
+.nl-held--start .nl-tabr{padding-bottom:36px}
+.nl-held--start .nl-tabs{margin-top:16px}
+.nl-stitel{margin-top:30px!important}
+.nl-stitel h2{margin:0}
+.nl-gwi{padding:26px 26px 26px;gap:10px}
+.nl-gwi h3{margin:0}
+.nl-gwi>p{margin:0 0 4px}
+.nl-gwi .nl-knopf{margin-top:auto}
+/* Zeilen in «Waiting for you»: der Stand steht unter dem Text, damit die Frage Platz hat und beide Karten gleich hoch werden */
+.nl-gwi .nl-wz2{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:8px;align-items:start}
+.nl-gwi .nl-wz2 .nl-av{grid-row:1/3;align-self:center}
+.nl-gwi .nl-wz2 .nl-neu{grid-column:2;justify-self:start;padding:4px 10px}
+/* drei Wege unten mit Foto */
+.nl-wve{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.nl-wvef{position:relative;height:170px;overflow:hidden;flex:none}
+.nl-wvef img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.nl-wvef::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,17,10,0) 45%,rgba(19,17,10,.55))}
+.nl-wve:hover .nl-wvef img{transform:scale(1.04)}
+.nl-wvei{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.nl-wve h4{font-size:28px;margin:10px 0 8px}
+.nl-wve p{margin:0 0 16px}
+@media (prefers-reduced-motion:reduce){.nl-wvef img{transition:none}}
+@media (min-width:1181px) and (max-width:1340px){.nl-ghchat{width:320px;margin-right:32px}.nl-ghb{font-size:15.5px;padding:11px 14px}.nl-ghchat .nl-ghlabel{letter-spacing:.1em}}
+@media (min-width:1181px) and (max-width:1340px){.nl-held--start .nl-wkst{gap:8px;flex-wrap:nowrap}.nl-held--start .nl-wkst .nl-knopf{padding-left:15px;padding-right:15px;gap:8px}}
+/* 1181–1260: die Reiter der Übersicht ragten bis 52 px aus dem Kopf; engere Reiter, Rand wie die Schrift (40 px) */
+@media (min-width:1181px) and (max-width:1260px){.nl-held--start .nl-tabr{padding-left:40px;padding-right:40px}.nl-held--start .nl-tab{padding:0 7px;font-size:13.5px;gap:5px}}
+@media (max-width:1180px){.nl-held--start .nl-ghchat{display:none}}
+/* What the chat knows: Zeilen mit Gerichten und Preisen wie eine Karte (Robert 05.12.2026: «diese Anzeigebereiche … schöner machen») */
+/* reception-F67: Klasse sb-z--karte (reception.js) statt :has(), gilt auch in Safari vor 15.4 */
+.sb-z.sb-z--karte{align-items:start;padding-top:16px;padding-bottom:18px}
+.sb-z.sb-z--karte .sb-z__bild{width:76px;height:76px;border-radius:14px;align-self:start}
+.sb-rechts .sb-z.lang.sb-z--karte,.sb-z.lang.sb-z--karte{grid-template-columns:76px minmax(0,1fr) auto;column-gap:22px}
+.sb-z.sb-z--karte .sb-z__was{font-size:24px;line-height:1.15;margin-top:2px}
+.sb-z__angabe--karte{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.sb-k__kopf{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold1)}
+.sb-k__l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px;row-gap:9px}
+.sb-k{display:flex;align-items:baseline;gap:10px;min-width:0;font-size:15.5px;line-height:1.35}
+.sb-k b{font-weight:400;color:var(--tx);min-width:0;overflow-wrap:break-word}
+.sb-k i{flex:1 1 18px;min-width:18px;border-bottom:1px dotted rgba(230,209,174,.38);transform:translateY(-4px)}
+.sb-k span{flex:none;max-width:50%;text-align:right;color:var(--gold1);font-variant-numeric:tabular-nums;white-space:normal}
+body.nl .sb-z__angabe--karte small{margin-top:4px}
+@media (max-width:900px){.sb-k__l{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.sb-z.sb-z--karte .sb-z__bild{width:44px;height:44px}.sb-rechts .sb-z.lang.sb-z--karte,.sb-z.lang.sb-z--karte{grid-template-columns:44px minmax(0,1fr);column-gap:14px}.sb-z.sb-z--karte .sb-z__was{font-size:20px}}
+@media (max-width:600px){.sb-z>.sb-z__angabe--karte{grid-column:1/-1!important}.sb-z.sb-z--karte .sb-z__bild{grid-row:1!important}.sb-z.sb-z--karte .sb-z__was{align-self:center}.sb-k i{min-width:12px}.sb-k span{white-space:nowrap}}
+/* Betonte Wörter in Titeln («also know?», «like a guest.») waren dunkelbraun aus dem alten hellen Kleid, auf dunkel kaum lesbar (Robert 05.12.2026): helles Gold */
+body.nl #ansicht :is(h1,h2,h3) em:not(.wo-sb *):not(.re-d *),body.nl .fenster h2 em{color:var(--gold1)!important;-webkit-text-fill-color:currentColor}
+/* Hinzufügen und Entfernen, wo es fehlte (Robert 05.12.2026): Vorschläge im Chat, Zeilen einer Liste, neuer Bereich */
+.sb-vor{max-width:1400px;margin:20px auto 0;padding:20px 26px 22px}
+.sb-vor__sym{flex:none;width:52px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(230,209,174,.08);box-shadow:0 0 0 1px rgba(230,209,174,.28);color:var(--gold1)}
+.sb-vor__sym svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4}
+.sb-vor__satz{margin:12px 0 14px;font-size:15px;line-height:1.5;color:var(--tx2)}
+.sb-vor__l{display:flex;flex-direction:column;gap:8px}
+.sb-vor__z{display:flex;align-items:center;gap:10px}
+.sb-vor__k{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,200px) minmax(0,160px) minmax(0,1fr);align-items:baseline;gap:4px 18px;padding:14px 16px;border-radius:14px;border:1px solid var(--li);background:rgba(250,241,227,.04);text-align:left;cursor:pointer;font-family:var(--sans);color:var(--tx)}
+.sb-vor__k:hover{border-color:rgba(230,209,174,.35)}
+.sb-vor__k b{font:400 19px/1.2 var(--serif);color:var(--tx)}
+.sb-vor__k small{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3)}
+.sb-vor__k span{grid-column:3;font-size:15.5px;line-height:1.4;color:var(--gold1);overflow-wrap:break-word}
+.sb-vor__k small+span{grid-column:3}
+.sb-vor__k b+span{grid-column:2/4}
+.sb-vor__weg,.sb-ker__weg{flex:none;width:38px;height:38px}
+.sb-vor__weg svg,.sb-ker__weg svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4}
+@media (max-width:760px){.sb-vor{padding:16px 16px 18px}.sb-vor__k{grid-template-columns:minmax(0,1fr)}.sb-vor__k span,.sb-vor__k small+span,.sb-vor__k b+span{grid-column:1}}
+.sb-ked{display:flex;flex-direction:column;gap:10px}
+.sb-ked__l{display:flex;flex-direction:column;gap:8px}
+.sb-ker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px) 38px;gap:8px;align-items:center}
+.sb-ked__dazu{align-self:flex-start}
+.ber-neu[hidden]{display:none!important}
+.wi-neu__leiste .ber-neu{flex:1 1 180px;margin:0}
+.wi-neu__leiste .ber-neu span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:600px){.sb-ker{grid-template-columns:minmax(0,1fr) 38px}.sb-ker__p{grid-column:1;grid-row:2}.sb-ker__weg{grid-row:1/3;grid-column:2}}
+@media (max-width:600px){.sb-ked__l{gap:16px}.sb-ker{row-gap:6px}}
+/* «How a question travels» bewegt (Robert 05.12.2026: «eine richtig geile Animation»): beim Hereinscrollen zieht die Linie von 1 nach 5, die Kreise springen
+   der Reihe nach auf, Nummer, Zeichen und Text folgen. Danach wandert eine leuchtende Frage über die Linie, verschwindet in jedem Kreis, der Kreis leuchtet auf. */
+.nl-gweg .nl-ws{z-index:1}
+.nl-gweg.nl-weg-an .nl-wline{left:var(--wl,12%);right:auto;width:var(--ww,76%);top:var(--wy,96px);transform:scaleX(0);transform-origin:left center;z-index:0}
+.nl-gweg.nl-weg-los .nl-wline{transform:scaleX(1);transition:transform 2.1s cubic-bezier(.65,0,.35,1) .1s}
+.nl-weg-an .nl-wsf{opacity:0;transform:scale(.5)}
+.nl-weg-an .nl-wsn{transform:scale(0) rotate(-120deg)}
+.nl-weg-an .nl-wsi{opacity:0;transform:translateY(16px)}
+/* Die Beschriftungen bleiben beim Scrollen lesbar. Fotos, Zeichen und Linie treten weiter gestaffelt auf. */
+.nl-weg-an .nl-ws b,.nl-weg-an .nl-ws i{transform:translateY(14px)}
+.nl-weg-los .nl-wsf{opacity:1;transform:none;transition:opacity .5s ease calc(var(--k) * .45s),transform 1s cubic-bezier(.34,1.56,.64,1) calc(var(--k) * .45s)}
+.nl-weg-los .nl-wsn{transform:none;transition:transform .7s cubic-bezier(.34,1.9,.64,1) calc(var(--k) * .45s + .4s)}
+.nl-weg-los .nl-wsi{opacity:1;transform:none;transition:opacity .4s ease calc(var(--k) * .45s + .5s),transform .7s cubic-bezier(.16,1,.3,1) calc(var(--k) * .45s + .5s)}
+.nl-weg-los .nl-ws b{transform:none;transition:transform .8s cubic-bezier(.16,1,.3,1) calc(var(--k) * .45s + .55s)}
+.nl-weg-los .nl-ws i{transform:none;transition:transform .8s cubic-bezier(.16,1,.3,1) calc(var(--k) * .45s + .65s)}
+.nl-wsf::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--gold1);opacity:0;pointer-events:none}
+.nl-wdot{position:absolute;left:0;translate:var(--x1) 0;top:var(--wy,96px);width:16px;height:16px;margin:-7px 0 0 -8px;border-radius:50%;z-index:0;opacity:0;pointer-events:none;
+  background:radial-gradient(circle at 40% 40%,#fcf7ef,var(--gold1) 45%,var(--gold2));box-shadow:0 0 0 4px rgba(230,209,174,.18),0 0 22px 6px rgba(230,209,174,.55)}
+.nl-wdot::before{content:"";position:absolute;right:50%;top:50%;width:90px;height:3px;margin-top:-1.5px;border-radius:3px;background:linear-gradient(90deg,rgba(230,209,174,0),rgba(247,234,214,.9))}
+.nl-weg-lauf .nl-wdot{animation:nl-wfahrt 7s infinite}
+.nl-weg-lauf .nl-wsf::after{animation:nl-wpuls 7s infinite;animation-delay:var(--p)}
+.nl-weg-lauf .nl-wsi{animation:nl-wglanz 7s infinite;animation-delay:var(--p)}
+.nl-weg-pause .nl-wdot,.nl-weg-pause .nl-wsf::after,.nl-weg-pause .nl-wsi{animation-play-state:paused!important}
+@keyframes nl-wfahrt{
+  0%{translate:var(--x1) 0;opacity:0}3%{translate:var(--x1) 0;opacity:1;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+  18%{translate:var(--x2) 0;animation-timing-function:steps(1,end)}22%{translate:var(--x2) 0;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+  34%{translate:var(--x3) 0;animation-timing-function:steps(1,end)}38%{translate:var(--x3) 0;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+  50%{translate:var(--x4) 0;animation-timing-function:steps(1,end)}54%{translate:var(--x4) 0;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+  66%{translate:var(--x5) 0;opacity:1}72%{translate:var(--x5) 0;opacity:0}100%{translate:var(--x5) 0;opacity:0}}
+@keyframes nl-wpuls{0%{opacity:.95;transform:scale(1)}11%{opacity:0;transform:scale(1.32)}100%{opacity:0;transform:scale(1.32)}}
+@keyframes nl-wglanz{0%{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c;transform:translateY(-3px)}12%{background:#1c190d;color:var(--gold1);transform:none}100%{background:#1c190d;color:var(--gold1);transform:none}}
+.nl-wsf{transition:filter .4s}
+.nl-ws:hover .nl-wsf{filter:brightness(1.08) saturate(1.08)}
+@media (max-width:700px){.nl-wdot{display:none}}
+@media (prefers-reduced-motion:reduce){.nl-weg-an .nl-wsf,.nl-weg-an .nl-wsn,.nl-weg-an .nl-wsi,.nl-weg-an .nl-ws b,.nl-weg-an .nl-ws i{opacity:1;transform:none;transition:none}.nl-gweg.nl-weg-an .nl-wline{transform:none}.nl-wdot{display:none}.nl-weg-lauf .nl-wsf::after,.nl-weg-lauf .nl-wsi{animation:none}}
+/* Test the chat: die Antwort steht in der hellen Blase des Website-Chats; ihr Text erbte das helle Weiss des dunklen Kleids und war unlesbar (Robert 05.12.2026) */
+body.nl .wi-antwort .cc__a{color:#1e1c14!important}
+body.nl .wi-antwort .cc__a *{color:#1e1c14}
+body.nl .wi-antwort .cc__a .cc__a-k{color:#827043}
+body.nl .wi-antwort .cc__a li span{color:#6a6559}
+body.nl .wi-antwort .cc__a .cc__a-link,body.nl .wi-antwort .cc__a .cc__a-link *{color:#f6efe5}
+body.nl .wi-probe .wi-antwort .cc__a p,body.nl .wi-probe .wi-antwort .cc__a li,body.nl .wi-probe .wi-antwort .cc__a b{color:#1e1c14!important}
+/* Safari-Durchgang 1536/1440/1280/1024/390 (Robert 05.12.2026: «nach solchen Sachen … überall prüfen»):
+   - 701–1180: die sechs Reiter standen 5+1 («How the chat works» allein): feste drei Spalten, 3+3
+   - Inbox bei 1024: die Anfragen standen schmal links, die Liste nimmt die volle Breite
+   - «Last changes»: keine auto-fill-Restreihe mehr, Spalten nach Anzahl */
+@media (min-width:701px) and (max-width:1180px){
+  .nl-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:22px;align-self:stretch;width:100%;box-sizing:border-box}
+  .nl-tabs .nl-tab{justify-content:center}
+}
+.re-eingang>.nl-envs{align-self:stretch;width:100%}
+.sb-verlauf ol[data-n]{grid-template-columns:repeat(var(--vn,3),minmax(0,1fr))!important}
+.sb-verlauf ol[data-n="1"]{--vn:1}.sb-verlauf ol[data-n="2"]{--vn:2}.sb-verlauf ol[data-n="3"]{--vn:3}.sb-verlauf ol[data-n="4"]{--vn:4}.sb-verlauf ol[data-n="5"]{--vn:5}.sb-verlauf ol[data-n="6"]{--vn:3}
+@media (max-width:1180px){.sb-verlauf ol[data-n="4"]{--vn:2}.sb-verlauf ol[data-n="5"]{--vn:1}}
+@media (max-width:700px){.sb-verlauf ol[data-n]{--vn:1}}
+/* Safari 1181–1340: die drei Knöpfe im Kopf der Übersicht ragten bis 56 px über ihre Spalte (Safari setzt die Schrift breiter): Chat schmaler, Knöpfe enger */
+@media (min-width:1181px) and (max-width:1340px){
+  .nl-ghchat{width:290px;margin-right:28px}.nl-ghb{font-size:15px}
+  .nl-ghchat .nl-ghlabel{letter-spacing:.06em;padding:8px 12px;font-size:13px}
+  .nl-held--start .nl-wkst{gap:6px}.nl-held--start .nl-wkst .nl-knopf{padding-left:11px;padding-right:11px;gap:6px}
+}
+@media (min-width:1181px) and (max-width:1340px){.nl-held--start .nl-wkst .nl-wk{padding-left:12px;padding-right:12px;gap:7px}}
+/* 1181–1279: neben dem Chat bleiben für Titel und Knöpfe unter 400 px; der Kopf zeigt dort Titel, Satz und Knöpfe über die ganze Breite, wie am Tablet */
+@media (min-width:1181px) and (max-width:1279px){.nl-held--start .nl-ghchat{display:none}}
+/* Safari 1261–1340: die Reiter der Übersicht ragten bis 41 px in den Rand des Kopfs; dieselben engen Reiter wie bis 1260 */
+@media (min-width:1261px) and (max-width:1340px){.nl-held--start .nl-tabr{padding-left:40px;padding-right:40px}.nl-held--start .nl-tab{padding:0 7px;font-size:13.5px;gap:5px}}
+@media (min-width:1181px) and (max-width:1260px){.nl-held--start .nl-tab{padding:0 5px;gap:4px}.nl-held--start .nl-tabs{gap:2px}}
+/* Prüfpunkt 45: die Knöpfe im Kopf der Übersicht liegen bei 1024/1152 über dem Foto; durchsichtig schien das Foto durch. Deckender dunkler Grund wie die Reiter-Leiste. */
+.nl-held--start .nl-wkst .nl-wk:not(.nl-wk--gold){background:#1d1a0f;border-color:rgba(248,236,217,.22)}
+.nl-held--start .nl-wkst .nl-wk:not(.nl-wk--gold):hover{background:#2c2919}
+.nl-held--start .nl-wkst{align-self:flex-start;width:fit-content;max-width:100%}
+/* Abstand über den Knöpfen als Rand des Satzes statt als Innenabstand der Knopfreihe: die Reihe ist genau so hoch wie die Knöpfe (Prüfpunkt 45) */
+.nl-held--start .nl-held__s{margin-bottom:26px}
+.nl-held--start .nl-wkst{padding-top:0!important}
+
+/* Werkzeugwechsel (Robert 05.12.2026): Ankommen. Hintergrund und Seitenleiste stehen schon (Erststil im <head>, auftakt.js lässt sie sichtbar);
+   der Inhalt rechts blendet in 280 ms ein, sobald die Fotos im ersten Bild geladen sind (auftakt-da). Anleitung und Prüfseite ohne Auftakt: beim Laden. */
+@keyframes nl-ankommen-ruhig{from{opacity:0}to{opacity:1}}
+
+/* Leisten beim Scrollen und Zurück-Knopf unten links (Robert 05.12.2026). Oben: am Handy der Kopf (.nl-kopf); die Leiste unten steht in Guests am Seitenende
+   und schwebt nicht. Der Knopf im Stil des Einklapp-Knopfs der Zentrale (Weiss 7 %, darüber 14 %). */
+.nl-kopf{transition:transform .25s ease}
+html.nl-leisten-weg .nl-kopf{transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){.nl-kopf{transition:opacity .25s ease}}
+/* Knopfreihe im Kopf der Übersicht ohne Streifen dahinter (Robert 05.12.2026: «hinter den Buttons … schwarzer Verbindungsbalken der muss weg»): die Knöpfe
+   sind selbst deckend; die Reihe als Raster, damit Prüfpunkt 45 sie nicht als durchsichtige Leiste liest (sie ist keine) */
+.nl-held--start .nl-wkst{display:grid!important;grid-auto-flow:column;grid-auto-columns:max-content;justify-content:start}
+@media (max-width:700px){.nl-held--start .nl-wkst{grid-auto-flow:row;grid-template-columns:repeat(2,max-content);grid-auto-columns:auto}}
+
+
+/* Reiter-Leisten als Mulde, aktiver Reiter erhaben (Robert 05.12.2026, Vorlage Backoffice-App .tagnacht__bahn / .tagnacht__knopf, Nacht) */
+body.nl .nl-tabs,body.nl .nl-filter.re-filter{position:relative;background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.2))!important;border-color:transparent!important;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06)!important}
+body.nl .nl-tabs>.nl-tab,body.nl .nl-filter.re-filter>button{position:relative;z-index:1;transition:color .2s}
+body.nl .nl-tabs>.nl-tab:not(.nl-an):hover,body.nl .nl-filter.re-filter>button:not([aria-pressed="true"]):hover{color:#ffffff;background:rgba(255,255,255,.04)}
+
+/* Reiter-Leisten ohne Kasten (Robert 05.12.2026: «Aber bitte nicht mit diesem schwarzen Kasten-Hintergrund noch zusätzlich … überall ohne Kasten»;
+   Vorlage Print & feed 77af7c76): jeder Reiter ist eine kleine eingeprägte Mulde, der gewählte der erhabene Goldknopf, der federnd gleitet */
+body.nl .nl-tabs,body.nl .nl-filter.re-filter{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;gap:6px}
+body.nl .nl-tabs>.nl-tab,body.nl .nl-filter.re-filter>button{position:relative;z-index:1;border:0!important;
+  background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.2))!important;box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06)!important}
+body.nl .nl-tabs>.nl-tab:not(.nl-an):hover,body.nl .nl-filter.re-filter>button:not([aria-pressed="true"]):hover{background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.14))!important;color:#ffffff}
+/* Goldmasse (neu/goldtropfen.js, Vorlage Visitors look.css «.vx .mk»): Knöpfe 1, Gold 2, gewählter Knopf 3. Der gewählte Knopf hat keinen eigenen Grund;
+   seine Schrift wird dunkel, sobald Gold über ihm liegt (.nl-da), vorher bleibt sie hell (nie dunkel auf dunkler Mulde) */
+body.nl .nl-mitspur>.nl-tab.nl-an{z-index:3;background:transparent!important;box-shadow:none!important;color:rgba(246,237,223,.82)}
+body.nl .nl-mitspur>.nl-tab.nl-an.nl-da{color:#1a180c}
+body.nl .nl-mitspur>.nl-tab.nl-an:not(.nl-da) em,body.nl .nl-mitspur>.nl-tab.nl-an:not(.nl-da) i{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c}
+body.nl .nl-mitspur>.nl-tab,body.nl .nl-mitspur>.nl-tab em,body.nl .nl-mitspur>.nl-tab i{transition:color .12s,background-color .12s}
+body.nl .nl-mitspur>.nl-knopf{position:absolute;left:0;top:0;z-index:2;border-radius:999px;pointer-events:none;
+  background:repeating-linear-gradient(45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),linear-gradient(150deg,var(--gold1),var(--gold2));
+  box-shadow:0 2px 4px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5);transition:none}
+
+/* Freistehende Knöpfe ohne das Material der Mulde (Robert 05.12.2026: «… das sieht nicht so schön aus … wenn das so weiß ist …, das beißt sich so sehr»): wieder wie vorher */
+
+/* Kopf-Foto in den Bereichen füllt den ganzen Abschnitt (Robert 05.12.2026: «Das Hintergrundbild bei Guests muss auch vollständig in den Abschnitt gehen und nicht
+   so halb aufhören»): über die ganze Breite, die Schrift links bleibt auf einem weicheren Verlauf lesbar */
+@media (min-width:701px){
+  .nl-held--klein .nl-held__b,.nl-held--klein::after{left:0;width:100%;border-radius:inherit}
+  .nl-held--klein::before{background:linear-gradient(90deg,rgba(19,17,10,.93) 0%,rgba(19,17,10,.8) 36%,rgba(19,17,10,.38) 62%,rgba(19,17,10,.08) 86%),linear-gradient(0deg,rgba(19,17,10,.55),transparent 30%)}
+}
+
+/* Seitenleiste an derselben Stelle wie in Menus (Robert 05.12.2026; Massstab ueb-carte look/carte-look.css «.cg-lay»): Rand clamp(20px, 2.4vw, 44px),
+   280 px breit, sichtbar bis 901 px, fährt erst ab 1200 px mit. Bis 900 px Schublade von links: left 10, top 10, bottom 10, Breite min(300px, 100vw − 20px). */
+:root{--nl-rand:clamp(20px,2.4vw,44px)}
+@media (min-width:901px) and (max-width:1180px){
+  .nl-lay{grid-template-columns:280px minmax(0,1fr);padding:var(--nl-rand) var(--nl-rand) 28px}
+  .nl-kopf{display:none}
+  .nl-rail{position:relative;top:auto;left:auto;z-index:auto;width:auto;max-width:none;max-height:none;visibility:visible;opacity:1;transform:none;transition:none}
+}
+@media (min-width:1181px) and (max-width:1199px){.nl-rail{position:relative;top:auto}}
+@media (max-width:900px){
+  .nl-rail{position:fixed;z-index:60;left:10px;top:10px;bottom:10px;width:min(300px,calc(100vw - 20px));max-width:none;max-height:none;overflow:auto;visibility:hidden;opacity:1;transform:translateX(calc(-100% - 20px));transition:transform .5s cubic-bezier(.32,.72,0,1),visibility 0s .5s}
+  html.nl-rand-auf .nl-rail{visibility:visible;transform:none;transition:transform .5s cubic-bezier(.32,.72,0,1)}
+  .nl-rail{align-self:stretch;height:auto}.nl-rail>.nl-s6{flex-shrink:0}   /* gemeinsam-F16: align-self:start (Zeile oben) liess die feste Schublade auf ihren Inhalt schrumpfen, Safari zeigte 54 px */
+  html.nl-rand-auf body.nl::before{content:"";position:fixed;inset:0;z-index:55;background:rgba(9,8,4,.55)}
+  /* reception-N9: die Schublade ist so hoch wie das Fenster und scrollt in sich (vorher 1715 px in Chromium, 54 px in WebKit); Wischen bleibt in der Schublade */
+  .nl-rail{height:calc(100vh - 20px);height:calc(100dvh - 20px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .nl-rail>*{flex-shrink:0}
+  .nl-rail .nl-s6{overscroll-behavior:contain}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.nl-rail,html.nl-rand-auf .nl-rail{transition:none}}
+/* 901–1040 px: neben der Seitenleiste ist der Kopf schmaler, die sechs Reiter stehen 2+2+2 (bei drei Spalten lief «What the chat knows» über den Nachbarn) */
+@media (min-width:901px) and (max-width:1040px){.nl-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:901px) and (max-width:1040px){.sb-verlauf ol[data-n="3"],.sb-verlauf ol[data-n="6"]{--vn:2}.sb-verlauf ol[data-n="3"]>:last-child{grid-column:1/-1}}
+
+/* Seitenübergang beim Werkzeugwechsel (Robert 05.12.2026: «dass es nicht jedes Mal alles double wird, sondern dass es richtig fließend übergehend lädt»).
+   Eingebaute Funktion der Browser für Wechsel zwischen Seiten derselben Adresse (Safari ab 18.2, Chrome ab 126; am Mac über das Tor 127.0.0.1:9800).
+   Hintergrund und Seitenleiste haben eigene Namen und bleiben stehen, nur die goldene Markierung gleitet zum neuen Eintrag, der Inhalt geht in einer
+   Überblendung (520 ms) in den neuen über. Das Einblenden der neuen Seite (nl-ankommen) fällt dann weg (html.nl-vt aus neu/leiste.js). */
+@view-transition{navigation:auto}
+body.nl .nl-bg{view-transition-name:nl-grund}
+.nl-rail{view-transition-name:nl-leiste}
+::view-transition-group(root){animation-duration:.52s}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.52s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+::view-transition-old(nl-grund),::view-transition-new(nl-grund){animation:none}
+::view-transition-new(nl-grund){opacity:0}   /* das Foto der alten Seite bleibt liegen, bis der Übergang fertig ist (das neue ist dasselbe Foto, nie ein dunkler Moment) */
+/* Wartet die neue Seite noch auf ihre Daten (studio/auftakt.js, html.auftakt, höchstens 2,5 s), bleibt der alte Inhalt stehen; die Überblendung beginnt erst, wenn der neue fertig ist */
+html.auftakt::view-transition-old(root),html.auftakt::view-transition-new(root),html.auftakt::view-transition-group(root){animation-play-state:paused}
+/* Seitenleiste: sie steht still. Gemessen in WebKit (05.12.2026, Übergang verlangsamt): Safari zeigt das Bild der neuen Leiste während des ganzen Übergangs nicht;
+   blendet das alte aus, wird die Leiste blass bis leer. Darum bleibt das Bild der alten Leiste bis zum Ende stehen. Die neue Leiste zeichnet sich im ersten Bild
+   genau wie die alte (Merker, neu/leiste.js: Gold auf dem alten Eintrag, dessen Bereiche offen), darum gibt es am Ende keinen Sprung; erst dann fliesst das Gold
+   zum neuen Eintrag und die Untermenüs klappen (neu/leiste.js wartet auf das Ende des Übergangs). */
+::view-transition-group(nl-leiste){animation:none}
+::view-transition-old(nl-leiste){animation:none}
+::view-transition-new(nl-leiste){animation:none;opacity:0}
+/* Gold als eigene Ebene (nl-markierung) gibt es nicht mehr: die Masse fliesst in der Leiste. Kommt eine alte Seite noch mit dieser Ebene, bleibt sie unsichtbar. */
+::view-transition-group(nl-markierung){display:none}
+/* Inhalt rechts folgt der Richtung in der Leiste (Robert 05.12.2026: «Das, was drin ist, fliegt nach oben und das Neue kommt von unten … oder andersrum,
+   je nachdem, in welche Richtung ich mich klicke»): Ziel weiter unten (html.nl-runter), der alte Inhalt gleitet nach oben hinaus, der neue kommt von unten;
+   Ziel weiter oben (html.nl-hoch) umgekehrt. Beides gleichzeitig, der neue ist vom ersten Bild an da (er kommt, während der alte geht), kein dunkles Bild dazwischen.
+   Wartet die neue Seite noch auf ihre Daten (html.auftakt), bleibt der alte Inhalt stehen, bis der neue fertig ist. */
+/* Gemessen in WebKit (05.12.2026): ein eigener Name auf dem langen Inhalt (.nl-main) gibt ein Bild der ganzen Seitenhöhe, Safari zeigt es verzerrt und
+   verschoben. Der Inhalt bleibt darum im Bild des Fensters (root, so gross wie der Bildschirm), das der Richtung folgt; Leiste und Hintergrund haben eigene Namen
+   und sind nicht darin. Die Regeln für nl-inhalt bleiben für ältere Seiten der anderen Werkzeuge, die ihren Inhalt noch so benennen. */
+::view-transition-group(nl-inhalt){animation:none}
+html.nl-runter::view-transition-old(root){animation:nl-aus-hoch .5s cubic-bezier(.4,0,.7,.4) both}
+html.nl-runter::view-transition-new(root){animation:nl-ein-unten .75s cubic-bezier(.22,1,.36,1) both}
+html.nl-hoch::view-transition-old(root){animation:nl-aus-runter .5s cubic-bezier(.4,0,.7,.4) both}
+html.nl-hoch::view-transition-new(root){animation:nl-ein-oben .75s cubic-bezier(.22,1,.36,1) both}
+@keyframes nl-aus-hoch{to{transform:translateY(-24px);opacity:0}}
+@keyframes nl-aus-runter{to{transform:translateY(24px);opacity:0}}
+@keyframes nl-ein-unten{from{transform:translateY(24px);opacity:0}}
+@keyframes nl-ein-oben{from{transform:translateY(-24px);opacity:0}}
+html.nl-runter::view-transition-old(nl-inhalt){animation:nl-aus-hoch .5s cubic-bezier(.4,0,.7,.4) both}
+html.nl-runter::view-transition-new(nl-inhalt){animation:nl-ein-unten .75s cubic-bezier(.22,1,.36,1) both}
+html.nl-hoch::view-transition-old(nl-inhalt){animation:nl-aus-runter .5s cubic-bezier(.4,0,.7,.4) both}
+html.nl-hoch::view-transition-new(nl-inhalt){animation:nl-ein-oben .75s cubic-bezier(.22,1,.36,1) both}
+html.auftakt::view-transition-old(nl-inhalt),html.auftakt::view-transition-new(nl-inhalt){animation-play-state:paused}
+html.nl-vt .nl-main,html.nl-vt .nl-lay--seite>main{animation:none!important}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.01s!important}}
+/* Breite der ganzen Fläche wie Menus (carte-look.css «.cg-lay» max-width 1528px): ab 1512 px stand die Leiste sonst weiter rechts (Prüfpunkt 46) */
+.nl-lay,.nl-lay--seite{max-width:1528px}
+/* Bereiche von Guests links unter «Guests», wie in Menus (Robert 05.12.2026; Vorlage ueb-carte look/leiste.css «.r-unter», «.r-ur»); eingeklappt ausgeblendet */
+.nl-rail .r-unter{position:relative;list-style:none;margin:4px 0 6px 34px;padding:0 0 0 10px;border-left:1px solid rgba(230,209,174,.22);display:flex;flex-direction:column;gap:2px}
+.nl-rail .r-ur{position:relative;z-index:1;display:flex;align-items:center;width:100%;min-height:0;padding:9px 12px;border:0;border-radius:15px;background:none;text-align:left;cursor:pointer;font:500 15px/1.3 var(--sans);color:var(--tx2);transition:background-color .3s,color .3s}
+.nl-rail .r-ur:not(.an):hover{background:rgba(250,241,227,.06);color:var(--tx)}
+/* Gold der Seitenleiste (Vorlage Visitors leiste.css, Robert 05.12.2026: «Venom-Gold»): ein Körper je Liste, die Goldmasse aus neu/goldtropfen.js (senkrecht),
+   gleiches Gold und Material wie die Reiter. Schichten: Einträge 1, Gold 2, der gewählte Eintrag 3 (seine Schrift über dem Gold). Schrift dunkel nur, solange
+   Gold über dem Eintrag liegt (.nl-da setzt goldtropfen.js): nie dunkel auf dunklem Grund, nie hell auf Gold. */
+.nl-rail nav{position:relative}
+.nl-rail nav>a{z-index:1}
+.nl-rail nav>a.nl-an,.nl-rail nav>a.nl-da{z-index:3}
+.nl-rail nav>a.nl-an:hover{background:none}
+.nl-rail .nl-knopf{position:absolute;left:0;top:0;z-index:2;border-radius:15px;pointer-events:none;
+  background:repeating-linear-gradient(45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),linear-gradient(150deg,var(--gold1),var(--gold2));
+  box-shadow:0 2px 4px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5);transition:none}
+.nl-rail nav>a b,.nl-rail nav>a i,.nl-rail nav>a kbd,.nl-rail nav>a .nl-ico,.nl-rail nav>a em{transition:color .12s,border-color .12s,background-color .12s}
+.nl-rail .r-ur.an{z-index:3;color:var(--tx);background:none;box-shadow:none}
+.nl-rail .r-ur.nl-da{z-index:3;color:#1a180c;background:none}
+/* Gewählter Unterpunkt dunkel mit feinem Rand wie in Print & feed (Robert 06.12.2026: «Nein, überall dunkel»; nacht.css .nl-ur.an): Fläche, Rand, Ecken 15 px,
+   helle Schrift. Die Markierung wandert weiter auf demselben Weg (goldtropfen.js), nur ohne Gold; der Werkzeug-Eintrag oben bleibt gold. */
+.nl-rail .r-unter>.nl-knopf{background:rgba(250,241,227,.07);box-shadow:inset 0 0 0 1px rgba(230,209,174,.32);border-radius:15px}
+.nl-rail .r-unter .r-ur.an,.nl-rail .r-unter .r-ur.nl-da{color:rgb(243,236,226)}
+.nl-rail .r-ur{transition:background-color .3s,color .12s}
+.nl-rail .r-unter--alt .r-ur{cursor:default}
+@media (min-width:1200px){html.nl-leiste-zu .nl-rail .r-unter{display:none}}
+
+/* ---------- Bereichswechsel mit Richtung (Robert 05.12.2026), reception.js abflug/ankunft, Vorlage Visitors look.css «.wx-geist» ----------
+   Der Geist ist das stille Bild des alten Inhalts: gleiche Anordnung wie #ansicht, keine eigenen Auftritte, kein Weichzeichner (er läge sonst über dem neuen Inhalt),
+   Reiter unsichtbar (die echten Reiter und ihr Gold bleiben stehen). */
+.wx-geist{display:flex;flex-direction:column;gap:18px;min-width:0}
+.wx-geist>*{margin-top:0!important;margin-bottom:0!important;margin-left:0!important;margin-right:0!important}
+.wx-geist *,.wx-geist *::before,.wx-geist *::after{animation:none!important;transition:none!important}
+.wx-geist [data-sw],.wx-geist [data-swz],.wx-geist [data-sw] img{translate:none!important;scale:none!important;opacity:1!important}
+.wx-geist .nl-p,.wx-geist .nl-held{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.wx-geist .nl-tabs,.wx-geist .nl-knopf{visibility:hidden!important}
+body.nl .wx-geist :is(h1,h2,h3) em:not(.wo-sb *):not(.re-d *){color:var(--gold1)!important;-webkit-text-fill-color:currentColor}
+
+/* Sanftes Einschweben beim Laden (Robert 05.12.2026): der Inhalt rechts schwebt in 0,7 s aus 24 px ein, sobald die Fotos im ersten Bild da sind (auftakt-da);
+   Anleitung und Prüfseite beim Laden. Kam die Seite mit Seitenübergang (html.nl-vt), übernimmt der Übergang (root), nichts doppelt. */
+html.auftakt-da .nl-main,.nl-lay--seite>main{animation:nl-ankommen .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes nl-ankommen{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html.auftakt-da .nl-main,.nl-lay--seite>main{animation-name:nl-ankommen-ruhig}}
+html.nl-vt .nl-main,html.nl-vt .nl-lay--seite>main{animation:none!important}
+
+/* «All questions / Without answer» (Questions) wie die anderen Knopfreihen ohne Kasten: jeder Knopf eine Mulde, der gewählte ist die Goldmasse (neu/goldtropfen.js) */
+body.nl .wahl2.nl-mitspur{position:relative;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;gap:6px;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.nl .wahl2.nl-mitspur>button{position:relative;z-index:1;border:0!important;background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.2))!important;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06)!important;transition:color .12s}
+body.nl .wahl2.nl-mitspur>button:not([aria-pressed="true"]):hover{background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.14))!important;color:#ffffff!important}
+body.nl .wahl2.nl-mitspur>button[aria-pressed="true"]{z-index:3;background:transparent!important;box-shadow:none!important;color:rgba(246,237,223,.82)!important}
+body.nl .wahl2.nl-mitspur>button[aria-pressed="true"].nl-da{color:#1a180c!important}
+body.nl .nl-filter.re-filter.nl-mitspur>button.nl-tab[aria-pressed="true"]:not(.nl-da){color:rgba(246,237,223,.82)}
+body.nl .nl-filter.re-filter.nl-mitspur>button.nl-tab[aria-pressed="true"]{background:transparent!important;box-shadow:none!important}
+
+/* Kopf gleitet beim Bereichswechsel zur neuen Höhe (reception.js ankunft): solange er gleitet, steht der Inhalt unten (die Reiter an der Unterkante), was nicht
+   in die Höhe passt, liegt oben unter der Kante des Kopfs */
+/* während des Gleitens hat der Inhalt schon die Höhe des neuen Kopfs (--nl-h1): die Schrift steht vom ersten Bild an dort, wo sie bleibt; früher lag sie
+   an der Unterkante und fiel am Ende 30 px zurück (Flackern, Robert 06.12.2026). Nur die Reiter gleiten von ihrer alten Lage zur neuen (reception.js gleiten). */
+.nl-held.nl-gleitet{align-content:start}
+
+/* Auftritt des Kopfs bei jedem Besuch einer Ansicht (Oberchat 06.12.2026: «titles roll from the mask, photos zoom about 1.08–1.12 to 1», jede Ansicht spielt ihn bei
+   jedem Besuch neu): der Titel rollt aus seiner Unterkante (Maske) hoch, das Foto zoomt von 110 % auf 100 %. Beim Wechsel beginnt beides, wenn der alte Inhalt weg ist
+   (0,24 s). Nur scale, translate und clip-path; Bewegung reduzieren: alles steht. */
+/* FLUESSIG.md (06.12.2026): die Maske steht still (clip-path am Titel, nie animiert), nur die Schrift darin steigt per translate; früher wurde der clip-path
+   in jedem Bild neu gezeichnet. Gleicher Weg, gleiche Dauer und Kurve. Der Wechsel beginnt nach 0,16 s, wenn die alte Schrift weg ist. */
+@keyframes nl-roll{from{translate:0 135%}}
+@keyframes nl-zoom{from{scale:1.05}}
+.nl-held .nl-h{clip-path:inset(-20% -4% -30% -4%)}
+.nl-h__i{display:block}
+.nl-held.nl-auftritt .nl-h__i{animation:nl-roll 1.4s cubic-bezier(.16,1,.3,1) var(--held-vor,.16s) backwards}
+.nl-held.nl-auftritt .nl-held__b{animation:nl-zoom .9s cubic-bezier(.16,1,.3,1) var(--held-vor,.16s) backwards}
+@media (prefers-reduced-motion:reduce){.nl-held.nl-auftritt .nl-h__i,.nl-held.nl-auftritt .nl-held__b{animation:none}}
+.wx-geist .nl-auftritt .nl-h__i,.wx-geist .nl-auftritt .nl-held__b{animation:none!important}
+/* Geist beim Wechsel: vom Kopf nur die Schrift, Rahmen und Foto bleiben stehen (der neue Kopf liegt darunter, FLUESSIG.md: nie nach Schwarz) */
+.wx-geist .wx-nur-schrift{background:none!important;border-color:transparent!important;box-shadow:none!important}
+.wx-geist .wx-nur-schrift::before,.wx-geist .wx-nur-schrift::after{content:none!important}
+/* Gleiten ohne Layout (reception.js gleiten): Foto und Verläufe stehen schon in der neuen Höhe, der Ausschnitt zeigt die gleitende Kante */
+.nl-held.nl-gleitet>.nl-held__b,.nl-held.nl-gleitet::before,.nl-held.nl-gleitet::after{bottom:auto;height:var(--nl-h1,100%)}
+/* Das Gold trägt seine Schrift auch unterwegs (Robert 06.12.2026, Safari): jeder Knopf und jede Zeile liegt über dem gleitenden Gold, nie verdeckt es eine
+   Beschriftung. Der gewählte Knopf ist durchsichtig (dunkle Schrift, sobald das Gold ihn deckt), bei den anderen scheint das Gold durch die Mulde, die Schrift bleibt hell */
+body.nl .nl-mitspur>:not(.nl-knopf),.nl-rail nav>a,.nl-rail .r-ur{z-index:3}
+
+/* Safari fror ein (Robert 06.12.2026): Blöcke unter dem Kopf werden erst gezeichnet, wenn sie in die Nähe des Bildes kommen */
+#ansicht>:not(.nl-held){content-visibility:auto;contain-intrinsic-size:auto 600px}
+
+/* Seitenleiste fest (Oberchat 06.12.2026, LEISTE-FEST.md; Vorlage Visitors b14561ad): ab 901 px steht die Leiste fest im Fenster, oben auf der Höhe des Inhalts,
+   unten 28 px über dem Fensterrand, und scrollt für sich (Scrollbalken unsichtbar). Ein Klick in der Leiste bewegt sie nie. Ihre Spalte im Raster bleibt frei. */
+@media (min-width:901px){
+  .nl-rail{position:fixed;z-index:5;align-self:stretch;margin:0;top:var(--nl-rand);bottom:28px;left:max(var(--nl-rand),calc(50% - 764px + var(--nl-rand)));width:280px;max-height:none;
+    overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;visibility:visible;opacity:1;transform:none}
+  .nl-rail::-webkit-scrollbar{display:none}
+  .nl-lay>.nl-main,.nl-lay>.nl-seite{grid-column:2;grid-row:1}
+}
+@media (min-width:1200px){
+  html.nl-leiste-zu .nl-rail{width:88px;overflow:visible}
+  html.nl-leiste-gleitet .nl-rail{transition:width .25s ease}
+}
+/* To the top (ZURUECK.md): letzte Zeile der Seitenleiste in der Schrift ihrer Einträge, Pfeil nach oben; erscheint ab 400 px gescrollt (html.nl-tief) */
+.nl-rail .nl-hochz{display:none;align-items:center;gap:12px;width:100%;margin-top:auto;padding:12px;border:0;border-radius:15px;background:none;color:var(--tx2);font:inherit;text-align:left;cursor:pointer;position:relative;transition:background-color .3s}
+html.nl-tief .nl-rail .nl-hochz{display:flex}
+/* die Einträge sind höher als das Fenster: der Rahmen (.nl-s6) scrollt für sich, «To the top» steht fest darunter am unteren Ende der Leiste,
+   nie über einem Eintrag (Prüfpunkt 47) */
+@media (min-width:901px){
+  .nl-rail{overflow:hidden}
+  .nl-rail>.nl-s6{flex:1 1 auto;min-height:0;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+  .nl-rail>.nl-s6::-webkit-scrollbar{display:none}
+  .nl-rail>.nl-hochz{flex:none;margin-top:10px}
+}
+@media (min-width:1200px){html.nl-leiste-zu .nl-rail,html.nl-leiste-zu .nl-rail>.nl-s6{overflow:visible}}
+.nl-rail .nl-hochz:hover{background:rgba(250,241,227,.06)}
+.nl-rail .nl-hochz:focus-visible{outline:1px solid var(--gold1);outline-offset:2px}
+.nl-rail .nl-hochz b{display:block;font-weight:500;font-size:15px;color:var(--tx);line-height:1.55}
+.nl-rail .nl-hochz .nl-ico{color:var(--gold1)}
+@media (min-width:1200px){html.nl-leiste-zu .nl-rail .nl-hochz{justify-content:center;gap:0;padding:12px 0}html.nl-leiste-zu .nl-rail .nl-hochz>span{display:none}}
+@media (max-width:900px){.nl-rail .nl-hochz{display:none!important}}
+/* schmal (bis 900 px): in der Kopfleiste neben dem Knopf «Tools»; auf Anleitung und Prüfseite in deren Kopfzeile */
+.nl-kopf__r{display:flex;align-items:center;gap:8px;flex:none}
+.nl-kopf__hoch,.nl-kopfhoch{display:none!important}
+@media (max-width:900px){html.nl-tief .nl-kopf__hoch{display:inline-flex!important}}
+/* Anleitung und Prüfseite: in der stehenden Kopfzeile an allen Breiten (Oberchat 06.12.2026) */
+html.nl-tief .nl-kopfhoch{display:inline-flex!important;align-items:center;gap:8px}
+.nl-kopfhoch svg{width:16px;height:16px;stroke:var(--gold1);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (max-width:520px){.nl-kopf__hoch{padding:0 11px}.nl-kopf__hoch>span,.nl-kopfhoch>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* «Back to …» in der Kennzeile (ZURUECK.md): rechts, gleiche Schrift, gold, Pfeil links, eine Zeile; am Handy eigene zweite Zeile */
+.nl-zk{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:var(--gold1);font:inherit;letter-spacing:inherit;text-transform:inherit;white-space:nowrap;cursor:pointer;position:static}
+.nl-zk svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nl-zk:hover span{text-decoration:underline;text-underline-offset:3px}
+.nl-zk:focus-visible{outline:1px solid var(--gold1);outline-offset:3px}
+/* reception-F20 (alle-050, 08.12.2026): «Back to …» steht rechts in der Kennzeile, auch am Handy; reicht der Platz nicht, rückt er in die nächste Zeile, dort ebenfalls rechts (früher am Handy immer eine eigene Zeile, links) */
+.nl-seite>.kopf .nl-zk{font-family:var(--mono);font-size:13px;letter-spacing:.15em;text-transform:uppercase}
+.nl-seite>.kopf .nl-zk{margin-left:22px}
+@media (max-width:700px){.nl-seite>.kopf{flex-wrap:wrap}.nl-seite>.kopf .nl-zk{flex-basis:100%;margin-left:0;order:9}}
+.nl-kopfhoch{align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border:0;border-radius:999px;background:none;box-shadow:inset 0 0 0 1px rgba(226,202,163,.5);color:inherit;font:500 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+html body .nl-kopfhoch{font:500 14px var(--sans);letter-spacing:0;text-transform:none;color:var(--tx);white-space:nowrap}
+@media (max-width:520px){.nl-kopfhoch{width:38px;padding:0}}
+/* Felder im Fenster in der Textschrift (Robert 06.12.2026: «da kann man diesen Text sehr schlecht lesen. Weil die Buchstaben so sind, wie sie sind»):
+   die Titelschrift blieb aus der Vorlage (studio.css .feld), lesbar wie «As it is written …» darunter */
+body.nl #fenster .feld input,body.nl #fenster .feld textarea{font:400 15.5px/1.5 var(--sans)}
+/* Inbox: Miniaturbild zum Thema statt Personenzeichen (Robert 06.12.2026), hochkant wie die Bilder der Questions, goldene Innenkante */
+body.nl .nl-env .nl-env__bild{width:76px;height:100px;border-radius:14px;align-self:center}
+/* Zeichen der Dienste gefüllt, ohne Kontur der Linien-Symbole */
+.nl-kanal .nl-ico--marke,.nl-kanal .nl-ico--marke *{fill:currentColor!important;stroke:none!important}
+.nl-kanal .nl-ico--marke{width:16px;height:16px}
+/* vier Wege in zwei gleich breiten Spalten (2+2), nie eine halb leere Reihe */
+.nl-kanal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.nl-kanal .nl-mono,.nl-kanal p{grid-column:1/-1}
+.nl-kanal>span:not(.nl-mono){justify-content:flex-start;min-width:0}
+/* «To the top» oben rechts (Oberchat 06.12.2026, Vorlage Menus .cg-oben/.cg-hoch). Ab 901 px eigene Kopfleiste über der Inhaltsspalte: steht oben, sobald 400 px
+   gescrollt sind (html.nl-tief), der Inhalt läuft darunter durch; sie nimmt im Fluss keinen Platz (Rand unten minus Höhe minus Abstand). Bis 900 px steht der Knopf
+   in der Kopfleiste .nl-kopf, die ab 400 px nicht mehr wegfährt. Schrift 14 px, 500; bis 520 px nur der Pfeil. Unten links in der Seitenleiste bleibt der Eintrag. */
+.nl-oben{display:none}
+html body .nl-oben__hoch,html body .nl-kopf__hoch{font-size:14px;font-weight:500}
+@media (min-width:901px){
+  .nl-oben{display:flex;position:sticky;top:0;z-index:40;align-items:center;gap:14px;height:62px;margin:0 0 -80px;padding:0 10px 0 24px;border-radius:0 0 22px 22px;
+    background-color:rgba(18,17,10,.97);background-image:linear-gradient(170deg,#1e1c13,#12110a 60%,#0f0e08);border:1px solid rgba(230,209,174,.3);border-top:0;
+    box-shadow:0 20px 40px -30px rgba(0,0,0,.9);visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
+  html.nl-tief .nl-oben{visibility:visible;opacity:1;transform:none;transition:opacity .25s ease,transform .25s ease,visibility 0s}
+  .nl-oben__t{flex:1;min-width:0;display:flex;align-items:center;gap:9px;font:400 13px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:rgba(246,237,223,.62)}
+  .nl-oben__t>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nl-oben__hoch{height:42px}
+}
+/* bis 900 px: html{overflow-x:clip} aus studio/studio.css (Vorlage) machte body zum eigenen Scroll-Kasten, die Kopfleiste lief mit dem Inhalt weg statt oben
+   zu stehen; ohne die Regel klemmt body (overflow-x:hidden) die Breite für das ganze Fenster, die Kopfleiste steht oben */
+@media (max-width:900px){html{overflow-x:visible}}
+/* reception-N10 (Entscheidung Robert 08.12.2026, Karte 1): die Kopfleiste mit «To the top» gleitet auch tief unten beim Runterscrollen weg und kommt beim Hochscrollen wieder (vorher blieb sie ab 400 px stehen) */
+@media (prefers-reduced-motion:reduce){.nl-oben{transform:none!important}}
+/* Prüfung 07.12.2026 reception-F22 (Korrekturliste alle-089): unter den Reitern im Kopf der Ansichten stand ein leerer Streifen von rund 90 px (Innenabstand
+   des Kopfs 56 px plus 30 px der Schriftspalte). Unten bleibt nur der Abstand der Schriftspalte, die Reiter schliessen die Karte ab. */
+.nl-held--klein.wo-sb{padding-bottom:0}
+
+/* Prüfung 07.12.2026 reception-F44: das Hintergrundfoto liegt nach dem Laden nur in .nl-bg (der body verliert sein festes Foto über body.bu.re.nl);
+   .nl-bg bekommt eine eigene Ebene, damit der Browser es beim Scrollen nicht neu malt */
+body.nl .nl-bg{transform:translateZ(0);contain:strict}
+/* Prüfung 07.12.2026 reception-F61: die Tipp-Punkte hüpfen nur, solange ihre Blase zu sehen ist (früher endlos weiter, auch eingeklappt); die Blase selbst
+   wächst und schrumpft wie bisher. Die 7-s-Läufe des Wegs halten ausserhalb des Bildes an (nl-weg-pause). */
+.nl-ghtippt i{animation:nl-ghhupf .8s 1 both;animation-delay:calc(var(--i) * 1.1s + .3s)}
+.nl-ghtippt i:nth-child(2){animation-delay:calc(var(--i) * 1.1s + .45s)}.nl-ghtippt i:nth-child(3){animation-delay:calc(var(--i) * 1.1s + .6s)}
+/* Prüfung 07.12.2026 reception-F08 (und F07): kleine Blöcke (Zwischentitel, Suche, Filter, Zahlen, Knopfzeile) werden gleich gezeichnet; die grossen warten wie bisher,
+   aber mit ihrer gemessenen Höhe als Platzhalter statt 600 px für jeden Block. Die Seite ist so vor dem ersten Scrollen fast so hoch wie danach, der Rollbalken springt nicht.
+   Gemessen in WebKit bei 1440 und 390 mit den Beispielen; einmal gezeichnet, merkt sich der Browser die echte Höhe (auto). */
+/* Der kurze Weg bekommt seine echte Höhe schon vor dem Auftritt. So bleibt kein Platzhalter vor dem Wissen stehen. */
+#ansicht>:is(.nl-stitel,.nl-gweg,.wi-such,.filter,.re-zahlen,.so-chat__kn,.re-filter){content-visibility:visible;contain-intrinsic-size:none}
+#ansicht>.nl-gw{contain-intrinsic-size:auto 590px}#ansicht>.nl-gwis{contain-intrinsic-size:auto 435px}
+#ansicht>.nl-gunten{contain-intrinsic-size:auto 390px}#ansicht>.re-eingang{contain-intrinsic-size:auto 1390px}#ansicht>.re-nliste{contain-intrinsic-size:auto 1215px}
+#ansicht>.wi-oben{contain-intrinsic-size:auto 440px}#ansicht>.sb-verlauf{contain-intrinsic-size:auto 220px}#ansicht>#w-ergebnis{contain-intrinsic-size:auto 510px}
+#ansicht>.sb-t{contain-intrinsic-size:auto 410px}#ansicht>.re-gr{contain-intrinsic-size:auto 220px}#ansicht>.so-chat{contain-intrinsic-size:auto 1010px}
+@media (max-width:900px){
+  #ansicht>.nl-gw{contain-intrinsic-size:auto 1510px}#ansicht>.nl-gwis{contain-intrinsic-size:auto 1460px}
+  #ansicht>.nl-gunten{contain-intrinsic-size:auto 1165px}#ansicht>.re-eingang{contain-intrinsic-size:auto 2655px}#ansicht>.re-nliste{contain-intrinsic-size:auto 3200px}
+  #ansicht>.wi-oben{contain-intrinsic-size:auto 920px}#ansicht>.sb-verlauf{contain-intrinsic-size:auto 535px}#ansicht>#w-ergebnis{contain-intrinsic-size:auto 380px}
+  #ansicht>.sb-t{contain-intrinsic-size:auto 650px}#ansicht>.re-gr{contain-intrinsic-size:auto 380px}#ansicht>.so-chat{contain-intrinsic-size:auto 1540px}
+}
+/* Prüfung 07.12.2026 reception-F23 und reception-N6: der Stand der Karte («Reply ready», «Read») steht unter dem Text statt daneben, auf jeder Breite
+   (vorher bei 1440 neben dem Text: «YESTERDA Y», «PLAYGROU ND», gekürzte Frage, die ganze Reihe höher). Die Frage hat die ganze Breite neben dem Bild,
+   Wörter werden nie getrennt, jede Karte ist gleich gebaut. */
+body.nl .nl-env.re-a{display:grid!important;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;row-gap:10px;align-items:start}
+body.nl .nl-env.re-a .nl-env__bild{grid-row:1 / span 2;align-self:center}
+body.nl .nl-env.re-a .nl-lzt{grid-column:2;min-width:0}
+body.nl .nl-env.re-a .nl-lzt b,body.nl .nl-env.re-a .nl-lzt small{overflow-wrap:normal;word-break:normal;hyphens:manual}
+body.nl .nl-env.re-a .nl-neu{grid-column:2;justify-self:start}
+/* Prüfung 07.12.2026, reception-F09 (alle-094): am Handy ist die Kopfleiste deckend, nichts scheint durch; der Ansichtsname hat höchstens zwei Zeilen
+   (Zusammenführung 08.12.2026 mit reception-F07), damit die Kopfleiste beim Reiterwechsel gleich hoch bleibt. */
+@media (max-width:900px){
+  body .nl-kopf{background:linear-gradient(180deg,#0d0d09,#121009)}
+  body .nl-kopf__t{flex:1 1 auto;min-width:0}
+  body .nl-kopf__t i{overflow:hidden;max-width:100%;line-height:1.25;max-height:2.5em}
+}
+/* Prüfung 07.12.2026 reception-F07 (Rest bei 390): der Ansichtsname in der Kopfleiste hat am Handy immer Platz für zwei Zeilen. Vorher wuchs die Leiste beim Wechsel
+   zu «How the chat works» oder «What the chat knows» von 66 auf 82 px und alles darunter rückte nach unten. */
+@media (max-width:700px){.nl-kopf__t i{display:flex;align-items:center;justify-content:center;min-height:2.5em}}
+/* Nachprüfung 08.12.2026, reception-N7 (alle-119): seit die Leiste seitlich nicht mehr schiebt, schnitt sie das Namensschild des Einklapp-Knopfs ab.
+   Beim Zeigen steht das Schild fest im Fenster an seiner gewohnten Stelle neben dem Knopf; es ragt so nicht in die Leiste und macht sie nicht breiter. */
+html body .nl-klapp.nl-klapp:is(:hover,:focus-visible)::after{position:fixed;inset:auto;justify-self:start;align-self:start;margin:15px 0 0 48px;transform:translateY(-50%)}
+/* reception-F07 Rest 390 (08.12.2026): Die Zeile unter «Guests» nimmt die volle Breite der Mitte ein, der Text steht darin mittig. So bleibt ihr Kasten beim Wechsel der Ansicht an seinem Platz. */
+@media (max-width:700px){body .nl-kopf__t i{align-self:stretch;text-align:center}}
+
+/* reception-N8 (Robert 08.12.2026): unter 520 px steht «Control panel» in der Kopfleiste nur als Pfeil; der Name bleibt für Vorleser im Knopf */
+@media (max-width:520px){#kopf .nl-kopf__zp{width:38px;padding:0;justify-content:center;flex:none}#kopf .nl-kopf__zp>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+/* reception-N12: Band «Test data» unter dem Kopf jeder Ansicht, Gestalt wie in Visitors (registre/look.css .vx .bsp-band) */
+.re-bsp-band{position:relative;margin:0 0 22px;padding:16px 22px 16px 60px;border-radius:999px;background:linear-gradient(150deg,rgba(230,209,174,.18),rgba(146,125,80,.1));color:var(--tx2);box-shadow:inset 0 0 0 1px rgba(230,209,174,.38);font-size:14px;line-height:1.45}
+.re-bsp-band::before{content:'T';position:absolute;left:18px;top:50%;margin-top:-13px;width:26px;height:26px;border-radius:50%;line-height:26px;text-align:center;font:500 13px/26px var(--mono);background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c}
+.re-bsp-band b{color:var(--gold1);font-weight:500}
+@media (max-width:900px){.re-bsp-band{border-radius:22px}}
+/* reception-N13: nach Zurück oder Vor des Browsers kein Einschweben des Inhalts (die Seite wartet ganz, studio/auftakt.js, und steht dann in einem Bild da) */
+html.nl-zurueck{background:#0d0d09}
+html.nl-zurueck .nl-main{animation:none!important}
+
+/* KINILAW 11.12.2026: Titel auf Deutsch («Anfragen & Chat») in Archivo Expanded ist breiter als «Guests»; er bricht nach «Anfragen &» um, statt über den Rand zu laufen */
+.nl-held--start .nl-h{font-size:min(120px,14.5cqi);line-height:1.02}
+@media (max-width:700px){.nl-held--start .nl-h{font-size:min(64px,15cqi)}}
+@media (max-width:450px){.nl-held--start .nl-wkst{grid-template-columns:minmax(0,1fr);justify-items:start}}
+/* KINILAW 11.12.2026: deutsche Knöpfe im Kopf der Übersicht sind breiter und reichen unter die Gast-Spalte; die Spalte steht darum etwas höher, damit «Der Chat, wie ihn ein Gast sieht» nie auf «Veröffentlichen» liegt */
+@media (min-width:1181px){.nl-held--start .nl-ghchat{margin-bottom:72px}}
+/* KINILAW 11.12.2026: «Beispiel · Hinzugefügt am 10. Dez. 2026» ist länger als «Example · Added 10 Dec 2026»; die Kopfzeile der Antwortkarte darf umbrechen */
+body.nl .re-n__kopf{white-space:normal;flex-wrap:wrap;text-align:center;letter-spacing:.16em}
+
+.re-nliste:not(.re-nliste--bsp){grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px) and (max-width:900px), (min-width:1100px) and (max-width:1360px){
+  .re-nliste:not(.re-nliste--bsp){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .re-nliste:not(.re-nliste--bsp)>:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media (min-width:1361px){
+  .re-nliste:not(.re-nliste--bsp){grid-template-columns:repeat(6,minmax(0,1fr))}
+  .re-nliste:not(.re-nliste--bsp)>*{grid-column:span 2}
+  .re-nliste:not(.re-nliste--bsp)>:nth-last-child(2):nth-child(3n+1),
+  .re-nliste:not(.re-nliste--bsp)>:last-child:nth-child(3n+2){grid-column:span 3}
+  .re-nliste:not(.re-nliste--bsp)>:last-child:nth-child(3n+1){grid-column:1/-1}
+}
+
+/* Fehlerjagd 13.12.2026: ohne Daten (Startfehler) keine leere Leiste unter dem Band */
+#leiste:empty{display:none}
+
+/* TIDE Titelgrösse (Robert 15.12.2026): ein Mass für den Haupttitel aller Werkzeuge, 100 px bei 1440, im selben Verhältnis bei anderen Breiten, nie unter 52 px (390). */
+html body .nl-held:not(.nl-held--klein) .nl-h.nl-h{font-size:max(52px, 6.9444vw)!important}

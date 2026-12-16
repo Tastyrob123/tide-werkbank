@@ -1,0 +1,80 @@
+{
+ "quelle": "bau.py aus fundus/fundus.json (Sticker-Elemente des Markenbuchs TIDE)",
+ "bereiche": [
+  {
+   "id": "marke",
+   "gruppe": "sticker",
+   "name": "Siegel und Sticker aus dem Markenbuch",
+   "format": "rund Ø 96 mm (Beispiel) · sieben Sticker",
+   "satz": "Das Siegel TIDE · Boutique Hotel mit der Welle, Hamburg · Övelgönne mit den Koordinaten, dazu die Tide, der Steg aus Teak, die HADAG-Fähre 62, die Himmelsleiter und die 32 Zimmer.",
+   "wozu": "Gebaut wie das Siegel des Markenbuchs: Grund, Doppelring, Umschrift oben und unten, in der Mitte die Welle, der Schriftzug oder die Raute.",
+   "pdf": "/tide-werkbank/werkzeuge/_werkzeuge/sticker/haus/pdf/tide-sticker-marke.pdf",
+   "sticker": [
+    {
+     "element": "siegel",
+     "bild": "haus/vorbild/siegel.webp",
+     "namen": {
+      "oben": "TIDE · BOUTIQUE HOTEL",
+      "unten": "ÖVELGÖNNE · HAMBURG",
+      "mitte": "Zeichen Welle"
+     }
+    },
+    {
+     "element": "sticker-hamburg",
+     "bild": "haus/vorbild/sticker-hamburg.webp",
+     "namen": {
+      "oben": "HAMBURG · ÖVELGÖNNE",
+      "unten": "53°33' N · 10°00' E",
+      "mitte": "Schriftzug TIDE"
+     }
+    },
+    {
+     "element": "sticker-tide",
+     "bild": "haus/vorbild/sticker-tide.webp",
+     "namen": {
+      "oben": "ZWEIMAL AM TAG",
+      "unten": "RUND 3,6 METER",
+      "mitte": "Zeichen Welle"
+     }
+    },
+    {
+     "element": "sticker-steg",
+     "bild": "haus/vorbild/sticker-steg.webp",
+     "namen": {
+      "oben": "STEG AUS TEAK",
+      "unten": "80 METER IN DIE ELBE",
+      "mitte": "Raute"
+     }
+    },
+    {
+     "element": "sticker-faehre",
+     "bild": "haus/vorbild/sticker-faehre.webp",
+     "namen": {
+      "oben": "HADAG-FÄHRE 62",
+      "unten": "NEUMÜHLEN · ÖVELGÖNNE",
+      "mitte": "Zeichen Welle"
+     }
+    },
+    {
+     "element": "sticker-treppe",
+     "bild": "haus/vorbild/sticker-treppe.webp",
+     "namen": {
+      "oben": "HIMMELSLEITER",
+      "unten": "126 STUFEN",
+      "mitte": "Raute"
+     }
+    },
+    {
+     "element": "sticker-zimmer",
+     "bild": "haus/vorbild/sticker-zimmer.webp",
+     "namen": {
+      "oben": "32 ZIMMER",
+      "unten": "BLICK AUF DIE ELBE",
+      "mitte": "Schriftzug TIDE"
+     }
+    }
+   ],
+   "quelle": "Markenbuch TIDE marke/buch/_bau/logo.py (STICKER, Siegel) · fundus/elemente"
+  }
+ ]
+}

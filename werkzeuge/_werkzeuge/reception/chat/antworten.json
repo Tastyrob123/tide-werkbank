@@ -1,0 +1,1257 @@
+{
+ "haus": "TIDE",
+ "start": "Zimmer und Preise, die drei Restaurants, die Bar am Steg, das Spa und die Anreise.",
+ "stand": "2026-12-13T07:58:22+01:00",
+ "kontakt": {},
+ "antworten": [
+  {
+   "id": "f:haus",
+   "bereich": "Das Haus",
+   "frage": "TIDE",
+   "antwort": "TIDE steht am Elbstrand von Övelgönne. Alle 32 Zimmer sehen auf die Elbe, ein Steg aus Teak führt 80 Meter ins Wasser zu vier Steghäusern und der Bar.",
+   "woerter": [
+    "tide",
+    "hotel",
+    "haus",
+    "über",
+    "was",
+    "konzept",
+    "boutique",
+    "about",
+    "concept"
+   ],
+   "link": {
+    "text": "Startseite",
+    "href": "/tide-werkbank/werkzeuge/index.html"
+   }
+  },
+  {
+   "id": "f:bau",
+   "bereich": "Das Haus",
+   "frage": "Ein langes, flaches Haus",
+   "antwort": "Das Hotel steht auf einer der alten Werftflächen am Strand. Es hat drei Geschosse, ist 140 Meter lang und richtet jede Glasfront zur Elbe.",
+   "woerter": [
+    "gebäude",
+    "geschosse",
+    "stockwerke",
+    "etagen",
+    "stock",
+    "lang",
+    "gross",
+    "werft",
+    "werftfläche",
+    "glasfront",
+    "building",
+    "floors",
+    "shipyard"
+   ]
+  },
+  {
+   "id": "f:bauweise",
+   "bereich": "Das Haus",
+   "frage": "Bauweise und Einrichtung",
+   "antwort": "Bauweise und Einrichtung kommen aus Siargao, der Surfinsel der Philippinen: Kalkputz mit Sand vom Ufer, Teak, Reet und Geflecht aus Pandanus.",
+   "woerter": [
+    "bauweise",
+    "einrichtung",
+    "material",
+    "materialien",
+    "stil",
+    "design",
+    "siargao",
+    "philippinen",
+    "teak",
+    "reet",
+    "pandanus",
+    "kalkputz",
+    "interior",
+    "materials"
+   ]
+  },
+  {
+   "id": "f:gastgeber",
+   "bereich": "Das Haus",
+   "frage": "Wer das Haus führt",
+   "antwort": "Das Haus führen eine Bootsbauerin aus Hamburg und ein Surflehrer aus General Luna auf Siargao.",
+   "woerter": [
+    "gastgeber",
+    "gastgeberin",
+    "führen",
+    "führt",
+    "leitet",
+    "inhaber",
+    "besitzer",
+    "eigentümer",
+    "wer",
+    "bootsbauerin",
+    "surflehrer",
+    "owner",
+    "host",
+    "hosts",
+    "who"
+   ],
+   "braucht": [
+    "gastgeber",
+    "gastgeberin",
+    "führen",
+    "führt",
+    "leitet",
+    "inhaber",
+    "besitzer",
+    "eigentümer",
+    "bootsbauerin",
+    "surflehrer",
+    "owner",
+    "owners",
+    "host",
+    "hosts"
+   ]
+  },
+  {
+   "id": "f:tide",
+   "bereich": "Das Haus",
+   "frage": "Die Tide",
+   "antwort": "Zweimal am Tag steigt und fällt die Elbe um rund 3,6 Meter.",
+   "woerter": [
+    "tide",
+    "ebbe",
+    "flut",
+    "gezeiten",
+    "wasserstand",
+    "niedrigwasser",
+    "hochwasser",
+    "name",
+    "heisst",
+    "tides",
+    "low",
+    "high"
+   ],
+   "braucht": [
+    "tide",
+    "ebbe",
+    "flut",
+    "gezeiten",
+    "wasserstand",
+    "niedrigwasser",
+    "hochwasser",
+    "tides"
+   ]
+  },
+  {
+   "id": "f:anfrage",
+   "bereich": "Das Haus",
+   "frage": "Anfrage an das Haus",
+   "antwort": "Ein Zimmer, ein Tisch in einem der drei Restaurants oder eine Nachricht an das Haus.",
+   "woerter": [
+    "anfrage",
+    "anfragen",
+    "nachricht",
+    "schreiben",
+    "formular",
+    "reservieren",
+    "reservierung",
+    "tisch",
+    "inquiry",
+    "message",
+    "form",
+    "reserve",
+    "reservation"
+   ],
+   "link": {
+    "text": "Zur Anfrage",
+    "href": "/tide-werkbank/werkzeuge/kontakt.html"
+   }
+  },
+  {
+   "id": "f:zimmer",
+   "bereich": "Zimmer",
+   "frage": "Die Zimmer",
+   "antwort": "18 Elbzimmer, 8 Strandzimmer, 4 Steghäuser über dem Wasser und 2 Lotsensuiten im obersten Geschoss. Jedes sieht auf die Elbe und die Schiffe zum Hafen.",
+   "woerter": [
+    "zimmer",
+    "zimmerarten",
+    "zimmerart",
+    "schlafen",
+    "übernachten",
+    "übernachtung",
+    "blick",
+    "aussicht",
+    "elbblick",
+    "rooms",
+    "room",
+    "view",
+    "stay"
+   ],
+   "link": {
+    "text": "Die Zimmer",
+    "href": "/tide-werkbank/werkzeuge/zimmer.html"
+   }
+  },
+  {
+   "id": "f:elbzimmer",
+   "bereich": "Zimmer",
+   "frage": "Elbzimmer",
+   "antwort": "Erstes und zweites Geschoss · 18 Zimmer · 38 m² · Glasfront über die ganze Breite, Balkon mit Teakdeck, das Bett zum Fenster gestellt, freistehende Wanne am Glas. Beispielpreis ab 390 € je Nacht für zwei Personen mit Frühstück",
+   "woerter": [
+    "elbzimmer",
+    "balkon",
+    "wanne",
+    "badewanne",
+    "glasfront",
+    "bett",
+    "balcony",
+    "bathtub"
+   ],
+   "link": {
+    "text": "Die Zimmer",
+    "href": "/tide-werkbank/werkzeuge/zimmer.html"
+   }
+  },
+  {
+   "id": "f:strandzimmer",
+   "bereich": "Zimmer",
+   "frage": "Strandzimmer",
+   "antwort": "Erdgeschoss · 8 Zimmer · 46 m² · Terrasse direkt auf dem Sand, Aussendusche aus Messing, Kopfteil aus Banig-Geflecht, Schiebeläden aus Capiz vor dem Glas. Beispielpreis ab 480 € je Nacht für zwei Personen mit Frühstück",
+   "woerter": [
+    "strandzimmer",
+    "strand",
+    "terrasse",
+    "sand",
+    "erdgeschoss",
+    "aussendusche",
+    "dusche",
+    "beach",
+    "terrace",
+    "shower"
+   ],
+   "link": {
+    "text": "Die Zimmer",
+    "href": "/tide-werkbank/werkzeuge/zimmer.html"
+   }
+  },
+  {
+   "id": "f:steghaus",
+   "bereich": "Zimmer",
+   "frage": "Steghaus",
+   "antwort": "Am Ende des Stegs · 4 Häuser · 72 m² · Am Ende des Stegs auf Pfählen über dem Wasser, unter Reet. Terrasse mit beheiztem Becken, Glasboden im Wohnraum, bei Niedrigwasser sieht man den Grund. Beispielpreis ab 950 € je Nacht für zwei Personen mit Frühstück",
+   "woerter": [
+    "steghaus",
+    "steghäuser",
+    "pfählen",
+    "wasser",
+    "glasboden",
+    "becken",
+    "pool",
+    "beheizt",
+    "reet",
+    "overwater",
+    "villa",
+    "stilt"
+   ],
+   "link": {
+    "text": "Die Zimmer",
+    "href": "/tide-werkbank/werkzeuge/zimmer.html"
+   }
+  },
+  {
+   "id": "f:lotsensuite",
+   "bereich": "Zimmer",
+   "frage": "Lotsensuite",
+   "antwort": "Oberstes Geschoss · 2 Suiten · 110 m² · Oberstes Geschoss, Fenster nach drei Seiten: elbaufwärts zum Hafen, elbabwärts nach Blankenese. Dachterrasse, eigene Sauna, Fernglas am Fenster. Beispielpreis ab 1.800 € je Nacht für zwei Personen mit Frühstück",
+   "woerter": [
+    "lotsensuite",
+    "lotsensuiten",
+    "suite",
+    "suiten",
+    "dachterrasse",
+    "fernglas",
+    "blankenese",
+    "grösste",
+    "rooftop"
+   ],
+   "link": {
+    "text": "Die Zimmer",
+    "href": "/tide-werkbank/werkzeuge/zimmer.html"
+   }
+  },
+  {
+   "id": "f:preise",
+   "bereich": "Zimmer",
+   "frage": "Zimmer und Preise",
+   "antwort": "Beispielpreise je Nacht für zwei Personen mit Frühstück.\n- Elbzimmer: 38 m² · 18 Zimmer · ab 390 €\n- Strandzimmer: 46 m² · 8 Zimmer · ab 480 €\n- Steghaus: 72 m² · 4 Häuser · ab 950 €\n- Lotsensuite: 110 m² · 2 Suiten · ab 1.800 €",
+   "woerter": [
+    "preis",
+    "preise",
+    "kosten",
+    "kostet",
+    "kosta",
+    "teuer",
+    "günstig",
+    "euro",
+    "nacht",
+    "übernachtung",
+    "inklusive",
+    "price",
+    "prices",
+    "cost",
+    "rate",
+    "rates",
+    "night"
+   ],
+   "link": {
+    "text": "Die Zimmer",
+    "href": "/tide-werkbank/werkzeuge/zimmer.html"
+   }
+  },
+  {
+   "id": "f:anfrage-zimmer",
+   "bereich": "Zimmer",
+   "frage": "Ein Zimmer anfragen",
+   "antwort": "Anreise, Nächte und Zimmerart wählen Sie im Formular.",
+   "woerter": [
+    "buchen",
+    "buchung",
+    "anfragen",
+    "anfrage",
+    "reservieren",
+    "verfügbar",
+    "frei",
+    "formular",
+    "nächte",
+    "book",
+    "booking",
+    "availability",
+    "available"
+   ],
+   "link": {
+    "text": "Zur Anfrage",
+    "href": "/tide-werkbank/werkzeuge/kontakt.html"
+   }
+  },
+  {
+   "id": "f:licht-abend",
+   "bereich": "Zimmer",
+   "frage": "Licht am Abend",
+   "antwort": "Die Sonne geht elbabwärts unter. Danach brennen Leuchten in Sitzhöhe mit 2.700 Kelvin, an der Decke hängen keine Strahler. Am Steg stehen Laternen alle zehn Meter.",
+   "woerter": [
+    "licht",
+    "abend",
+    "sonnenuntergang",
+    "leuchten",
+    "lampen",
+    "laternen",
+    "light",
+    "evening",
+    "sunset",
+    "lamps"
+   ],
+   "braucht": [
+    "licht",
+    "leuchten",
+    "lampen",
+    "kelvin",
+    "strahler",
+    "laternen",
+    "light",
+    "lamps"
+   ]
+  },
+  {
+   "id": "f:licht-nacht",
+   "bereich": "Zimmer",
+   "frage": "In der Nacht",
+   "antwort": "Schiffe und Terminal gegenüber sind die ganze Nacht beleuchtet. Die Zimmer haben gefütterte Leinenvorhänge zum Verdunkeln und Leselampen an Messingarmen.",
+   "woerter": [
+    "nacht",
+    "dunkel",
+    "verdunkeln",
+    "verdunkelung",
+    "vorhänge",
+    "vorhang",
+    "schlafen",
+    "ruhig",
+    "leselampe",
+    "dark",
+    "curtains",
+    "blackout",
+    "sleep"
+   ],
+   "braucht": [
+    "dunkel",
+    "verdunkeln",
+    "verdunkelung",
+    "vorhänge",
+    "vorhang",
+    "leselampe",
+    "leselampen",
+    "beleuchtet",
+    "dark",
+    "curtains",
+    "blackout"
+   ]
+  },
+  {
+   "id": "f:baeder",
+   "bereich": "Zimmer",
+   "frage": "Bäder aus Naturstein",
+   "antwort": "An den Wänden Kalkputz mit Sand vom Ufer, er nimmt Feuchtigkeit auf und gibt sie wieder ab. Tücher und Bettwäsche aus ungefärbtem Leinen.\n- Zwei Steinbecken vor dem Fenster zur Elbe.\n- Waschtisch aus Fels mit Lichtfuge.\n- Dusche aus Naturstein.",
+   "woerter": [
+    "bad",
+    "bäder",
+    "badezimmer",
+    "naturstein",
+    "leinen",
+    "bettwäsche",
+    "handtücher",
+    "tücher",
+    "bathroom",
+    "linen",
+    "towels"
+   ],
+   "braucht": [
+    "bad",
+    "bäder",
+    "badezimmer",
+    "naturstein",
+    "leinen",
+    "bettwäsche",
+    "handtücher",
+    "tücher",
+    "waschtisch",
+    "bathroom",
+    "linen",
+    "towels"
+   ]
+  },
+  {
+   "id": "f:restaurants",
+   "bereich": "Restaurants",
+   "frage": "Drei Restaurants",
+   "antwort": "KINILAW, MARISMA und ARVE kochen im Haus, jedes mit eigener Küche: roher Fisch aus Nord- und Ostsee, Tapas an der Marmortheke, ein Menü am Abend zwischen Arvenholz.",
+   "woerter": [
+    "restaurant",
+    "restaurants",
+    "essen",
+    "küche",
+    "abendessen",
+    "speisen",
+    "gastronomie",
+    "restaurant",
+    "food",
+    "dinner",
+    "eat",
+    "dining"
+   ],
+   "link": {
+    "text": "Restaurants",
+    "href": "/tide-werkbank/werkzeuge/restaurants.html"
+   }
+  },
+  {
+   "id": "f:kinilaw",
+   "bereich": "Restaurants",
+   "frage": "KINILAW",
+   "antwort": "KINILAW. Philippinisch. Roher Fisch aus Nord- und Ostsee, mariniert mit Calamansi, Kokosessig und Kokosmilch, angerichtet in weiten Steinzeugschalen. Tische unter den Arkaden, im Sommer auch auf dem Sand.",
+   "woerter": [
+    "kinilaw",
+    "philippinisch",
+    "philippinen",
+    "roh",
+    "roher",
+    "fisch",
+    "calamansi",
+    "kokos",
+    "arkaden",
+    "filipino",
+    "raw",
+    "fish"
+   ],
+   "link": {
+    "text": "Zu KINILAW",
+    "href": "/tide-werkbank/werkzeuge/restaurants.html"
+   }
+  },
+  {
+   "id": "f:kinilaw-karte",
+   "bereich": "Restaurants",
+   "frage": "Die Karte von KINILAW",
+   "antwort": "Auf der Karte:\n- CLOUD 9: Tuba\n- JACKING HORSE: Sinuglaw\n- ÖVELGÖNNE: Gata\n- LANDUNGSBRÜCKEN: Kilawen\n- ROCK ISLAND: Puso\n- TUASON: Kurat",
+   "woerter": [
+    "karte",
+    "speisekarte",
+    "gerichte",
+    "gericht",
+    "kinilaw",
+    "menu",
+    "dishes"
+   ],
+   "link": {
+    "text": "Zu KINILAW",
+    "href": "/tide-werkbank/werkzeuge/restaurants.html"
+   }
+  },
+  {
+   "id": "f:kinilaw-namen",
+   "bereich": "Restaurants",
+   "frage": "Die Namen der Gerichte",
+   "antwort": "Die Gerichte heissen nach Orten auf Siargao und in Hamburg, von CLOUD 9 bis ÖVELGÖNNE.",
+   "woerter": [
+    "namen",
+    "name",
+    "heissen",
+    "heisst",
+    "benannt",
+    "names",
+    "called"
+   ],
+   "braucht": [
+    "namen",
+    "name",
+    "heissen",
+    "heisst",
+    "benannt",
+    "names",
+    "called"
+   ]
+  },
+  {
+   "id": "f:marisma",
+   "bereich": "Restaurants",
+   "frage": "MARISMA",
+   "antwort": "MARISMA. Spanisch. Spanisch für das Marschland am Meer, das die Tide überflutet. Tapas an einer langen Theke aus Marmor: Jamón ibérico vom Messer, Gambas al ajillo, Pulpo, Croquetas, dazu Sherry aus dem Fass.",
+   "woerter": [
+    "marisma",
+    "spanisch",
+    "spanien",
+    "tapas",
+    "theke",
+    "jamón",
+    "jamon",
+    "gambas",
+    "pulpo",
+    "croquetas",
+    "sherry",
+    "spanish"
+   ],
+   "link": {
+    "text": "Zu MARISMA",
+    "href": "/tide-werkbank/werkzeuge/restaurants.html"
+   }
+  },
+  {
+   "id": "f:marisma-raum",
+   "bereich": "Restaurants",
+   "frage": "Der Raum von MARISMA",
+   "antwort": "Räuchereiche, Terrakotta, grüne Fliesen.",
+   "woerter": [
+    "raum",
+    "einrichtung",
+    "fliesen",
+    "terrakotta",
+    "räuchereiche",
+    "marisma",
+    "room",
+    "interior"
+   ],
+   "braucht": [
+    "raum",
+    "räume",
+    "einrichtung",
+    "fliesen",
+    "terrakotta",
+    "räuchereiche",
+    "aussehen",
+    "room",
+    "interior"
+   ]
+  },
+  {
+   "id": "f:arve",
+   "bereich": "Restaurants",
+   "frage": "ARVE",
+   "antwort": "ARVE. Schweiz. Sieben Tische, ein Menü am Abend, Käsewagen mit Gruyère und Tête de Moine, Weine vom Genfersee und aus dem Wallis, Schokolade zum Schluss.",
+   "woerter": [
+    "arve",
+    "schweiz",
+    "schweizer",
+    "menü",
+    "käse",
+    "käsewagen",
+    "gruyère",
+    "gruyere",
+    "wein",
+    "weine",
+    "schokolade",
+    "swiss",
+    "cheese",
+    "wine"
+   ],
+   "link": {
+    "text": "Zu ARVE",
+    "href": "/tide-werkbank/werkzeuge/restaurants.html"
+   }
+  },
+  {
+   "id": "f:arve-name",
+   "bereich": "Restaurants",
+   "frage": "Der Name ARVE",
+   "antwort": "Benannt nach der Arve, der Zirbelkiefer der Alpen; ihr Holz täfelt den Raum.",
+   "woerter": [
+    "arve",
+    "name",
+    "benannt",
+    "zirbe",
+    "zirbelkiefer",
+    "holz",
+    "alpen",
+    "raum",
+    "pine",
+    "wood"
+   ],
+   "braucht": [
+    "name",
+    "heisst",
+    "benannt",
+    "zirbe",
+    "zirbelkiefer",
+    "arvenholz",
+    "named",
+    "pine"
+   ]
+  },
+  {
+   "id": "f:fruehstueck",
+   "bereich": "Restaurants",
+   "frage": "Frühstück auf der Strandterrasse",
+   "antwort": "Zum Frühstück gibt es Franzbrötchen. Vor dem Tisch fahren die Schiffe zum Hafen.",
+   "woerter": [
+    "frühstück",
+    "frühstücken",
+    "franzbrötchen",
+    "strandterrasse",
+    "morgens",
+    "breakfast"
+   ],
+   "link": {
+    "text": "Restaurants",
+    "href": "/tide-werkbank/werkzeuge/restaurants.html"
+   },
+   "braucht": [
+    "frühstück",
+    "frühstücken",
+    "franzbrötchen",
+    "breakfast"
+   ]
+  },
+  {
+   "id": "f:bar",
+   "bereich": "Bar am Steg",
+   "frage": "Die Bar am Steg",
+   "antwort": "Unter Reet am Ende des Stegs, 80 Meter draussen auf der Elbe. 24 Plätze an einem Tresen aus Teak, geöffnet von 16 Uhr bis Mitternacht.",
+   "woerter": [
+    "bar",
+    "tresen",
+    "plätze",
+    "sitzplätze",
+    "reet",
+    "steg",
+    "drink",
+    "drinks",
+    "seats"
+   ],
+   "link": {
+    "text": "Zur Bar",
+    "href": "/tide-werkbank/werkzeuge/bar.html"
+   }
+  },
+  {
+   "id": "f:bar-zeiten",
+   "bereich": "Bar am Steg",
+   "frage": "Von 16 Uhr bis Mitternacht",
+   "antwort": "Von 16 Uhr bis Mitternacht. Die Bar öffnet am Nachmittag und schliesst um Mitternacht.",
+   "woerter": [
+    "offen",
+    "geöffnet",
+    "öffnungszeiten",
+    "öffnen",
+    "öffnet",
+    "schliessen",
+    "schliesst",
+    "geschlossen",
+    "uhr",
+    "uhrzeit",
+    "wann",
+    "zeit",
+    "zeiten",
+    "bis",
+    "open",
+    "opening",
+    "hours",
+    "close",
+    "closing",
+    "closed",
+    "time",
+    "when",
+    "until",
+    "bar",
+    "mitternacht",
+    "nachmittag",
+    "abends",
+    "heute",
+    "midnight",
+    "tonight"
+   ],
+   "link": {
+    "text": "Zur Bar",
+    "href": "/tide-werkbank/werkzeuge/bar.html"
+   },
+   "braucht": [
+    "bar",
+    "tresen"
+   ]
+  },
+  {
+   "id": "f:getraenke",
+   "bereich": "Bar am Steg",
+   "frage": "Am Tresen",
+   "antwort": "Getränke von den Philippinen und aus Hamburg.\n- Calamansi: Getränke mit Calamansi\n- Kokoswasser: Frisches Kokoswasser\n- Tuba: Palmwein, wie er auf Siargao getrunken wird\n- Rum: Philippinischer Rum\n- Bier: Aus Hamburger Brauereien\n- Lambanog: Kokosschnaps aus Quezon\n- Salabat: Heisser Ingwertee\n- Sago't Gulaman: Braunzucker, Tapioka und Gelee auf Eis",
+   "woerter": [
+    "getränke",
+    "getränk",
+    "trinken",
+    "karte",
+    "bier",
+    "rum",
+    "schnaps",
+    "tee",
+    "kokoswasser",
+    "calamansi",
+    "tuba",
+    "drinks",
+    "beer"
+   ],
+   "link": {
+    "text": "Zur Bar",
+    "href": "/tide-werkbank/werkzeuge/bar.html"
+   }
+  },
+  {
+   "id": "f:glaswaende",
+   "bereich": "Bar am Steg",
+   "frage": "Zum Sonnenuntergang",
+   "antwort": "Die Sonne geht elbabwärts unter. Zum Sonnenuntergang schiebt die Bar ihre Glaswände ganz auf.",
+   "woerter": [
+    "sonnenuntergang",
+    "sonne",
+    "glaswände",
+    "glas",
+    "draussen",
+    "abend",
+    "sunset",
+    "outside"
+   ],
+   "braucht": [
+    "sonnenuntergang",
+    "glaswände",
+    "sunset"
+   ]
+  },
+  {
+   "id": "f:spa",
+   "bereich": "Spa",
+   "frage": "Das Spa",
+   "antwort": "Ein Becken unter dem Gewölbe, eine Sauna am Steg und ein Aussenbad unter Segeltuch.",
+   "woerter": [
+    "spa",
+    "wellness",
+    "entspannen",
+    "entspannung",
+    "relax"
+   ],
+   "link": {
+    "text": "Zum Spa",
+    "href": "/tide-werkbank/werkzeuge/spa.html"
+   }
+  },
+  {
+   "id": "f:raeume",
+   "bereich": "Spa",
+   "frage": "Die Räume",
+   "antwort": "Sechs Räume vom Becken unter dem Gewölbe bis zum Steg. Von der Sauna, der Fitness und vom Steg sieht man die Elbe.\n- Becken unter dem Gewölbe\n- Sauna am Steg\n- Aussenbad\n- Behandlungsraum\n- Fitness\n- Am Steg",
+   "woerter": [
+    "räume",
+    "raum",
+    "spa",
+    "wellness",
+    "rooms"
+   ],
+   "link": {
+    "text": "Zum Spa",
+    "href": "/tide-werkbank/werkzeuge/spa.html"
+   }
+  },
+  {
+   "id": "f:schwimmen",
+   "bereich": "Spa",
+   "frage": "Schwimmen im Haus",
+   "antwort": "In der Elbe zu schwimmen ist wegen Strömung und Schiffswellen gefährlich. Geschwommen wird im Becken unter dem Gewölbe aus Kalkputz. Die vier Steghäuser haben auf ihrer Terrasse ein beheiztes Becken über dem Wasser.",
+   "woerter": [
+    "schwimmen",
+    "baden",
+    "elbe",
+    "pool",
+    "becken",
+    "schwimmbad",
+    "strömung",
+    "swim",
+    "swimming"
+   ],
+   "link": {
+    "text": "Zum Spa",
+    "href": "/tide-werkbank/werkzeuge/spa.html"
+   }
+  },
+  {
+   "id": "f:lotsensauna",
+   "bereich": "Spa",
+   "frage": "Eine Sauna für sich",
+   "antwort": "Die zwei Lotsensuiten im obersten Geschoss haben eine eigene Sauna, eine Dachterrasse und Fenster nach drei Seiten.",
+   "woerter": [
+    "sauna",
+    "eigene",
+    "privat",
+    "private",
+    "lotsensuite",
+    "lotsensuiten",
+    "suite"
+   ],
+   "link": {
+    "text": "Lotsensuite",
+    "href": "/tide-werkbank/werkzeuge/zimmer.html"
+   }
+  },
+  {
+   "id": "f:becken",
+   "bereich": "Spa",
+   "frage": "Becken unter dem Gewölbe",
+   "antwort": "Spa-Becken innen, das Gewölbe aus Kalkputz. Der Putz nimmt Feuchtigkeit auf und gibt sie wieder ab.",
+   "woerter": [
+    "becken",
+    "pool",
+    "schwimmbad",
+    "schwimmbecken",
+    "innen",
+    "gewölbe",
+    "indoor"
+   ]
+  },
+  {
+   "id": "f:sauna",
+   "bereich": "Spa",
+   "frage": "Sauna am Steg",
+   "antwort": "Glasfront zur Elbe, vor der Scheibe fahren die Schiffe zum Hafen.",
+   "woerter": [
+    "sauna",
+    "saunen",
+    "schwitzen",
+    "steg"
+   ]
+  },
+  {
+   "id": "f:aussenbad",
+   "bereich": "Spa",
+   "frage": "Aussenbad",
+   "antwort": "Steinwanne und Olivenbaum unter Segeltuch.",
+   "woerter": [
+    "aussenbad",
+    "draussen",
+    "steinwanne",
+    "segeltuch",
+    "outdoor",
+    "bath"
+   ]
+  },
+  {
+   "id": "f:behandlung",
+   "bereich": "Spa",
+   "frage": "Behandlungsraum",
+   "antwort": "Ein Raum mit rundem Fenster ins Grüne.",
+   "woerter": [
+    "behandlung",
+    "behandlungen",
+    "behandlungsraum",
+    "treatment",
+    "treatments"
+   ]
+  },
+  {
+   "id": "f:fitness",
+   "bereich": "Spa",
+   "frage": "Fitness",
+   "antwort": "Geräte aus Holz vor dem Glas zur Elbe.",
+   "woerter": [
+    "fitness",
+    "fitnessraum",
+    "fitnessstudio",
+    "gym",
+    "sport",
+    "training",
+    "trainieren",
+    "geräte",
+    "workout"
+   ]
+  },
+  {
+   "id": "f:am-steg",
+   "bereich": "Spa",
+   "frage": "Am Steg",
+   "antwort": "Matten auf den Planken am Morgen, die Elbe im Dunst.",
+   "woerter": [
+    "matten",
+    "matte",
+    "morgen",
+    "planken",
+    "mat"
+   ],
+   "braucht": [
+    "matten",
+    "matte",
+    "mat",
+    "mats"
+   ]
+  },
+  {
+   "id": "f:steg",
+   "bereich": "Steg",
+   "frage": "Der Steg",
+   "antwort": "80 Meter Steg aus Teak, ohne Lack verlegt. An der Luft werden die Planken silbergrau.",
+   "woerter": [
+    "steg",
+    "teak",
+    "planken",
+    "lang",
+    "meter",
+    "pier",
+    "jetty",
+    "boardwalk"
+   ]
+  },
+  {
+   "id": "f:steghaeuser",
+   "bereich": "Steg",
+   "frage": "Neben der Bar schlafen",
+   "antwort": "Die vier Steghäuser stehen neben der Bar auf Pfählen über dem Wasser, mit Terrasse und beheiztem Becken.",
+   "woerter": [
+    "steghaus",
+    "steghäuser",
+    "neben",
+    "bar",
+    "pfählen",
+    "wasser",
+    "terrasse"
+   ],
+   "link": {
+    "text": "Steghaus ansehen",
+    "href": "/tide-werkbank/werkzeuge/zimmer.html"
+   },
+   "braucht": [
+    "steghaus",
+    "steghäuser",
+    "neben"
+   ]
+  },
+  {
+   "id": "f:laternen",
+   "bereich": "Steg",
+   "frage": "Laternen am Steg",
+   "antwort": "10 Meter liegen zwischen zwei Laternen, am Abend leuchten sie den Steg entlang.",
+   "woerter": [
+    "laternen",
+    "laterne",
+    "licht",
+    "abend",
+    "beleuchtet",
+    "lanterns",
+    "lights"
+   ],
+   "braucht": [
+    "laternen",
+    "laterne",
+    "lanterns"
+   ]
+  },
+  {
+   "id": "f:lage",
+   "bereich": "Anreise",
+   "frage": "Lage",
+   "antwort": "Am Elbstrand von Övelgönne, Hamburg-Othmarschen",
+   "woerter": [
+    "wo",
+    "lage",
+    "liegt",
+    "liegen",
+    "ort",
+    "stadtteil",
+    "othmarschen",
+    "övelgönne",
+    "hamburg",
+    "where",
+    "location",
+    "located",
+    "area"
+   ],
+   "link": {
+    "text": "Anreise und Umgebung",
+    "href": "/tide-werkbank/werkzeuge/anreise.html"
+   },
+   "braucht": [
+    "wo",
+    "lage",
+    "liegt",
+    "liegen",
+    "stadtteil",
+    "othmarschen",
+    "where",
+    "location",
+    "located"
+   ]
+  },
+  {
+   "id": "f:faehre",
+   "bereich": "Anreise",
+   "frage": "Mit der Fähre",
+   "antwort": "HADAG-Fähre 62 ab Landungsbrücken bis zum Anleger Neumühlen/Övelgönne, von dort wenige Minuten zu Fuss am Strand entlang.",
+   "woerter": [
+    "fähre",
+    "faehre",
+    "schiff",
+    "hadag",
+    "62",
+    "landungsbrücken",
+    "anleger",
+    "neumühlen",
+    "anreise",
+    "anreisen",
+    "kommen",
+    "hinkommen",
+    "ankommen",
+    "weg",
+    "ferry",
+    "boat",
+    "arrive",
+    "get",
+    "getting"
+   ],
+   "link": {
+    "text": "Anreise",
+    "href": "/tide-werkbank/werkzeuge/anreise.html"
+   }
+  },
+  {
+   "id": "f:bus",
+   "bereich": "Anreise",
+   "frage": "Mit dem Bus",
+   "antwort": "Bus 112 hält ebenfalls in Neumühlen. Von dort geht es wie von der Fähre zu Fuss weiter.",
+   "woerter": [
+    "bus",
+    "112",
+    "haltestelle",
+    "neumühlen",
+    "öffentlich",
+    "öffentliche",
+    "nahverkehr",
+    "anreise",
+    "public",
+    "transport"
+   ],
+   "link": {
+    "text": "Anreise",
+    "href": "/tide-werkbank/werkzeuge/anreise.html"
+   }
+  },
+  {
+   "id": "f:zu-fuss",
+   "bereich": "Anreise",
+   "frage": "Zu Fuss am Strand",
+   "antwort": "Vom Anleger Neumühlen elbabwärts den Strand entlang, wenige Minuten bis zum Haus.",
+   "woerter": [
+    "fuss",
+    "laufen",
+    "gehen",
+    "spazieren",
+    "minuten",
+    "weit",
+    "entfernt",
+    "strand",
+    "walk",
+    "walking",
+    "far"
+   ],
+   "link": {
+    "text": "Anreise",
+    "href": "/tide-werkbank/werkzeuge/anreise.html"
+   },
+   "braucht": [
+    "fuss",
+    "laufen",
+    "gehen",
+    "spazieren",
+    "weit",
+    "entfernt",
+    "walk",
+    "walking",
+    "far"
+   ]
+  },
+  {
+   "id": "f:umgebung",
+   "bereich": "Umgebung",
+   "frage": "Övelgönne, am Elbstrand",
+   "antwort": "Elbabwärts vom Museumshafen Oevelgönne und dem Anleger Neumühlen, gegenüber der Containerterminal Burchardkai. Die Schiffe zum und vom Hafen fahren direkt vor dem Strand vorbei.",
+   "woerter": [
+    "umgebung",
+    "nähe",
+    "gegend",
+    "schiffe",
+    "hafen",
+    "strand",
+    "elbstrand",
+    "nearby",
+    "around",
+    "surroundings"
+   ],
+   "link": {
+    "text": "Anreise und Umgebung",
+    "href": "/tide-werkbank/werkzeuge/anreise.html"
+   }
+  },
+  {
+   "id": "f:museumshafen",
+   "bereich": "Umgebung",
+   "frage": "Museumshafen Oevelgönne",
+   "antwort": "Am Anleger Neumühlen liegt der Museumshafen mit historischen Schiffen.",
+   "woerter": [
+    "museumshafen",
+    "museum",
+    "historische",
+    "schiffe",
+    "oevelgönne",
+    "ship",
+    "ships"
+   ],
+   "link": {
+    "text": "Anreise und Umgebung",
+    "href": "/tide-werkbank/werkzeuge/anreise.html"
+   }
+  },
+  {
+   "id": "f:lotsenhaeuser",
+   "bereich": "Umgebung",
+   "frage": "Lotsenhäuser",
+   "antwort": "Am Fussweg Övelgönne stehen Häuser, in denen lange Lotsen und Kapitäne wohnten, manche mehrere hundert Jahre alt.",
+   "woerter": [
+    "lotsenhäuser",
+    "lotsen",
+    "kapitäne",
+    "häuser",
+    "alt",
+    "fussweg",
+    "captains"
+   ],
+   "link": {
+    "text": "Anreise und Umgebung",
+    "href": "/tide-werkbank/werkzeuge/anreise.html"
+   }
+  },
+  {
+   "id": "f:himmelsleiter",
+   "bereich": "Umgebung",
+   "frage": "Himmelsleiter",
+   "antwort": "Eine Treppe mit 126 Stufen führt vom Strand den Geesthang hinauf zur Elbchaussee. Oben liegen Parks, Villen und die Restaurants der Elbvororte.",
+   "woerter": [
+    "himmelsleiter",
+    "treppe",
+    "stufen",
+    "elbchaussee",
+    "parks",
+    "villen",
+    "elbvororte",
+    "stairs"
+   ],
+   "link": {
+    "text": "Anreise und Umgebung",
+    "href": "/tide-werkbank/werkzeuge/anreise.html"
+   }
+  },
+  {
+   "id": "f:werften",
+   "bereich": "Umgebung",
+   "frage": "Alte Werften",
+   "antwort": "Am Strand von Övelgönne lagen früher Schiffswerften. Bei Niedrigwasser sieht man noch die Holzstämme, über die die Schiffe zu Wasser gelassen wurden.",
+   "woerter": [
+    "werft",
+    "werften",
+    "schiffswerften",
+    "geschichte",
+    "früher",
+    "holzstämme",
+    "history",
+    "shipyard"
+   ],
+   "link": {
+    "text": "Anreise und Umgebung",
+    "href": "/tide-werkbank/werkzeuge/anreise.html"
+   },
+   "braucht": [
+    "werft",
+    "werften",
+    "schiffswerften",
+    "holzstämme",
+    "shipyard",
+    "shipyards"
+   ]
+  },
+  {
+   "id": "f:burchardkai",
+   "bereich": "Umgebung",
+   "frage": "Burchardkai",
+   "antwort": "Am anderen Ufer liegt der Containerterminal Burchardkai mit 30 Containerbrücken. Die Schiffe zum und vom Hafen fahren direkt vor dem Strand vorbei.",
+   "woerter": [
+    "burchardkai",
+    "container",
+    "containerterminal",
+    "containerbrücken",
+    "terminal",
+    "gegenüber",
+    "kräne",
+    "cranes"
+   ],
+   "link": {
+    "text": "Anreise und Umgebung",
+    "href": "/tide-werkbank/werkzeuge/anreise.html"
+   }
+  }
+ ],
+ "karten": [
+  [
+   "Zimmer",
+   "Vier Zimmerarten",
+   "Welche Zimmer gibt es?"
+  ],
+  [
+   "Bar am Steg",
+   "16 bis 24 Uhr",
+   "Wann hat die Bar geöffnet?"
+  ],
+  [
+   "Restaurants",
+   "KINILAW · MARISMA · ARVE",
+   "Welche Restaurants gibt es?"
+  ],
+  [
+   "Anreise",
+   "Fähre 62 und Bus 112",
+   "Wie komme ich zu Ihnen?"
+  ]
+ ]
+}

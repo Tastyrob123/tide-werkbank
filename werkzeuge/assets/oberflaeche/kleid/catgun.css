@@ -1,0 +1,144 @@
+/* kleid/catgun.css · KINILAW, Catangnan · 22.11.2026. Kopie der Vorlage Culinarium (kleid/culinarium.css), nur das Kleid umgestellt.
+   Werte aus der gebauten Website (website/assets/cg.css :root), nicht erfunden:
+   Tinte #16150e (zweite #222017) als dunkle Flächen, Holz tief #40391a als Schiefer; Putz #f7f1e8 (zweiter #efe5d6, Sand #eee0ca) als Raum;
+   Holz hell #c9ad7f als Licht, Linie und Knauf, Holz #827043 als Akzent auf Hell; Text #1e1c14, Grau #6a6559; Filzrot #40391a nur als Punkt.
+   Schrift wie verbaut: Titel Gloock (fester Schnitt 400), Lauf Instrument Sans, Etiketten und Zahlen DM Mono. Nie fett, nie kursiv.
+   Eigene Form des Hauses: weisse Rundbögen und der Holztresen. Helle Flächen mit einer Kante in Holz hell, das Et-Zeichen der Wortmarke als Zeichen,
+   Knopf = dunkle Platte mit rundem Knauf in Holz hell. Rahmen: Die Bühne. */
+@font-face{font-family:'Gloock';font-weight:100 900;font-display:swap;src:url('../../schrift/Gloock.woff2') format('woff2')}
+@font-face{font-family:'CatGun Sans';font-weight:400 600;font-display:swap;src:url('../../schrift/InstrumentSans-normal-400_600.woff2') format('woff2');size-adjust:106%}
+@font-face{font-family:'CatGun Mono';font-weight:400;font-display:swap;src:url('../../schrift/DMMono-normal-400.woff2') format('woff2');size-adjust:106%}
+:root{
+  --wo-sans:'CatGun Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --wo-mono:'CatGun Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --wo-etikett:'CatGun Mono',ui-monospace,monospace;
+  --wo-e1:cubic-bezier(.16,1,.3,1); --wo-e2:cubic-bezier(.32,.72,0,1);
+  --wo-nacht:#222017; --wo-nacht2:#40391a; --wo-tief:#16150e;
+  --wo-g1:#eee0ca; --wo-g2:#c9ad7f; --wo-g3:#827043;
+  --wo-gold:#c9ad7f; --wo-akzent:#827043; --wo-kerze:#c9ad7f; --wo-dc:#40391a;
+  --wo-papier:#f7f1e8; --wo-papier2:#efe5d6; --wo-blatt:#f6efe5; --wo-weiss:#fcf8f2;
+  --wo-tinte:#1e1c14; --wo-leise:#6a6559; --wo-linie:rgba(30,28,20,.14); --wo-linie-d:rgba(201,173,127,.30);
+  --wo-punkt:#40391a; --wo-gut:#6f6854;
+  --wo-titel:'Gloock',Georgia,serif; --wo-titel-g:400; --wo-titel-ls:-.006em;
+  --wo-r1:16px; --wo-r2:14px; --wo-r3:14px; --wo-rk:999px;
+  --wo-tapete:#16150e;
+  --wo-tapete-fein:var(--wo-tapete);
+}
+
+/* ================= KINILAW · Putz und Holz ================= */
+/* Titel in Gloock wie die Website, normale Schreibung; Betonung über die Farbe (auf Hell Holz), nie fett, nie kursiv */
+.wo-sb__h,.wo-zw{font-family:var(--wo-titel);font-weight:400;letter-spacing:-.006em}
+.wo-zw em{font-style:normal;color:var(--wo-akzent)}
+/* Fehlerbuch 10a: auf dunkler Fläche ist jede Titelzeile hell; die Betonung kommt aus der Schriftstärke */
+.wo-sb .wo-sb__h em,[data-wo-rahmen] .wo-sb .wo-sb__h em,#ansicht .wo-sb .wo-sb__h em,body .wo-sb .wo-sb__h em{font-style:normal;color:#ffffff;font-weight:400}
+/* Etiketten und Zahlen in DM Mono wie die Website */
+.wo-bk__t small,.wo-mk,.wo-sb__zier span{font-family:var(--wo-etikett);letter-spacing:.14em}
+.wo-zahl{font-family:var(--wo-mono)}
+
+/* Helle Flächen tragen oben eine Kante in Holz hell, wie die Kante des Tresens */
+.wo-lage,.wo-ag,.wo-det__kopf{border-top:2px solid var(--wo-kerze)}
+[data-wo-rahmen="buehne"] .wo-kopf{border-bottom:1px solid rgba(201,173,127,.30)}
+/* Die Bühne: unten der Tresen in Holz tief mit einer Kante in Holz hell */
+[data-wo-rahmen="buehne"] .wo-sb{border-bottom:6px solid var(--wo-nacht2);box-shadow:inset 0 -1px 0 rgba(201,173,127,.55),0 0 0 1px var(--wo-linie-d),0 40px 60px -40px rgba(10,10,6,.8)}
+/* Über den Abschnittstiteln: zwei Linien in Holz, in der Mitte ein kleiner Punkt in Filzrot (das Rot des Pooltischs nur als Punkt, wie die Website) */
+.wo-zw::before{content:'';display:block;width:96px;height:14px;margin-bottom:12px;background:radial-gradient(circle,var(--wo-punkt) 2.5px,transparent 3px) 45px 4.5px/6px 6px no-repeat,linear-gradient(rgba(130,112,67,.55),rgba(130,112,67,.55)) 0 7px/38px 1px no-repeat,linear-gradient(rgba(130,112,67,.55),rgba(130,112,67,.55)) 58px 7px/38px 1px no-repeat}
+/* Fotos: unten leicht in die Tinte */
+.wo-sb__foto::after{background:linear-gradient(0deg,rgba(22,21,14,.5),transparent 55%)}
+.wo-lg__z,.wo-ag__z{border-radius:14px}
+.wo-bk__t small,.wo-mk{color:var(--wo-akzent)}
+.wo-re.wo-an,.wo-re[aria-current="true"],.wo-re[aria-current="page"]{background:linear-gradient(180deg,#40391a,#222017)}
+.wo-re.wo-an,.wo-re[aria-current="true"],.wo-re[aria-current="page"],.wo-re.wo-an *,.wo-re[aria-current] *{color:#f6efe5}
+/* Die Zahl im Knauf bleibt auch beim gewählten Eintrag dunkel auf Holz hell */
+.wo-re.wo-an .wo-zahl,.wo-re[aria-current="true"] .wo-zahl,.wo-re[aria-current="page"] .wo-zahl{color:var(--wo-tief)}
+
+/* Knöpfe wie die Website: Platte mit grossem Radius, runder Knauf (Fehlerbuch 10a «Knopf des Rahmens») */
+.wo-kn:not(.wo-kn--rund){border-radius:999px}
+.wo-kn--gold{color:#16150e;background:linear-gradient(180deg,#e2cba5 0%,#c9ad7f 52%,#9f885b 100%);box-shadow:inset 0 1px 0 rgba(252,248,241,.7),inset 0 -1px 0 rgba(64,57,26,.45),0 14px 26px -14px rgba(22,21,14,.75),0 3px 8px -3px rgba(22,21,14,.35)}
+.wo-kn--dunkel{color:#f6efe5;background:linear-gradient(180deg,#3d3823 0%,#2c291b 46%,#16150e 100%);box-shadow:inset 0 1px 0 rgba(252,248,241,.16),inset 0 -1px 0 rgba(10,10,6,.5),0 16px 30px -16px rgba(22,21,14,.75),0 3px 8px -3px rgba(22,21,14,.35)}
+.wo-kn--hell{color:#1e1c14;background:linear-gradient(180deg,#fcf8f2 0%,#f7f1e8 52%,#efe5d6 100%)}
+[data-wo-rahmen="buehne"] .wo-leiste{border-radius:16px}
+
+/* Ecke oben links in allen Werkzeugen gleich (M24): das Et-Zeichen der Wortmarke im Ring aus Tinte mit einer Kante in Holz hell, darunter Bereich · Haus */
+.wo-marke-w{position:relative;padding-left:60px!important;min-height:46px}
+.wo-marke-w::before{content:'';position:absolute;left:0;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;
+  background:radial-gradient(circle at 50% 38%,#3d3823,#16150e 76%);box-shadow:inset 0 0 0 1px rgba(201,173,127,.85),inset 0 0 0 4px rgba(16,15,9,.55),0 6px 14px -8px rgba(0,0,0,.8)}
+.wo-marke-w .wo-zeichen{position:absolute;left:10px;top:50%;width:26px;height:22px;max-width:none;margin-top:-11px;color:#f6efe5}
+.wo-marke-w b{font-family:var(--wo-titel);font-weight:400}
+.wo-marke-w small{color:rgba(201,173,127,.95)!important}
+
+/* Auftritt der Bühne wie bei den abgenommenen Häusern (Fehlerbuch 10a): Foto schwebt 40 px von unten und zoomt von 1,06 auf 1,
+   Zier, Titel, Satz und Knöpfe folgen 40 px von unten, 0,85 s, Staffel 0,12 s. Nur transform, deckend. */
+@keyframes woAufFoto{from{translate:0 40px;scale:1.05}}
+@keyframes woAuf{from{translate:0 40px}}
+/* Bewegung wie die Vorlage (Robert 29.10.2026: «dieses mit dem Reinzoomen, mit dem hochgeflogen Kommen der Schriften»), unverändert übernommen.
+   Das Foto im Rahmen zoomt 2,6 s langsam ein (von 1,12), der Titel kommt 1,15 s aus der Tiefe, die Kurve läuft weich aus. Läuft ab dem ersten Bild,
+   wartet auf kein Skript. Das Foto zieht beim Scrollen etwas langsamer mit (Scroll-Zeitachse, nur wo der Browser sie kann, im Compositor). */
+@keyframes woZoom{from{scale:1.05}}
+@keyframes woHoch{from{translate:0 34px}}
+@media screen and (prefers-reduced-motion:no-preference){
+  html:not(.still) .wo-sb__foto{animation:woAufFoto .9s cubic-bezier(.19,1,.22,1) both}
+  html:not(.still) .wo-sb__foto{overflow:hidden}
+  html:not(.still) .wo-sb__foto img{animation:woZoom .9s cubic-bezier(.19,1,.22,1) both}
+  html:not(.still) :is(.wo-sb__zier,.wo-sb__h,.wo-sb__satz,.wo-sb__kn){animation:woHoch 1.15s cubic-bezier(.19,1,.22,1) both}
+  html:not(.still) .wo-sb__zier{animation-delay:.1s}
+  html:not(.still) .wo-sb__h{animation-delay:.18s}
+  html:not(.still) .wo-sb__satz{animation-delay:.3s}
+  html:not(.still) .wo-sb__kn{animation-delay:.42s}
+  /* Titel zeilenweise (30.10.2026, Kriterium 37): kleid/catgun.js teilt ihn in Wörter mit Zeilennummer --z; jede Zeile steigt 0,11 s nach der vorigen */
+  html:not(.still) .wo-sb__h.wo-zl{animation:none}
+  html:not(.still) .wo-sb__h.wo-zl .wo-w{display:inline-block;animation:woHoch 1.15s cubic-bezier(.19,1,.22,1) both;animation-delay:calc(.18s + var(--z,0) * .11s)}
+  @supports (animation-timeline:view()){
+    @keyframes woZug{from{translate:0 -6%}to{translate:0 0}}   /* das Foto ist 12 % höher als sein Rahmen: beim Ziehen entsteht nie ein Spalt */
+    html:not(.still) .wo-sb__foto img{height:112%;animation:woZoom .9s cubic-bezier(.19,1,.22,1) both,woZug linear both;animation-timeline:auto,view();animation-range:normal,exit 0% exit 100%}
+  }
+  /* Knöpfe geben beim Drücken nach (nur beim Drücken, die Übergänge der Werkzeuge bleiben) */
+  :is(.wo-kn,.wo-rund,.wo-ag,.wo-bk,.kn,button):active{scale:.975;transition:scale .12s ease-out}
+}
+
+/* Untere Leiste (Fehlerbuch 10a): der Titel bricht nie um; wird es eng, verschwindet erst der Satz, dann die Beschriftung der Knöpfe */
+.wo-leiste__t b{white-space:nowrap}
+
+/* Kopf bei wenig Breite (Fehlerbuch 10a): der Titel in der Mitte nimmt nur den freien Platz, wird kleiner und kürzt notfalls mit «…»; er überdeckt nie einen Knopf */
+@media (min-width:901px){
+  .wo-kopf{grid-template-columns:auto minmax(0,1fr) auto}
+  .wo-kopf__mitte{min-width:0;max-width:100%}
+  .wo-kopf__mitte b,.wo-kopf__mitte small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+}
+@media (min-width:901px) and (max-width:1240px){
+  .wo-kopf__mitte b{font-size:18px}
+  .wo-kopf .wo-kn--gold.wo-kn--klein>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .wo-kopf .wo-kn--gold.wo-kn--klein{padding:0;gap:0;width:42px;height:42px;min-height:0;min-width:0;border-radius:50%;justify-content:center;align-items:center}   /* nur noch der runde Knauf, nie eine Kachel (30.10.2026) */
+}
+
+/* Zierzeile im Startbild: bricht um, wenn der Platz nicht reicht; die Linie daneben gibt unter 1240 px ihren Platz dem Text */
+.wo-sb__zier{min-width:0;max-width:100%}
+.wo-sb__zier span{min-width:0;white-space:normal;overflow:visible;line-height:1.6}
+@media (max-width:1240px){.wo-sb__zier i{display:none}}
+
+/* Luft unter der Bühne (Fehlerbuch 10a, 20.10.2026): mindestens 30 px bis zu den ersten Kacheln, am Handy 24 px */
+.wo-sb{margin-bottom:34px}
+@media (max-width:760px){.wo-sb{margin-bottom:24px}}
+
+/* Fehlerbuch 10a: auf jeder dunklen Fläche ist die Schrift hell, auch auf Knöpfen und Einträgen, die immer dunkel sind */
+.wo-kopf,.wo-kopf a,.wo-sb,.wo-sb a:not(.wo-kn){color:#f6efe5}
+
+/* Nie kursiv (cg.css: nie fett, nie kursiv): Brief und Blatt aufrecht in Gloock, Hervorhebung über die Farbe */
+.wo-brief em,.wo-brief i,.wo-bl em,.wo-bl i{font-style:normal}
+.wo-bl__rub span,.wo-bl__g span,.wo-bl__h{font-family:var(--wo-titel);font-style:normal;font-weight:400}
+.wo-brief mark,.wo-brief em{background:none;color:var(--wo-akzent)}
+.wo-lu{font-style:normal;background:linear-gradient(180deg,transparent 55%,rgba(201,173,127,.32) 55%)}
+
+/* Nie fett: der Stamm setzt im Blatt Gerichtsnamen fett (.wo-bl__g b 700); hier in Gloock 400 */
+.wo-bl__g b{font-family:var(--wo-titel);font-weight:400;letter-spacing:.02em}
+
+/* Schrift optisch mittig in Knöpfen und Pillen (Robert 29.10.2026: «Die Schriften in deinen Buttons sitzen IMMER falsch»; Messlauf-Regel text-mitte).
+   Die Zeilenbox wurde zentriert, nicht die Versalhöhe: in Chromium sass die Schrift 0,6 bis 1,3 px zu hoch. text-box schneidet die Zeile auf Versalhöhe und Grundlinie zu,
+   dann zentriert der Knopf genau die Buchstaben. Ohne text-box (ältere Browser) ein kleiner gemessener Ausgleich. */
+.wo-kn>span,.wo-re>span,.wo-kopf__ber>span{text-box:trim-both cap alphabetic}
+.wo-re .wo-zahl{display:block;height:auto;padding:7px;line-height:1;text-align:center;text-box:trim-both cap alphabetic}
+@supports not (text-box:trim-both cap alphabetic){.wo-kn>span,.wo-re>span,.wo-kopf__ber>span{position:relative;top:.05em}}
+
+/* Messlauf 29.10.2026 (Regel einzelwort): kein einzelnes Wort allein in der letzten Titelzeile */
+h1,h2,h3,h4,figcaption{text-wrap:balance}
+.rdg-karte h3,.wo-zw,.wo-sb__h{text-wrap:balance}
+/* Messlauf 29.10.2026 (Regel reihe): wo die Kacheltitel neben dem Pfeil umbrechen (schmale Spalten), reserviert jeder Titel zwei Zeilen, damit die Reihe auf einer Linie steht */
+@media (min-width:901px) and (max-width:1365px){.wo-ber .wo-bk__t b{min-height:2.4em}}

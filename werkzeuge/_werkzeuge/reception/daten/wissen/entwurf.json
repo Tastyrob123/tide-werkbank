@@ -1,0 +1,155 @@
+{
+ "fassung": 0,
+ "team": {},
+ "eintraege": [],
+ "nachgetragen": [
+  {
+   "nid": "beispiel-1",
+   "zeit": "2026-12-12T09:30:00+01:00",
+   "geaendert": "2026-12-12T09:30:00+01:00",
+   "frage": "Bis wann hat die Bar am Steg geöffnet?",
+   "antwort": "Von 16 Uhr bis Mitternacht. Die Bar öffnet am Nachmittag und schliesst um Mitternacht.",
+   "woerter": [
+    "bar",
+    "geöffnet",
+    "mitternacht"
+   ],
+   "bis": null,
+   "beispiel": true
+  },
+  {
+   "nid": "beispiel-2",
+   "zeit": "2026-12-12T14:00:00+01:00",
+   "geaendert": "2026-12-12T14:00:00+01:00",
+   "frage": "Kann man im Hotel schwimmen?",
+   "antwort": "In der Elbe zu schwimmen ist wegen Strömung und Schiffswellen gefährlich. Geschwommen wird im Becken unter dem Gewölbe aus Kalkputz. Die vier Steghäuser haben auf ihrer Terrasse ein beheiztes Becken über dem Wasser.",
+   "woerter": [
+    "schwimmen",
+    "becken",
+    "pool"
+   ],
+   "bis": null,
+   "beispiel": true
+  },
+  {
+   "nid": "beispiel-3",
+   "zeit": "2026-12-11T10:20:00+01:00",
+   "geaendert": "2026-12-11T10:20:00+01:00",
+   "frage": "Hat die Lotsensuite eine eigene Sauna?",
+   "antwort": "Die zwei Lotsensuiten im obersten Geschoss haben eine eigene Sauna, eine Dachterrasse und Fenster nach drei Seiten.",
+   "woerter": [
+    "sauna",
+    "lotsensuite"
+   ],
+   "bis": null,
+   "beispiel": true
+  },
+  {
+   "nid": "beispiel-4",
+   "zeit": "2026-12-11T15:40:00+01:00",
+   "geaendert": "2026-12-11T15:40:00+01:00",
+   "frage": "Was kostet eine Nacht im Steghaus?",
+   "antwort": "Am Ende des Stegs · 4 Häuser · 72 m² · Am Ende des Stegs auf Pfählen über dem Wasser, unter Reet. Terrasse mit beheiztem Becken, Glasboden im Wohnraum, bei Niedrigwasser sieht man den Grund. Beispielpreis ab 950 € je Nacht für zwei Personen mit Frühstück",
+   "woerter": [
+    "steghaus",
+    "preis",
+    "nacht"
+   ],
+   "bis": null,
+   "beispiel": true
+  },
+  {
+   "nid": "beispiel-5",
+   "zeit": "2026-12-10T12:10:00+01:00",
+   "geaendert": "2026-12-10T12:10:00+01:00",
+   "frage": "Was gibt es zum Frühstück?",
+   "antwort": "Zum Frühstück gibt es Franzbrötchen. Vor dem Tisch fahren die Schiffe zum Hafen.",
+   "woerter": [
+    "frühstück",
+    "franzbrötchen"
+   ],
+   "bis": null,
+   "beispiel": true
+  },
+  {
+   "nid": "beispiel-6",
+   "zeit": "2026-12-09T16:00:00+01:00",
+   "geaendert": "2026-12-09T16:00:00+01:00",
+   "frage": "Wie komme ich mit der Fähre zu Ihnen?",
+   "antwort": "HADAG-Fähre 62 ab Landungsbrücken bis zum Anleger Neumühlen/Övelgönne, von dort wenige Minuten zu Fuss am Strand entlang.",
+   "woerter": [
+    "fähre",
+    "anreise",
+    "landungsbrücken"
+   ],
+   "bis": null,
+   "beispiel": true
+  }
+ ],
+ "aenderungen": [
+  {
+   "zeit": "2026-12-12T14:00:00+01:00",
+   "art": "nachgetragen",
+   "titel": "Kann man im Hotel schwimmen?",
+   "bereich": "Vom Haus beantwortet",
+   "beispiel": true
+  },
+  {
+   "zeit": "2026-12-12T09:30:00+01:00",
+   "art": "nachgetragen",
+   "titel": "Bis wann hat die Bar am Steg geöffnet?",
+   "bereich": "Vom Haus beantwortet",
+   "beispiel": true
+  },
+  {
+   "zeit": "2026-12-11T15:40:00+01:00",
+   "art": "nachgetragen",
+   "titel": "Was kostet eine Nacht im Steghaus?",
+   "bereich": "Vom Haus beantwortet",
+   "beispiel": true
+  },
+  {
+   "zeit": "2026-12-11T10:20:00+01:00",
+   "art": "nachgetragen",
+   "titel": "Hat die Lotsensuite eine eigene Sauna?",
+   "bereich": "Vom Haus beantwortet",
+   "beispiel": true
+  },
+  {
+   "zeit": "2026-12-10T12:10:00+01:00",
+   "art": "nachgetragen",
+   "titel": "Was gibt es zum Frühstück?",
+   "bereich": "Vom Haus beantwortet",
+   "beispiel": true
+  },
+  {
+   "zeit": "2026-12-09T16:00:00+01:00",
+   "art": "nachgetragen",
+   "titel": "Wie komme ich mit der Fähre zu Ihnen?",
+   "bereich": "Vom Haus beantwortet",
+   "beispiel": true
+  }
+ ],
+ "karten": [
+  {
+   "titel": "Zimmer",
+   "zeile": "Vier Zimmerarten",
+   "frage": "Welche Zimmer gibt es?"
+  },
+  {
+   "titel": "Bar am Steg",
+   "zeile": "16 bis 24 Uhr",
+   "frage": "Wann hat die Bar geöffnet?"
+  },
+  {
+   "titel": "Restaurants",
+   "zeile": "KINILAW · MARISMA · ARVE",
+   "frage": "Welche Restaurants gibt es?"
+  },
+  {
+   "titel": "Anreise",
+   "zeile": "Fähre 62 und Bus 112",
+   "frage": "Wie komme ich zu Ihnen?"
+  }
+ ]
+}

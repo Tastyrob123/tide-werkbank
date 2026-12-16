@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script src="../../_schicht/ts-sicher.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_haus/demo/demo.js?v=1797358180"></script>   <!-- R25, Prüfung 07.12.2026 registre-F11: Sicherung und Fehler-Kanal auch im Guide -->
+<script src="../../_schicht/sprache.js?v=1797358180"></script>
+<script src="../../_schicht/wechsel.js?v=1797358180"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style id="wx-grund">html,body{background:#f7f1e8;overscroll-behavior:none}body{margin:0;min-height:100vh}</style><!-- Robert 05.12.2026: nie schwarz beim Werkzeugwechsel, kein Gummiband am Seitenende; Grundton steht vor jedem Skript -->
+<title>Guide · %%NAME%% · TIDE</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16150e">
+<script src="../../_werkzeuge/registre/_ob/kleid/catgun.js?v=1797358180"></script>
+<link rel="icon" href="../../_werkzeuge/registre/_ob/kleid/catgun-zeichen.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/schrift/Gloock.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Gloock';font-weight:100 900;font-display:swap;src:url('../../assets/schrift/Gloock.woff2') format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url('../../assets/schrift/InstrumentSans-normal-400_600.woff2') format('woff2');size-adjust:106%}
+@font-face{font-family:'DM Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../../assets/schrift/DMMono-normal-400.woff2') format('woff2');size-adjust:106%}
+/* Töne aus dem Kleid von TIDE (kleid/catgun.css), hier als Werte, weil die Anleitung ohne die Oberfläche lädt */
+:root{--nacht:#3d3927;--karte:#222017;--stahl:#40391a;--papier:#f7f1e8;--weiss:#fcf7ef;--hellgold:#C9A15E;--gold:#40391a;--tinte:#1e1c14;--blatt:#f6efe5;--linie:rgba(30,28,20,.13);--leise:#6a6559;
+  --titel:'Gloock',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace;--e1:cubic-bezier(.16,1,.3,1);--e2:cubic-bezier(.32,.72,0,1)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--tinte);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}ol,ul{list-style:none}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3{font-family:var(--titel);font-weight:400;letter-spacing:-.012em}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.kn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 5px 0 22px;border-radius:10px;font:500 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tinte);background:linear-gradient(#fcf7ef,#f7f1e8 55%,#efe5d6);box-shadow:inset 0 1px 0 #ffffff,inset 0 -2px 0 #c29649,0 12px 22px -12px rgba(0,0,0,.75);transition:transform .5s var(--e2)}
+.kn:hover{transform:translateY(-2px)}
+.kn i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#40391a,#3d3927);color:var(--papier);box-shadow:inset 0 1px 0 #6a6559,inset 0 -2px 0 #16150e}
+.kn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.5}
+.kn--gold{background:linear-gradient(180deg,#f7f1e8,#efe5d6 30%,#C9A15E 60%,#c29649);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(0,0,0,.28),0 10px 20px -12px rgba(0,0,0,.8)}
+/* Kopf: Nacht der Bar mit der dunklen Tapete der Website */
+.kopf{position:relative;color:var(--weiss);background:url('../../_werkzeuge/registre/_ob/kleid/catgun-tapete.svg') 0 0/150px 150px,#16150e;border-radius:0 0 34px 34px;overflow:hidden;box-shadow:inset 0 -1px 0 rgba(201,161,94,.3)}
+.kopf__in{max-width:1180px;margin:0 auto;padding:36px 28px 74px}
+.kopf nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:56px;font:13px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--hellgold)}
+.kopf nav span{display:inline-flex;align-items:center;gap:12px}.kopf nav svg{width:22px;height:23px;fill:var(--hellgold)}
+.kopf nav a:hover{color:#ffffff}
+.kopf__tafel{display:inline-block;max-width:760px;padding:30px 34px 34px;border-radius:24px;background:var(--nacht);box-shadow:inset 0 0 0 1px rgba(201,161,94,.35),inset 0 0 0 6px var(--nacht),inset 0 0 0 7px rgba(201,161,94,.18)}
+.kopf h1{font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:1.04;max-width:14ch}.kopf h1 em{font-style:normal;color:var(--hellgold)}
+.kopf p{margin-top:20px;max-width:56ch;font-size:1.06rem;color:rgba(246,239,229,.84)}
+.kopf .kn{margin-top:28px}
+.kopf .kn+.kn{margin-left:10px}
+/* Inhalt */
+main{max-width:1180px;margin:0 auto;padding:0 28px 120px}
+.inhalt{margin:58px 0 70px}
+.inhalt h2{font-size:clamp(2rem,3.6vw,3rem);line-height:1.16;margin:8px 0 8px}.inhalt h2 em{font-style:normal;color:var(--gold)}
+.inhalt>p{max-width:60ch;color:var(--leise)}
+.themen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.thema{background:var(--blatt);border-radius:22px;box-shadow:inset 0 0 0 1px var(--linie);padding:22px 24px;display:flex;flex-direction:column}
+/* Mac-Prüfung 23.11.2026: Themen mit weniger Kapiteln verteilen ihre Zeilen über die Höhe des Nachbarn (Punkt 10), Titelzeilen mit Luft (Punkt 21) */
+.thema h3{font-size:1.35rem;line-height:1.3;display:grid;gap:6px}.thema h3 small{font:13px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}.thema h3 em{font:13px var(--mono);font-style:normal;color:var(--leise)}
+.thema ol{margin-top:12px;display:grid;gap:2px;flex:1;align-content:space-evenly}
+.thema a{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 6px;border-radius:12px;transition:background-color .3s}
+.thema a:hover{background:rgba(255,255,255,.75)}.thema a b{font:13px var(--mono);color:var(--gold)}.thema a span{font-family:var(--titel);font-weight:500}.thema a i{font:13px var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--leise)}
+/* Kapitel */
+.kap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);align-items:start;padding:54px 0;border-top:1px solid var(--linie);scroll-margin-top:20px}
+.kap:nth-of-type(even) .kap__t{order:2}
+.kap h2{font-size:clamp(1.9rem,3.2vw,2.7rem);line-height:1.16;margin:12px 0 14px;text-wrap:balance}
+.einl{color:rgba(30,28,20,.78);max-width:54ch}
+.schritte{display:grid;gap:12px;margin:22px 0}
+.schritte li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:start}
+.schritte li span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--nacht);color:var(--hellgold);font:13px var(--mono);box-shadow:inset 0 0 0 3px var(--nacht),inset 0 0 0 4px rgba(201,161,94,.4)}
+.schritte p{padding-top:3px}
+.wissen{padding:16px 18px;border-radius:16px;background:rgba(201,161,94,.18);box-shadow:inset 0 0 0 1px rgba(201,161,94,.32);font-size:14.5px;color:#3d3927}.wissen b{display:block;margin-bottom:3px;font:13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tinte)}
+.kap__b{position:sticky;top:20px}
+.bild{position:relative;display:block;width:100%;border-radius:20px;overflow:hidden;background:var(--nacht);box-shadow:0 30px 50px -28px rgba(22,21,14,.6),inset 0 0 0 1px rgba(201,161,94,.35);cursor:zoom-in;transition:transform .6s var(--e2)}
+.bild:hover{transform:translateY(-3px)}.bild img{display:block;width:100%;height:auto}
+figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font:13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--leise)}
+/* Bild gross */
+.gross{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:3vmin;background:rgba(22,21,14,.9);cursor:zoom-out;animation:auf .35s var(--e1) both}
+.gross[hidden]{display:none}.gross img{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 40px 80px -30px #000000}.gross small{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--hellgold)}
+@keyframes auf{from{opacity:0}}
+.fuss{margin-top:20px;padding:34px 0 0;border-top:1px solid var(--linie);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--leise);font-size:14px}
+@media (max-width:900px){.themen{grid-template-columns:1fr}.kap{grid-template-columns:1fr;padding:40px 0}.kap:nth-of-type(even) .kap__t{order:0}.kap__b{position:static}.kopf__in{padding:26px 16px 44px}.kopf nav{margin-bottom:30px}.kopf__tafel{padding:22px 20px 26px}.kopf .kn+.kn{margin-left:0}.kopf .kn{display:flex;width:fit-content}main{padding:0 16px 80px}.thema a{grid-template-columns:30px minmax(0,1fr)}.thema a i{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Messlauf 29.10.2026 (Regel einzelwort): kein einzelnes Wort allein in der letzten Titelzeile */
+h1,h2,h3,h4,figcaption{text-wrap:balance}
+/* Abnahme-Tor 30.10.2026 */
+.nw{white-space:nowrap}
+figcaption{flex-wrap:wrap;row-gap:4px}figcaption>span{white-space:nowrap}
+.kopf__ort{font-style:normal}.kopf__ort i{font-style:normal}
+.kopf nav a{white-space:nowrap}
+@media (max-width:600px){.kopf nav{flex-direction:column;align-items:flex-start;gap:12px}.kopf__ort i{display:none}}
+/* Hero breit wie in den Werkzeugen: die Tafel füllt die Spalte, kein Loch rechts daneben */
+@media (min-width:901px){.kopf__tafel{display:block;max-width:none;padding:40px 48px 44px}.kopf h1{max-width:none;font-size:clamp(4.4rem,7.3vw,6.6rem);line-height:1}.kopf p{max-width:62ch;font-size:20px;line-height:1.55}}
+/* Hero-Titel gross (Robert 27.10.2026: am Rechner um 100 px, Satz um 20 px), damit die breite Tafel gefüllt ist */
+</style>
+<style>/* Themen schweben als Ganzes über bewegung.js; data-a hält nur auftritte.js von ihrem Inhalt fern, keine eigene Überblendung */html.wb-takt .thema[data-a]{transition:none}</style>
+<link rel="stylesheet" href="auftritte.css?v=1797358180">
+<script src="../../_schicht/goldtropfen.js?v=1797358180"></script>
+<script src="leiste.js?v=1797358180"></script>
+<link rel="stylesheet" href="leiste.css?v=1797358180">
+<link rel="expect" href="#rand-da" blocking="render">
+<link rel="stylesheet" href="../../_schicht/wechsel.css?v=1797358180">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="zeichen"></g></defs></svg>
+<!-- Seitenleiste wie im Werkzeug und bei Edit website (leiste.js, Robert 27.11.2026) -->
+<div class="anl-lay"><aside class="dx-rail dx-lack6" id="rand" data-leiste="anleitung" aria-label="Tools"></aside><script>LEISTE.setze(document.getElementById('rand'), 'anleitung');</script><i id="rand-da" hidden></i><div class="anl-spalte">
+<header class="kopf"><div class="kopf__in">
+  <nav><span><svg viewBox="4 11 24 12" aria-hidden="true"><use href="#zeichen"/></svg><em class="kopf__ort">Guide · TIDE<i> · Övelgönne, Hamburg</i></em></span><a href="./">Open %%NAME%%</a></nav>
+  <div class="kopf__tafel"><h1>Who visited, <em>and what they looked at.</em></h1>
+  <p>%%ANZAHL%% short chapters. How to read the overview, where your guests come from, when they drop by, which pages they look at and what the website counts.</p>
+  <a class="kn kn--gold" href="./">Open %%NAME%%<i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></a><a class="kn" href="#inhalt">To the chapters<i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></i></a></div>
+</div></header>
+<main>
+  <section class="inhalt" id="inhalt"><span class="mono">00 · Contents</span><h2 data-sprache-nicht>%%ANZAHL%% Kapitel, <em>vier Themen.</em></h2><p>Each chapter shows the section and names the steps. One click makes the picture large, a second one or Esc brings it back.</p>
+    <div class="themen">%%INHALT%%</div></section>
+%%KAPITEL%%
+  <div class="fuss"><span>%%NAME%% · TIDE · Test data in <span class="nw">all pictures</span></span><a href="./" style="border-bottom:1px solid currentColor">Back: %%NAME%%</a></div>
+</main>
+</div></div>
+<div class="gross" id="gross" hidden role="dialog" aria-modal="true" aria-label="Large picture" tabindex="-1"><img alt=""><small>Click or Esc to close</small></div>
+<script src="wiederkehr.js?v=1797358180"></script>
+<script src="anleitung.js?v=1797358180"></script>
+<script src="auftritte.js?v=1797358180" data-alles></script>
+<script src="../../_schicht/besuch.js?v=1797358180" defer></script>   <!-- Besuchs-Melder des Hauses auch im Guide (alle-083, registre-F11) -->
+</body>
+</html>

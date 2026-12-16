@@ -1,0 +1,180 @@
+/* Lines als Schilder, Logo & elements mit Wegweiser links (Robert 05.12.2026, Wahlseiten zweite Runde: Lines 3, Logo & elements 2).
+   Eigene Farbnamen, weil das dunkle Kleid --papier und --tinte umdreht. */
+.cg-dk{--sw-papier:#f7f0e5;--sw-tinte:#1a180c;--sw-gold2:#927d50}
+.sw-i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---- Lines: Karte des Hauses */
+.cg-dk .sw-karte{margin-top:22px;border-radius:26px;background:#16140e;color:var(--sw-papier);padding:30px 32px;display:grid;grid-template-columns:var(--sw-sp);gap:20px;align-items:stretch;box-shadow:inset 0 0 0 1px rgba(247,240,229,.12)}
+.cg-dk .sw-fakt{display:flex;flex-direction:column;justify-content:center;gap:9px;min-width:0;text-align:left;padding:6px 6px 6px 20px;border-left:1px solid rgba(247,240,229,.16);border-radius:4px 14px 14px 4px;color:var(--sw-papier);background:none;cursor:pointer;transition:background .3s}
+.cg-dk .sw-fakt:hover,.cg-dk .sw-fakt.sw-an{background:rgba(247,240,229,.06)}
+.cg-dk .sw-fakt--name{border-left:0;padding-left:6px}
+.cg-dk .sw-fakt__k{display:flex;align-items:center;gap:8px;font:400 13px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(247,240,229,.55)}
+.cg-dk .sw-fakt__k .sw-i{color:var(--gold1)}
+.cg-dk .sw-fakt b{font:400 22px/1.2 var(--serif);overflow-wrap:anywhere}
+.cg-dk .sw-fakt--name b{font-size:44px;line-height:1}
+
+/* ---- Lines: Schilder, zwei nebeneinander; eine ungerade letzte Zeile reicht über beide Spalten */
+.cg-dk .sw-schilder{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cg-dk .sw-schild{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cg-dk .sw-schild--breit{grid-column:1/-1}
+.cg-dk .sw-schild__f{flex:1;width:100%;border:0;cursor:pointer;border-radius:20px;padding:30px 30px 28px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;text-wrap:balance;box-shadow:inset 0 0 0 1px rgba(247,240,229,.14);font:400 30px/1.2 var(--serif);overflow-wrap:anywhere;transition:transform .4s cubic-bezier(.19,1,.22,1)}
+.cg-dk .sw-schild__f:hover,.cg-dk .sw-an>.sw-schild__f{transform:translateY(-4px)}
+.cg-dk .sw-an>.sw-schild__f{box-shadow:inset 0 0 0 2px var(--gold1)}
+.cg-dk .sw-schild__f.sw-leer span{opacity:.6;font-size:22px}
+.cg-dk .sw-schild__u{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 6px}
+.cg-dk .sw-quelle{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;color:var(--tx3)}
+.cg-dk .sw-quelle .sw-i{color:var(--gold1)}
+.cg-dk .sw-zahl{font:400 13px var(--mono);color:var(--tx3);flex:none}
+
+/* ---- Lines: Schublade unter der Reihe */
+.cg-dk .sw-lade{grid-column:1/-1;display:grid;grid-template-rows:1fr}   /* F41: steht sofort offen, markenbuch.js ladeAuf blendet ein und schiebt nur mit transform */
+.cg-dk .sw-lade.offen{grid-template-rows:1fr}
+.cg-dk .sw-lade>div{overflow:hidden;min-height:0}
+.cg-dk .sw-karte+.sw-lade>div>.sw-lade__in{margin-top:16px}
+.cg-dk .sw-lade__in{margin:0}
+@media (prefers-reduced-motion:reduce){.cg-dk .sw-lade{transition:none}.cg-dk .sw-schild__f{transition:none}}
+
+@media (max-width:1279px){   /* Name oben, darunter drei Angaben in einer Reihe (Prüfung Safari 1024, 05.12.2026) */
+  .cg-dk .sw-karte{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .cg-dk .sw-fakt--name{grid-column:1/-1}
+  .cg-dk .sw-fakt:nth-child(2){border-left:0;padding-left:6px}
+}
+@media (max-width:640px){
+  .cg-dk .sw-karte{grid-template-columns:minmax(0,1fr)!important;padding:24px 20px;gap:14px}
+  .cg-dk .sw-fakt{border-left:0;padding:12px 6px 4px;border-top:1px solid rgba(247,240,229,.16);border-radius:4px}
+  .cg-dk .sw-fakt--name{border-top:0;padding-top:4px}
+  .cg-dk .sw-fakt--name b{font-size:36px}
+  .cg-dk .sw-schilder{grid-template-columns:minmax(0,1fr)}
+  .cg-dk .sw-schild__f{font-size:26px;padding:26px 22px;min-height:130px}
+}
+
+/* ---- Logo & elements: Wegweiser links, Familien auf Papier */
+.cg-dk .sw-weg{margin-top:26px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:start}
+.cg-dk .sw-weg__nav{position:sticky;top:24px;display:flex;flex-direction:column;gap:2px;padding:6px 0}
+.cg-dk .sw-weg__nav button{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;border:0;border-radius:12px;background:none;cursor:pointer;color:var(--tx2);font:400 15px/1.3 var(--sans);text-align:left}
+.cg-dk .sw-weg__nav button small{font:400 13px var(--mono);color:var(--tx3)}
+.cg-dk .sw-weg__nav .sw-w1{font:400 22px/1.2 var(--serif);color:var(--tx);margin-top:12px}
+.cg-dk .sw-weg__nav .sw-w1:first-child{margin-top:0}
+.cg-dk .sw-weg__nav .sw-w2{padding-left:30px;position:relative}
+.cg-dk .sw-weg__nav .sw-w2::before{content:"";position:absolute;left:16px;top:50%;width:6px;height:6px;border-radius:50%;background:var(--sw-gold2);transform:translateY(-50%)}
+.cg-dk .sw-weg__nav button:hover{color:var(--tx)}
+.cg-dk .sw-weg__nav button.sw-an{background:rgba(250,241,227,.08);color:var(--tx);box-shadow:inset 0 0 0 1px rgba(230,209,174,.38)}
+.cg-dk .sw-weg__inhalt{min-width:0}
+.cg-dk .sw-kap{display:flex;align-items:baseline;gap:18px;margin:44px 4px 16px;scroll-margin-top:24px}
+.cg-dk .sw-kap:first-child{margin-top:0}
+.cg-dk .sw-kap h2{font:400 48px/1 var(--serif);color:var(--tx);margin:0}
+.cg-dk .sw-kap small{font:400 13px var(--mono);letter-spacing:.12em;color:var(--tx3)}
+.cg-dk .sw-fam{border-radius:28px;background:var(--sw-papier);color:var(--sw-tinte);margin-bottom:16px;overflow:hidden;scroll-margin-top:24px}
+/* Robert 05.12.2026: «… mehr cremefarben … mit so einer leichten Tapete …, das Weiß ist jetzt viel zu stark»: Sand der Website (--sand #eee0ca) mit dem Fischgrät der Tresenfront wie auf den Drucksachen (#827043, Deckung .12) */
+.cg-dk .sw-fam{background-color:#eee0ca;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Cg fill='none' stroke='%238a5634' stroke-opacity='0.12' stroke-width='1.3' stroke-linecap='square'%3E%3Cpath d='M0 11.5L11.5 0L23 11.5L34.5 0L46 11.5M0 34.5L11.5 23L23 34.5L34.5 23L46 34.5'/%3E%3Cpath d='M5.75 5.75l5.75 5.75M28.75 5.75l5.75 5.75M17.25 5.75l-5.75 5.75M40.25 5.75l-5.75 5.75M5.75 28.75l5.75 5.75M28.75 28.75l5.75 5.75M17.25 28.75l-5.75 5.75M40.25 28.75l-5.75 5.75'/%3E%3C/g%3E%3C/svg%3E");background-size:46px 46px}
+.cg-dk .sw-fam__k{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 30px 0}
+.cg-dk .sw-fam__k h3{font:400 28px/1.1 var(--serif);display:flex;align-items:baseline;gap:12px;margin:0;color:var(--sw-tinte)}
+.cg-dk .sw-fam__k h3 small{font:400 13px var(--mono);letter-spacing:.12em;color:var(--sw-gold2)}
+.cg-dk .sw-formen{display:flex;gap:6px;flex-wrap:wrap}
+.cg-dk .sw-form{padding:7px 13px;border:0;border-radius:999px;background:none;cursor:pointer;font:400 13px/1.2 var(--sans);color:rgba(26,24,12,.7);box-shadow:inset 0 0 0 1px rgba(26,24,12,.16)}
+.cg-dk .sw-form b{font-weight:500;color:var(--sw-tinte)}
+.cg-dk .sw-form.sw-an{background:var(--sw-tinte);color:var(--sw-papier);box-shadow:none}
+.cg-dk .sw-form.sw-an b{color:var(--sw-papier)}
+.cg-dk .sw-feld{position:relative;display:grid;grid-template-columns:repeat(60,minmax(0,1fr));gap:26px 0;padding:24px 23px 34px}
+.cg-dk .sw-st{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:0 11px;min-width:0;border:0;background:none;cursor:pointer;color:var(--sw-tinte);border-radius:18px}
+/* F39: Spalten gegeneinander beim Scrollen; nur in Feldern nahe am Bild, ein Wert je Feld (--sw-t), der Weg je Sticker (--sw-v) steht fest */
+.cg-dk .sw-feld.sw-bewegt .sw-st{transform:translate3d(0,calc(var(--sw-t,0) * var(--sw-v,0) * 1px),0)}
+.cg-dk .sw-st[data-letzte]{margin-top:18px}
+.cg-dk .sw-st[hidden]{display:none}
+.cg-dk .sw-st.mb-offen{box-shadow:inset 0 0 0 2px #d19e4c!important}
+.cg-dk .sw-st__b{--h:190px;display:grid;place-items:center;height:var(--h);width:100%;transition:transform .5s cubic-bezier(.19,1,.22,1)}
+.cg-dk .sw-st__s{display:grid;place-items:center;max-width:220px}   /* Höchstbreite für sehr breite Fenster */
+/* F02 (Prüfung 07.12.2026): nur die äussere Zeichnung; die kleine Wortmarke oder das & im Sticker (inneres svg) behält ihre eigene Grösse, Chrome zog sie sonst auf volle Breite */
+.cg-dk .sw-st__s>svg{display:block;width:100%;height:auto;max-height:var(--h)}
+.cg-dk .sw-st__s svg text{text-rendering:geometricPrecision}   /* Schrift im Sticker wächst genau mit der Zeichnung, ohne Rasterung der Schriftbreite */
+/* Schatten in der Form des Stickers (drop-shadow folgt dem Umriss, nie eckig): helle Sticker heben sich vom Papier ab (Robert 05.12.2026) */
+.cg-dk .sw-fam:not(.sw-fam--logo) .sw-st__s>svg{filter:drop-shadow(0 1px 1.5px rgba(26,24,12,.28)) drop-shadow(0 12px 16px rgba(26,24,12,.2))}
+.cg-dk .sw-fam--logo .sw-st__b{--h:250px}
+.cg-dk .sw-st:hover .sw-st__b{transform:translateY(-6px) rotate(-1.5deg)}
+.cg-dk .sw-st__t{max-width:100%}
+.cg-dk .sw-st__t b{display:block;font:400 19px/1.15 var(--serif);color:var(--sw-tinte);-webkit-hyphens:manual;hyphens:manual;overflow-wrap:break-word}   /* F14: keine Trennstriche in den Namen («Siar-gao») */
+.cg-dk .sw-st__t small{display:block;font-size:13px;margin-top:4px;color:rgba(26,24,12,.6)}
+/* Fundus-Elemente ohne fremde Kontur (CLAUDE.md, Robert 23.11.2026) */
+.cg-dk .sw-st [data-svg],.cg-dk .sw-st [data-svg] svg{stroke:none;stroke-width:0}
+@media (prefers-reduced-motion:reduce){.cg-dk .sw-st__b{transition:none}}
+@media (max-width:1100px){
+  .cg-dk .sw-weg{grid-template-columns:minmax(0,1fr)}
+  .cg-dk .sw-weg__nav{position:static;flex-direction:row;flex-wrap:wrap}
+  .cg-dk .sw-weg__nav .sw-w1{margin-top:0}
+  .cg-dk .sw-weg__nav .sw-w2{padding-left:28px}
+  /* F10 (Prüfung 07.12.2026): jedes Kapitel (Print, Super Juices, Website) beginnt eine eigene Zeile, seine Töne stehen darunter; vorher lief alles als Fliesstext um */
+  .cg-dk .sw-weg__nav .sw-w1{flex:0 0 100%;margin-top:10px}
+  .cg-dk .sw-weg__nav .sw-w1:first-child{margin-top:0}
+}
+@media (max-width:640px){
+  .cg-dk .sw-feld{gap:22px 0;padding:18px 9px 28px}.cg-dk .sw-st{padding:0 7px}
+  .cg-dk .sw-st__b{--h:140px}.cg-dk .sw-fam--logo .sw-st__b{--h:170px}
+  .cg-dk .sw-st__t b{font-size:17px}
+  .cg-dk .sw-fam__k{padding:22px 18px 0}.cg-dk .sw-fam__k h3{font-size:24px}
+  .cg-dk .sw-kap h2{font-size:36px}
+}
+
+/* ---- Colours: Wegweiser links, Paletten als Glastafeln, Farben nach Ton (Robert 05.12.2026, Wahl Colours 3) */
+.cg-dk .sw-weg__nav .sw-w2--ton::before{display:none}
+.cg-dk .sw-weg__nav .sw-w2--ton i{position:absolute;left:14px;top:50%;width:8px;height:8px;border-radius:50%;transform:translateY(-50%);box-shadow:inset 0 0 0 1px rgba(248,236,217,.3)}
+.cg-dk .mb-welt.sw-pal{border-radius:28px;background:var(--glas);border:1px solid rgba(248,236,217,.14);box-shadow:inset 0 1px 0 rgba(249,240,226,.2);padding:26px 28px 28px;margin:0 0 16px;scroll-margin-top:24px}
+.cg-dk .sw-weg--farben{margin-top:16px}
+.cg-dk .sw-pal .mb-welt__k h3{font:400 34px/1.05 var(--serif);display:flex;align-items:baseline;gap:12px}
+.cg-dk .sw-pal .mb-welt__k h3 small{font:400 13px var(--mono);color:var(--gold1);letter-spacing:.12em}
+.cg-dk .sw-treihe{display:grid;grid-template-columns:repeat(60,minmax(0,1fr));gap:22px 0;margin:0 -9px}
+.cg-dk .sw-flade+.sw-treihe{margin-top:22px}
+.cg-dk .sw-ton{min-width:0;padding:0 9px;scroll-margin-top:24px}
+.cg-dk .sw-ton__t{display:flex;align-items:center;gap:10px;margin:0 4px 10px;font:400 13px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tx3)}
+.cg-dk .sw-ton__t i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(248,236,217,.3);flex:none}
+.cg-dk .sw-fraster{display:grid;grid-template-columns:repeat(var(--sp),minmax(0,1fr));gap:10px 6px;margin:0 -8px}
+.cg-dk .sw-fraster>.sw-flade{grid-column:1/-1;margin:0 8px}
+.cg-dk .sw-k{scroll-margin-top:24px}
+.cg-dk .sw-k__ton{display:flex;align-items:center;gap:8px;min-height:16px;font:400 13px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--tx3);overflow-wrap:anywhere}
+.cg-dk .sw-k__ton i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(248,236,217,.3);flex:none}
+.cg-dk .sw-k{display:flex;flex-direction:column;gap:9px;text-align:left;min-width:0;margin:0 0;padding:8px 8px 12px;border:0;border-radius:18px;background:none;cursor:pointer;color:var(--tx);transition:background .3s}
+.cg-dk .sw-k:hover,.cg-dk .sw-k.sw-an{background:rgba(250,241,227,.07)}
+.cg-dk .sw-k.sw-an{box-shadow:inset 0 0 0 1px rgba(230,209,174,.5)}
+.cg-dk .sw-k.mb-offen{box-shadow:inset 0 0 0 2px var(--gold1)!important}
+/* Farbfeld in einer Mulde (Robert 06.12.2026: «die Farbpalette bitte auch mit so Mulden machen»): eingeprägte Mulde wie die Reiterleisten (mulde.css),
+   die Farbe liegt darin wie der Goldknopf in seiner Mulde */
+.cg-dk .sw-k__f{position:relative;display:block;height:84px;box-sizing:border-box;padding:6px;border-radius:16px;background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.2));box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06)}
+.cg-dk .sw-k__m{display:block;height:100%;border-radius:11px;box-shadow:0 2px 4px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(248,236,217,.12)}
+.cg-dk .sw-k__f .mb-marke{position:absolute;left:12px;top:12px}
+.cg-dk .sw-k b{font:400 18px/1.15 var(--serif);overflow-wrap:anywhere}
+.cg-dk .sw-k small{font:400 13px var(--mono);color:var(--tx3);letter-spacing:.06em}
+.cg-dk .sw-flade{display:grid;grid-template-rows:1fr}   /* F41 wie .sw-lade */
+.cg-dk .sw-flade.offen{grid-template-rows:1fr}
+.cg-dk .sw-flade>div{overflow:hidden;min-height:0}
+.cg-dk .sw-flade__in{margin-top:14px;padding:18px;border-radius:20px;background:#1b1910;border:1px solid var(--li2);display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:16px 20px;align-items:center}
+.cg-dk .sw-flade__f{height:110px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(248,236,217,.16)}
+.cg-dk .sw-flade__t h4{font:400 28px/1.1 var(--serif);color:var(--tx);margin:0}
+.cg-dk .sw-flade__t p{color:var(--tx2);margin:6px 0 0;font-size:15px}
+.cg-dk .sw-flade__w{display:grid;grid-template-columns:auto auto;gap:6px 16px;margin:0;font:400 13px var(--mono);color:var(--tx2)}
+.cg-dk .sw-flade__w dt{color:var(--tx3);letter-spacing:.12em;text-transform:uppercase}
+.cg-dk .sw-flade__w dd{margin:0}
+.cg-dk .sw-flade__kn{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.cg-dk .sw-flade{transition:none}}
+@media (max-width:640px){
+  .cg-dk .mb-welt.sw-pal{padding:20px 16px;border-radius:24px}
+  .cg-dk .sw-pal .mb-welt__k h3{font-size:28px}
+  .cg-dk .sw-k__f{height:64px}.cg-dk .sw-k b{font-size:16px}
+  .cg-dk .sw-flade__in{grid-template-columns:minmax(0,1fr)}.cg-dk .sw-flade__f{height:80px}
+}
+
+/* ---- Overview: Farbkarten mit Namensband im Kopf (A1) und Mosaik in der Kachel «Colours» (B3), Robert 05.12.2026 */
+.cg-dk .sw-fchips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:28px 0 6px;max-width:560px}
+.cg-dk .sw-fchip{display:flex;flex-direction:column;min-width:0;border-radius:14px;overflow:hidden;background:#f7f0e5;box-shadow:0 22px 34px -20px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.08)}
+.cg-dk .sw-fchip i{display:block;height:84px;background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,0) 40%,rgba(0,0,0,.25)),var(--c)}
+.cg-dk .sw-fchip>span{display:flex;flex-direction:column;gap:3px;flex:1;padding:9px 8px 10px;color:#1a180c}
+.cg-dk .sw-fchip b{font:400 15px/1.1 var(--serif);color:#1a180c;overflow-wrap:break-word}
+.cg-dk .sw-fchip em{font:400 13px/1.2 var(--mono);font-style:normal;letter-spacing:0;color:rgba(26,24,12,.6)}
+.cg-dk .sw-mosaik{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(232px,calc(100% - 28px))}
+.cg-dk .sw-mosaik i{display:block;aspect-ratio:1;border-radius:14px;background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,0) 40%,rgba(0,0,0,.25)),var(--c);box-shadow:0 12px 20px -12px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.12)}
+@media (max-width:640px){
+  .cg-dk .sw-fchips{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}
+  .cg-dk .sw-fchip i{height:70px}
+}
+
+/* Probeeinträge aus beispiele.js: nur Anzeige, nicht anklickbar (Robert 05.12.2026) */
+.cg-dk .sw-st--bsp,.cg-dk .li-f[data-bsp]{cursor:default}
+.cg-dk .sw-st--bsp .mb-marke{position:static;display:inline-block;font-size:13px;line-height:1.2;padding:4px 10px;margin:0 0 8px;transform:none}

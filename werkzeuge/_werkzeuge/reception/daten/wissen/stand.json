@@ -1,0 +1,32 @@
+{
+ "zeit": "2026-12-13T07:58:22+01:00",
+ "fassung": 0,
+ "notiz": "Erste Veröffentlichung: Antworten der Website",
+ "daten": {
+  "team": {},
+  "eintraege": [],
+  "nachgetragen": [],
+  "karten": [
+   {
+    "titel": "Zimmer",
+    "zeile": "Vier Zimmerarten",
+    "frage": "Welche Zimmer gibt es?"
+   },
+   {
+    "titel": "Bar am Steg",
+    "zeile": "16 bis 24 Uhr",
+    "frage": "Wann hat die Bar geöffnet?"
+   },
+   {
+    "titel": "Restaurants",
+    "zeile": "KINILAW · MARISMA · ARVE",
+    "frage": "Welche Restaurants gibt es?"
+   },
+   {
+    "titel": "Anreise",
+    "zeile": "Fähre 62 und Bus 112",
+    "frage": "Wie komme ich zu Ihnen?"
+   }
+  ]
+ }
+}

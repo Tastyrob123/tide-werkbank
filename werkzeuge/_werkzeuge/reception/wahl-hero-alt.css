@@ -1,0 +1,168 @@
+/* Wahlseite Hero von Guests (Robert 05.12.2026): 15 Fassungen des Heros der Übersicht, nur Anordnung, Fläche und Foto ändern sich.
+   Inhalt bleibt überall gleich (Zeile, «Guests», Satz, drei Knöpfe, Handy mit Chat, Reiter). Fassung steht als data-held an <html> (wahl-hero.js). */
+
+/* ---------- Leiste unten (Kopie aus maison/wahl.css, Wahlseiten des Control panel 01.12.2026) ---------- */
+.dx-wbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 18px;border-radius:999px;background:rgba(21,19,12,.94);border:1px solid rgba(230,209,174,.38);color:#f6eddf;font:500 14px/1.2 "Instrument Sans",system-ui,sans-serif;max-width:calc(100vw - 32px)}
+.dx-wbt{font:500 13px/1 "DM Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#e6d1ae;white-space:nowrap}
+.dx-wbar button{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(230,209,174,.42);background:transparent;color:#f6eddf;font:400 22px/1 system-ui,sans-serif;cursor:pointer}
+.dx-wbar button:hover{background:rgba(230,209,174,.16)}
+.dx-wbn{display:flex;align-items:center;gap:10px;min-width:0}
+.dx-wbn b{font:400 24px/1 Gloock,Georgia,serif;color:#e6d1ae}
+.dx-wbn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dx-wbn small{flex:none;font:400 13px/1 "DM Mono",ui-monospace,monospace;color:rgba(246,237,223,.62)}
+@media (max-width:700px){.dx-wbt,.dx-wbn small{display:none}.dx-wbar{bottom:10px;gap:8px;padding:6px 6px 6px 14px}.dx-wbn span{max-width:52vw}}
+
+/* Die dunkle Tapete der gemeinsamen Oberfläche (::after) liegt sonst über Farbe und Foto der Fassung */
+:is([data-held="3"],[data-held="5"],[data-held="11"],[data-held="12"],[data-held="13"]) .nl-held--start::after{display:none}
+/* Knöpfe in schmaleren Textspalten in einer Reihe */
+@media (min-width:1181px){:is([data-held="2"],[data-held="3"],[data-held="7"],[data-held="8"],[data-held="9"]) .nl-held--start .nl-wkst{flex-wrap:nowrap;gap:8px}:is([data-held="2"],[data-held="3"],[data-held="7"],[data-held="8"],[data-held="9"]) .nl-held--start .nl-wkst .nl-wk{padding:0 14px}}
+
+/* Zusatzfotos (nur in 4 und 14 sichtbar) */
+.hw-drei,.hw-reihe{display:none}
+.hw-drei img,.hw-reihe img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* ---------- 1 · Foto ganz, Text unten ---------- */
+@media (min-width:1181px){
+  [data-held="1"] .nl-held--start{min-height:780px}
+  [data-held="1"] .nl-held--start .nl-held__i{justify-content:flex-end;padding-top:220px}
+  [data-held="1"] .nl-held--start .nl-h{font-size:min(180px,30cqi)}
+  [data-held="1"] .nl-held--start .nl-wkst{margin-top:28px;padding-top:0}
+  [data-held="1"] .nl-held--start .nl-ghphone{align-self:end;margin-bottom:0}
+}
+[data-held="1"] .nl-held--start::before{background:linear-gradient(0deg,rgba(15,14,8,.96) 0%,rgba(15,14,8,.7) 38%,rgba(15,14,8,.12) 72%),linear-gradient(95deg,rgba(15,14,8,.55),transparent 60%)}
+[data-held="1"] .nl-held--start .nl-held__b{object-position:center 22%}
+
+/* ---------- 2 · Dunkel links, Foto rechts ---------- */
+[data-held="2"] .nl-held--start{background:#13110a}
+@media (min-width:1181px){
+  [data-held="2"] .nl-held--start{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+  [data-held="2"] .nl-held--start .nl-held__b{left:54%;width:46%;border-radius:0 22px 22px 0;filter:brightness(.9) saturate(1.1)}
+  [data-held="2"] .nl-held--start::before{background:linear-gradient(90deg,#13110a 54%,rgba(19,17,10,.25) 54%,rgba(19,17,10,0) 80%)}
+  [data-held="2"] .nl-held--start .nl-ghphone{justify-self:start;margin-left:-70px}
+  [data-held="2"] .nl-held--start .nl-held__s{max-width:520px}
+}
+
+/* ---------- 3 · Papier mit Fotorahmen ---------- */
+[data-held="3"] .nl-held--start{background:#f7f0e5;border-color:rgba(27,25,17,.12)}
+[data-held="3"] .nl-held--start::before{background:none}
+[data-held="3"] .nl-held--start .nl-held__b{filter:none}
+[data-held="3"] .nl-held--start .nl-mono{color:rgba(27,25,17,.62)}
+[data-held="3"] .nl-held--start .nl-h,[data-held="3"] .nl-held--start .nl-held__s{color:#1b1911}
+[data-held="3"] .nl-held--start .nl-wk:not(.nl-wk--gold){color:#1b1911;border-color:rgba(27,25,17,.24);background:transparent}
+[data-held="3"] .nl-held--start .nl-wk:not(.nl-wk--gold) .nl-ico{color:#927d50}
+[data-held="3"] .nl-held--start{--nl-deck-farbe:#f7f0e5}
+[data-held="3"] .nl-held--start .nl-tabs{background:rgba(27,25,17,.05);border-color:rgba(27,25,17,.16)}
+[data-held="3"] .nl-held--start .nl-tab:not(.nl-an){color:#1b1911}
+@media (min-width:1181px){
+  [data-held="3"] .nl-held--start{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+  [data-held="3"] .nl-held--start .nl-held__b{left:auto;right:24px;top:24px;bottom:24px;height:auto;width:calc(42.5% - 24px);border-radius:18px}
+  [data-held="3"] .nl-held--start .nl-ghphone{justify-self:center;margin-right:0}
+}
+@media (max-width:1180px){[data-held="3"] .nl-held--start .nl-held__b{display:none}}
+
+/* ---------- 4 · Drei Fotos nebeneinander ---------- */
+[data-held="4"] .nl-held--start{background:#13110a}
+[data-held="4"] .nl-held--start .nl-held__b{display:none}
+[data-held="4"] .nl-held--start .hw-drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;position:absolute;top:0;bottom:0;right:0;width:58%;z-index:0;border-radius:0 22px 22px 0;overflow:hidden}
+[data-held="4"] .nl-held--start::before{background:linear-gradient(90deg,#13110a 40%,rgba(19,17,10,.6) 50%,rgba(19,17,10,.1) 70%,rgba(19,17,10,0) 85%),linear-gradient(0deg,rgba(15,14,8,.8),transparent 30%)}
+@media (max-width:1180px){[data-held="4"] .nl-held--start .hw-drei{width:100%;opacity:.5}[data-held="4"] .nl-held--start::before{background:linear-gradient(180deg,rgba(15,14,8,.55),rgba(15,14,8,.9) 45%,rgba(15,14,8,.97))}}
+
+/* ---------- 5 · Billardtisch-Rot ---------- */
+[data-held="5"] .nl-held--start{background:#1b7d1e url(/tide-werkbank/werkzeuge/assets/bild/b21-800.webp?w=800) right center/52% auto no-repeat}
+[data-held="5"] .nl-held--start .nl-held__b{display:none}
+[data-held="5"] .nl-held--start::before{background:linear-gradient(90deg,#1b7d1e 46%,rgba(27,125,30,.55) 58%,rgba(27,125,30,0) 75%)}
+[data-held="5"] .nl-held--start .nl-mono{color:rgba(246,237,223,.75)}
+@media (min-width:1181px){[data-held="5"] .nl-held--start{background-size:auto 100%}}
+@media (max-width:1180px){[data-held="5"] .nl-held--start{background-size:cover}[data-held="5"] .nl-held--start::before{background:linear-gradient(180deg,rgba(27,125,30,.7),#1b7d1e 45%)}}
+
+/* ---------- 6 · Titel über die ganze Breite ---------- */
+@media (min-width:1181px){
+  [data-held="6"] .nl-held--start{grid-template-rows:auto auto}
+  [data-held="6"] .nl-held--start .nl-held__i{grid-column:1/-1;grid-row:1/3}
+  [data-held="6"] .nl-held--start .nl-h{font-size:min(300px,25cqi);margin:10px 0 22px;line-height:.9}
+  [data-held="6"] .nl-held--start .nl-held__s{max-width:min(470px,calc(100% - 420px))}
+  [data-held="6"] .nl-held--start .nl-ghphone{grid-column:2;grid-row:1/3;margin-top:330px;align-self:start}
+  [data-held="6"] .nl-held--start .nl-hdy{height:470px;width:calc(470px * 640 / 1122)}
+  [data-held="6"] .nl-held--start .nl-tabr{grid-row:3}
+}
+[data-held="6"] .nl-held--start::before{background:linear-gradient(95deg,rgba(15,14,8,.92) 0%,rgba(15,14,8,.7) 40%,rgba(15,14,8,.3) 70%,rgba(15,14,8,.2)),linear-gradient(0deg,rgba(15,14,8,.8),transparent 35%)}
+
+/* ---------- 7 · Chat-Karte statt Handy ---------- */
+@media (min-width:1181px){
+  [data-held="7"] .nl-held--start .nl-hdy{height:auto;width:380px;aspect-ratio:auto;filter:none}
+  [data-held="7"] .nl-held--start .nl-hdy__g{display:none}
+  [data-held="7"] .nl-held--start .nl-hdy__s{position:relative;left:auto;top:auto;width:100%;height:auto;border-radius:24px;padding:20px 18px 18px;gap:10px;background:rgba(247,240,229,.94);border:1px solid rgba(255,255,255,.5);font-size:15px}
+  [data-held="7"] .nl-held--start .nl-cphk b{font-size:18px}
+  [data-held="7"] .nl-held--start .nl-cphf{margin-top:10px}
+  [data-held="7"] .nl-held--start .nl-ghphone{align-self:center;margin-top:0}
+}
+
+/* ---------- 8 · Schräges Handy mit Fotokarte ---------- */
+@media (min-width:1181px){
+  [data-held="8"] .nl-held--start .nl-ghphone{margin-right:90px}
+  [data-held="8"] .nl-held--start .nl-hdy{transform:rotate(5deg)}
+  [data-held="8"] .nl-held--start .nl-held__s{max-width:460px}
+  [data-held="8"] .nl-held--start .nl-ghphone::before{content:"";position:absolute;z-index:-1;width:210px;height:270px;right:170px;top:310px;border-radius:16px;background:#2c2919 url(/tide-werkbank/werkzeuge/assets/bild/b11-800.webp?w=800) center/cover;transform:rotate(-8deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);border:6px solid #f7f0e5}
+}
+[data-held="8"] .nl-held--start::before{background:linear-gradient(95deg,rgba(15,14,8,.95) 0%,rgba(15,14,8,.85) 40%,rgba(15,14,8,.45) 70%,rgba(15,14,8,.35)),linear-gradient(0deg,rgba(15,14,8,.8),transparent 35%)}
+
+/* ---------- 9 · Foto im Goldrahmen ---------- */
+[data-held="9"] .nl-held--start{background:#13110a}
+@media (min-width:1181px){
+  [data-held="9"] .nl-held--start{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+  [data-held="9"] .nl-held--start .nl-held__b{left:auto;right:28px;top:28px;bottom:28px;height:auto;width:calc(42.5% - 28px);border-radius:16px;outline:1px solid var(--gold1);outline-offset:8px;filter:brightness(.85) saturate(1.1)}
+  [data-held="9"] .nl-held--start::before{background:none}
+  [data-held="9"] .nl-held--start .nl-ghphone{justify-self:center;margin-right:0}
+}
+@media (max-width:1180px){[data-held="9"] .nl-held--start::before{background:linear-gradient(180deg,rgba(15,14,8,.55),rgba(15,14,8,.88) 45%,rgba(15,14,8,.96))}}
+
+/* ---------- 10 · Reiter auf einem Papierband ---------- */
+[data-held="10"] .nl-held--start .nl-tabr{background:#f7f0e5;padding-top:18px;padding-bottom:18px;border-radius:0 0 22px 22px}
+[data-held="10"] .nl-held--start .nl-tabs{background:rgba(27,25,17,.05);border-color:rgba(27,25,17,.14)}
+[data-held="10"] .nl-held--start .nl-tab:not(.nl-an){color:#1b1911}
+@media (min-width:1181px){[data-held="10"] .nl-held--start .nl-held__i{padding-bottom:36px}[data-held="10"] .nl-held--start .nl-ghphone{margin-bottom:36px}}
+
+/* ---------- 11 · Gold mit Säften ---------- */
+[data-held="11"] .nl-held--start{background:url(/tide-werkbank/werkzeuge/assets/bild/b13-800.webp?w=800) right center/auto 100% no-repeat,linear-gradient(150deg,#e6d1ae,#af9260)}
+[data-held="11"] .nl-held--start .nl-held__b{display:none}
+[data-held="11"] .nl-held--start::before{background:linear-gradient(90deg,#d9b985 42%,rgba(217,185,133,.7) 54%,rgba(217,185,133,0) 72%)}
+[data-held="11"] .nl-held--start .nl-mono{color:rgba(26,24,12,.7)}
+[data-held="11"] .nl-held--start .nl-h,[data-held="11"] .nl-held--start .nl-held__s{color:#1a180c}
+[data-held="11"] .nl-held--start .nl-wk--gold{background:#1a180c;color:#f6eddf}
+[data-held="11"] .nl-held--start .nl-wk--gold .nl-ico{color:var(--gold1)}
+[data-held="11"] .nl-held--start .nl-wk:not(.nl-wk--gold){color:#1a180c;border-color:rgba(26,24,12,.3);background:rgba(252,248,241,.25)}
+[data-held="11"] .nl-held--start .nl-wk:not(.nl-wk--gold) .nl-ico{color:#1a180c}
+[data-held="11"] .nl-held--start{--nl-deck-farbe:#d9b985}
+[data-held="11"] .nl-held--start .nl-tabs{background:rgba(26,24,12,.82);border-color:transparent}
+@media (max-width:1180px){[data-held="11"] .nl-held--start{background:linear-gradient(150deg,#e6d1ae,#af9260)}[data-held="11"] .nl-held--start::before{background:none}}
+
+/* ---------- 12 · Café-Foto mit Glasfläche ---------- */
+[data-held="12"] .nl-held--start{background:#13110a url(/tide-werkbank/werkzeuge/assets/bild/b24-1800.webp) center 40%/cover no-repeat}
+[data-held="12"] .nl-held--start .nl-held__b{display:none}
+[data-held="12"] .nl-held--start::before{background:linear-gradient(0deg,rgba(15,14,8,.75),rgba(15,14,8,.2) 40%,rgba(15,14,8,.25))}
+@media (min-width:1181px){
+  [data-held="12"] .nl-held--start .nl-held__i{margin:36px 0 30px 36px;padding:40px 44px 40px;border-radius:26px;background:rgba(19,17,10,.58);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(248,236,217,.2);align-self:start}
+  [data-held="12"] .nl-held--start .nl-wkst{margin-top:30px;padding-top:0}
+}
+
+/* ---------- 13 · Palmengrün, rundes Foto ---------- */
+[data-held="13"] .nl-held--start{background:#2a281c}
+[data-held="13"] .nl-held--start::before{background:radial-gradient(60% 50% at 15% 20%,rgba(255,255,255,.05),transparent)}
+@media (min-width:1181px){
+  [data-held="13"] .nl-held--start .nl-held__b{left:auto;right:3%;top:50%;width:46%;height:auto;aspect-ratio:1;transform:translateY(-58%);border-radius:50%;filter:saturate(1.05)}
+  [data-held="13"] .nl-held--start .nl-held__s{max-width:440px}
+  [data-held="13"] .nl-held--start .nl-ghphone{margin-right:40px}
+}
+@media (max-width:1180px){[data-held="13"] .nl-held--start .nl-held__b{opacity:.35}}
+
+/* ---------- 14 · Reihe mit sechs Fotos ---------- */
+[data-held="14"] .nl-held--start .hw-reihe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;grid-column:1/-1;position:relative;z-index:2;padding:0 52px 22px}
+[data-held="14"] .nl-held--start .hw-reihe img{border-radius:14px;height:150px}
+[data-held="14"] .nl-held--start::before{background:linear-gradient(95deg,rgba(15,14,8,.94) 0%,rgba(15,14,8,.78) 34%,rgba(15,14,8,.15) 62%,rgba(15,14,8,0) 80%),linear-gradient(0deg,rgba(15,14,8,.9),rgba(15,14,8,.6) 30%,transparent 50%)}
+@media (min-width:1181px){[data-held="14"] .nl-held--start .nl-ghphone{margin-bottom:24px}[data-held="14"] .nl-held--start .nl-hdy{height:540px;width:calc(540px * 640 / 1122)}}
+@media (max-width:1180px){[data-held="14"] .nl-held--start .hw-reihe{grid-template-columns:repeat(3,minmax(0,1fr));height:auto;padding:0 22px 16px}[data-held="14"] .nl-held--start .hw-reihe img{aspect-ratio:1;height:auto}}
+
+/* ---------- 15 · Schwarz-weiss, goldener Titel ---------- */
+[data-held="15"] .nl-held--start .nl-held__b{filter:grayscale(1) brightness(.62) contrast(1.12)}
+[data-held="15"] .nl-held--start .nl-h{color:var(--gold1)}
+@media (max-width:1180px){[data-held="12"] .nl-held--start::before{background:linear-gradient(180deg,rgba(15,14,8,.6),rgba(15,14,8,.88) 45%,rgba(15,14,8,.96))}}

@@ -1,0 +1,18 @@
+/* Robert 24.11.2026: «dass die Sachen so reingeschwebt kommen nach oben und so luxuriös Zoom» in allen Werkzeugen wie auf «All pieces»: 70 px, 1,4 s, weich auslaufend */
+/* Auftritte, einmal kopiert aus dem Gasterntal (dort gebaut von _werkbank/gt_auftritte.py); diese Kopie baut kein Skript nach, sie wird hier gepflegt. Takt des Gasterntal, Robert 18.10.2026 17:46 und 18:17 */
+html.wb-takt [data-a]{transition-duration:.45s,.65s;transition-timing-function:ease,cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--vz,0ms) + var(--i,0)*60ms)}
+html.wb-takt [data-a="auf"]:not(.da){transform:translateY(49px)}
+/* Blätter und Tafeln (mkhoch): überall gleich, auch auf ki.html, wo sie bisher ohne Gestaltung standen; 40 px und 1,04 statt 120–150 px */
+html.wb-takt [data-a="mkhoch"]{transition:opacity .45s ease,transform .8s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--vz,0ms) + var(--i,0)*60ms)}
+html.wb-takt [data-a="mkhoch"]:not(.da){transform:translateY(49px) scale(1.028)}
+html.wb-takt [data-a="mkhoch"].da{transform:none;opacity:1}
+/* Tempo nach TEMPO.md (06.12.2026, etwa 1,5-mal langsamer): Weg 48 px, Sätze und Tafeln 1,3 s, Überschriften 1,4 s, Bilder 1,8 s, Staffel 110 ms; Kurve, Zoom und Art gleich */
+.wb-nach{transition:opacity .9s ease,translate 1.3s cubic-bezier(.16,1,.3,1),scale 1.3s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--wi,0)*110ms)}
+:is(h1,h2,h3,h4).wb-nach{transition-duration:.95s,1.4s,1.4s}
+.wb-nach.wb-bild{transition-duration:.9s,1.8s,1.8s}
+.wb-nach:not(.wb-da){opacity:0;translate:0 calc(var(--wb-dir,1) * 48px)}
+.wb-nach.wb-bild{opacity:1!important}
+.wb-nach.wb-bild:not(.wb-da){scale:1.028}
+@media (prefers-reduced-motion:reduce){.wb-nach{opacity:1!important;translate:none!important;scale:none!important;transform:none!important;visibility:visible!important}}
+@media print{.wb-nach{opacity:1!important;translate:none!important;scale:none!important;transform:none!important;visibility:visible!important}}
+/* Robert 05.12.2026 («Bitte stell das wieder her»): Wege wie im Bezugsstand 03be6975, nur kürzer (0,45–0,8 s, Staffel 60 ms) */

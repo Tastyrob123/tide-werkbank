@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="de">
+<head><script src="/tide-werkbank/werkzeuge/_schicht/wechsel.js?v=1797358180"></script>
+<meta charset="utf-8">
+<script src="../../_schicht/ts-sicher.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_schicht/sprache.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_haus/demo/demo.js?v=1797358180"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anleitung · Ihr Markenbuch · TIDE</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16150e">
+<link rel="icon" href="/tide-werkbank/werkzeuge/_werkzeuge/markenbuch-editor/_ob/kleid/catgun-zeichen.svg" type="image/svg+xml">
+<script src="/tide-werkbank/werkzeuge/_werkzeuge/markenbuch-editor/_ob/kleid/catgun.js?v=1797358180"></script>
+<link rel="preload" href="/tide-werkbank/werkzeuge/assets/schrift/Gloock.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Gloock;font-style:normal;font-weight:100 900;font-display:block;src:url('/tide-werkbank/werkzeuge/assets/schrift/Gloock.woff2') format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url('/tide-werkbank/werkzeuge/assets/schrift/InstrumentSans-normal-400_600.woff2') format('woff2');size-adjust:106%}
+@font-face{font-family:'DM Mono';font-style:normal;font-weight:400;font-display:swap;src:url('/tide-werkbank/werkzeuge/assets/schrift/DMMono-normal-400.woff2') format('woff2');size-adjust:106%}
+:root{--nacht:#16150e;--navy:#16150e;--blau:#222017;--papier:#f7f1e8;--weiss:#f6efe5;--gold:#c9ad7f;--taupe:#827043;--filz:#40391a;--tinte:#1e1c14;--blatt:#fcf8f2;--linie:rgba(30,28,20,.14);--leise:#6a6559;
+  --serif:Gloock,Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace;--e1:cubic-bezier(.16,1,.3,1);--e2:cubic-bezier(.32,.72,0,1)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--tinte);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}ol,ul{list-style:none}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,.thema a span{font-family:var(--serif);font-weight:400;letter-spacing:-.006em}
+:focus-visible{outline:1.5px solid var(--taupe);outline-offset:3px;border-radius:6px}
+.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe)}
+.kn{position:relative;display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 6px 0 22px;border-radius:999px;font:11px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:#ffffff;background:linear-gradient(180deg,#2e2b1e,#16150e 46%,#0c0b07);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -3px 0 rgba(0,0,0,.55),0 14px 22px -14px rgba(22,21,14,.55);transition:transform .5s var(--e2)}
+.kn:hover{transform:translateY(-2px)}
+.kn i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#f6efe5,#e3cca8);color:var(--tinte);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(0,0,0,.22)}
+.kn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.3}
+.kn--hell{background:linear-gradient(180deg,#fcf8f2,#efe5d6 50%,#efe5d6);color:var(--tinte);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -3px 0 rgba(30,28,20,.3),0 14px 22px -14px rgba(0,0,0,.5)}
+.kn--hell i{background:linear-gradient(180deg,#2e2b1e,#16150e);color:var(--weiss)}
+/* Kopf */
+.kopf{position:relative;isolation:isolate;color:var(--weiss);background-color:var(--navy);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%2256%22%20viewBox%3D%220%200%20180%2056%22%3E%3Cpath%20d%3D%22M0%2014%20C%2022.5%205%2C%2067.5%205%2C%2090%2014%20S%20157.5%2023%2C%20180%2014%22%20fill%3D%22none%22%20stroke%3D%22rgba%28217%2C199%2C176%2C0.085%29%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M0%2042%20C%2022.5%2033%2C%2067.5%2033%2C%2090%2042%20S%20157.5%2051%2C%20180%2042%22%20fill%3D%22none%22%20stroke%3D%22rgba%28217%2C199%2C176%2C0.085%29%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E");background-size:180px 56px;border-bottom:2px solid var(--filz);background-position:0 0;border-radius:0 0 34px 34px;overflow:hidden}
+.kopf::after{content:'';position:absolute;inset:auto 0 0 0;height:60%;z-index:-1;background:linear-gradient(0deg,rgba(22,21,14,.8),transparent)}
+.kopf__in{max-width:1180px;margin:0 auto;padding:36px 28px 74px}
+.kopf nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:56px;font:10.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.kopf nav a:hover{color:#ffffff}
+.kopf h1{font-size:clamp(2.6rem,6vw,5.2rem);line-height:1.02;max-width:14ch}.kopf h1 em{font-style:normal;color:var(--gold)}
+.kopf p{margin-top:22px;max-width:56ch;font-size:1.08rem;color:rgba(246,239,229,.84)}
+/* Tor 3 (31.10.2026): Knöpfe als Gruppe, beim Umbruch bündig links und mit normalem Abstand */
+.kopf__kn{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+/* Inhalt */
+main{max-width:1180px;margin:0 auto;padding:0 28px 120px}
+.inhalt{margin:58px 0 70px}
+.inhalt h2{font-size:clamp(2rem,3.6vw,3rem);line-height:1.08;margin:8px 0 8px}.inhalt h2 em{font-style:normal;color:var(--taupe)}
+.inhalt>p{max-width:60ch;color:var(--leise)}
+.themen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}.themen>.thema:last-child:nth-child(odd){grid-column:1/-1}
+.thema{background:var(--blatt);border-radius:22px;box-shadow:inset 0 0 0 1px var(--linie);padding:22px 24px}
+.thema h3{font-size:1.35rem;line-height:1.15;display:grid;gap:3px}.thema h3 small{font:10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--taupe)}.thema h3 em{font:11px var(--mono);font-style:normal;color:var(--leise)}
+.thema ol{margin-top:12px;display:grid;gap:2px}
+.thema a{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 6px;border-radius:12px;transition:background-color .3s}
+.thema a:hover{background:rgba(255,255,255,.7)}.thema a b{font:12px var(--mono);color:var(--taupe)}.thema a span{font-family:var(--serif)}.thema a i{font:10px var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--leise)}
+/* Kapitel */
+.kap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);align-items:start;padding:54px 0;border-top:1px solid var(--linie);scroll-margin-top:20px}
+.kap:nth-of-type(even) .kap__t{order:2}
+.kap h2{font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1.08;margin:12px 0 14px;text-wrap:balance}
+/* Beim Auftritt bleiben die Titel oberhalb des folgenden Absatzes. */
+main h2[data-wo-bw="t"],main h2[data-wo-bw="t"] .wo-w{--wo-bw-weg:calc(.2em * var(--wo-bw-dir,1))!important}
+main h2[data-wo-bw="t"].wo-zl:not(.wo-bw-da) .wo-w{translate:0 var(--wo-bw-weg)}
+.thema[data-wo-bw],.kap__b[data-wo-bw]{--wo-bw-weg:calc(38px * var(--wo-bw-dir,1))}
+.einl{color:rgba(22,21,14,.78);max-width:54ch}
+.schritte{display:grid;gap:12px;margin:22px 0}
+.schritte li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:start}
+.schritte li span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--gold);font:12px var(--mono)}
+.schritte p{padding-top:3px}
+.wissen{padding:16px 18px;border-radius:16px;background:rgba(201,173,127,.26);font-size:14.5px;color:var(--tinte)}.wissen b{display:block;margin-bottom:3px;font:10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tinte)}
+.kap__b{position:sticky;top:20px}
+.bild{display:block;width:100%;border-radius:20px;overflow:hidden;background:var(--navy);box-shadow:0 30px 50px -28px rgba(22,21,14,.6),inset 0 0 0 1px rgba(201,173,127,.3);cursor:zoom-in;transition:transform .6s var(--e2)}
+.bild:hover{transform:translateY(-3px)}.bild img{display:block;width:100%;height:auto}
+figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--leise)}
+/* Bild gross */
+.gross{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:3vmin;background:rgba(22,21,14,.88);cursor:zoom-out;animation:auf .35s var(--e1) both}
+.gross[hidden]{display:none}.gross img{width:auto;height:auto;max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 40px 80px -30px #000000}.gross small{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+@keyframes auf{from{opacity:0}}
+.fuss{margin-top:20px;padding:34px 0 0;border-top:1px solid var(--linie);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--leise);font-size:14px}
+@media (max-width:900px){.themen{grid-template-columns:1fr}.kap{grid-template-columns:1fr;padding:40px 0}.kap:nth-of-type(even) .kap__t{order:0}.kap__b{position:static}.kopf__in{padding:26px 18px 54px}.kopf nav{margin-bottom:36px}main{padding:0 18px 80px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.zurueck{border-bottom:1px solid currentColor}
+/* Help (Brand book editor): ein Absatz je Meldung, Ziel von «What to do?» */
+.hilfe{padding:54px 0;border-top:1px solid var(--linie);scroll-margin-top:20px}.hilfe h2{font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1.08;margin:12px 0 10px}.hilfe h2 em{font-style:normal;color:var(--taupe)}.hilfe>p{color:var(--leise);max-width:60ch}
+.lexe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}.lex{padding:18px 20px;border-radius:16px;background:var(--blatt);box-shadow:inset 0 0 0 1px var(--linie);scroll-margin-top:20px}.lex b{display:block;font:400 1.2rem/1.2 var(--serif);margin-bottom:6px}.lex p{font-size:15px;color:rgba(30,28,20,.8)}.lex:target{box-shadow:inset 0 0 0 2px var(--filz)}
+@media (max-width:900px){.lexe{grid-template-columns:1fr}}
+/* Messlauf 29.10.2026 (Regel einzelwort): kein einzelnes Wort allein in der letzten Titelzeile */
+h1,h2,h3,h4,figcaption{text-wrap:balance}
+/* Mac-Prüfung 23.11.2026 (oberflaeche_pruefen.js): Schrift ab 13 px, Luft zwischen den Zeilen, Themen untereinander (Tafeln mit ungleich vielen Kapiteln nie nebeneinander) */
+.mono,.kn,.kopf nav,.thema h3 small,.thema h3 em,.thema a b,.thema a i,.wissen b,figcaption,.gross small,.schritte li span{font-size:13px}
+.mono,.kopf nav,.thema h3 small,.thema a i,.wissen b,figcaption{letter-spacing:.1em}
+.thema h3{line-height:1.25;gap:6px}.thema h3 small,.thema h3 em{display:block;line-height:1.5}
+.thema a span{line-height:1.3}.kopf h1{line-height:1.08}.kap h2,.hilfe h2,.inhalt h2{line-height:1.14}
+.themen{grid-template-columns:minmax(0,1fr)}
+/* Neuer Look wie das Control panel (26.11.2026): dunkler Raum, Rauchglas-Tafeln, Gold (Bausteine aus _entwurf-dashboard, wie der Editor) */
+:root{--papier:#12110a;--tinte:#f6eddf;--blatt:rgba(249,238,221,.06);--linie:rgba(248,236,217,.14);--leise:rgba(246,237,223,.62);--taupe:#e6d1ae;--gold:#e6d1ae}
+body{background:radial-gradient(110% 60% at 50% 0%,rgba(146,125,80,.14),transparent 60%),#12110a}
+.kopf{box-shadow:none!important;border-bottom:1px solid rgba(230,209,174,.22)}
+.einl{color:rgba(246,237,223,.78)}
+.thema,.lex{background:linear-gradient(165deg,rgba(249,238,221,.1),rgba(249,238,221,.03) 45%,rgba(19,17,9,.22));box-shadow:inset 0 0 0 1px rgba(248,236,217,.14),inset 0 1px 0 rgba(249,240,226,.16)}
+.thema a:hover{background:rgba(250,241,227,.07)}
+.wissen{background:rgba(230,209,174,.12);box-shadow:inset 0 0 0 1px rgba(230,209,174,.28)}
+.schritte li span{background:linear-gradient(150deg,#e6d1ae,#927d50);color:#1a180c}
+.kn{background:rgba(250,241,227,.06);color:#f6eddf;box-shadow:inset 0 0 0 1px rgba(248,236,217,.2)}
+.kn i{background:linear-gradient(150deg,#e6d1ae,#927d50);color:#1a180c;box-shadow:none}
+.kn--hell{background:linear-gradient(150deg,#e6d1ae,#927d50);color:#1a180c;box-shadow:none}
+.kn--hell i{background:#1a180c;color:#e6d1ae}
+.bild{box-shadow:0 30px 50px -28px #000000,inset 0 0 0 1px rgba(230,209,174,.3)}
+/* KINILAW (11.12.2026): deutsche Kapiteltitel sind länger; am Handy steht der Bereich unter dem Titel, lange Wörter trennen */
+@media (max-width:600px){.thema a{grid-template-columns:30px minmax(0,1fr)}.thema a i{grid-column:2}.thema a span{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}}
+</style>
+<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_schicht/wechsel.css?v=1797358180"></head>
+<body data-sprache-nicht>
+<!-- Anleitung · Ihr Markenbuch · TIDE (Kopie der KINILAW-Fassung): gebaut von anleitung_bau.py aus dieser Vorlage (Aufbau wie die Anleitung von Le Livre der Vorlage) -->
+<header class="kopf"><div class="kopf__in">
+  <nav><span>Anleitung · TIDE</span><a href="./">«Ihr Markenbuch» öffnen</a></nav>
+  <h1>Farben, Schriften <em>und Fotos.</em></h1>
+  <p>10 kurze Kapitel. Wie Sie eine Farbe ändern, eine Schrift oder ein Foto tauschen und wie eine Änderung zu «Ihre Sticker», «Druck &amp; Instagram» und «Logo &amp; Farben» kommt.</p>
+  <div class="kopf__kn"><a class="kn" href="./">Werkzeug öffnen<i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></a><a class="kn kn--hell" href="#inhalt">Zu den Kapiteln<i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></i></a></div>
+</div></header>
+<main>
+  <section class="inhalt" id="inhalt"><span class="mono">00 · Inhalt</span><h2>10 Kapitel, <em>fünf Themen.</em></h2><p>Jedes Kapitel zeigt den Bereich und nennt die Schritte. Ein Tippen zeigt das Bild gross, ein zweites Tippen oder Esc bringt es zurück.</p>
+    <div class="themen"><section class="thema"><h3><small>Grundlagen</small>So funktioniert «Ihr Markenbuch»<em>1 Kapitel</em></h3><ol><li><a href="#k01"><b>01</b><span>Was wo ist.</span><i>Übersicht</i></a></li></ol></section><section class="thema"><h3><small>Farben ändern</small>Ändern, wählen, bauen<em>3 Kapitel</em></h3><ol><li><a href="#k02"><b>02</b><span>Eine Farbe ändern.</span><i>Farben ändern</i></a></li><li><a href="#k03"><b>03</b><span>Pipette und Farben aus einem Foto.</span><i>Farben ändern</i></a></li><li><a href="#k04"><b>04</b><span>Paletten, Abstufungen und Kontrast.</span><i>Farben ändern</i></a></li></ol></section><section class="thema"><h3><small>Schriften und Fotos</small>Tauschen und hinzufügen<em>2 Kapitel</em></h3><ol><li><a href="#k05"><b>05</b><span>Die Schriften wählen.</span><i>Schriften</i></a></li><li><a href="#k06"><b>06</b><span>Fotos des Hauses.</span><i>Fotos</i></a></li></ol></section><section class="thema"><h3><small>Sätze und Elemente</small>Wörter und Zeichen<em>2 Kapitel</em></h3><ol><li><a href="#k07"><b>07</b><span>Die Sätze des Hauses.</span><i>Sätze</i></a></li><li><a href="#k08"><b>08</b><span>Jeder Teil in seiner eigenen Farbe.</span><i>Logo &amp; Elemente</i></a></li></ol></section><section class="thema"><h3><small>Speichern und veröffentlichen</small>Aufbewahren und zurückholen<em>2 Kapitel</em></h3><ol><li><a href="#k09"><b>09</b><span>Erst speichern, dann veröffentlichen.</span><i>Speichern und veröffentlichen</i></a></li><li><a href="#k10"><b>10</b><span>Eine frühere Fassung zurückholen.</span><i>Frühere Fassungen</i></a></li></ol></section></div></section>
+<article class="kap" id="k01">
+  <div class="kap__t"><span class="mono">01 · Übersicht</span><h2>Was <span style="white-space:nowrap">wo&nbsp;ist.</span></h2><p class="einl">In «Ihr Markenbuch» liegen die Farben, Schriften, Fotos, Sätze und Elemente von TIDE. «Ihre Sticker», «Druck &amp; Instagram» und «Logo &amp; Farben» übernehmen sie von hier.</p>
+    <ol class="schritte"><li><span>1</span><p>Links stehen die acht Werkzeuge. Unter «Ihr Markenbuch»: «Übersicht», «Farben ändern», «Schriften», «Fotos», «Sätze», «Logo &amp; Elemente» und «Frühere Fassungen». Die Reiter unter dem Titel führen ebenfalls dorthin.</p></li><li><span>2</span><p>Weiter unten links: die Zentrale, «Website ansehen», diese Anleitung und der kurze Rundgang. Die Tasten 1 bis 8 öffnen die Werkzeuge.</p></li><li><span>3</span><p>Unten zeigt die Leiste, was wartet, mit «Vorher / nachher», «Speichern» und «Veröffentlichen».</p></li><li><span>4</span><p>Am Handy öffnet der Knopf «Abschnitte» die Liste und schliesst sie nach Ihrer Wahl.</p></li></ol>
+    <p class="wissen"><b>Gut zu wissen</b>Nichts, was Sie ändern, erreicht die anderen Werkzeuge, bevor Sie «Veröffentlichen» drücken.</p></div>
+  <figure class="kap__b"><button type="button" class="bild" aria-label="Bild gross ansehen: Was wo ist."><img src="anleitung/k01.jpg?v=d590822f67" width="1200" height="714" loading="lazy" decoding="async" alt="Ihr Markenbuch, Übersicht: Was wo ist."></button>
+    <figcaption><span>Ihr Markenbuch / Übersicht</span><span>Grösser ansehen</span></figcaption></figure>
+</article>
+<article class="kap" id="k02">
+  <div class="kap__t"><span class="mono">02 · Farben ändern</span><h2>Eine <span style="white-space:nowrap">Farbe&nbsp;ändern.</span></h2><p class="einl">Alle Farben des Hauses stehen in ihren Paletten: Olive und Stein und Website. Jede Karte zeigt den Namen, wofür die Farbe da ist, und den Wert.</p>
+    <ol class="schritte"><li><span>1</span><p>Tippen Sie eine Farbe an. Ein Fenster öffnet sich.</p></li><li><span>2</span><p>Wählen Sie eine Farbe aus der Palette des Hauses oder tippen Sie den Wert ein: HEX wie #63512F oder R, G und B von 0 bis 255.</p></li><li><span>3</span><p>Ändern Sie den Namen, wenn Sie mögen. «Diese Farbe verwenden» übernimmt sie. «Ausblenden» nimmt die Farbe aus dem Gebrauch; sie bleibt unter «Ausgeblendet».</p></li><li><span>4</span><p>«Neue Farbe» fügt einer Palette eine Farbe hinzu.</p></li></ol>
+    <p class="wissen"><b>Gut zu wissen</b>Jedes Element in dieser Farbe ändert sich mit: Ändern Sie «Olive», folgt jeder Sticker in Olive.</p></div>
+  <figure class="kap__b"><button type="button" class="bild" aria-label="Bild gross ansehen: Eine Farbe ändern."><img src="anleitung/k02.jpg?v=e4bea468d2" width="1200" height="714" loading="lazy" decoding="async" alt="Ihr Markenbuch, Farben ändern: Eine Farbe ändern."></button>
+    <figcaption><span>Ihr Markenbuch / Farben ändern</span><span>Grösser ansehen</span></figcaption></figure>
+</article>
+<article class="kap" id="k03">
+  <div class="kap__t"><span class="mono">03 · Farben ändern</span><h2>Pipette und Farben aus <span style="white-space:nowrap">einem&nbsp;Foto.</span></h2><p class="einl">Sie können eine Farbe auch aus dem übernehmen, was Sie sehen.</p>
+    <ol class="schritte"><li><span>1</span><p>«Pipette»: In Chrome und Edge greift sie eine Farbe irgendwo auf dem Bildschirm. In Safari und Firefox öffnet sie die Fotos des Hauses; tippen Sie eine Stelle an.</p></li><li><span>2</span><p>«Farben aus einem Foto»: Wählen Sie ein Foto von Ihrem Computer oder Handy. Die Hauptfarben des Fotos erscheinen mit ihrem Anteil.</p></li><li><span>3</span><p>Tippen Sie eine davon an, um sie zu übernehmen, oder «Als neue Palette anbieten», um alle als neue Palette zu behalten.</p></li></ol>
+    <p class="wissen"><b>Gut zu wissen</b>Ein Foto für Farben darf bis 30 MB gross sein. Es wird nur in Ihrem Browser gelesen und nicht hochgeladen.</p></div>
+  <figure class="kap__b"><button type="button" class="bild" aria-label="Bild gross ansehen: Pipette und Farben aus einem Foto."><img src="anleitung/k03.jpg?v=667bf39210" width="1200" height="714" loading="lazy" decoding="async" alt="Ihr Markenbuch, Farben ändern: Pipette und Farben aus einem Foto."></button>
+    <figcaption><span>Ihr Markenbuch / Farben ändern</span><span>Grösser ansehen</span></figcaption></figure>
+</article>
+<article class="kap" id="k04">
+  <div class="kap__t"><span class="mono">04 · Farben ändern</span><h2>Paletten, Abstufungen <span style="white-space:nowrap">und&nbsp;Kontrast.</span></h2><p class="einl">Unter «Mehr Optionen» bauen Sie Paletten und prüfen, ob Text lesbar ist.</p>
+    <ol class="schritte"><li><span>1</span><p>Stellen Sie «Modus» auf «Mehr Optionen».</p></li><li><span>2</span><p>«Neue Palette» oder «Palette bearbeiten»: Geben Sie ihr einen Namen und haken Sie die Farben an, die dazugehören.</p></li><li><span>3</span><p>Im Farbfenster zeigt «Hellere und dunklere Töne» vier hellere und vier dunklere Stufen. «Alle neun als Palette hinzufügen» behält sie.</p></li><li><span>4</span><p>«Kontrastprüfung» zeigt den Wert für Text in einer Farbe auf einer anderen: 4,5 für normalen Text, 3 für grosse Titel.</p></li></ol>
+    <p class="wissen"><b>Gut zu wissen</b>Beim Öffnen beginnt das Werkzeug im einfachen Modus.</p></div>
+  <figure class="kap__b"><button type="button" class="bild" aria-label="Bild gross ansehen: Paletten, Abstufungen und Kontrast."><img src="anleitung/k04.jpg?v=55d8845954" width="1200" height="714" loading="lazy" decoding="async" alt="Ihr Markenbuch, Farben ändern: Paletten, Abstufungen und Kontrast."></button>
+    <figcaption><span>Ihr Markenbuch / Farben ändern</span><span>Grösser ansehen</span></figcaption></figure>
+</article>
+<article class="kap" id="k05">
+  <div class="kap__t"><span class="mono">05 · Schriften</span><h2>Die <span style="white-space:nowrap">Schriften&nbsp;wählen.</span></h2><p class="einl">Vier Einsätze, jeder mit einer Schrift: Titel, Fliesstext, Zahlen und Titel im Druck.</p>
+    <ol class="schritte"><li><span>1</span><p>Öffnen Sie unter «Welche Schrift wofür» die Liste neben einem Einsatz und wählen Sie eine Schrift. Die Vorschau ändert sich sofort.</p></li><li><span>2</span><p>Benennen Sie eine Schrift in ihrem Feld um. «Ausblenden» nimmt eine Schrift aus dem Gebrauch, solange kein Einsatz sie braucht.</p></li><li><span>3</span><p>«Schrift hinzufügen» lädt eine Schriftdatei hoch (WOFF2, WOFF, TTF oder OTF, bis 6 MB).</p></li><li><span>4</span><p>Unter «Mehr Optionen» wählen Sie, welche Schnitte einer Schrift verwendet werden dürfen.</p></li></ol>
+    <p class="wissen"><b>Gut zu wissen</b>Die Schriften des Hauses sind dieselben Dateien wie auf der Website und in den Drucksachen.</p></div>
+  <figure class="kap__b"><button type="button" class="bild" aria-label="Bild gross ansehen: Die Schriften wählen."><img src="anleitung/k05.jpg?v=9747febadd" width="1200" height="714" loading="lazy" decoding="async" alt="Ihr Markenbuch, Schriften: Die Schriften wählen."></button>
+    <figcaption><span>Ihr Markenbuch / Schriften</span><span>Grösser ansehen</span></figcaption></figure>
+</article>
+<article class="kap" id="k06">
+  <div class="kap__t"><span class="mono">06 · Fotos</span><h2>Fotos <span style="white-space:nowrap">des&nbsp;Hauses.</span></h2><p class="einl">Die Fotos der Website, jedes mit seinem Titel.</p>
+    <ol class="schritte"><li><span>1</span><p>Suchen Sie mit einem Wort, zum Beispiel «Steg» oder «Elbe». «In Gebrauch», «Hinzugefügt» und «Ausgeblendet» grenzen die Liste ein.</p></li><li><span>2</span><p>Tippen Sie ein Foto an, um seinen Titel zu ändern, es auszublenden oder gegen ein anderes zu tauschen.</p></li><li><span>3</span><p>«Foto hinzufügen» legt Ihr eigenes Foto zu den anderen: JPG, PNG oder WebP, bis 25 MB, mindestens 900 Pixel an der langen Seite.</p></li></ol>
+    <p class="wissen"><b>Gut zu wissen</b>Beim Tauschen wird das alte Foto ausgeblendet. Es bleibt unter «Ausgeblendet» und kann zurückkommen.</p></div>
+  <figure class="kap__b"><button type="button" class="bild" aria-label="Bild gross ansehen: Fotos des Hauses."><img src="anleitung/k06.jpg?v=c994b88a54" width="1200" height="714" loading="lazy" decoding="async" alt="Ihr Markenbuch, Fotos: Fotos des Hauses."></button>
+    <figcaption><span>Ihr Markenbuch / Fotos</span><span>Grösser ansehen</span></figcaption></figure>
+</article>
+<article class="kap" id="k07">
+  <div class="kap__t"><span class="mono">07 · Sätze</span><h2>Die Sätze <span style="white-space:nowrap">des&nbsp;Hauses.</span></h2><p class="einl">Name, Ort, Öffnungszeiten und die Sätze des Hauses, Wort für Wort, wie die Gestaltungswerkzeuge sie verwenden.</p>
+    <ol class="schritte"><li><span>1</span><p>Ändern Sie den Titel oder den Text direkt in seinem Feld. Darunter sehen Sie, wie viele Zeichen er hat (5 000 sind das Maximum).</p></li><li><span>2</span><p>«Neuer Satz» fügt einen Satz hinzu. «Ausblenden» nimmt ihn aus dem Gebrauch.</p></li><li><span>3</span><p>Unter jedem Satz steht, woher er kommt.</p></li></ol>
+    <p class="wissen"><b>Gut zu wissen</b>Ein Satz darf nicht leer bleiben. Schreiben Sie etwas hinein oder blenden Sie ihn aus.</p></div>
+  <figure class="kap__b"><button type="button" class="bild" aria-label="Bild gross ansehen: Die Sätze des Hauses."><img src="anleitung/k07.jpg?v=1c45dfbce6" width="1200" height="714" loading="lazy" decoding="async" alt="Ihr Markenbuch, Sätze: Die Sätze des Hauses."></button>
+    <figcaption><span>Ihr Markenbuch / Sätze</span><span>Grösser ansehen</span></figcaption></figure>
+</article>
+<article class="kap" id="k08">
+  <div class="kap__t"><span class="mono">08 · Logo &amp; Elemente</span><h2>Jeder Teil in seiner <span style="white-space:nowrap">eigenen&nbsp;Farbe.</span></h2><p class="einl">Das Logo, die Welle, das Siegel und die Sticker. Jede Farbe darin ist ein Teil.</p>
+    <ol class="schritte"><li><span>1</span><p>Tippen Sie ein Element an. Rechts stehen seine Teile, jeder mit seiner Farbe des Hauses.</p></li><li><span>2</span><p>Wählen Sie für einen Teil eine andere Farbe des Hauses. Das Bild ändert sich sofort.</p></li><li><span>3</span><p>Unter «Mehr Optionen» gibt «Eigener Wert» einem Teil eine Farbe nur in diesem Element. «Zurück zur Hausfarbe» macht es rückgängig.</p></li><li><span>4</span><p>Benennen Sie ein Element im selben Fenster um oder blenden Sie es aus.</p></li><li><span>5</span><p>«Element hinzufügen» fügt eine SVG-Datei bis 2 MB hinzu.</p></li></ol>
+    <p class="wissen"><b>Gut zu wissen</b>Der Sticker «Zweimal am Tag» hat zwei Teile: den Grund in Olive, Ring, Schrift und Welle in Kalk. Jeder Teil folgt seiner eigenen Farbe.</p></div>
+  <figure class="kap__b"><button type="button" class="bild" aria-label="Bild gross ansehen: Jeder Teil in seiner eigenen Farbe."><img src="anleitung/k08.jpg?v=190f2a67a7" width="1200" height="714" loading="lazy" decoding="async" alt="Ihr Markenbuch, Logo &amp; Elemente: Jeder Teil in seiner eigenen Farbe."></button>
+    <figcaption><span>Ihr Markenbuch / Logo &amp; Elemente</span><span>Grösser ansehen</span></figcaption></figure>
+</article>
+<article class="kap" id="k09">
+  <div class="kap__t"><span class="mono">09 · Speichern und veröffentlichen</span><h2>Erst speichern, <span style="white-space:nowrap">dann&nbsp;veröffentlichen.</span></h2><p class="einl">Änderungen warten zuerst in einem Entwurf. Das Veröffentlichen bringt sie in jedes Werkzeug.</p>
+    <ol class="schritte"><li><span>1</span><p>Die Leiste unten zählt, was noch nicht gespeichert ist. «Vorher / nachher» listet jede Änderung auf.</p></li><li><span>2</span><p>«Speichern» behält Ihre Änderungen im Entwurf. Ein Hinweis unten sagt, was gespeichert wurde, mit «Rückgängig».</p></li><li><span>3</span><p>«Veröffentlichen» zeigt die Liste noch einmal. Fügen Sie eine Notiz hinzu, wenn Sie mögen, und bestätigen Sie.</p></li><li><span>4</span><p>Hat inzwischen jemand in einem anderen Fenster gespeichert, zeigt die Seite es an. Es wird nichts überschrieben.</p></li></ol>
+    <p class="wissen"><b>Gut zu wissen</b>Ohne Netz bleiben Ihre Änderungen auf der Seite. Versuchen Sie «Speichern» noch einmal, sobald das Netz wieder da ist.</p></div>
+  <figure class="kap__b"><button type="button" class="bild" aria-label="Bild gross ansehen: Erst speichern, dann veröffentlichen."><img src="anleitung/k09.jpg?v=98b8e068bc" width="1200" height="714" loading="lazy" decoding="async" alt="Ihr Markenbuch, Speichern und veröffentlichen: Erst speichern, dann veröffentlichen."></button>
+    <figcaption><span>Ihr Markenbuch / Speichern und veröffentlichen</span><span>Grösser ansehen</span></figcaption></figure>
+</article>
+<article class="kap" id="k10">
+  <div class="kap__t"><span class="mono">10 · Frühere Fassungen</span><h2>Eine frühere <span style="white-space:nowrap">Fassung&nbsp;zurückholen.</span></h2><p class="einl">Jede Veröffentlichung und die letzten 80 Speicherungen bleiben aufbewahrt.</p>
+    <ol class="schritte"><li><span>1</span><p>Öffnen Sie links «Frühere Fassungen».</p></li><li><span>2</span><p>«In den Entwurf holen» neben einer Fassung legt sie zurück in den Entwurf. «Ursprüngliche Fassung» ist die Markensammlung, wie sie gebaut wurde.</p></li><li><span>3</span><p>Sehen Sie es sich an und veröffentlichen Sie dann. Oder «Entwurf verwerfen», dann ist alles wie veröffentlicht.</p></li></ol>
+    <p class="wissen"><b>Gut zu wissen</b>Das Zurückholen ändert in den anderen Werkzeugen nichts, bis Sie veröffentlichen.</p></div>
+  <figure class="kap__b"><button type="button" class="bild" aria-label="Bild gross ansehen: Eine frühere Fassung zurückholen."><img src="anleitung/k10.jpg?v=9b9031527d" width="1200" height="714" loading="lazy" decoding="async" alt="Ihr Markenbuch, Frühere Fassungen: Eine frühere Fassung zurückholen."></button>
+    <figcaption><span>Ihr Markenbuch / Frühere Fassungen</span><span>Grösser ansehen</span></figcaption></figure>
+</article>
+  <section class="hilfe" id="hilfe"><span class="mono">Hilfe</span><h2>Wenn ein Hinweis <em>erscheint.</em></h2><p>Jeder Hinweis in «Ihr Markenbuch» hat «Was tun?». Er führt hierher.</p><div class="lexe"><div class="lex" id="lex-netz"><b>Keine Verbindung</b><p>Der Server antwortet nicht. Ihre Änderungen bleiben auf der Seite. Warten Sie einen Moment und drücken Sie noch einmal «Speichern».</p></div><div class="lex" id="lex-konflikt"><b>Inzwischen hat jemand gespeichert</b><p>Ein anderes Fenster hat zuerst gespeichert. Ihre Änderungen sind noch da. Die Seite zeigt, was sich dort geändert hat; wählen Sie dann «Meine Änderungen speichern» oder «Meine Änderungen verwerfen».</p></div><div class="lex" id="lex-leer"><b>Ein Feld ist leer</b><p>Namen, Titel und Sätze brauchen mindestens ein Zeichen. Schreiben Sie etwas hinein oder blenden Sie das Stück aus.</p></div><div class="lex" id="lex-zu-lang"><b>Zu lang</b><p>Ein Satz fasst bis zu 5000 Zeichen, ein Name bis zu 80. Kürzen Sie den Text.</p></div><div class="lex" id="lex-farbe"><b>Keine Farbe</b><p>Ein Farbwert hat ein # und sechs Zeichen, etwa #63512F. R, G und B nehmen je eine Zahl von 0 bis 255.</p></div><div class="lex" id="lex-bild-gross"><b>Foto zu gross</b><p>Ein Foto darf bis 25 MB gross sein, ein Foto für Farben bis 30 MB. Machen Sie es auf Ihrem Computer oder Handy kleiner und versuchen Sie es noch einmal.</p></div><div class="lex" id="lex-bild-klein"><b>Foto zu klein</b><p>Ein Foto für Druck und Website braucht mindestens 900 Pixel an der langen Seite.</p></div><div class="lex" id="lex-bild-art"><b>Kein Foto</b><p>JPG, PNG und WebP funktionieren. Andere Dateien werden abgelehnt.</p></div><div class="lex" id="lex-schrift-art"><b>Keine Schrift</b><p>WOFF2, WOFF, TTF und OTF funktionieren, bis 6 MB.</p></div><div class="lex" id="lex-groesse"><b>Datei zu gross</b><p>Die Datei ist grösser, als die Seite annimmt. Machen Sie sie kleiner und versuchen Sie es noch einmal.</p></div><div class="lex" id="lex-grenze"><b>Zu viele Anfragen</b><p>Viele Speichervorgänge in kurzer Zeit. Warten Sie eine Minute und versuchen Sie es noch einmal.</p></div><div class="lex" id="lex-speicher"><b>Die gespeicherten Daten lassen sich nicht lesen</b><p>Es gibt eine Sicherung. Laden Sie die Seite neu. Bleibt der Hinweis, fragen Sie die Person, die die Werkzeuge eingerichtet hat.</p></div><div class="lex" id="lex-veroeffentlichen"><b>Nicht veröffentlicht</b><p>Die neue Fassung konnte nicht geschrieben werden. Alles ist wie vorher. Versuchen Sie es gleich noch einmal.</p></div><div class="lex" id="lex-eingabe"><b>Die Anfrage ist nicht vollständig</b><p>Die Seite hat etwas gesendet, das sich nicht lesen lässt. Laden Sie die Seite neu und machen Sie den Schritt noch einmal. Ihr gespeicherter Entwurf bleibt.</p></div><div class="lex" id="lex-zu-viele"><b>Zu viele Einträge</b><p>Eine Liste fasst bis zu 240 Farben, 40 Paletten, 30 Schriften, 400 Fotos und 200 Sätze. Blenden Sie einige aus oder entfernen Sie sie, bevor Sie weitere hinzufügen.</p></div><div class="lex" id="lex-doppelt"><b>Zwei Einträge mit demselben Schlüssel</b><p>Zwei Stücke in einer Liste tragen denselben Schlüssel. Laden Sie die Seite neu und machen Sie den Schritt noch einmal.</p></div><div class="lex" id="lex-farbe-fehlt"><b>Eine Palette nennt eine fehlende Farbe</b><p>Eine Palette enthält eine Farbe, die es nicht mehr gibt. Öffnen Sie die Palette und nehmen Sie die Farbe heraus oder fügen Sie sie wieder hinzu.</p></div><div class="lex" id="lex-schrift"><b>Schriftdatei fehlt</b><p>Die Datei einer neuen Schrift ist nicht angekommen. Laden Sie die Schrift noch einmal hoch.</p></div><div class="lex" id="lex-schrift-gross"><b>Schrift zu gross</b><p>Eine Schriftdatei darf bis 6 MB gross sein.</p></div><div class="lex" id="lex-element"><b>Elementdatei fehlt</b><p>Wählen Sie die SVG-Datei des Elements erneut mit «Element hinzufügen».</p></div><div class="lex" id="lex-bild"><b>Foto nicht vollständig</b><p>Ein neues Foto ist nicht vollständig angekommen. Wählen Sie es noch einmal.</p></div><div class="lex" id="lex-datei"><b>Datei nicht angekommen</b><p>Die Datei ist nicht angekommen oder beschädigt angekommen. Wählen Sie sie noch einmal.</p></div><div class="lex" id="lex-datei-fehlt"><b>Eine hochgeladene Datei ist weg</b><p>Ein Foto oder eine Schrift des Entwurfs fehlt auf dem Computer. Es wurde nichts veröffentlicht. Laden Sie die Datei noch einmal hoch, speichern und veröffentlichen Sie dann.</p></div><div class="lex" id="lex-pruefung"><b>Die neue Fassung hat die Prüfung nicht bestanden</b><p>Jede neue Fassung wird geprüft, bevor sie hinausgeht. Diese liess sich nicht sauber schreiben. Es wurde nichts veröffentlicht. Versuchen Sie es gleich noch einmal.</p></div><div class="lex" id="lex-fassung"><b>Fassung nicht gefunden</b><p>Diese frühere Fassung ist nicht mehr in der Liste. Laden Sie die Seite neu und wählen Sie noch einmal unter «Frühere Fassungen».</p></div><div class="lex" id="lex-fundus-quelle"><b>Die Markensammlung lässt sich nicht lesen</b><p>Die Datei mit der Marke des Hauses (fundus.json) fehlt oder ist beschädigt. Fragen Sie die Person, die die Werkzeuge eingerichtet hat.</p></div><div class="lex" id="lex-server"><b>Etwas ist schiefgegangen</b><p>Laden Sie die Seite neu. Ihr gespeicherter Entwurf bleibt. Passiert es wieder, fragen Sie die Person, die die Werkzeuge eingerichtet hat.</p></div></div></section>
+  <div class="fuss"><span>Ihr Markenbuch · TIDE, Övelgönne · Hamburg</span><a class="zurueck" href="./">Zurück</a></div>
+</main>
+<div class="gross" id="gross" hidden role="dialog" aria-modal="true" aria-label="Bild gross"><img alt="" width="1200" height="714"><small>Tippen oder Esc zum Schliessen</small></div>
+<script src="wiederkehr.js?v=1797358180"></script>
+<script src="anleitung.js?v=1797358180"></script>
+</body>
+</html>

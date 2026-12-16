@@ -1,0 +1,179 @@
+/* Wahlseite Hero von Guests, zweite Runde (Robert 05.12.2026): 15 Fassungen ohne Telefon, der Chat wird jedes Mal anders gezeigt.
+   Text, Knöpfe und Reiter bleiben wie heute. Den Chat baut wahl-hero.js als .hw-chat aus den Blasen des Heros. Erste Runde: wahl-hero-alt.css. */
+
+/* ---------- Leiste unten (Kopie aus maison/wahl.css, Wahlseiten des Control panel 01.12.2026) ---------- */
+.dx-wbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 18px;border-radius:999px;background:rgba(21,19,12,.94);border:1px solid rgba(230,209,174,.38);color:#f6eddf;font:500 14px/1.2 "Instrument Sans",system-ui,sans-serif;max-width:calc(100vw - 32px)}
+.dx-wbt{font:500 13px/1 "DM Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#e6d1ae;white-space:nowrap}
+.dx-wbar button{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(230,209,174,.42);background:transparent;color:#f6eddf;font:400 22px/1 system-ui,sans-serif;cursor:pointer}
+.dx-wbar button:hover{background:rgba(230,209,174,.16)}
+.dx-wbn{display:flex;align-items:center;gap:10px;min-width:0}
+.dx-wbn b{font:400 24px/1 Gloock,Georgia,serif;color:#e6d1ae}
+.dx-wbn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dx-wbn small{flex:none;font:400 13px/1 "DM Mono",ui-monospace,monospace;color:rgba(246,237,223,.62)}
+@media (max-width:700px){.dx-wbt,.dx-wbn small{display:none}.dx-wbar{bottom:10px;gap:8px;padding:6px 6px 6px 14px}.dx-wbn span{max-width:52vw}}
+
+/* ---------- Gemeinsam: Telefon weg, Chat an seiner Stelle ---------- */
+html[data-held]:not([data-held="0"]) .nl-held--start .nl-ghphone{display:none}
+.hw-chat{position:relative;z-index:3;grid-column:2;grid-row:1;margin:40px 52px 18px 0;display:flex;flex-direction:column;align-items:center;gap:14px;width:360px;font-family:var(--sans)}
+/* Titel an die Spalte gekoppelt, damit er neben dem Chat gross bleibt */
+html[data-held]:not([data-held="0"]) .nl-held--start .nl-h{font-size:min(150px,30cqi)}
+.hw-chat p{margin:0}
+.hw-b{max-width:88%;padding:12px 16px;border-radius:18px;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.hw-b.hw-g{align-self:flex-end;background:#1b1911;color:#f7f0e5;border-bottom-right-radius:5px}
+.hw-b.hw-h{align-self:flex-start;background:#fefdfa;color:#1b1911;border-bottom-left-radius:5px}
+.hw-blasen{display:flex;flex-direction:column;gap:10px;width:100%}
+.hw-send{display:block;margin-top:10px;padding:8px 16px;border-radius:999px;background:#40391a;color:#ffffff;font:500 14px/1.3 var(--sans);text-align:center}
+.hw-felder{display:flex;flex-direction:column;gap:8px;width:100%}
+.hw-felder span{padding:10px 12px;border-radius:12px;border:1px solid rgba(27,25,17,.16);background:#ffffff;color:rgba(27,25,17,.6);font-size:14px}
+.hw-label{align-self:center;white-space:nowrap}
+@media (max-width:1180px){.hw-chat{display:none!important}}
+
+/* ---------- 1 · Blasen auf dem Foto ---------- */
+[data-held="1"] .hw-b{font-size:17px;box-shadow:0 18px 30px -18px rgba(0,0,0,.8)}
+[data-held="1"] .hw-b.hw-g{background:rgba(21,19,12,.9);border:1px solid rgba(248,236,217,.18)}
+[data-held="1"] .hw-b.hw-h{background:rgba(254,253,250,.95)}
+[data-held="1"] .hw-chat{align-self:center;margin-top:0}
+
+/* ---------- 2 · Blasen kommen nacheinander ---------- */
+[data-held="2"] .hw-chat{align-self:center;margin-top:0}
+[data-held="2"] .hw-b{font-size:17px;box-shadow:0 18px 30px -18px rgba(0,0,0,.8)}
+[data-held="2"] .hw-b.hw-g{background:rgba(21,19,12,.9);border:1px solid rgba(248,236,217,.18)}
+.hw-nach .hw-b{animation:hw-auf .5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i) * 1.1s + .3s)}
+.hw-nach .hw-b.hw-h{animation-delay:calc(var(--i) * 1.1s + 1.1s)}
+.hw-tippt{align-self:flex-start;display:flex;gap:5px;padding:14px 16px;border-radius:18px 18px 18px 5px;background:rgba(254,253,250,.95);overflow:hidden;animation:hw-punkte .8s both;animation-delay:calc(var(--i) * 1.1s + .3s)}
+.hw-tippt i{width:7px;height:7px;border-radius:50%;background:#827043;animation:hw-hupf .9s infinite}
+.hw-tippt i:nth-child(2){animation-delay:.15s}.hw-tippt i:nth-child(3){animation-delay:.3s}
+@keyframes hw-auf{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes hw-punkte{0%{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-bottom:-10px}12%,88%{opacity:1;max-height:40px;padding-top:14px;padding-bottom:14px;margin-bottom:0}100%{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-bottom:-10px}}
+@keyframes hw-hupf{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.hw-nach .hw-b,.hw-tippt{animation:none}.hw-tippt{display:none}}
+
+/* ---------- 3 · Das Chatfenster der Website, offen (Aussehen aus chat/chat.css) ---------- */
+.hw-cc{--tinte:#16150e;--text:#1e1c14;--hell:#f6efe5;--putz:#f7f1e8;--putz2:#efe5d6;--holz:#827043;--holz-hell:#c9ad7f;--grau:#6a6559}
+.hw-cc.cc{position:relative;right:auto;bottom:auto;z-index:auto;width:100%;height:auto;opacity:1;transform:none}
+.hw-cc .cc__log{overflow:visible;padding:16px 18px 10px}
+.hw-cc .cc__a p{font-size:15px}
+.hw-cc-send{min-height:38px;padding:8px 16px;margin-top:4px;background:#40391a;align-self:flex-start}
+.hw-cc .hw-felder{padding:0 18px 18px}
+.hw-cc .hw-felder span{border-color:rgba(130,112,67,.25);background:#fefdfa}
+.hw-ccfuss{display:flex;flex-direction:column;align-items:flex-end;gap:14px;width:100%}
+.hw-ccknopf{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 6px 0 22px;border-radius:999px;background:#16150e;color:#f6efe5;font:400 15px/1 var(--sans);letter-spacing:.04em;box-shadow:0 18px 34px -16px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12)}
+.hw-ccknopf b{font-weight:400;white-space:nowrap}
+.hw-ccknopf i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#f6efe5;color:#16150e}
+.hw-ccknopf svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- 4 · Gespräch in grosser Schrift ---------- */
+[data-held="4"] .hw-chat{width:360px;align-self:center;margin-top:0}
+.hw-dialog{display:flex;flex-direction:column;width:100%;padding:8px 0}
+.hw-dialog>div{padding:16px 0;border-top:1px solid rgba(248,236,217,.2)}
+.hw-dialog>div:last-child{border-bottom:1px solid rgba(248,236,217,.2)}
+.hw-dialog .nl-mono{display:block;margin-bottom:6px;color:rgba(246,237,223,.6)}
+.hw-dialog p{font:400 24px/1.2 var(--serif);color:#f6eddf}
+.hw-dialog .hw-h p{color:var(--gold1)}
+.hw-dialog .hw-send{display:inline-block}
+[data-held="4"] .nl-held--start::before{background:linear-gradient(95deg,rgba(15,14,8,.94) 0%,rgba(15,14,8,.8) 40%,rgba(15,14,8,.55) 70%,rgba(15,14,8,.5)),linear-gradient(0deg,rgba(15,14,8,.8),transparent 35%)}
+
+/* ---------- 5 · Spalte wie ein Messenger ---------- */
+@media (min-width:1181px){
+  [data-held="5"] .nl-held--start{grid-template-columns:minmax(0,1fr) 36%}
+  [data-held="5"] .nl-held--start .nl-tabr{grid-column:1}
+  [data-held="5"] .hw-chat{grid-row:1/3;width:auto;margin:0;align-self:stretch}
+}
+.hw-spalte{display:flex;flex-direction:column;gap:14px;width:100%;height:100%;padding:28px 24px 24px;background:#f7f0e5;border-radius:0 21px 21px 0;color:#1b1911}
+.hw-sk{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(27,25,17,.12)}
+.hw-sk img,.hw-live__k img{width:30px;height:30px;padding:6px;border-radius:9px;background:#1b1911}
+.hw-sk b,.hw-live__k b{font:400 20px/1.1 var(--serif)}
+.hw-spalte .hw-felder{margin-top:auto}
+.hw-spalte .hw-b.hw-h{border:1px solid rgba(27,25,17,.1)}
+
+/* ---------- 6 · Sprechblasen vom Gast ---------- */
+[data-held="6"] .hw-chat{width:360px;margin-top:70px}
+.hw-sprech{display:flex;flex-direction:column;gap:18px;width:100%}
+.hw-sprech .hw-b{position:relative;font-size:17px;box-shadow:0 18px 30px -18px rgba(0,0,0,.8)}
+.hw-sprech .hw-b.hw-g{align-self:flex-start;margin-left:14px;background:#fefdfa;color:#1b1911;border:2px solid #1b1911;border-radius:22px;font:400 20px/1.25 var(--serif)}
+.hw-sprech .hw-b.hw-g::after{content:"";position:absolute;left:-14px;bottom:14px;width:22px;height:18px;background:#fefdfa;border-left:2px solid #1b1911;border-bottom:2px solid #1b1911;transform:skewY(30deg);border-bottom-left-radius:4px}
+.hw-sprech .hw-b.hw-h{align-self:flex-end;background:rgba(21,19,12,.92);color:#f7f0e5;border:1px solid rgba(248,236,217,.2);border-radius:18px 18px 5px 18px}
+[data-held="6"] .nl-held--start .nl-held__b{object-position:30% 30%}
+
+/* ---------- 7 · Die offene Frage, gross ---------- */
+[data-held="7"] .hw-chat{width:360px;align-self:center;margin-top:0}
+.hw-gross{display:flex;flex-direction:column;gap:14px;width:100%;padding:24px;border-radius:26px;background:rgba(247,240,229,.96)}
+.hw-gross .hw-b{font-size:18px;line-height:1.35;padding:16px 20px;max-width:92%}
+.hw-gross .hw-b.hw-g{font:400 22px/1.25 var(--serif)}
+.hw-gross .hw-b.hw-h{border:1px solid rgba(27,25,17,.1)}
+.hw-gross .hw-send{padding:13px 18px;font-size:16px}
+
+/* ---------- 8 · Zettel ---------- */
+[data-held="8"] .hw-chat{width:360px;margin-top:56px}
+.hw-zettel{display:flex;flex-direction:column;gap:16px;width:100%}
+.hw-zettel .hw-b{position:relative;border-radius:3px;padding:18px 20px 16px;font-size:17px;box-shadow:0 16px 26px -14px rgba(0,0,0,.75)}
+.hw-zettel .hw-b.hw-h{background:#f7f0e5;color:#1b1911}
+.hw-zettel .hw-b.hw-g{background:#d9b985;color:#1a180c}
+.hw-zettel .hw-b::before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:18px;margin-left:-35px;background:rgba(247,240,229,.55);transform:rotate(-3deg)}
+.hw-z0{transform:rotate(-2.5deg)}.hw-z1{transform:rotate(1.8deg)}.hw-z2{transform:rotate(-1.4deg)}.hw-z3{transform:rotate(2.4deg)}
+
+/* ---------- 9 · Chat unten entlang ---------- */
+[data-held="9"] .hw-chat{grid-column:1/-1;grid-row:auto;width:auto;margin:0;padding:0 52px 22px;align-items:stretch}
+.hw-reihe-chat{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;align-items:end}
+.hw-reihe-chat .hw-b{max-width:none;align-self:end;font-size:15px;box-shadow:0 18px 30px -18px rgba(0,0,0,.8)}
+.hw-reihe-chat .hw-b.hw-g{background:rgba(21,19,12,.92);border:1px solid rgba(248,236,217,.18)}
+@media (min-width:1181px){[data-held="9"] .nl-held--start .nl-held__i{padding-bottom:26px}}
+
+/* ---------- 10 · Gast fragt · Chat antwortet ---------- */
+[data-held="10"] .hw-chat{width:360px;align-self:center;margin-top:0}
+.hw-tafel2{width:100%;padding:22px 24px 10px;border-radius:24px;background:rgba(19,17,10,.66);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(248,236,217,.2);color:#f6eddf}
+.hw-tk,.hw-tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.hw-tk{padding-bottom:12px}.hw-tk .nl-mono{color:var(--gold1)}
+.hw-tr{padding:16px 0;border-top:1px solid rgba(248,236,217,.16);font-size:16px;line-height:1.45}
+.hw-tr>p{font:400 19px/1.25 var(--serif)}
+.hw-tr .hw-send{display:inline-block}
+
+/* ---------- 11 · Wie ein Kassenzettel ---------- */
+[data-held="11"] .hw-chat{width:330px;margin-top:30px;filter:drop-shadow(0 26px 30px rgba(0,0,0,.6))}
+.hw-bon{width:100%;transform:rotate(-2deg);padding:34px 26px 38px;background:#fcf8f2;color:#1b1911;font:400 14px/1.5 var(--mono);
+  -webkit-mask:conic-gradient(from 135deg at top,#0000,#000000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x;
+  mask:conic-gradient(from 135deg at top,#0000,#000000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x}
+.hw-bonk{text-align:center;letter-spacing:.2em;text-transform:uppercase;padding-bottom:14px;border-bottom:1px dashed rgba(27,25,17,.4)}
+.hw-bonz{padding:12px 0;border-bottom:1px dashed rgba(27,25,17,.4)}
+.hw-bonz b{display:block;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:#827043}
+.hw-bonz .hw-send{font-family:var(--mono);border-radius:4px}
+
+/* ---------- 12 · Dunkles Chatfenster ---------- */
+.hw-cc--dunkel.cc{background:linear-gradient(170deg,#1e1c13,#12110a);color:#f6eddf;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(230,209,174,.38)}
+.hw-cc--dunkel .cc__kopf{border-bottom-color:rgba(230,209,174,.22)}
+.hw-cc--dunkel .cc__kopf b{color:#f6eddf}
+.hw-cc--dunkel .cc__kopf div span{color:var(--gold1)}
+.hw-cc--dunkel .cc__c{background:var(--gold1)}
+.hw-cc--dunkel .cc__b--gast{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c}
+.hw-cc--dunkel .cc__a{background:rgba(250,241,227,.06);box-shadow:inset 0 0 0 1px rgba(230,209,174,.25);color:#f6eddf}
+.hw-cc--dunkel .hw-felder span{background:rgba(250,241,227,.05);border-color:rgba(230,209,174,.25);color:rgba(246,237,223,.62)}
+[data-held="12"] .hw-ccknopf{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c}
+[data-held="12"] .hw-ccknopf i{background:#1a180c;color:var(--gold1)}
+
+/* ---------- 13 · Chat über einem zweiten Foto ---------- */
+[data-held="13"] .hw-chat{width:360px}
+.hw-story{position:relative;width:100%;height:590px;border-radius:24px;overflow:hidden;border:1px solid rgba(248,236,217,.25)}
+.hw-story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hw-story::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,8,0) 25%,rgba(15,14,8,.85))}
+.hw-story .hw-blasen{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;width:auto}
+.hw-story .hw-b{font-size:15px}
+.hw-story .hw-b.hw-g{background:rgba(21,19,12,.88);border:1px solid rgba(248,236,217,.2)}
+
+/* ---------- 14 · Live getippt ---------- */
+[data-held="14"] .hw-chat{width:360px}
+.hw-live{width:100%;height:470px;display:flex;flex-direction:column;padding:22px 20px 20px;border-radius:26px;background:#f7f0e5;color:#1b1911;box-shadow:0 40px 70px -30px rgba(0,0,0,.85)}
+.hw-live__k{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(27,25,17,.12)}
+.hw-live__log{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding-top:14px;overflow:hidden}
+.hw-live .hw-b{font-size:17px}
+.hw-live .hw-b.hw-h{border:1px solid rgba(27,25,17,.1)}
+.hw-live .hw-b p::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-2px;background:currentColor;opacity:0}
+.hw-live .hw-b:last-child p::after{opacity:1;animation:hw-blink 1s steps(1) infinite}
+@keyframes hw-blink{50%{opacity:0}}
+
+/* ---------- 15 · Kreidetafel ---------- */
+[data-held="15"] .hw-chat{width:360px;align-self:center;margin-top:0}
+.hw-kreide{width:100%;padding:34px 34px;border-radius:8px;background:radial-gradient(120% 90% at 30% 20%,#48432f,#333021 60%,#28261a);box-shadow:inset 0 0 0 12px #655a36,inset 0 0 0 14px #494221,inset 0 0 50px rgba(0,0,0,.45),0 34px 60px -30px rgba(0,0,0,.9)}
+.hw-kreide>div{padding:10px 0}
+.hw-kreide p{font:400 21px/1.25 var(--serif);color:rgba(247,240,229,.93)}
+.hw-kreide .hw-h p{color:#e9cfa6;padding-left:22px}
+.hw-kreide .hw-send{display:inline-block;margin-left:22px;background:transparent;border:2px solid rgba(247,240,229,.85);color:#f7f0e5}

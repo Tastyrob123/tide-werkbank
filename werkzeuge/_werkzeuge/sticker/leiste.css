@@ -1,0 +1,118 @@
+/* Seitenleiste wie bei Edit website (Robert 27.11.2026: «genau so … auch genau so breit»).
+   Regeln 1:1 aus bureau/dash.css (dx-rail, dx-lack6, dx-s6rahmen, dx-marke, dx-rk, dx-rhaus, dx-rfuss), am 27.11.2026 aus der laufenden Seite gelesen.
+   Nur Rechner-Breiten: am Handy bleibt die Leiste des Sticker editor, wie sie war. Vor jede Regel kommt html.nl (gilt nur hier), «.dx-root» entfällt.
+   Lage (fest links, fährt mit) setzt neu.css/neu.js. */
+html.nl .dx-rail * {box-sizing: border-box; margin: 0px; padding: 0px;}
+html.nl .dx-mono {font-family: var(--mono); font-size: 11px; letter-spacing: 0.17em; text-transform: uppercase; color: var(--tx3); display: flex; align-items: center; gap: 9px;}
+html.nl .dx-ico {width: 19px; height: 19px; stroke: currentcolor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto;}
+html.nl .dx-rail {padding: 26px 14px 14px; position: sticky; top: 0px; display: flex; flex-direction: column; align-self: stretch;}
+html.nl .dx-rail .dx-marke {display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 6px 0px 22px; border-bottom: 1px solid var(--li);}
+html.nl .dx-rail .dx-marke img {width: 92px;}
+html.nl .dx-rail .dx-rk {justify-content: space-between; padding: 18px 10px 8px;}
+html.nl .dx-rail .dx-rk span {letter-spacing: 0.08em; font-size: 10px;}
+html.nl .dx-rail nav a, html.nl .dx-rail .dx-rfuss a {display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 13px; color: var(--tx2); text-decoration: none; position: relative;}
+html.nl .dx-rail nav a b, html.nl .dx-rail .dx-rfuss a b {display: block; font-weight: 500; font-size: 14px; color: var(--tx);}
+html.nl .dx-rail nav a i, html.nl .dx-rail .dx-rfuss a i {display: block; font-style: normal; font-size: 11.5px; color: var(--tx3); margin-top: 1px;}
+html.nl .dx-rail kbd {font-family: var(--mono); font-size: 10px; width: 18px; height: 18px; border-radius: 5px; border: 1px solid var(--li2); display: grid; place-items: center; color: var(--tx3); flex: 0 0 auto;}
+html.nl .dx-rail .dx-rfuss {margin-top: auto; border-top: 1px solid var(--li); padding-top: 10px;}
+html.nl .dx-rhaus {margin-top: 14px; border-top: 1px solid var(--li); padding: 16px 10px 0px; display: flex; flex-direction: column; gap: 9px; font-size: 12.5px; color: var(--tx2);}
+html.nl .dx-rhaus span {display: flex; gap: 9px; align-items: center;}
+html.nl .dx-rhaus .dx-ico {width: 14px; height: 14px; color: var(--akz);}
+html.nl .dx-rail .dx-rfuss {margin-top: 8px;}
+html.nl .dx-mono {font-size: 13px; letter-spacing: 0.15em;}   /* Abnahme 28.11.2026 (G1): mindestens 13 px */
+html.nl .dx-rail kbd {font-size: 11.5px; width: 21px; height: 21px;}
+html.nl .dx-rail .dx-rk span {font-size: 13px;}
+html.nl .dx-rail nav a i, html.nl .dx-rail .dx-rfuss a i {font-size: 13px;}
+html.nl .dx-rhaus {font-size: 13px;}
+html.nl .dx-rail.dx-lack6 {padding: 8px; border-radius: 30px; background: linear-gradient(170deg, rgb(27,26,22), rgb(16,15,12) 60%, rgb(13,12,10)); border: 1px solid rgba(230,209,174, 0.35); box-shadow: rgba(0,0,0, 0.95) 0px 40px 80px -50px; --li: rgba(230,209,174,.16); --li2: rgba(230,209,174,.32); --tx: #f6eddf; --tx2: rgba(246,237,223,.7); --tx3: rgba(246,237,223,.46); color: var(--tx);}
+html.nl .dx-rail.dx-lack6 .dx-s6rahmen {flex: 1 1 0%; display: flex; flex-direction: column; border: 1px solid rgba(230,209,174, 0.22); border-radius: 23px; padding: 20px 8px 14px;}
+html.nl .dx-rail.dx-lack6 .dx-marke img {width: 118px;}
+html.nl .dx-rail.dx-lack6 .dx-marke .dx-mono {font-size: 12px; letter-spacing: 0.22em;}
+html.nl .dx-rail.dx-lack6 .dx-rk {color: rgba(230,209,174, 0.7);}
+html.nl .dx-rail.dx-lack6 nav a {padding: 12px; border-radius: 15px;}
+html.nl .dx-rail.dx-lack6 nav a b {font-size: 15px;}
+html.nl .dx-rail.dx-lack6 nav a .dx-ico, html.nl .dx-rail.dx-lack6 .dx-rfuss .dx-ico {color: var(--gold1);}
+html.nl .dx-rail.dx-lack6 nav a.dx-jetzt {background: linear-gradient(150deg,var(--gold1),var(--gold2)); box-shadow: none;}
+html.nl .dx-rail.dx-lack6 nav a.dx-jetzt b {color: rgb(23,22,15);}
+html.nl .dx-rail.dx-lack6 nav a.dx-jetzt i {color: rgba(26,24,12, 0.7);}
+html.nl .dx-rail.dx-lack6 nav a.dx-jetzt kbd {color: rgb(23,22,15); border-color: rgba(26,24,12, 0.35);}
+html.nl .dx-rail.dx-lack6 nav a.dx-jetzt .dx-ico {color: rgb(23,22,15); stroke: rgb(23,22,15);}
+html.nl .dx-rail.dx-lack6 kbd {width: 22px; height: 22px; border-radius: 6px;}
+html.nl .dx-rail.dx-lack6 .dx-rhaus .dx-ico {color: var(--gold1);}
+html.nl .dx-rail.dx-lack6 .dx-marke .dx-mono {font-size: 13px;}
+html.nl .dx-rail.dx-lack6 kbd {font-size: 13px; width: 24px; height: 24px;}
+html.nl .dx-rail nav a.dx-jetzt {background: linear-gradient(150deg, rgba(230,209,174, 0.22), rgba(146,125,80, 0.12)); box-shadow: rgba(230,209,174, 0.38) 0px 0px 0px 1px inset;}
+html.nl .dx-rail nav a.dx-jetzt .dx-ico {color: var(--gold1);}
+html.nl .dx-rail .dx-rhaus {padding: 16px 10px 2px; margin-top: 14px;}
+html.nl .dx-rail{line-height:1.55;font-family:var(--sans)}
+html.nl .dx-rail a{color:inherit;text-decoration:none}
+html.nl .dx-rail .dx-marke a,html.nl .dx-rail .dx-marke img{display:block}
+html.nl .dx-rail nav{display:flex;flex-direction:column;gap:2px}
+html.nl .dx-rail nav a:not(.dx-jetzt):hover,html.nl .dx-rail .dx-rfuss a:hover{background:rgba(250,241,227,.06)}
+html.nl .dx-rail .dx-rfuss{display:flex;flex-direction:column;gap:2px}
+html.nl .dx-rail .dx-rfuss .dx-ico{color:var(--gold1)}
+html.nl .dx-rail .dx-rhaus{padding:16px 10px 2px;margin-top:14px}
+html.nl .dx-rail .dx-rhaus a{display:flex;gap:9px;align-items:center}
+html.nl .dx-rail .dx-rhaus .dx-ico{width:14px;height:14px}
+
+/* Seitenleiste einklappen (Robert 03.12.2026: «ich will, dass man diese Seitenleiste links auch einklappen kann.»)
+   Eingeklappt 88 px breit mit den Symbolen der acht Werkzeuge und des Fussblocks, der Name erscheint beim Darüberfahren; Übergang 250 ms.
+   Knopf wie in der internen Zentrale (Robert 05.12.2026; tasty-intern-fertig/zentrale/zentrale.css .m-leiste__klapp): in der Leiste neben der Wortmarke,
+   rund 30 px, ohne Rand und Schatten, Fläche Weiss 7 % (darüber 14 %), Linienpfeil 14 px in Papierton 76 % (darüber voll), Namensschild rechts daneben.
+   Unter 1200 px bleibt alles, wie es war (Knopf weg). */
+.nl-klapp{display:none}
+@media (min-width:1200px){
+  html.nl .dx-rail .dx-marke{display:grid;grid-template-columns:30px minmax(0,1fr) 30px;column-gap:6px;row-gap:12px;justify-items:center;align-items:center}
+  html.nl .dx-rail .dx-marke>a{grid-column:2;grid-row:1}
+  html.nl .dx-rail .dx-marke>.dx-mono{grid-column:1/-1;grid-row:2}
+  html.nl .dx-rail .nl-klapp{grid-column:3;grid-row:1;display:grid;place-items:center;position:relative;width:30px;height:30px;padding:0;margin:0;border:0;border-radius:50%;box-shadow:none;
+    background:color-mix(in srgb,white 7%,transparent);color:color-mix(in srgb,#f6eddf 76%,transparent);cursor:pointer}
+  html.nl .dx-rail .nl-klapp svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  html.nl .dx-rail .nl-klapp:focus-visible{outline:1px solid var(--gold1);outline-offset:2px}
+  html.nl.leiste-zu{--nl-rail:88px}
+  html.nl.leiste-zu .dx-rail .dx-marke{grid-template-columns:30px;justify-content:center;padding:0 0 14px}
+  html.nl.leiste-zu .dx-rail .nl-klapp{grid-column:1}
+  html.nl.leiste-zu .dx-rail .dx-marke>a,html.nl.leiste-zu .dx-rail .dx-marke>.dx-mono,html.nl.leiste-zu .dx-rail .dx-rk,html.nl.leiste-zu .dx-rail .dx-rhaus,
+  html.nl.leiste-zu .dx-rail nav a>span,html.nl.leiste-zu .dx-rail nav a>kbd,html.nl.leiste-zu .dx-rail .dx-rfuss a>span{display:none!important}
+  html.nl.leiste-zu .dx-rail nav{margin-top:12px}
+  html.nl.leiste-zu .dx-rail nav a,html.nl.leiste-zu .dx-rail .dx-rfuss a{justify-content:center;gap:0;padding:12px}
+  html.nl.leiste-zu .dx-rail .dx-rfuss{margin-top:14px}
+  html.nl.leiste-zu .dx-rail a[data-nl-tip]::after,html.nl .dx-rail .nl-klapp::after{content:attr(data-nl-tip);position:absolute;left:calc(100% + 22px);top:50%;transform:translate(-4px,-50%);opacity:0;pointer-events:none;
+    white-space:nowrap;padding:6px 11px;border-radius:10px;background:#1e1c13;border:1px solid rgba(230,209,174,.35);color:#f6eddf;font:500 13px/1.3 var(--sans);
+    box-shadow:0 10px 24px -10px rgba(0,0,0,.9);transition:opacity .15s ease,transform .15s ease;z-index:5}
+  html.nl .dx-rail .nl-klapp::after{left:calc(100% + 14px)}
+  html.nl.leiste-zu .dx-rail a[data-nl-tip]:hover::after,html.nl.leiste-zu .dx-rail a[data-nl-tip]:focus-visible::after,
+  html.nl .dx-rail .nl-klapp:hover::after,html.nl .dx-rail .nl-klapp:focus-visible::after{opacity:1;transform:translate(0,-50%)}
+  html.nl.leiste-gleitet .nl-rail{transition:width .25s ease!important}
+  html.nl.leiste-gleitet .kopf,html.nl.leiste-gleitet .studio,html.nl.leiste-gleitet .nl-reiter3{transition:margin .25s ease!important}
+  html.nl.leiste-gleitet .sk-leiste{transition:left .25s ease!important}
+  html.nl.leiste-gleitet .start.ms{transition:grid-template-columns .25s ease!important}
+}
+@media (min-width:1200px) and (hover:hover){
+  html.nl .dx-rail .nl-klapp:hover{background:color-mix(in srgb,white 14%,transparent);color:#f6eddf}
+}
+
+/* Robert 05.12.2026 (über den Oberchat): Bereiche des Werkzeugs links unter «Stickers», Vorlage Menus look/leiste.css .r-unter / .r-ur (Linie links, Abstände,
+   Schrift, gewählter Bereich mit feinem Rand). Klappt beim Öffnen der Leiste weich auf; der Wechsel des gewählten Bereichs blendet in 0,3 s. Eingeklappt (88 px) weg. */
+@keyframes nl-unter-auf{from{max-height:0;opacity:0;margin-top:0;margin-bottom:0}to{max-height:480px;opacity:1}}
+html.nl .dx-rail .r-unter{list-style:none;margin:4px 0 6px 34px;padding:0 0 0 10px;border-left:1px solid rgba(230,209,174,.22);display:flex;flex-direction:column;gap:2px;overflow:hidden}
+/* nur beim Aufklappen der Leiste (neu.js klappen setzt 300 ms «leiste-gleitet»), nie beim Laden: die Seitenleiste bewegt sich beim Auftritt nie */
+html.leiste-gleitet .dx-rail .r-unter{animation:nl-unter-auf .3s cubic-bezier(.22,.8,.24,1) both}
+html.nl .dx-rail .r-unter li{margin:0;padding:0}
+html.nl .dx-rail .r-ur{display:flex;align-items:center;width:100%;min-height:0;padding:9px 12px;border:0;border-radius:15px;background:none;text-align:left;cursor:pointer;font:500 15px/1.3 var(--sans);color:var(--tx2);transition:background-color .3s,color .3s,box-shadow .3s}
+html.nl .dx-rail .r-ur:hover{background:rgba(250,241,227,.06);color:var(--tx)}
+html.nl .dx-rail .r-ur.an{color:var(--tx);background:rgba(250,241,227,.07);box-shadow:inset 0 0 0 1px rgba(230,209,174,.32)}
+@media (min-width:1200px){html.nl.leiste-zu .dx-rail .r-unter{display:none}}
+@media (prefers-reduced-motion:reduce){html.nl .dx-rail .r-unter{animation:none}}
+
+/* Werkzeugwechsel ohne Dunkel (Robert 05.12.2026 über den Oberchat: «… dann wird der Bildschirm dunkel … viel flüssiger und eleganter und edler»).
+   Vorlage wechsel/uebergang.css aus Guests, Namen gleich wie in den anderen Werkzeugen (nl-grund, nl-leiste, nl-markierung). Übersicht und Editor haben
+   je eigene Leiste und eigenen Hintergrund: die Namen trägt nur das, was gerade zu sehen ist (zwei gleiche Namen brächen den Übergang ab). */
+@view-transition{navigation:auto}
+/* 06.12.2026: eigene Namen für den Werkzeugwechsel entfernt, den Übergang macht die Schicht am Tor (/tide-werkbank/werkzeuge/_schicht/wechsel.js) */
+/* Gold des gewählten Eintrags als eigenes Stück (gleitet beim Wechsel zum neuen Eintrag), Aussehen wie vorher */
+html.nl .dx-rail.dx-lack6 nav a.dx-jetzt{background:none!important;isolation:isolate}
+html.nl .dx-rail .nl-mark{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(150deg,var(--gold1),var(--gold2));color:inherit;padding:0;pointer-events:none}
+/* Nachprüfung 08.12.2026, reception-N7 (alle-119): seit die Leiste seitlich nicht mehr schiebt, schnitt sie das Namensschild des Einklapp-Knopfs ab.
+   Beim Zeigen steht das Schild fest im Fenster an seiner gewohnten Stelle neben dem Knopf; es ragt so nicht in die Leiste und macht sie nicht breiter. */
+html.nl body .dx-rail .nl-klapp:is(:hover,:focus-visible)::after{position:fixed;inset:auto;justify-self:start;align-self:start;margin:15px 0 0 44px;transform:translateY(-50%)}

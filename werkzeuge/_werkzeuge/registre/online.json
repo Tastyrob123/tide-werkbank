@@ -1,0 +1,41 @@
+{
+ "name": "Visitors",
+ "hinweis": "The Cat & Gun, Rest-Prüfung 09.12.2026 (registre-F17). Online läuft Visitors im Worker aus _werkzeuge/unterbau/ im Cloudflare-Konto von The Cat & Gun (kostenloser Plan), nichts bei Vercel. Die Oberfläche sind feste Dateien unter /tide-werkbank/werkzeuge/_werkzeuge/registre/ (Assets des Workers, Bau mit unterbau/worker/werkzeuge/haus-vorbereiten.mjs). /tide-werkbank/werkzeuge/api/registre beantwortet der Worker selbst: POST = Zählung der Website (unterbau/worker/oeffentlich/_unterbau/messung.js → src/zaehlung.js annehmen), GET nur nach der Anmeldung von Julie (src/zaehlung.js auswerten, dieselbe Form wie registre.py stand(), ?export=1 für «Save as table»). Testdaten liest das Werkzeug als Dateien aus beispiel/; ob sie gezeigt werden, steht in _werkzeuge/_haus/haus.json («zahlen»). Die Oberfläche der Häuser (Kleid catgun) kommt aus registre/oberflaeche/ und wird unter /tide-werkbank/werkzeuge/_werkzeuge/registre/_ob/ ausgeliefert, Fotos und Schriften aus der Website (/tide-werkbank/werkzeuge/assets/bild/, /tide-werkbank/werkzeuge/assets/schrift/). Lokal antwortet server.py auf Port 9807 gleich. Nicht hochladen: vergleich/, pruefung-bau/, vor-*/, _daten/, *.py, *.md. Nichts ist online (Stand 09.12.2026).",
+ "funktionen": {},
+ "statik": {
+  "_werkzeuge/registre/index.html": "_werkzeuge/registre/index.html",
+  "_werkzeuge/registre/anleitung.html": "_werkzeuge/registre/anleitung.html",
+  "_werkzeuge/registre/nicht-da.html": "_werkzeuge/registre/nicht-da.html",
+  "_schicht/ts-sicher.js": "_schicht/ts-sicher.js",
+  "_schicht/sprache.js": "_schicht/sprache.js",
+  "_werkzeuge/registre/start.js": "_werkzeuge/registre/start.js",
+  "_werkzeuge/registre/fehler.js": "_werkzeuge/registre/fehler.js",
+  "_werkzeuge/registre/auftakt.js": "_werkzeuge/registre/auftakt.js",
+  "_schicht/goldtropfen.js": "_schicht/goldtropfen.js",
+  "_werkzeuge/registre/leiste.js": "_werkzeuge/registre/leiste.js",
+  "_werkzeuge/registre/wiederkehr.js": "_werkzeuge/registre/wiederkehr.js",
+  "_werkzeuge/registre/registre.js": "_werkzeuge/registre/registre.js",
+  "_werkzeuge/registre/rundgang.js": "_werkzeuge/registre/rundgang.js",
+  "_schicht/besuch.js": "_schicht/besuch.js",
+  "_werkzeuge/registre/anleitung.js": "_werkzeuge/registre/anleitung.js",
+  "_werkzeuge/registre/auftritte.js": "_werkzeuge/registre/auftritte.js",
+  "_werkzeuge/registre/registre.css": "_werkzeuge/registre/registre.css",
+  "_werkzeuge/registre/catgun.css": "_werkzeuge/registre/catgun.css",
+  "_werkzeuge/registre/look.css": "_werkzeuge/registre/look.css",
+  "_werkzeuge/registre/leiste.css": "_werkzeuge/registre/leiste.css",
+  "_werkzeuge/registre/auftritte.css": "_werkzeuge/registre/auftritte.css",
+  "_werkzeuge/registre/seiten.json": "_werkzeuge/registre/seiten.json",
+  "_werkzeuge/registre/seiten-bilder.json": "_werkzeuge/registre/seiten-bilder.json",
+  "_werkzeuge/registre/seiten-fotos.json": "_werkzeuge/registre/seiten-fotos.json",
+  "_werkzeuge/registre/look": "_werkzeuge/registre/look",
+  "_werkzeuge/registre/anleitung": "_werkzeuge/registre/anleitung",
+  "_werkzeuge/registre/beispiel": "_werkzeuge/registre/beispiel",
+  "_werkzeuge/registre/oberflaeche": "assets/oberflaeche"
+ },
+ "umleitungen": [],
+ "stand": "/tide-werkbank/werkzeuge/api/registre?tage=30",
+ "pruefung": {
+  "weg": "/tide-werkbank/werkzeuge/_werkzeuge/registre/",
+  "kurz": true
+ }
+}

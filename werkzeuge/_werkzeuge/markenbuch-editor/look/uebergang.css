@@ -1,0 +1,4 @@
+/* Werkzeugwechsel: übernimmt die gemeinsame Schicht am Tor (/tide-werkbank/werkzeuge/_schicht/wechsel.js und wechsel.css, Robert 06.12.2026). Hier bleibt nur das Gold im
+   gewählten Werkzeug der Seitenleiste (.nl-mark), an dem die Schicht die Bewegung ansetzt. */
+html body.cg-dk .dx-rail.dx-lack6 nav a.dx-jetzt{position:relative;background:none;isolation:isolate}
+html body.cg-dk .dx-rail.dx-lack6 nav a.dx-jetzt>.nl-mark{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(150deg,var(--gold1),var(--gold2));color:inherit;padding:0;pointer-events:none}

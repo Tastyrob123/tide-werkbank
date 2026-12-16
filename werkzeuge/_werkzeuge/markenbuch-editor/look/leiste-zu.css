@@ -1,0 +1,35 @@
+/* Seitenleiste einklappen (Robert 03.12.2026, gleich in allen neun Werkzeugen). Ab 1200 px; darunter bleibt alles, wie es war.
+   Knopf ‹/› an der rechten Kante auf Höhe der Wortmarke. Eingeklappt 88 px: nur die Symbole der acht Werkzeuge und des Fussblocks,
+   Name beim Darüberfahren als kleiner Hinweis. Übergang 250 ms. Zustand setzt markenbuch.js › leisteUm (Klasse cg-leiste-zu am <html>). */
+.dx-rail .dx-zuknopf{display:none}
+@media (min-width:1200px){
+  /* F41: kein Übergang von grid-template-columns und left mehr; markenbuch.js leisteUm lässt Raum und Leisten 250 ms mit transform hinübergleiten */
+  .cg-leiste-still body.cg-dk.wo-app,.cg-leiste-still .cg-dk .wo-leiste{transition:none}
+
+  .dx-root .wo-rand.dx-rail{z-index:6}
+  /* Knopf wie in der internen Zentrale (.m-leiste__klapp, Robert 05.12.2026): im Kopf der Leiste, aufgeklappt rechts neben der Wortmarke in einer Reihe,
+     eingeklappt mittig oben; rund 30 px, ohne Rand und Schatten, Weiss 7 % (Darüberfahren 14 %), Linienpfeil 14 px in Papierton 76 % (Darüberfahren voll) */
+  .dx-rail .dx-zuknopf{display:grid;place-items:center;position:absolute;top:70px;right:22px;z-index:7;width:30px;height:30px;padding:0;border:0;border-radius:50%;box-shadow:none;
+    background:color-mix(in srgb,white 7%,transparent);color:color-mix(in srgb,#f6eddf 76%,transparent);cursor:pointer;transition:background-color .2s,color .2s}
+  .dx-rail .dx-zuknopf .dx-ico{width:14px;height:14px}
+  .dx-rail .dx-zuknopf:hover{background:color-mix(in srgb,white 14%,transparent);color:#f6eddf}
+  .dx-rail .dx-zuknopf:focus-visible{outline:2px solid var(--gold1);outline-offset:2px}
+  .cg-leiste-zu .dx-rail .dx-zuknopf{top:34px;right:auto;left:50%;transform:translateX(-50%)}
+  /* Namensschild «Collapse» / «Open» rechts daneben, in beiden Zuständen */
+  .dx-rail .dx-zuknopf:hover::after,.dx-rail .dx-zuknopf:focus-visible::after{content:attr(data-tip);position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);
+    white-space:nowrap;padding:7px 11px;border-radius:10px;background:#1b1911;border:1px solid rgba(230,209,174,.38);color:#f6eddf;font:500 13px/1.2 var(--sans);pointer-events:none;z-index:8}
+
+  html.cg-leiste-zu body.cg-dk.wo-app{grid-template-columns:88px minmax(0,1fr)}
+  html.cg-leiste-zu .cg-dk .wo-leiste{left:calc(max(0px,(100vw - 1528px) / 2) + clamp(16px,2.4vw,44px) + 110px)}
+
+  .cg-leiste-zu .dx-rail .dx-marke,.cg-leiste-zu .dx-rail .dx-rk,.cg-leiste-zu .dx-rail .dx-rhaus,.cg-leiste-zu .dx-rail .dk-unter,
+  .cg-leiste-zu .dx-rail kbd,.cg-leiste-zu .dx-rail nav a>span,.cg-leiste-zu .dx-rail .dx-rfuss a>span{display:none}
+  .cg-leiste-zu .dx-rail.dx-lack6 .dx-s6rahmen{align-items:center;padding:78px 0 10px}
+  .cg-leiste-zu .dx-rail nav{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .cg-leiste-zu .dx-rail.dx-lack6 nav a,.cg-leiste-zu .dx-rail .dx-rfuss a{width:52px;height:48px;padding:0;gap:0;justify-content:center;border-radius:15px}
+  .cg-leiste-zu .dx-rail .dx-rfuss{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:14px;padding-top:12px;width:52px}
+
+  /* Hinweis mit dem Namen beim Darüberfahren */
+  .cg-leiste-zu .dx-rail [data-tip]:hover::after,.cg-leiste-zu .dx-rail [data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:calc(100% + 18px);top:50%;transform:translateY(-50%);
+    white-space:nowrap;padding:7px 11px;border-radius:10px;background:#1b1911;border:1px solid rgba(230,209,174,.38);color:#f6eddf;font:500 13px/1.2 var(--sans);pointer-events:none;z-index:8}
+}

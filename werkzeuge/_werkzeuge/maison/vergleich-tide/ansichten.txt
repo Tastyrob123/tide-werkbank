@@ -1,0 +1,11 @@
+Zentrale (Kopf, Seitenleiste, Drei Bereiche, Schnelle Änderungen, Live, Braucht Sie, Etwas machen, Akademie) | http://127.0.0.1:9729/_werkzeuge/maison/ | http://127.0.0.1:9800/_werkzeuge/maison/
+Zentrale, Online-Fassung | http://127.0.0.1:9729/_werkzeuge/maison/online/ | http://127.0.0.1:9800/_werkzeuge/maison/online/
+Kurzer Rundgang (Seitenleiste «Kurzer Rundgang») | http://127.0.0.1:9729/_werkzeuge/maison/ | http://127.0.0.1:9800/_werkzeuge/maison/
+Gruss am Morgen | http://127.0.0.1:9729/_werkzeuge/maison/?gruss=morgen | http://127.0.0.1:9800/_werkzeuge/maison/?gruss=morgen
+Gruss am Abend | http://127.0.0.1:9729/_werkzeuge/maison/?gruss=abend | http://127.0.0.1:9800/_werkzeuge/maison/?gruss=abend
+Website-Kopie Start (Fenster «Jetzt live für Gäste») | http://127.0.0.1:9729/_werkzeuge/maison/ansicht/index.html | http://127.0.0.1:9800/_werkzeuge/maison/ansicht/index.html
+Website-Kopie Menu → Restaurants | http://127.0.0.1:9729/_werkzeuge/maison/ansicht/menu.html | http://127.0.0.1:9800/_werkzeuge/maison/ansicht/restaurants.html
+Website-Kopie Visit → Anreise | http://127.0.0.1:9729/_werkzeuge/maison/ansicht/visit.html | http://127.0.0.1:9800/_werkzeuge/maison/ansicht/anreise.html
+Website-Kopie Pool & Bar → Bar am Steg | http://127.0.0.1:9729/_werkzeuge/maison/ansicht/pool.html | http://127.0.0.1:9800/_werkzeuge/maison/ansicht/bar.html
+Website-Kopie Super Juices → Zimmer | http://127.0.0.1:9729/_werkzeuge/maison/ansicht/juices.html | http://127.0.0.1:9800/_werkzeuge/maison/ansicht/zimmer.html
+Kleid: TIDE-Zentrale (Vorbild der Gestaltung) | http://localhost:8978/haus/_Zentrale-Luxushotel/universal/index.html | http://127.0.0.1:9800/_werkzeuge/maison/

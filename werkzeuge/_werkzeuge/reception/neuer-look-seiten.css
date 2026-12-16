@@ -1,0 +1,55 @@
+/* Neuer Look (26.11.2026) für die Anleitung und die Prüfseite von Guests: dunkles Glas wie das Control panel (_entwurf-dashboard/runde2/stil.css «t-glas»).
+   Wird als letztes geladen; die Seiten behalten Aufbau und Inhalt. */
+:root{--tx:#f6eddf;--tx2:rgba(246,237,223,.74);--tx3:rgba(246,237,223,.5);--gold1:#e6d1ae;--gold2:#927d50;--li:rgba(248,236,217,.12);
+  --glas:linear-gradient(165deg,rgba(249,238,221,.12),rgba(249,238,221,.035) 45%,rgba(19,17,9,.22));--glas-s:inset 0 1px 0 rgba(249,240,226,.2),inset 0 -1px 0 rgba(0,0,0,.3),0 0 0 1px rgba(248,236,217,.14);
+  --navy:#f6eddf;--tinte:#f6eddf;--taupe:#e6d1ae;--weiss:#f6eddf;--papier:#0d0d09;color-scheme:dark}
+html{background:#0d0d09}
+body{color:var(--tx)!important;min-height:100vh;background:
+  radial-gradient(110% 70% at 50% 0%,rgba(15,14,8,.1),rgba(15,14,8,.62) 75%) fixed,
+  linear-gradient(180deg,rgba(15,14,8,.7),rgba(15,14,8,.25) 18%,rgba(15,14,8,.45) 70%,rgba(15,14,8,.88)) fixed,
+  #0d0d09 url(neu/b14-weich.webp) center/cover fixed no-repeat!important}
+.kopf{background:linear-gradient(180deg,rgba(13,13,9,.95),rgba(13,13,9,.8))!important;box-shadow:inset 0 -1px 0 rgba(230,209,174,.18)!important;color:var(--tx)!important}
+.kopf b{color:var(--gold1)!important}
+.kopf a.kn,.kopf .kn{color:var(--tx)!important;background:rgba(250,241,227,.06)!important;box-shadow:inset 0 0 0 1px rgba(248,236,217,.2)!important}
+.kopf a.gold,.kopf .kn:not(.kn--linie){background:linear-gradient(150deg,var(--gold1),var(--gold2))!important;color:#1a180c!important;box-shadow:none!important}
+.hero{border-bottom:1px solid rgba(230,209,174,.18)}
+.hero h1,.hero p{color:var(--tx)}
+.hero h1 em,.hero span.m{color:var(--gold1)}
+main h1,main h2,main h3,.k h2{color:var(--tx)!important}
+.k h2 em,main h2 em{color:var(--gold1)!important}
+/* TIDE: Titel in Marcellus nie kursiv (Zentrale); die Hervorhebung bleibt nur in Gold */
+h1 em,h2 em,h3 em{font-style:normal!important}
+.k{border-color:rgba(230,209,174,.22)!important}
+.k .m,figcaption,.hilfe b,.inhalt a b{color:var(--gold1)!important}
+.k p.s,.satz,main p{color:var(--tx2)}
+.inhalt a,.k ol li,.hilfe div,.blatt,.lex article{background:var(--glas)!important;box-shadow:var(--glas-s)!important;color:var(--tx)!important}
+.k ol li::before{background:linear-gradient(150deg,var(--gold1),var(--gold2))!important;color:#1a180c!important}
+.k .gut{background:linear-gradient(165deg,rgba(230,209,174,.16),rgba(146,125,80,.06))!important;box-shadow:inset 0 0 0 1px rgba(230,209,174,.35)!important;color:var(--tx)!important}
+.k .gut b{color:var(--gold1)!important}
+figure img{box-shadow:0 0 0 1px rgba(230,209,174,.25),0 30px 50px -30px rgba(0,0,0,.9)!important}
+.gross{background:rgba(9,8,4,.92)!important}
+/* Prüfseite */
+.gr{background:rgba(250,241,227,.05)!important;color:var(--gold1)!important}
+.blatt *{border-color:var(--li)!important}
+.blatt b,.blatt strong,.lex article b,.lex article h3{color:var(--tx)!important}
+.blatt span,.blatt small,.blatt td,.blatt li,.lex article p,.lex article span{color:var(--tx2)}
+.blatt a,.lex a{color:var(--gold1)!important}
+.rep .kn{background:rgba(250,241,227,.06)!important;box-shadow:inset 0 0 0 1px rgba(248,236,217,.22)!important;color:var(--tx)!important}
+.rep .kn.scharf{background:#40391a!important;color:#ffffff!important;box-shadow:none!important}
+.leer{color:var(--tx2)!important}
+/* Seitenleiste wie im Werkzeug und bei Edit website (Robert 27.11.2026): links, 280 px, fährt mit; am Handy und Tablet wie bisher ohne Leiste */
+:root{--li2:rgba(248,236,217,.18);--serif:'Gloock',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace}
+.nl-lay--seite{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:start;padding:var(--nl-rand) var(--nl-rand) 48px}
+.nl-seite{min-width:0;border-radius:22px;overflow:visible;background:rgba(13,13,9,.35);box-shadow:inset 0 0 0 1px rgba(248,236,217,.12)}
+.nl-seite .kopf{border-radius:22px 22px 0 0}
+.nl-seite main{max-width:none}
+@media (max-width:1180px){.nl-lay--seite{display:block;padding:0}.nl-lay--seite .nl-rail{display:none}.nl-seite{border-radius:0;box-shadow:none;background:none;overflow:visible}.nl-seite .kopf{border-radius:0}}
+.nl-lay--seite{padding-bottom:28px}
+@media (max-width:1180px){.nl-lay--seite{padding-bottom:0}}
+@media (max-width:900px){.nl-lay--seite .nl-seite{background:rgba(31,28,13,.72)}}
+/* Seitenleiste wie Menus (Robert 05.12.2026): bis 901 px sichtbar und an derselben Stelle wie im Werkzeug (neuer-look.css, Block «Seitenleiste an derselben Stelle wie in Menus») */
+@media (min-width:901px) and (max-width:1180px){.nl-lay--seite{display:grid;grid-template-columns:280px minmax(0,1fr);padding:var(--nl-rand) var(--nl-rand) 28px}.nl-lay--seite .nl-rail{display:flex}.nl-seite{border-radius:22px;background:rgba(13,13,9,.35);box-shadow:inset 0 0 0 1px rgba(248,236,217,.12)}.nl-seite .kopf{border-radius:22px 22px 0 0}}
+.nl-lay--seite{max-width:1528px}   /* wie Menus (Prüfpunkt 46) */
+
+/* Kopfzeile steht oben (Prüfseite wie Anleitung), damit «To the top» rechts darin immer erreichbar ist (Oberchat 06.12.2026); deckender Grund, der Inhalt läuft darunter */
+.nl-seite>.kopf{position:sticky;top:0;z-index:5;background-color:rgb(12,12,10)!important}

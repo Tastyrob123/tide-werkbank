@@ -1,0 +1,16 @@
+name = "catgun-melder"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+# Konto TheCatandGun: Kennung nicht im Repo (reception-F81). Beim Veröffentlichen in der Umgebung setzen: CLOUDFLARE_ACCOUNT_ID=<Kennung aus dem Cloudflare-Dashboard> wrangler deploy
+# Geheimnisse (nicht hier): wrangler secret put BESUCH / FEHLER
+
+# Mengengrenze (gemeinsam-F05, 09.12.2026): Zähler im Durable Object mit SQLite, im kostenlosen Plan enthalten
+[[durable_objects.bindings]]
+name = "ZAEHLER"
+class_name = "Zaehler"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Zaehler"]
+# Prüfung am Mac ohne Konto und ohne ntfy: printf "BESUCH=b\nFEHLER=f\nNTFY=http://127.0.0.1:9803/\n" > .dev.vars (Empfänger auf 9803), dann npx wrangler@4.170.0 dev --local --ip 127.0.0.1 --port 9802

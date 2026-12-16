@@ -1,0 +1,943 @@
+/* Visitors · KINILAW · neuer Look des Control panels (26.11.2026).
+   Vorlage: _entwurf-dashboard/visitors-bereich (bau.py, visitors.css) mit runde2/stil.css, runde3/zusatz.css und website-bereich/website.css,
+   Thema «t-glas» (Rauchglas über dem weichen Foto b19), Seitenleiste «lack6» wie im Control panel (maison/dash.css).
+   Regeln daraus kopiert und auf body.vx gesetzt; Schrift überall mindestens 13 px (Oberflächen-Prüfung, Punkt 17).
+   Die Inhalte des Werkzeugs (Blätter, Ranglisten, Säulen, Besuche, Weg, Tabellen aus registre.css) bekommen hier die Töne und Flächen des neuen Looks. */
+
+:root{
+  --serif:'Gloock',Georgia,serif;--sans:'Catgun Sans','Instrument Sans',system-ui,sans-serif;--mono:'Catgun Mono','DM Mono',ui-monospace,monospace;
+  --gold1:#e6d1ae;--gold2:#927d50;--vrot:#c29649;--vgruen:#c29649;
+  --tx:#f6eddf;--tx2:rgba(246,237,223,.7);--tx3:rgba(246,237,223,.56);--li:rgba(248,236,217,.1);--li2:rgba(248,236,217,.18);--akz:var(--gold1);--feld:rgba(0,0,0,.22);
+  /* Töne von registre.css auf dunkel */
+  --tinte:var(--tx);--leise:var(--tx3);--linie:var(--li);--blatt:transparent;--papier:#12110a;--leinen:rgba(250,241,227,.06);
+  --nacht:var(--gold1);--stahl:var(--gold2);--hellgold:var(--gold1);--gold:var(--gold1);--titel:var(--serif);
+  --wo-titel-g:400;
+}
+html{background:#12110a;overscroll-behavior:none}   /* kein Gummiband am Seitenende (Robert 05.12.2026) */
+body.vx{margin:0;min-height:100vh;background:#12110a;overscroll-behavior:none;color:var(--tx);font-family:var(--sans);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;position:relative;isolation:isolate;overflow-x:clip}
+.vx h1,.vx h2,.vx h3,.vx h4{font-family:var(--serif);font-weight:400;letter-spacing:-.005em;margin:0}
+.vx h2 em,.vx h3 em{color:var(--gold1)}
+.vx ::selection{background:var(--gold1);color:#1a180c}
+
+/* Hintergrund: weiches Foto, Rauchglas darüber, feines Korn (stil.css .szene + .t-glas) */
+.vx-bg{position:fixed;inset:-60px;z-index:-3;overflow:hidden}
+/* Flüssig (Oberchat 06.12.2026, LEISTUNG.md Regel 1): Weichzeichner, Sättigung und Helligkeit sind ins Bild eingerechnet (look/b19-grund.webp, schmal
+   look/b19-grund-schmal.webp, gleicher Look: Abweichung im Mittel 0,2 von 255), kein filter im Browser */
+.vx-bg picture{display:contents}
+.vx-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.05)}
+.vx::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(110% 70% at 50% 0%,rgba(15,14,8,.1),rgba(15,14,8,.62) 75%),linear-gradient(180deg,rgba(15,14,8,.7),rgba(15,14,8,.15) 18%,rgba(15,14,8,.35) 70%,rgba(15,14,8,.85))}
+/* Korn ohne Mischmodus (Prüfung 07.12.2026, registre-F26): mit mix-blend-mode:overlay verrechnete der Browser bei jedem Scroll-Bild und jeder Animation das ganze
+   Fenster mit dieser Ebene neu. Als gewöhnliche Ebene mit halber Deckkraft liegt das Korn gleich fein über allem, der Browser legt sie nur noch darüber. */
+.vx::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Rauchglas-Fläche (.t-glas .p) */
+.vx .p,.vx .blatt{border-radius:22px;position:relative;background:linear-gradient(165deg,rgba(249,238,221,.12),rgba(249,238,221,.035) 45%,rgba(19,17,9,.22));
+  /* kein backdrop-filter (LEISTUNG.md Regel 2): dahinter liegt der schon weiche, ruhende Hintergrund; Bildschirmfotos vorher und nachher: Abweichung im Mittel 0,4 von 255 */
+  border:1px solid rgba(248,236,217,.14);box-shadow:inset 0 1px 0 rgba(249,240,226,.2),inset 0 -1px 0 rgba(0,0,0,.3)}
+
+/* Grundteile */
+.vx .mono{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);display:flex;align-items:center;gap:9px}
+.vx .ico{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vx .mi{width:14px;height:14px;stroke:var(--akz);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vx .ck{width:13px;height:13px;stroke:var(--vgruen);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vx .pf{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c;box-shadow:0 6px 14px -8px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+.vx .pf svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.vx .link{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx);border:0;padding:0;background:none;cursor:pointer}
+.vx .link .pf{width:24px;height:24px}.vx .link .pf svg{width:11px;height:11px}
+.vx .link:hover{color:var(--gold1)}
+.vx .kopf{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.vx .hin{font-size:13.5px;line-height:1.5;color:var(--tx2);margin-top:14px}
+.vx .hin .link{margin-left:6px}
+
+/* Knöpfe (website.css .wk) */
+.vx .wk{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--li2);background:rgba(250,241,227,.06);font:500 14.5px/1 var(--sans);color:var(--tx);white-space:nowrap;cursor:pointer;text-decoration:none;transition:border-color .3s,background-color .3s,transform .4s cubic-bezier(.32,.72,0,1)}
+.vx .wk .ico{width:17px;height:17px;color:var(--gold1)}
+.vx .wk:hover{border-color:rgba(230,209,174,.45);background:rgba(250,241,227,.1)}
+.vx .wk:active{transform:translateY(1px)}
+.vx .wk.gold{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c;border:0;box-shadow:0 10px 24px -14px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+.vx .wk.gold .ico{color:#1a180c}
+.vx .stp{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;color:var(--tx)}
+.vx .pt{width:8px;height:8px;border-radius:50%;background:var(--vgruen);box-shadow:0 0 0 4px rgba(194,150,73,.2);flex:none}
+.vx .pt.ku{background:var(--gold1);box-shadow:0 0 0 4px rgba(230,209,174,.18)}
+
+/* Zeitraum (stil.css .seg, visitors.css .seg.zeit) */
+.vx .seg{display:inline-flex;padding:4px;border-radius:999px;border:1px solid var(--li2);background:var(--feld);flex:none}
+.vx .seg button{padding:8px 14px;border-radius:999px;font:400 13px/1.2 var(--sans);color:var(--tx2);background:none;border:0;cursor:pointer;white-space:nowrap;transition:background-color .3s,color .3s}
+.vx .seg button:hover{color:var(--tx)}
+.vx .seg button.an{background:rgba(250,241,227,.12);color:var(--tx)}
+.vx .seg.zeit{margin-left:6px}
+
+/* ---------- Gerüst ---------- */
+.vx-lay{display:grid;grid-template-columns:280px minmax(0,1fr);column-gap:22px;row-gap:22px;align-items:start;max-width:1528px;margin:0 auto;padding:clamp(20px,2.4vw,44px) clamp(16px,2.4vw,44px) 28px}
+/* Robert 06.12.2026 («Layout stays reserved, no jumps, no scroll shift»): die Ausgangslage eines Auftritts ganz unten (48 px tiefer) verlängert die Seite nicht;
+   sonst wurde sie beim Hereinkommen 17 px kürzer und die Lage sprang am Seitenende. clip macht keine Scrollfläche, die Seitenleiste klebt weiter. */
+.vx-lay{overflow-y:clip}
+.vx-main{display:flex;flex-direction:column;gap:18px;min-width:0;padding-bottom:var(--leiste-h,0px)}  /* registre-F08: Platz für die feste Leiste unten, nichts verschwindet dahinter */
+.vx .flaeche{outline:0}
+.vx .in{max-width:none;margin:0;padding:0}
+#ansicht{display:flex;flex-direction:column;gap:18px;min-width:0}
+#ansicht>*{margin-top:0;margin-bottom:0}
+
+/* Seitenleiste: leiste.css (gemeinsam mit dem Guide) */
+
+/* Handy-Kopf (ab 900 px steht die Seitenleiste nicht; Weg zum Control panel und Marke oben) */
+.vx-kopf{display:none}
+
+/* Kopfkarte mit geschwungenem Foto (website.css .wkopf) */
+.vx .wkopf{overflow:hidden;min-height:400px;display:flex;flex-direction:column}
+.vx .wkb{position:absolute;top:0;right:0;bottom:0;width:58%;height:100%;object-fit:cover;border-radius:0 22px 22px 0;display:block;
+  -webkit-mask-image:radial-gradient(130% 120% at 100% 50%,#000000 58%,transparent 58.4%);mask-image:radial-gradient(130% 120% at 100% 50%,#000000 58%,transparent 58.4%)}
+.vx .wkopf::after{content:"";position:absolute;top:0;right:0;bottom:0;width:58%;pointer-events:none;border-radius:0 22px 22px 0;background:linear-gradient(90deg,rgba(15,14,8,.35),rgba(15,14,8,0) 40%,rgba(15,14,8,.25))}
+.vx .wki{position:relative;z-index:1;padding:44px 48px 30px;max-width:640px;display:flex;flex-direction:column;flex:1}
+.vx .wki h2{font-size:124px;line-height:.95;margin:18px 0 18px;letter-spacing:-.02em}
+.vx .wkopf.klein .wki h2{font-size:108px}
+.vx .wki p{font-size:19px;line-height:1.5;color:var(--tx2);max-width:540px;margin:0}
+.vx .wkst{display:flex;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+.vx .wkst .stp{margin-right:12px;flex-basis:100%}
+.vx .tabs{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin:0 20px 20px;padding:6px;border-radius:30px;background:linear-gradient(180deg,#1b1911,#13120b);border:1px solid var(--li);align-self:flex-start}
+.vx .tab{padding:11px 18px;border-radius:999px;font:400 14px/1.2 var(--sans);color:var(--tx2);white-space:nowrap;background:none;border:0;cursor:pointer;text-decoration:none;transition:color .3s,background-color .3s}
+.vx .tab:hover{color:var(--tx);background:rgba(250,241,227,.06)}
+.vx .tab.an{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c;font-weight:500}
+
+/* Robert 28.11.2026: die Reiterleiste ragt ins Foto der Kopfkarte; dort war «How we count» kaum lesbar. Die Leiste ist darum deckend (vorher 45 % mit Weichzeichner) */
+
+/* Abschnittstitel (website.css .stitel) */
+.vx .stitel{display:flex;align-items:center;gap:18px;margin:16px 2px 0}
+.vx .stitel .snr{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;border:1px solid rgba(230,209,174,.35);background:rgba(230,209,174,.06)}
+.vx .stitel .snr .ico{width:22px;height:22px;color:var(--gold1)}
+.vx .stitel h3{font-size:32px;line-height:1}
+.vx .stitel .mono{margin-top:6px}
+
+/* Vier Zahlen mit Foto (visitors.css .v4) */
+.vx .v4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.vx .v4k{overflow:hidden;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end}
+.vx .v4b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;display:block}
+.vx .v4k::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(13,12,6,.2),rgba(13,12,6,.92) 70%)}
+.vx .ski{position:absolute;top:16px;left:16px;z-index:2;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(19,17,9,.78);border:1px solid rgba(248,236,217,.22);color:var(--gold1)}  /* registre-F46: feste Fläche statt Unschärfe, die Kachel bewegt sich beim Auftritt */
+.vx .v4t{position:relative;z-index:2;padding:18px 20px 20px;display:flex;flex-direction:column;gap:2px;color:#f6eddf}
+.vx .v4t b{font-family:var(--serif);font-weight:400;font-size:64px;line-height:1;width:fit-content;transform-origin:0 70%;font-variant-numeric:lining-nums tabular-nums}
+/* nur die Bezeichnung (direktes Kind): sonst traf die Regel auch die Spans des Zählers in der Zahl (bewegung.js, .wo-zl-z) und «Visits» und «On the way» zählten 1,4 s lang in 16 px hoch (Abnahme 28.11.2026) */
+.vx .v4t>span{font-size:16px;font-weight:500;margin-top:6px}
+.vx .v4t i,.vx .v4t .vgl{font-style:normal;font-size:13px;color:rgba(246,237,223,.66)}
+.vx .v4t .vgl.gut{color:var(--vgruen)}.vx .v4t .vgl.weniger{color:#C9A15E}
+
+/* Karten mit Kopf (website.css .wdt) */
+.vx .wdt{padding:24px 24px 22px;display:flex;flex-direction:column;min-width:0}
+.vx .wdt h4{font-size:27px;line-height:1.1;margin-top:10px}
+.vx .vkurve .kopf{align-items:center}
+.vx .r{display:grid;gap:18px}
+.vx .r2{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Liste mit Symbol oder Foto, Balken unter dem Namen (website.css .dl, visitors.css .vdl) */
+.vx .dl{list-style:none;margin:16px 0 0;padding:0}
+.vx .dl li{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--li)}
+.vx .dl li:last-child{border-bottom:1px solid var(--li)}
+.vx .dl li>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.vx .dl b{display:block;font-weight:500;font-size:16px;overflow-wrap:anywhere}
+.vx .dl .dz{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-family:var(--mono);font-size:13px;color:var(--tx);min-width:44px;text-align:right}
+.vx .dl .dz em{font-style:normal;color:var(--tx3)}
+.vx .dl small{display:block;font-size:13px;color:var(--tx3)}
+/* zwei Karten nebeneinander: die kürzere Liste verteilt ihre Zeilen über die Höhe, nie ein Loch darunter (Fehlerbuch 10a) */
+.vx .r2>.wdt>.dl{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between}
+.vx .dsym{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:rgba(230,209,174,.1);border:1px solid rgba(230,209,174,.24);color:var(--gold1)}
+.vx .vdl .grau,.vx .vdl .bal{display:block;height:5px;width:100%;border-radius:4px;background:rgba(250,241,227,.07);overflow:hidden}
+.vx .vdl .bal i{display:block;height:100%;width:100%;border-radius:4px;background:linear-gradient(90deg,var(--gold2),var(--gold1));transform-origin:0 50%;transform:scaleX(var(--w));transition:transform 1.4s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--bi,0) * 110ms + var(--b0,0ms))}
+.vx .vdl .bal:not(.bl-da) i{transform:scaleX(0)}   /* füllt sich, wenn der Balken selbst ins Bild kommt (registre.js balkenFuellen) */
+.vx .vimg img,.vx .vimg .sbild{width:52px;height:38px;border-radius:8px;object-fit:cover;flex:none;display:block}
+/* Miniaturbilder in Origin (Robert 28.11.2026): Bild im Passepartout, feiner goldener Rand, kein Schatten; Ersatzzeichen gleich gross, damit die Namen auf einer Linie stehen */
+.vx .vrahmen{display:block;flex:none;padding:3px;border-radius:12px;border:1px solid rgba(230,209,174,.3);background:rgba(250,241,227,.04)}
+.vx .vrahmen img{display:block;object-fit:cover}
+.vx .vmini img{width:72px;height:54px;border-radius:8px}
+.vx .vflag img{width:42px;height:28px;border-radius:4px}
+.vx .dsym.vmini-ers{width:80px;height:62px;border-radius:12px}
+.vx .dsym.vflag-ers{width:50px;height:36px;border-radius:9px}
+@media (max-width:620px){.vx .vmini img{width:60px;height:45px}.vx .dsym.vmini-ers{width:68px;height:53px}}
+
+/* So wird gezählt (visitors.css .vzaehl) */
+.vx .vzaehl{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:30px;align-items:center}
+.vx .vzt{display:flex;gap:18px;align-items:flex-start}
+.vx .eqi{width:70px;height:70px;border-radius:22px;display:grid;place-items:center;flex:none;background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c}
+.vx .eqi .ico{width:32px;height:32px}
+.vx .vzt h4{font-size:27px;margin-top:8px}
+.vx .vzr{display:flex;flex-direction:column;gap:14px}
+.vx .chips2{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.vx .chip{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;font-size:13px;color:var(--tx);background:rgba(250,241,227,.05);border:1px solid var(--li)}
+.vx .chip .ico{width:15px;height:15px;color:var(--gold1)}
+.vx .chip.nie{color:var(--tx2);text-decoration:line-through;text-decoration-color:rgba(194,150,73,.7)}
+/* «How we count» auf der Startseite (Robert 05.12.2026): Kopf mit Schloss, darunter zwei Reihen Kacheln, Raster mit fester Spaltenzahl (5 und 4) */
+.vx .vzaehl.vz2{display:block;padding:30px 32px 32px}
+.vx .vz2__kopf{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:22px;align-items:center;padding-bottom:26px;border-bottom:1px solid var(--li)}
+.vx .vz2__t h4{font-size:30px;margin-top:6px}
+.vx .vz2__t .hin{margin-top:8px;max-width:620px}
+.vx .vz2__kopf>.link{align-self:center}
+.vx .vz2__reihe{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:24px}
+.vx .vz2__l{display:flex;flex-direction:row;align-items:center;gap:12px}
+.vx .vz2__m{width:38px;height:38px;border-radius:50%;display:grid;place-items:center}
+.vx .vz2__m .ico{width:18px;height:18px;stroke-width:2}
+.vx .vz2__reihe.ja .vz2__m{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c}
+.vx .vz2__reihe.nie .vz2__m{background:rgba(194,150,73,.14);color:#D9C7B0;box-shadow:inset 0 0 0 1px rgba(194,150,73,.38)}
+.vx .vz2__reihe.ja .vz2__l .mono{color:var(--gold1)}
+.vx .vz2__k{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.vx .vz2__k.n5{grid-template-columns:repeat(5,minmax(0,1fr))}   /* Robert 10.12.2026: Bildkarten, fünf gleiche Spalten; das lange Wort bricht in zwei Zeilen, jede Karte hat Platz für zwei */
+.vx .vz2__k.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.vx .vzk{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0;overflow:hidden;padding:0 16px 16px;border-radius:18px;
+  background:linear-gradient(160deg,rgba(230,209,174,.12),rgba(230,209,174,.03) 70%);border:1px solid rgba(230,209,174,.26)}
+.vx .vzk__b{position:relative;display:block;align-self:stretch;height:124px;margin:0 -16px;overflow:hidden;background:#1f1c0f}
+.vx .vzk__b img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.vx .vzk__b::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,6,0) 40%,rgba(21,19,11,.85))}
+.vx .vzk b{display:block;font-weight:500;font-size:16px;line-height:1.3;min-height:2.6em;color:var(--tx);overflow-wrap:anywhere}
+.vx .vzk__i{position:relative;flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(230,209,174,.14);color:var(--gold1)}
+.vx .vzk .vzk__i{z-index:1;margin:-23px 0 12px;background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c;box-shadow:0 10px 18px -10px rgba(0,0,0,.8)}
+.vx .vzk__i .ico{width:22px;height:22px}
+.vx .vzk.nie{background:var(--feld);border-color:var(--li)}
+.vx .vzk.nie b{color:var(--tx2)}
+.vx .vzk.nie .vzk__b img{filter:grayscale(1) brightness(.62)}
+.vx .vzk.nie .vzk__i{background:#2c291a;color:var(--tx3);box-shadow:inset 0 0 0 1px rgba(250,241,227,.12),0 10px 18px -10px rgba(0,0,0,.8)}
+.vx .vzk.nie .vzk__i::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:#D9C7B0;transform:rotate(-45deg);box-shadow:0 0 0 2px #2c291a}
+@media (max-width:760px){
+  .vx .vzaehl.vz2{padding:24px 20px 22px}
+  .vx .vz2__kopf{grid-template-columns:56px minmax(0,1fr)}
+  .vx .vz2__kopf .eqi{width:56px;height:56px;border-radius:18px}
+  .vx .vz2__kopf>.link{grid-column:1 / -1;justify-self:start}
+  .vx .vz2__t h4{font-size:24px}
+  .vx .vz2__k.n5,.vx .vz2__k.n4{grid-template-columns:minmax(0,1fr);gap:8px}
+  .vx .vzk{flex-direction:row;align-items:center;gap:14px;min-height:76px;padding:0 14px 0 0;border-radius:15px}
+  .vx .vzk__b{align-self:stretch;flex:none;width:92px;height:auto;margin:0}
+  .vx .vzk__b::after{background:linear-gradient(90deg,rgba(13,12,6,0) 45%,rgba(21,19,11,.7))}
+  .vx .vzk .vzk__i{width:40px;height:40px;border-radius:12px;margin:0 0 0 -34px}
+  .vx .vzk b{min-height:0}
+}
+/* Trend (Robert 05.12.2026): Vergleich als Karten, Hauptländer als Bildkarten */
+.vx .vk-blatt{padding:30px 32px 32px}
+.vx .vk-raster{display:grid;grid-template-columns:repeat(var(--sp),minmax(0,1fr));gap:14px;margin-top:24px}
+.vx .vk{display:flex;flex-direction:column;gap:14px;min-width:0;padding:18px 18px 16px;border-radius:18px;background:var(--feld);border:1px solid var(--li)}
+.vx .vk__k{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--tx2);min-height:42px}
+.vx .vk .vzk__i{width:42px;height:42px;border-radius:13px}
+.vx .vk .vzk__i .ico{width:20px;height:20px}
+.vx .vk__z{font-family:var(--serif);font-weight:400;font-size:42px;line-height:1;color:var(--tx)}
+.vx .vk__bars{display:grid;gap:5px}
+.vx .vk__bars i{display:block;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--gold2),var(--gold1))}
+.vx .vk__bars i.vor{background:rgba(250,241,227,.16)}
+.vx .vk__bars i{transform-origin:0 50%;transition:transform 1.4s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--bi,0) * 110ms + var(--b0,0ms))}
+.vx .vk__bars:not(.bl-da) i{transform:scaleX(0)}   /* Linien der Vergleichskarten füllen sich von links, wenn sie ins Bild kommen (registre.js balkenFuellen) */
+/* Füllen von links nach rechts, wenn das Stück selbst ins Bild kommt (registre.js balkenFuellen, Robert 06.12.2026: «die Statistiken müssen sich auch so von links nach rechts auffüllen»).
+   Gleicher Takt wie alle Balken: 1,4 s, cubic-bezier(.16,1,.3,1), Staffel 110 ms (--bi), mit der Tafel 225 ms später (--b0); bei jedem Hereinkommen wieder. */
+/* Kurven der Länder (Trend): Linie und Fläche werden von links aufgedeckt */
+.vx .lk__linie svg{clip-path:inset(-6px -6px -6px -6px);transition:clip-path 1.4s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--bi,0) * 110ms + var(--b0,0ms))}
+.vx .lk__linie:not(.bl-da) svg{clip-path:inset(-6px 100% -6px -6px)}
+/* Balken der Seiten-Tabelle (Pages) und der Taps (On the way) */
+.vx .sz-bar i,.vx .uw-bar i{transform-origin:0 50%;transition:transform 1.4s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--bi,0) * 110ms + var(--b0,0ms))}
+.vx .sz-bar:not(.bl-da) i,.vx .uw-bar:not(.bl-da) i{transform:scaleX(0)}
+/* Ring der Taps: die Teile zeichnen sich nacheinander im Uhrzeigersinn, zusammen 1,4 s */
+.vx .uw-kreis g circle{transition:stroke-dasharray calc(var(--f,1) * 1.4s) linear;transition-delay:calc(var(--s,0) * 1.4s + var(--b0,0ms))}
+.vx .uw-kreis:not(.bl-da) g circle{stroke-dasharray:0 var(--c)}
+/* Raster Wochentag und Stunde (Time): die Felder kommen Spalte für Spalte von links (nur als Auftritt, das Darüberfahren bleibt sofort) */
+@keyframes rz-ein{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+.vx .raster:not(.bl-da) i{opacity:0}
+.vx .raster.bl-da i{animation:rz-ein .9s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--x,0) * 30ms + var(--b0,0ms))}
+.vx .vk__f{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;font-family:var(--mono);font-size:13px;color:var(--tx3)}
+.vx .vk__f .vgl{font-family:var(--sans);white-space:nowrap;flex:none;padding:4px 10px;border-radius:99px;background:rgba(250,241,227,.06)}
+.vx .vk__f .vgl.gut{background:rgba(120,190,140,.12)}
+.vx .vk__f .vgl.weniger{background:rgba(201,161,94,.12)}
+.vx .vk-blatt+.blatt{margin-top:14px}
+@media (min-width:761px){
+  .vx .vk-blatt+.blatt .wochen{gap:0;margin-top:14px}
+  .vx .vk-blatt+.blatt .wochen li{grid-template-columns:150px minmax(0,1fr) 60px 130px;gap:20px;padding:13px 0;border-top:1px solid var(--li)}
+  .vx .vk-blatt+.blatt .wochen em{white-space:nowrap}
+}
+.vx .lk-raster{display:grid;grid-template-columns:repeat(var(--sp),minmax(0,1fr));gap:14px;margin-top:20px}
+.vx .lk{min-width:0;border-radius:18px;overflow:hidden;background:var(--feld);border:1px solid var(--li);display:flex;flex-direction:column}
+.vx .lk__bild{position:relative;height:140px;background:#1e1c13}
+.vx .lk__bild img{width:100%;height:100%;object-fit:cover;display:block}
+.vx .lk__bild::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,8,0) 30%,rgba(15,14,8,.85))}
+.vx .lk__ers{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold1)}
+.vx .lk__ers .ico{width:34px;height:34px}
+.vx .lk__t{position:absolute;left:18px;right:18px;bottom:14px;z-index:1}
+.vx .lk__t b{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.05;color:#f6eddf}
+.vx .lk__zahl{display:grid;gap:6px;padding:16px 16px 0}
+.vx .lk__zahl strong{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;color:var(--tx)}
+.vx .lk__zahl>span{font-family:var(--mono);font-size:13px;color:var(--tx3)}
+.vx .lk__linie{padding:12px 16px 0}
+.vx .lk__linie svg{width:100%;height:80px;display:block}
+.vx .lk__l{fill:none;stroke:var(--gold1);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.vx .lk__f{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 16px 14px;font-family:var(--mono);font-size:13px;color:var(--tx3)}
+@media (max-width:1180px){.vx .vk-raster,.vx .lk-raster{grid-template-columns:repeat(var(--sp2),minmax(0,1fr))}}
+@media (max-width:760px){
+  .vx .vk-blatt{padding:24px 20px 20px}
+  .vx .vk-raster,.vx .lk-raster{grid-template-columns:minmax(0,1fr)}
+  .vx .vk__z{font-size:36px}
+}
+/* On the way (Robert 05.12.2026): Ring je Kachel, Taps als Kreis und Balken in den Farben von Instagram, TravelGO und Google Maps */
+.vx .uw-k{display:flex;flex-direction:column;gap:12px}
+.vx .uw-z{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.vx .uw-ring{width:64px;height:64px;flex:none;transform:rotate(-90deg)}
+.vx .uw-ring circle{fill:none;stroke:rgba(250,241,227,.09);stroke-width:5}
+.vx .uw-ring .v{stroke:var(--gold1);stroke-linecap:round}
+.vx .uw-ring.schlecht .v{stroke:#D9C7B0}
+.vx .uw-taps{margin-top:14px;padding:30px 32px 30px}
+.vx .uw-kopf{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--li)}
+.vx .uw-kopf h3{font-size:30px;line-height:1.1;margin:0}
+.vx .uw-in{display:grid;grid-template-columns:220px minmax(0,1fr);gap:44px;align-items:center;padding-top:26px}
+.vx .uw-kreis{position:relative;width:220px;height:220px}
+.vx .uw-kreis svg{width:100%;height:100%;display:block}
+.vx .uw-kreis circle{fill:none;stroke-width:22}
+.vx .uw-kreis .grund{stroke:rgba(250,241,227,.06)}
+.vx .uw-kreis>div{position:absolute;inset:19%;border-radius:50%;background:rgba(250,241,227,.045);box-shadow:inset 0 0 0 1px rgba(230,209,174,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.vx .uw-kreis>div b{font-family:var(--serif);font-weight:400;font-size:50px;line-height:1;color:var(--tx)}
+.vx .uw-kreis>div>span{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3)}
+.vx .uw-reihen{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.vx .uw-r{display:grid;grid-template-columns:48px minmax(120px,190px) minmax(0,1fr) 64px 52px;gap:18px;align-items:center;padding:12px 18px 12px 12px;border-radius:16px;background:var(--feld);border:1px solid var(--li)}
+.vx .uw-logo{width:48px;height:48px;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:#ffffff}
+.vx .uw-logo img{width:100%;height:100%;display:block;object-fit:cover}
+.vx .uw-logo--hell img{width:78%;height:78%;object-fit:contain}
+.vx .uw-logo--tel{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c}
+.vx .uw-logo--tel .ico{width:22px;height:22px}
+.vx .uw-n b{display:block;font-weight:500;font-size:17px;color:var(--tx)}
+.vx .uw-n small{display:block;font-size:13px;color:var(--tx3);margin-top:2px}
+.vx .uw-bar{height:10px;border-radius:99px;background:rgba(250,241,227,.07);overflow:hidden}
+.vx .uw-bar i{display:block;height:100%;border-radius:99px}
+.vx .uw-r.tel .uw-bar i{background:linear-gradient(90deg,var(--gold2),var(--gold1))}
+.vx .uw-r.insta .uw-bar i{background:linear-gradient(90deg,#feda75,#fa7e1e,#d62976,#60bf2f,#4f5bd5)}
+.vx .uw-r.tgo .uw-bar i{background:linear-gradient(90deg,#a67e38,#3cb7cf,#f7c02b)}
+.vx .uw-r.maps .uw-bar i{background:linear-gradient(90deg,#4285f4,#a57d37,#fbbc04,#ea4335)}
+/* KINILAW (11.12.2026): zweiter Anruf (Hamburg) in Calamansi aus dem Kleid des Kontrollpanels */
+.vx .uw-logo--tel2{background:linear-gradient(150deg,#d6b986,#c29649);color:#1a180c}.vx .uw-logo--tel2 .ico{width:22px;height:22px}
+.vx .uw-r.tel2 .uw-bar i{background:linear-gradient(90deg,#8f6c30,#c29649)}
+.vx .uw-zahl{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1;text-align:right;color:var(--tx)}
+.vx .uw-ant{font-family:var(--mono);font-size:13px;text-align:right;color:var(--tx3)}
+@media (max-width:1180px){.vx .uw-in{grid-template-columns:180px minmax(0,1fr);gap:30px}.vx .uw-kreis{width:180px;height:180px}.vx .uw-kreis>div b{font-size:40px}.vx .uw-r{grid-template-columns:44px minmax(100px,150px) minmax(0,1fr) 54px 46px;gap:14px}.vx .uw-logo{width:44px;height:44px}}
+@media (max-width:760px){
+  .vx .uw-taps{padding:24px 20px 18px}
+  .vx .uw-kopf{flex-direction:column;align-items:flex-start;gap:8px}
+  .vx .uw-kopf h3{font-size:24px}
+  .vx .uw-in{grid-template-columns:minmax(0,1fr);gap:18px;justify-items:center}
+  .vx .uw-reihen{width:100%}
+  .vx .uw-r{grid-template-columns:40px minmax(0,1fr) auto 40px;grid-template-areas:"l n z a" "b b b b";gap:8px 12px}
+  .vx .uw-r .uw-logo{grid-area:l;width:40px;height:40px;border-radius:12px}.vx .uw-n{grid-area:n}.vx .uw-zahl{grid-area:z;font-size:26px}.vx .uw-ant{grid-area:a}.vx .uw-bar{grid-area:b}
+}
+/* Ansicht «How we count» (Robert 05.12.2026): Kopf mit Zeichen und Titel, darunter Zeilen mit Zeichen und feinen Linien; «Good to know» als zweispaltige Liste */
+.vx .zx{padding:30px 32px 14px}
+.vx .zx-zwei{align-items:stretch}
+.vx .zx__kopf{display:flex;align-items:center;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--li)}
+.vx .zx__kopf h3{font-size:30px;line-height:1.1;margin:0}
+.vx .zx.ja .vz2__m{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c}
+.vx .zx.nie .vz2__m{background:rgba(194,150,73,.14);color:#D9C7B0;box-shadow:inset 0 0 0 1px rgba(194,150,73,.38)}
+.vx .zx.gut .vz2__m{background:rgba(230,209,174,.14);color:var(--gold1);box-shadow:inset 0 0 0 1px rgba(230,209,174,.32)}
+.vx .zx__l{list-style:none;margin:0;padding:0}
+.vx .zx__l li{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--li);font-size:16px;line-height:1.5;color:var(--tx)}
+.vx .zx__l li:last-child,.vx .zx__d>div:last-child{border-bottom:0}
+.vx .zx .vzk__i{width:42px;height:42px;border-radius:13px}
+.vx .zx .vzk__i .ico{width:20px;height:20px}
+.vx .zx.nie li{color:var(--tx2)}
+.vx .zx.nie .vzk__i{background:rgba(250,241,227,.05);color:var(--tx3)}
+.vx .zx.nie .vzk__i::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:#D9C7B0;transform:rotate(-45deg);box-shadow:0 0 0 2px #18160e}
+.vx .zx.gut{margin-top:18px}
+.vx .zx__d{margin:0}
+.vx .zx__d>div{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:center;padding:16px 0;border-bottom:1px solid var(--li)}
+.vx .zx__d dt{display:flex;align-items:center;gap:16px;font-family:var(--serif);font-size:21px;line-height:1.2;color:var(--gold1)}
+.vx .zx__d dd{margin:0;font-size:16px;line-height:1.55;color:var(--tx)}
+@media (max-width:760px){
+  .vx .zx{padding:24px 20px 8px}
+  .vx .zx__kopf{padding-bottom:18px}
+  .vx .zx__kopf h3{font-size:24px}
+  .vx .zx__l li{font-size:15px;gap:14px;padding:14px 0}
+  .vx .zx .vzk__i{width:38px;height:38px;border-radius:12px}
+  .vx .zx__d>div{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 0}
+  .vx .zx__d dt{font-size:19px;gap:14px}
+  .vx .zx__d dd{font-size:15px;padding-left:52px}
+}
+
+/* Origin (visitors.css) */
+.vx .ph2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.vx .ph2.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.vx .phk{padding:18px 20px;border-radius:16px;background:var(--feld);border:1px solid var(--li);display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:0}
+.vx .phk .mono{min-width:0}
+.vx .phk b{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;flex:none}
+.vx .ph2.n4 .phk{flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:118px}
+.vx .ph2.n4 .phk b{font-size:40px}
+.vx .karte{position:relative;margin-top:14px;height:260px;border-radius:16px;overflow:hidden;border:1px solid var(--li)}
+.vx .karte img{width:100%;height:100%;object-fit:cover;filter:grayscale(.6) brightness(.35);display:block}
+.vx .karte span{position:absolute;inset:0;display:grid;place-items:center;padding:0 20px;text-align:center;font-family:var(--serif);font-size:28px;line-height:1.15;color:#f6eddf}
+.vx .vq{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.vx .vq.n5{grid-template-columns:repeat(5,minmax(0,1fr))}.vx .vq.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.vx .vq.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.vx .vq.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.vx .vq.n1{grid-template-columns:minmax(0,1fr)}
+.vx .qk{padding:20px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.vx .o2i{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;margin:0 0 8px;background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c;box-shadow:0 10px 18px -10px rgba(0,0,0,.8)}
+.vx .qlogo{background:none;border:0;padding:0;overflow:hidden}
+.vx .qlogo img{display:block;width:100%;height:100%}
+.vx .qlogo.qhaus{display:grid;place-items:center;background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c}
+.vx .qhaus .zt{width:60%;height:60%;fill:currentColor;stroke:none}
+.vx .qk b{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.15;overflow-wrap:anywhere}
+.vx .qk i{font-style:normal;font-family:var(--mono);font-size:22px;color:var(--gold1)}
+.vx .qk small{font-family:var(--mono);font-size:13px;color:var(--tx3)}
+.vx .vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vx .gk{display:flex;align-items:center;gap:14px;padding:20px 22px;min-width:0}
+.vx .gk b{flex:1;font-family:var(--serif);font-weight:400;font-size:24px;min-width:0}
+.vx .gk i{font-style:normal;font-family:var(--mono);font-size:22px;color:var(--gold1);text-align:right}
+.vx .gk i small{display:block;font-size:13px;color:var(--tx3)}
+.vx .vhin{padding:0 4px;margin:0}
+
+/* Leiste unten (website.css .wleist): letzte Reihe wie in der Vorlage, liegt nie über dem Inhalt */
+.vx .wleist{display:flex;align-items:center;gap:22px;padding:14px 14px 14px 26px;border-radius:999px}
+/* registre-F08 (Robert 08.12.2026, alle-048): «Save as table», «Back to real visits» und «Reload» stehen immer unten im Bild; die Leiste gleitet beim Runterscrollen weg (_schicht/wechsel.js) und steht am Seitenende an ihrem Platz */
+.vx footer.wleist{position:fixed;bottom:16px;left:var(--leiste-l,auto);width:var(--leiste-b,auto);z-index:30;background:linear-gradient(180deg,#1b1911,#13120b);border:1px solid var(--li);box-shadow:0 26px 40px -16px rgba(0,0,0,.65)}
+.vx .wleist:empty{display:none}
+.vx .wleist .stp .ico{width:15px;height:15px;color:var(--gold1)}
+.vx .wleist .wr{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.vx .wleist .wsatz{font-size:13.5px;color:var(--tx2);min-width:0}
+
+/* ---------- Inhalte des Werkzeugs im neuen Look ---------- */
+.vx .blatt{padding:24px 24px 22px;min-width:0}
+.vx .blatt>header{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.vx .blatt h3{font-size:27px;line-height:1.1}
+.vx .blatt>header p{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3)}
+.vx .blatt>header .link{font-size:13px}
+.vx .zwei{margin-top:0;gap:18px}
+.vx .zwei--unter{grid-template-columns:minmax(0,1fr)}
+.vx .stapel,.vx .zwei--fuell>.stapel{gap:18px}
+.vx .tafel{margin-top:0}
+.vx .fein{margin:0;font-size:13.5px;color:var(--tx2);padding:0 4px}
+.vx .blatt .fein{padding:0;margin-top:12px}
+.vx .nichts{color:var(--tx3);font-size:14px}
+.vx .vgl{font-size:13px;color:var(--tx3)}
+.vx .vgl.gut{color:var(--vgruen)}.vx .vgl.weniger{color:#C9A15E}
+
+/* Band mit vier Werten (Time, Origin ohne Testdaten) im Stil der Origin-Kacheln */
+.vx .band{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.vx .band>div{padding:18px 20px;border-radius:16px;background:linear-gradient(165deg,rgba(249,238,221,.1),rgba(249,238,221,.03) 45%,rgba(19,17,9,.22));border:1px solid rgba(248,236,217,.14);display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:118px}
+.vx .band b{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1}
+
+/* Ranglisten */
+.vx .rang li{font-size:15px;color:var(--tx)}
+.vx .rang__b{height:6px;background:rgba(250,241,227,.07)}
+.vx .rang__b i,.vx .rang li:first-child .rang__b i{background:linear-gradient(90deg,var(--gold2),var(--gold1))}
+.vx .rang li b{color:var(--tx)}
+.vx .rang li em{color:var(--tx3)}
+
+/* Säulen (Kurve der Vorlage: Linien im Feld, goldene Säulen) */
+.vx .saeulen{--h0:200px;margin:8px 0 0;padding-bottom:28px;background:repeating-linear-gradient(0deg,transparent 0 49px,var(--li) 49px 50px);background-size:100% calc(100% - 28px);background-repeat:no-repeat;border-bottom:0}
+.vx .saeulen::after{content:"";position:absolute;left:0;right:0;bottom:27px;height:1px;background:var(--li2)}
+.vx .saeulen .s i{background:linear-gradient(180deg,var(--gold1),rgba(146,125,80,.55));min-height:3px}
+.vx .saeulen .s i[style*="--h:0;"],.vx .saeulen .s i[style="--h:0"]{transform:none;height:3px;background:rgba(230,209,174,.4)}
+.vx .saeulen .s u{background:rgba(250,241,227,.14)}
+.vx .saeulen .s:hover i{background:linear-gradient(180deg,#f4e2c5,var(--gold1))}
+.vx .saeulen .s span{color:var(--tx3);margin-top:8px}
+.vx .saeulen .s::after{background:#1c190e;color:var(--tx);box-shadow:0 0 0 1px var(--li2)}
+.vx .punkt{background:var(--gold1)}.vx .punkt--hell{background:rgba(250,241,227,.3)}
+
+/* Raster Wochentag × Stunde */
+.vx .raster i{background:var(--gold1)}
+.vx .raster__w,.vx .raster__h{color:var(--tx3)}
+
+/* Zahlen in den Werten (On the way) */
+.vx .werte{gap:14px}
+.vx .wert{padding:20px 20px 18px}
+.vx .wert b{font-family:var(--serif);font-weight:400;font-size:44px;color:var(--gold1)}
+.vx .wert p{color:var(--tx2)}
+
+/* Besuche */
+.vx .besuch{background:linear-gradient(165deg,rgba(249,238,221,.09),rgba(249,238,221,.025) 45%,rgba(19,17,9,.2));box-shadow:none;border:1px solid rgba(248,236,217,.12);color:var(--tx)}
+.vx .besuch:hover{background:rgba(250,241,227,.1)}
+.vx .besuch.aktiv{background:linear-gradient(150deg,rgba(230,209,174,.22),rgba(146,125,80,.12));box-shadow:inset 0 0 0 1px rgba(230,209,174,.5)}
+.vx .besuch__l{background:#1c190e;color:var(--gold1);box-shadow:inset 0 0 0 3px #1c190e,inset 0 0 0 4px rgba(230,209,174,.4)}
+.vx .besuch.gold .besuch__l{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c;box-shadow:none}
+.vx .besuch__z{color:var(--tx)}
+.vx .besuch.gold .besuch__z{color:var(--gold1)}
+.vx .besuch__n b{overflow-wrap:anywhere}
+@media (max-width:600px){
+  .vx .besuch{grid-template-columns:72px minmax(0,1fr) fit-content(32%)}
+  .vx .besuch__ortende{display:inline}
+}
+.vx .besuch__m{display:block}
+.vx .tagzeile{color:var(--tx3)}
+.vx .detail{top:24px}
+.vx .besuchsblatt::before{border-color:rgba(230,209,174,.22)}
+.vx .besuchsblatt h2{font-size:34px}
+.vx .siegel{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c}
+.vx .angaben{border-color:var(--li)}
+.vx .angaben dd{color:var(--tx)}
+.vx .wegtitel{font-size:22px}
+.vx .weg li{border-bottom-color:var(--li)}
+.vx .weg li::before{background:var(--gold1);box-shadow:0 0 0 2px #1c190e,0 0 0 3px rgba(230,209,174,.5)}
+.vx .weg li::after{background:rgba(230,209,174,.4)}
+.vx .ereignis{background:rgba(250,241,227,.08);color:var(--tx)}
+.vx .ereignis.gold{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c}
+.vx .leer-hinweis{background:var(--feld);color:var(--tx2);border:1px solid var(--li)}
+.vx .leer-hinweis b{color:var(--tx)}
+.vx .weitere{margin:10px 4px}
+
+/* Filter der Besuche wie die Reiter */
+body.vx .wahl3.wahl3{display:inline-flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:30px;background:rgba(10,10,6,.45);border:1px solid var(--li);align-self:flex-start;margin:0}
+body.vx .wahl3.wahl3 button{height:auto;padding:10px 16px;border-radius:999px;font:400 14px/1.2 var(--sans);color:var(--tx2);background:none}
+body.vx .wahl3.wahl3 button:hover{color:var(--tx)}
+body.vx .wahl3.wahl3 button.an{background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c;font-weight:500}
+
+/* Seiten-Tabelle */
+.vx .tabelle{padding:10px 24px}
+.vx .zeile{border-bottom-color:var(--li);color:var(--tx)}
+.vx .zeile--kopf{color:var(--tx3)}
+.vx .zeile>span:nth-child(4),.vx .zeile>span:nth-child(5){color:var(--tx2)}
+
+/* Verlauf */
+.vx .vergleich .vz{border-bottom-color:var(--li)}
+.vx .vz b{color:var(--tx)}
+.vx .lv__l{stroke:var(--gold1)}
+.vx .lv__f{fill:rgba(230,209,174,.16)}
+
+/* Weg zur Tür */
+.vx .trichter li i{background:linear-gradient(90deg,var(--gold2),var(--gold1))!important}
+.vx .trichter li::after{background:rgba(250,241,227,.08)!important}
+.vx .trichter li::before{background:rgba(250,241,227,.04)}
+.vx .trichter span,.vx .trichter b{color:var(--tx)!important}
+.vx .trichter em{color:var(--tx3)!important}
+
+/* So wird gezählt */
+.vx .liste-txt li{color:var(--tx);font-size:15px}
+.vx .liste-txt li::before{background:var(--gold1)}
+.vx .liste-txt li b{color:var(--gold1);font-weight:500}
+.vx .liste-txt+.liste-txt,.vx .zwei+.liste-txt{margin-top:0}
+
+/* Hinweis Testdaten / Cloudflare */
+.vx .bsp-band{margin:0;padding:16px 22px 16px 60px;border-radius:999px;background:linear-gradient(150deg,rgba(230,209,174,.18),rgba(146,125,80,.1));color:var(--tx2);box-shadow:inset 0 0 0 1px rgba(230,209,174,.38);font-size:14px}
+.vx .bsp-band::before{left:18px;top:50%;margin-top:-13px;width:26px;height:26px;line-height:26px;background:linear-gradient(150deg,var(--gold1),var(--gold2));color:#1a180c}
+.vx .bsp-band b{color:var(--gold1);font-weight:500}
+
+/* Leere Ansicht: Foto mit Satz wie die Länderkarte der Vorlage */
+.vx .vleer .karte{height:300px}
+.vx .vleer p{font-size:15px;line-height:1.55;color:var(--tx2);max-width:70ch;margin-top:16px}
+.vx .vleer .wr{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.vx .wenig{margin:0;text-align:left;padding:0 4px;color:var(--tx2);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+
+/* Meldungen, Startfehler, Laden */
+.vx .meldung{bottom:110px}
+.vx .quit{background:linear-gradient(165deg,#2d2917,#18160d);color:var(--tx);box-shadow:inset 0 0 0 1px var(--li2),inset 3px 0 0 var(--gold1),0 26px 50px -22px rgba(0,0,0,.8)}
+.vx .quit span{color:var(--tx2)}
+.vx .quit.fehl{box-shadow:inset 0 0 0 1px var(--li2),inset 3px 0 0 var(--vrot),0 26px 50px -22px rgba(0,0,0,.8)}
+.vx .quit button{color:var(--tx3)}
+.vx .tuer-zu{padding:44px 48px}
+.vx .tuer-zu h1{font-size:56px;line-height:1}
+.vx .tuer-zu p{color:var(--tx2);margin-top:14px;font-size:17px}
+.vx .tuer-zu__kn{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.vx .lade-platz i{background:rgba(250,241,227,.06)}
+
+/* Fokus */
+.vx :focus-visible{outline:2px solid var(--gold1);outline-offset:3px;border-radius:12px}
+
+/* ---------- Schmal ---------- */
+@media (max-width:1300px){
+  .vx .wki h2{font-size:104px}.vx .wkopf.klein .wki h2{font-size:92px}
+  .vx .vq{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .vx .vq.n5,.vx .vq.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vx .vq.n5>.qk:last-child{grid-column:1/-1}
+}
+@media (max-width:1180px){
+  .vx .v4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vx .vzaehl{grid-template-columns:minmax(0,1fr)}
+  .vx .ph2.n4,.vx .band{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Seitenleiste wie in Menus (Robert 05.12.2026): bis 901 px steht sie links, erst ab 900 px fällt sie weg, dann Marke und Weg oben */
+@media (max-width:900px){
+  .vx-lay{grid-template-columns:minmax(0,1fr);padding:18px 24px 32px}
+  .vx .dx-rail{display:none}
+  .vx-kopf{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1520px;margin:0 auto;padding:18px 24px 0}
+  .vx-kopf .marke{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none;min-width:0}
+  .vx-kopf .marke img{width:74px;height:auto;display:block}
+  .vx-kopf .marke .mono{font-size:13px;letter-spacing:.12em}
+  .vx-kopf .wk{height:42px;padding:0 16px}
+  .vx .r2{grid-template-columns:minmax(0,1fr)}
+  .vx .wkb,.vx .wkopf::after{width:100%;border-radius:22px;-webkit-mask-image:linear-gradient(180deg,#000000 0,#000000 30%,transparent 62%);mask-image:linear-gradient(180deg,#000000 0,#000000 30%,transparent 62%);height:300px;bottom:auto}
+  .vx .wkopf::after{background:linear-gradient(180deg,rgba(15,14,8,0),rgba(15,14,8,.3))}
+  .vx .wki{padding:210px 24px 22px;max-width:none}
+  .vx .wki h2,.vx .wkopf.klein .wki h2{font-size:64px;margin:14px 0}
+  .vx .wki p{font-size:17px}
+  .vx .tabs{margin:0 14px 14px;border-radius:22px}
+  .vx .tab{padding:10px 14px}
+  .vx .vg{grid-template-columns:minmax(0,1fr)}
+  .vx .wleist{border-radius:26px;flex-wrap:wrap;gap:10px 16px;padding:14px 16px}
+  .vx .wleist .wr{margin-left:0;justify-content:flex-start;width:100%}
+  .vx .wleist .wsatz{display:none}
+}
+@media (max-width:620px){
+  .vx-lay{padding:14px 16px 24px;gap:14px}
+  .vx-kopf{padding:14px 16px 0}
+  .vx-kopf .marke .mono{display:none}
+  #ansicht,.vx-main{gap:14px}
+  .vx .wki{padding:190px 20px 20px}
+  .vx .wki h2,.vx .wkopf.klein .wki h2{font-size:54px}
+  .vx .wkb,.vx .wkopf::after{height:270px}
+  .vx .wkst{gap:10px}
+  .vx .wkst .seg{margin-left:0;width:100%}
+  .vx .wkst .seg button{flex:1}
+  .vx .tabs{margin:0 10px 12px;gap:4px;padding:5px}
+  .vx .tab{padding:9px 12px;font-size:14px}
+  .vx .stitel{gap:14px}.vx .stitel .snr{width:44px;height:44px}.vx .stitel h3{font-size:26px}
+  .vx .v4{grid-template-columns:minmax(0,1fr)}
+  .vx .saeulen{--h0:150px;padding-bottom:24px;background-size:100% calc(100% - 24px)}
+  .vx .saeulen::after{bottom:23px}
+  .vx .blatt.tafel .saeulen{--h0:128px}
+  .vx .v4k{min-height:180px}
+  .vx .v4t b{font-size:54px}
+  .vx .wdt,.vx .blatt{padding:20px 18px}
+  .vx .wdt h4,.vx .blatt h3{font-size:24px}
+  .vx .vkurve .kopf,.vx .wdt>.kopf{flex-direction:column;align-items:flex-start}
+  .vx .wdt>.kopf .seg{margin-left:0}
+  .vx .ph2,.vx .ph2.n4,.vx .band{grid-template-columns:minmax(0,1fr)}
+  .vx .ph2.n4 .phk,.vx .band>div{min-height:0;flex-direction:row;align-items:center}
+  .vx .vq,.vx .vq.n5,.vx .vq.n4,.vx .vq.n3,.vx .vq.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vx .vq>.qk:last-child:nth-child(odd){grid-column:1/-1}
+  .vx .karte{height:200px}.vx .karte span{font-size:24px}
+  .vx .vzt{flex-direction:column}
+  .vx .bsp-band{border-radius:22px}
+  .vx .wleist .wk{height:42px;padding:0 14px}
+  .vx .tuer-zu{padding:28px 22px}.vx .tuer-zu h1{font-size:40px}
+}
+/* Robert 28.11.2026 (Abnahme, Frage 1): am Handy zwei volle Reihen zu vier Reitern statt 4, 3 und 1. Spalten so breit wie ihr längster Reiter, Schrift 13 px */
+@media (max-width:620px) and (min-width:340px){
+  .vx .tabs{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;align-self:stretch}
+  .vx .tab{padding:9px 8px;font-size:13px;text-align:center}
+}
+@media (max-width:389px) and (min-width:340px){.vx .tabs{gap:2px}.vx .tab{padding:9px 4px}}
+
+/* Kachelreihen (vier Zahlen, Herkunft, Gerät): die Kachel steht, nur ihr Inhalt schwebt 40 px herein, wie bei den Besuchs-Kacheln (registre.css);
+   so kreuzt im Einflug nichts den Titel darunter (Prüfpunkt 21, 27.11.2026). Fotos stehen von Anfang an deckend. */
+.vx :is(.v4>.v4k,.vq>.qk,.vg>.gk)[data-r],.vx :is(.v4>.v4k,.vq>.qk,.vg>.gk)[data-r].rg-da{animation:none;translate:none;scale:none}
+/* die Kachel selbst steht von Anfang an (sie war bis zum Auftritt unsichtbar und erschien dann mit einem Schlag), ihr Inhalt schwebt, das Foto zoomt (Oberchat 06.12.2026) */
+.vx :is(.v4>.v4k,.vq>.qk,.vg>.gk)[data-r]:not(.rg-da){opacity:1}
+/* Kacheln mit Bild (Overview «Four numbers» u. a.): die Kachel steht (jeder Klick trifft), ihr Inhalt kommt 48 px von unten in 0,9 s, das Bild öffnet sich
+   von unten und zoomt von 1,15 auf 1 (Bewegungs-Vorgabe 06.12.2026) */
+.vx :is(.v4>.v4k,.vq>.qk,.vg>.gk)[data-r]:not(.rg-da)>:not(.v4b){opacity:0;translate:0 calc(var(--rg-dir,1) * 48px)}
+.vx :is(.v4>.v4k,.vq>.qk,.vg>.gk)[data-r].rg-da>*{transition:opacity 1.3s cubic-bezier(.16,1,.3,1),translate 1.3s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0) * 110ms)}
+/* Robert 06.12.2026 (TEMPO.md): Bilder ohne clip-path, kein Aufdecken von unten; das Foto ist ganz zu sehen, zoomt von 1,15 auf 1 und blendet dabei ein, 1,2 s; die Kachel-Fotos blenden auf ihre halbe Deckkraft ein */
+/* Bilder ab dem ersten Bild voll da, sie zoomen nur (Oberchat 06.12.2026, Robert: «Die Bilder … erscheinen aus dem Nichts, überblenden sich»): Fotos der Kacheln zoomen nur */
+.vx .v4>.v4k[data-r]:not(.rg-da)>.v4b{scale:1.05}
+.vx .v4>.v4k[data-r].rg-da>.v4b{transition:scale 1.8s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0) * 110ms)}
+@media (prefers-reduced-motion:reduce){.vx :is(.v4>.v4k,.vq>.qk,.vg>.gk)[data-r]>*{opacity:1!important;translate:none!important;scale:none!important}}
+
+/* Robert 28.11.2026: «Last visits» in der Overview als eine volle Reihe von fünf Karten (vorher fünf breite Zeilen mit leerer Mitte); Bild des Ortes oben, darunter Ort, Zeit, Seiten */
+@media (min-width:1000px){
+  .vx .liste--start{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  .vx .liste--start .besuch{grid-template-columns:minmax(0,1fr);gap:12px;align-items:start;align-content:start;padding:10px 10px 16px;height:100%}
+  .vx .liste--start .besuch__b,.vx .liste--start .besuch__b .sbild{width:100%;height:auto;aspect-ratio:4/3}
+  .vx .liste--start .besuch__b .besuch__l{right:8px;bottom:8px}
+  .vx .liste--start .besuch__n,.vx .liste--start .besuch__z{padding:0 6px}
+  .vx .liste--start .besuch__z{text-align:left}
+  .vx .liste--start .besuch__n small .besuch__w{display:block}.vx .liste--start .besuch__n small .besuch__t{display:none}
+}
+
+/* Kartenraster in Origin (Robert 28.11.2026): Länder und Orte als Bildkarten, Sprachen als Flaggenkarten; grosse Zahl, kräftiger Balken, Rangnummer */
+.vx .kkr{display:grid;grid-template-columns:repeat(var(--sp,5),minmax(0,1fr));gap:14px;margin-top:6px}
+.vx .kkr.n12,.vx .kkr.n8,.vx .kkr.n4{--sp:4}.vx .kkr.n10{--sp:5}.vx .kkr.n6,.vx .kkr.n3{--sp:3}.vx .kkr.n2{--sp:2}.vx .kkr.n1{--sp:1}
+.vx .kk{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:232px;padding:16px 16px 18px;border-radius:18px;background:#16140d;border:1px solid var(--li);color:#f6eddf}
+.vx .kk__b{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:scale 1.2s cubic-bezier(.16,1,.3,1)}
+.vx .kk:hover .kk__b{scale:1.05}
+.vx .kk--land::before,.vx .kk--ort::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,12,6,0) 25%,rgba(13,12,6,.55) 55%,rgba(13,12,6,.93) 100%)}
+.vx .kk__ers{position:absolute;inset:0;z-index:-2;display:grid;place-items:center;color:var(--gold1);background:radial-gradient(120% 90% at 30% 20%,rgba(230,209,174,.16),transparent 60%)}
+.vx .kk__ers .ico{width:40px;height:40px;margin-bottom:60px}
+.vx .kk__nr{position:absolute;top:12px;left:14px;font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:rgba(246,237,223,.86);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.vx .kk__t b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.12;overflow-wrap:anywhere}
+.vx .kk__t small{display:block;margin-top:3px;font-size:13px;color:rgba(246,237,223,.72)}
+.vx .kk__z{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:10px}
+.vx .kk__z strong{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.vx .kk__z em{font-style:normal;font-family:var(--mono);font-size:15px;color:var(--gold1)}
+.vx .kk__bal{display:block;height:8px;margin-top:12px;border-radius:5px;background:rgba(250,241,227,.14);overflow:hidden}
+.vx .kk__bal i{display:block;height:100%;width:100%;border-radius:5px;background:linear-gradient(90deg,var(--gold2),var(--gold1));transform-origin:0 50%;transform:scaleX(var(--w));transition:transform 1.4s cubic-bezier(.16,1,.3,1) calc(var(--i,0) * 110ms + 225ms)}
+.vx [data-r]:not(.rg-los) .kk__bal i,.vx .kk[data-r]:not(.rg-los) .kk__bal i{transform:scaleX(0)}
+/* Sprachen: Flagge gross oben links, kein Foto */
+.vx .kk--sprache{min-height:0;justify-content:flex-start;padding:18px 16px;background:linear-gradient(165deg,rgba(249,238,221,.07),rgba(19,17,9,.35))}
+.vx .kk--sprache .kk__nr{top:18px;left:auto;right:16px;text-shadow:none;color:var(--tx3)}
+.vx .kk__fl{display:block;width:76px;height:51px;margin-bottom:22px;padding:3px;border-radius:10px;border:1px solid rgba(230,209,174,.3);background:rgba(250,241,227,.04)}
+.vx .kk__fl img{display:block;width:100%;height:100%;border-radius:6px;object-fit:cover}
+.vx .kk__fl--ers{display:grid;place-items:center;color:var(--gold1)}
+.vx .kk--sprache .kk__z strong{font-size:40px}
+/* Länder und Orte im Atelier-Stil (Robert 05.12.2026): Karte wie ein Katalogblatt, Bild im Passepartout mit feinem Goldrand, Beschriftung darunter */
+.vx .kk.kk--at{min-height:0;justify-content:flex-start;padding:10px;border-radius:20px;background:linear-gradient(170deg,rgba(249,238,221,.075),rgba(249,238,221,.02) 55%,rgba(15,14,8,.3));border:1px solid rgba(230,209,174,.2)}
+.vx .kk--at::before{display:none}
+.vx .kk__pp{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#16140d;box-shadow:inset 0 0 0 1px rgba(230,209,174,.28)}
+.vx .kk--at .kk__b{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}
+.vx .kk--at:hover .kk__b{scale:1.04}
+.vx .kk__pp::after{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(230,209,174,.28);pointer-events:none}   /* ohne Innenschatten über den Länderfotos (Robert 07.12.2026: «ja», Scrollen flüssiger) */
+.vx .kk--at .kk__ers{z-index:0}
+.vx .kk--at .kk__ers .ico{margin-bottom:0}
+.vx .kk__cap{display:flex;flex-direction:column;padding:14px 8px 6px}
+.vx .kk__zeile{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(230,209,174,.18)}
+.vx .kk__no{font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--gold1)}
+.vx .kk__zeile em{font-style:normal;font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--tx3)}
+.vx .kk--at .kk__t{margin-top:12px;min-height:calc(1.12em * 1)}
+.vx .kk--at .kk__t b{font-size:23px}
+.vx .kk--at .kk__t small{color:var(--tx3)}
+.vx .kk--at .kk__z{justify-content:flex-start;align-items:baseline;gap:8px;margin-top:12px}
+.vx .kk--at .kk__z strong{font-size:40px;color:var(--tx)}
+.vx .kk--at .kk__z>span{font-family:var(--mono);font-size:13px;color:var(--tx3)}
+.vx .kk--at .kk__bal{height:3px;margin-top:14px;background:rgba(250,241,227,.1)}
+.vx .kkmehr2{display:flex;align-items:baseline;gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--li)}
+.vx .kkmehr2 .mono{flex:none;color:var(--gold1)}
+.vx .kkmehr2 ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.vx .kkmehr2 li{display:flex;align-items:baseline;gap:8px;padding:6px 12px;border-radius:99px;font-size:14px;color:var(--tx2);background:rgba(250,241,227,.04);border:1px solid var(--li)}
+.vx .kkmehr2 li b{font-family:var(--mono);font-weight:400;font-size:13px;color:var(--gold1)}
+@media (max-width:1180px){.vx .kk--at .kk__z strong{font-size:34px}.vx .kk--at .kk__t b{font-size:20px}}
+@media (max-width:620px){.vx .kk.kk--at{padding:7px;border-radius:16px}.vx .kk__cap{padding:10px 5px 4px}.vx .kk--at .kk__z strong{font-size:28px}.vx .kk--at .kk__t b{font-size:17px}.vx .kkmehr2{flex-direction:column;gap:10px}}
+/* Browser language im Atelier-Stil: Flagge im Passepartout */
+.vx .kk--at.kk--sprache .kk__pp{aspect-ratio:16/10}
+.vx .kk--at.kk--sprache{padding:10px}
+/* Wochentag und Stunde: Farbe von Tiefbraun über Bernstein zu hellem Gold, Hinweiskarte beim Darüberfahren */
+.vx .raster{position:relative}
+.vx .raster i{opacity:1;background:color-mix(in oklab,#f4c27e calc(var(--a) * 100%),#2e2a16);box-shadow:inset 0 0 0 1px rgba(248,236,217,.05);transition:transform .2s,opacity .2s,box-shadow .2s;cursor:default}
+.vx .raster.rz-an i{opacity:.35}
+.vx .raster.rz-an i.an{opacity:1}
+.vx .raster i:hover{transform:scale(1.3);z-index:3;opacity:1;box-shadow:0 0 0 2px #f6eddf,0 8px 20px -6px rgba(0,0,0,.8)}
+.vx .raster__w.an{color:var(--gold1)}
+.vx .rz-tip{position:absolute;left:0;top:0;z-index:10;pointer-events:none;display:flex;flex-direction:column;gap:2px;min-width:190px;padding:12px 16px;border-radius:14px;background:#1e1c13;border:1px solid rgba(230,209,174,.45);box-shadow:0 18px 40px -16px rgba(0,0,0,.95)}
+.vx .rz-tip[hidden]{display:none}
+.vx .rz-tip .mono{color:var(--gold1)}
+.vx .rz-tip b{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.2;color:var(--tx)}
+.vx .rz-tip .rz-z{font-size:14px;color:var(--tx2)}
+.vx .rz-tip strong{font-weight:500;color:var(--tx)}
+/* Nach Wochentag: sieben Säulen */
+.vx .wt-saeulen{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;align-items:start;margin-top:26px}
+.vx .wt{display:flex;flex-direction:column;align-items:stretch;gap:12px;min-width:0;padding:16px 12px 12px;border-radius:18px;background:var(--feld);border:1px solid var(--li)}
+.vx .wt.top{border-color:rgba(241,220,170,.45)}
+.vx .wt__z{display:flex;flex-direction:column;align-items:center;gap:2px}
+.vx .wt__z strong{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1;color:var(--tx)}
+.vx .wt__z>em{font-style:normal;font-family:var(--mono);font-size:13px;color:var(--tx3)}
+.vx .wt__s{position:relative;height:220px;border-radius:14px;background:rgba(250,241,227,.05);overflow:hidden}
+.vx .wt__s i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--h) * 100%);border-radius:14px;background:linear-gradient(180deg,#e6d1ae,#927d50);transform-origin:50% 100%;transition:transform 1.4s cubic-bezier(.16,1,.3,1) calc(var(--bi,0) * 110ms + var(--b0,0ms))}
+.vx .wt__s:not(.bl-da) i{transform:scaleY(0)}   /* Wochentage füllen sich von unten, wenn die Säule ins Bild kommt (FLUESSIG.md Punkt 3, registre.js balkenFuellen); in Ruhe Höhe wie bisher */
+.vx .wt.we .wt__s i{background:linear-gradient(180deg,#e6be7d,#a58649)}
+.vx .wt.top .wt__s i{background:linear-gradient(180deg,#F1DCAA,#C9A15E);box-shadow:0 0 30px -4px rgba(241,220,170,.55)}
+.vx .wt.top .wt__z strong{color:#F1DCAA}
+.vx .wt__t{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;min-height:40px;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx2)}
+.vx .wt__t small{font-size:13px;letter-spacing:.08em;text-transform:none;color:#F1DCAA}
+.vx .wt-fein{display:flex;align-items:center;gap:8px;margin-top:16px}
+.vx .wt-fein .punkt{display:inline-block;width:10px;height:10px;border-radius:50%}
+.vx .wt-p1{background:#d6b176}.vx .wt-p2{background:#d9a95c;margin-left:12px}
+/* Seiten: Zahl, breiter Balken und Anteil in einer Spalte, Zeit und «On the way» mit Zeichen */
+.vx .tabelle.sz{padding:14px 28px 10px}
+.vx .tabelle.sz .zeile{grid-template-columns:minmax(220px,1fr) minmax(0,1.6fr) 150px 130px;gap:28px;padding:12px 0}
+.vx .tabelle.sz .zeile--kopf{padding:8px 0 14px}
+.vx .tabelle.sz .zeile--kopf>span:nth-child(2){text-align:left}
+.vx .tabelle.sz .zeile.zeile--kopf>span{display:block}
+.vx .sz-v{display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:16px;align-items:center}
+.vx .sz-v strong{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1;text-align:right;color:var(--tx)}
+.vx .sz-bar{height:14px;border-radius:99px;background:rgba(250,241,227,.07);overflow:hidden}
+.vx .sz-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#927d50,#e6d1ae)}
+.vx .sz-v>em{font-style:normal;font-family:var(--mono);font-size:13px;color:var(--tx3)}
+.vx .tabelle.sz .zeile>.sz-k{display:inline-flex;align-items:center;gap:10px;width:fit-content;padding:7px 12px;border-radius:99px;background:rgba(250,241,227,.05);border:1px solid var(--li);font-family:var(--mono);font-size:13px;color:var(--tx)}
+.vx .sz-k .ico{width:15px;height:15px;color:var(--gold1)}
+@media (max-width:1180px){.vx .tabelle.sz .zeile{grid-template-columns:minmax(180px,1fr) minmax(0,1.4fr) 130px 100px;gap:18px}.vx .wt__s{height:180px}}
+@media (max-width:760px){
+  .vx .tabelle.sz{padding:10px 16px}
+  .vx .tabelle.sz .zeile:not(.zeile--kopf){grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"n n n" "v v v" "t w .";gap:10px 10px}
+  .vx .tabelle.sz .zeile:not(.zeile--kopf) .zeile__n,.vx .tabelle.sz .zeile:not(.zeile--kopf) .zeile__n>b{display:block}
+  .vx .tabelle.sz .zeile:not(.zeile--kopf) .mit-bild{display:flex;align-items:center;gap:14px}
+  .vx .tabelle.sz .zeile:not(.zeile--kopf) .sbild{grid-row:auto;grid-column:auto}
+  .vx .tabelle.sz .zeile:not(.zeile--kopf) .mit-bild>span{grid-column:auto;grid-row:auto;align-self:center}
+  .vx .tabelle.sz .zeile:not(.zeile--kopf)>span:nth-child(4)::after{content:none}
+  .vx .tabelle.sz .zeile--kopf{display:none}
+  .vx .tabelle.sz .zeile>.zeile__n{grid-area:n}.vx .tabelle.sz .zeile>.sz-v{grid-area:v}
+  .vx .tabelle.sz .zeile>span:nth-child(3){grid-area:t;display:inline-flex}.vx .tabelle.sz .zeile>span:nth-child(4){grid-area:w;display:inline-flex}
+  .vx .sz-v{grid-template-columns:52px minmax(0,1fr) 40px}.vx .sz-v strong{font-size:24px}
+  .vx .wt-saeulen{gap:6px}.vx .wt{padding:10px 5px 8px;border-radius:12px}.vx .wt__s{height:150px;border-radius:10px}.vx .wt__s i{border-radius:10px}.vx .wt__z strong{font-size:20px}.vx .wt__t{letter-spacing:.04em}.vx .wt__t small{display:none}
+}
+.vx .kkmehr{margin-top:14px}
+.vx .kkmehr b{font-family:var(--mono);font-weight:400;color:var(--gold1)}
+@media (max-width:1180px){.vx .kkr.n10{--sp:5}.vx .kk{min-height:200px}.vx .kk__z strong{font-size:36px}.vx .kk__t b{font-size:20px}}
+@media (max-width:900px){.vx .kkr.n10,.vx .kkr.n12,.vx .kkr.n8,.vx .kkr.n6,.vx .kkr.n4,.vx .kkr.n2{--sp:2}.vx .kkr.n3{--sp:3}}
+@media (max-width:620px){.vx .kkr{gap:10px}.vx .kkr.n3,.vx .kkr.n1{--sp:1}.vx .kk{min-height:180px;padding:12px 12px 14px}.vx .kk__z strong{font-size:32px}.vx .kk__t b{font-size:18px}.vx .kk__fl{width:60px;height:40px;margin-bottom:16px}}
+
+/* Device (Robert 28.11.2026): drei Geräte mit Abschnitten der Startseite, darunter grosse Zahl und kräftiger Balken; alle drei Karten gleich gebaut */
+.vx .vg.vg--bild{gap:14px}
+.vx .gk.gk--bild{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:22px 22px 20px;min-height:0}
+.vx .gk__buehne{height:230px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:18px;padding:4px 0 0}
+.vx .gk__buehne img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.vx .gk--bild:hover .gk__buehne img{transform:translateY(-4px)}
+.vx .gk__t{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.vx .gk__t b{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1}
+.vx .gk__z{display:flex;align-items:baseline;gap:10px}
+.vx .gk__z strong{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.vx .gk__z em{font-style:normal;font-family:var(--mono);font-size:15px;color:var(--gold1)}
+.vx .gk--bild .kk__bal{margin-top:14px}
+.vx .gk--bild[data-r]:not(.rg-los) .kk__bal i{transform:scaleX(0)}
+@media (max-width:900px){.vx .vg.vg--bild{grid-template-columns:repeat(3,minmax(0,1fr))}.vx .gk__buehne{height:160px}.vx .gk__z strong{font-size:34px}.vx .gk__t{flex-direction:column;gap:4px}}
+@media (max-width:620px){.vx .vg.vg--bild{grid-template-columns:minmax(0,1fr)}.vx .gk__buehne{height:200px}.vx .gk__t{flex-direction:row}}
+.vx .kkr{margin-top:16px}
+
+/* Zurück-Knopf unten links (Robert 05.12.2026), im Stil des Einklapp-Knopfs der Zentrale: Weiss 7 %, darüber 14 %, Linienpfeil */
+/* «← Back to …» rechts in der Kennzeile über dem Titel (Oberchat 06.12.2026): gleiche Schrift und Grösse wie die Kennzeile, Pfeil links, liegt im Fluss */
+.vx .wki>.mono{flex-wrap:wrap;row-gap:6px}   /* wird es eng (Handy), rückt «Back to …» in die nächste Zeile, nie über den Rand */
+.vx .wki>.mono .zk{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--gold1);cursor:pointer;white-space:nowrap}
+.vx .wki>.mono .zk svg{width:1.1em;height:1.1em;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.vx .wki>.mono .zk:hover span{text-decoration:underline;text-underline-offset:3px}
+.vx .wki>.mono .zk:focus-visible{outline:1px solid var(--gold1);outline-offset:3px;border-radius:3px}
+
+/* Besuchskarte: drei Fotos im Hochformat nebeneinander (Robert 05.12.2026), Überschrift des Wegs mit Luft */
+@media (min-width:1181px){
+  .vx .detail .besuchsblatt>.besuch__buehne.bu3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:none;min-height:0;margin:22px 0 4px;container-type:normal;border-radius:0;overflow:visible}
+}
+.vx .besuch__buehne.bu3 img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(230,209,174,.2)}
+.vx .besuchsblatt .wegtitel{margin-top:26px;margin-bottom:20px}
+/* Knopfleisten ohne Kasten (Robert 05.12.2026: «überall ohne Kasten»): jeder Knopf ist selbst eine kleine eingeprägte Mulde, der gewählte ist der
+   erhabene Goldknopf mit Kreuzschraffur und gleitet federnd (Vorlage Backoffice-Schalter, Print & feed nacht.css) */
+.vx .mulde,body.vx .wahl3.wahl3.mulde{position:relative;background:none;border:0;box-shadow:none;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.vx .tabs.mulde{gap:8px}
+.vx .seg.mulde{gap:6px}
+.vx .mulde>:not(.mk),body.vx .wahl3.wahl3.mulde>button{position:relative;z-index:1;border:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.2));box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.06)}
+.vx .mulde>:not(.an):not(.mk):hover,body.vx .wahl3.wahl3.mulde>button:not(.an):hover{background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.14));color:#ffffff}
+.vx .tabs.mulde>.tab.an,.vx .seg.mulde>button.an,body.vx .wahl3.wahl3.mulde>button.an{z-index:3;background:transparent;box-shadow:none;font-weight:500}
+/* Robert 06.12.2026, 00:05: «das Gold trägt immer seine Schrift»: jeder Knopf, über dessen Mitte Gold liegt (.nl-da, goldtropfen.js), steht über der Masse, ohne eigene
+   Mulde, mit dunkler Schrift; sonst lag die Schrift beim Fliessen unter dem Gold und es stand eine leere Goldfläche da */
+.vx .mulde>.nl-da,body.vx .wahl3.wahl3.mulde>button.nl-da{z-index:3;background:transparent;box-shadow:none;color:#1a180c}
+/* der gewählte Knopf bleibt hell lesbar, bis das Gold ihn erreicht; die Farbe wechselt ohne Übergang im selben Bild wie .nl-da (sonst 2–3 Bilder helle Schrift auf Gold) */
+.vx .mulde>.an:not(.nl-da),body.vx .wahl3.wahl3.mulde>button.an:not(.nl-da){color:var(--tx2)}
+.vx .mulde>:not(.mk),body.vx .wahl3.wahl3.mulde>button{transition:background-color .3s}
+.vx .mk{position:absolute;left:0;top:0;z-index:2;border-radius:999px;pointer-events:none;
+  background:repeating-linear-gradient(45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),linear-gradient(150deg,var(--gold1),var(--gold2));
+  box-shadow:0 2px 4px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5);
+  transition:none}
+/* Robert 05.12.2026: das Foto behält seine ganze Form (runde Kante bis unten, nie ein gerader Schnitt) und endet 20 px über der Reiterleiste (fotoKante setzt --ly) */
+@media (min-width:901px){.vx .wkopf .wkb,.vx .wkopf::after{bottom:auto;height:var(--ly,100%)}}
+
+/* 901–1180 px steht jetzt die Seitenleiste daneben (wie Menus, Robert 05.12.2026). Die Kopfkarte ist dort 570–750 px breit:
+   Foto oben über die ganze Breite, Text darunter (sonst liegt der Satz auf dem Foto), Reiter als zwei volle Reihen zu vier. */
+@media (min-width:901px) and (max-width:1180px){
+  .vx .wkopf .wkb,.vx .wkopf::after{width:100%;height:300px;bottom:auto;border-radius:22px;-webkit-mask-image:linear-gradient(180deg,#000000 0,#000000 34%,transparent 66%);mask-image:linear-gradient(180deg,#000000 0,#000000 34%,transparent 66%)}
+  .vx .wkopf::after{background:linear-gradient(180deg,rgba(15,14,8,0),rgba(15,14,8,.3))}
+  .vx .wki{padding:214px 36px 24px;max-width:none}
+  .vx .wki h2,.vx .wkopf.klein .wki h2{font-size:88px}
+  .vx .tabs.mulde{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-self:stretch}
+  .vx .tabs.mulde>.tab{text-align:center;padding:11px 8px}
+}
+/* Bereichswechsel: der Text der Kopfkarte blendet ruhig ein, ohne Bewegung (Robert 05.12.2026); Reiter und Zeitraum bleiben stehen */
+.vx .wki.wx-text>:not(.wkst),.vx .wki.wx-text .stp{animation:wx-text 1.3s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes wx-text{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.vx .wki.wx-text>*,.vx .wki.wx-text .stp{animation:none}}
+/* ---------- Auftritt beim ersten Zeigen eines Bereichs (Robert 05.12.2026), Vorlage Sticker editor auftritt.css ----------
+   Wörter rollen aus ihrer Maske, Kopfzeilen steigen, das Kopffoto zoomt; Reiter, Zeitraum und Goldknopf stehen still. Nur translate und scale. */
+/* Robert 06.12.2026: deutlich sichtbar. Wörter rollen ganz aus ihrer Maske (115 %, die Maske verdeckt sie bis dahin), Kopfzeilen steigen 32 px, das Kopffoto zoomt von 1,1 */
+/* Bewegungs-Vorgabe (Robert 06.12.2026): Titel rollen Zeile für Zeile aus ihrer Maske, 105 % → 0, 1 s, 80 ms je Zeile. Eine Kurve: .16,1,.3,1
+   Robert 06.12.2026 (TEMPO.md): Bilder ohne clip-path, kein Aufdecken von unten; das Foto ist ganz zu sehen, zoomt von 1,15 auf 1 und blendet dabei ein, 1,2 s; clip-path nur für die Masken der Titelwörter */
+@keyframes fd-roll{from{translate:0 calc(var(--rg-dir,1) * 105%)}}
+@keyframes fd-hoch{from{translate:0 calc(var(--rg-dir,1) * 32px);opacity:0}}
+@keyframes fd-zoom{from{scale:1.05}}
+@keyframes fd-ein{from{opacity:0}}
+.vx [data-fd-t] .fd-w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .06em .18em;margin:-.12em -.06em -.18em}
+.vx [data-fd-t] .fd-w>span{display:inline-block}
+.vx [data-fd-t]:not(.da) .fd-w>span{translate:0 calc(var(--rg-dir,1) * 105%);visibility:hidden}   /* wartet ganz unter der Maske, also ohnehin unsichtbar; hidden, damit kein Prüfer das wartende Wort als gekappt misst (Prüfpunkt 21) */
+.vx [data-fd-t].da:not(.gespielt) .fd-w>span{animation:fd-roll 1.4s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i,0)*110ms + var(--w,0)*45ms)}
+.vx [data-fd-a]:not(.da){translate:0 calc(var(--rg-dir,1) * 32px);opacity:0}
+.vx [data-fd-a].da:not(.gespielt){animation:fd-hoch 1.3s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(100ms + var(--i,0)*110ms)}
+.vx .wkopf[data-fd-z] .wkb{transform-origin:100% 50%}
+/* Bilder ab dem ersten Bild voll da, sie zoomen nur (Oberchat 06.12.2026, Robert: «Die Bilder … erscheinen aus dem Nichts, überblenden sich»): Kopffoto zoomt von 1,15 auf 1, 1,8 s, ohne Einblenden */
+.vx .wkopf[data-fd-z]:not(.da) .wkb{scale:1.05}
+.vx .wkopf[data-fd-z].da:not(.gespielt) .wkb{animation:fd-zoom .9s cubic-bezier(.16,1,.3,1) backwards}
+@media (prefers-reduced-motion:reduce){.vx [data-fd-t] .fd-w>span,.vx [data-fd-a],.vx .wkopf[data-fd-z] .wkb{animation:none!important;translate:none!important;scale:none!important;clip-path:none!important;opacity:1!important}}
+@media print{.vx [data-fd-t] .fd-w>span,.vx [data-fd-a],.vx .wkopf[data-fd-z] .wkb{animation:none!important;translate:none!important;scale:none!important;clip-path:none!important;opacity:1!important}}
+/* Goldmasse (Robert 05.12.2026): die Schrift des neu gewählten Knopfs wird erst dunkel, wenn das Gold ihn erreicht (sonst steht sie kurz dunkel auf dunkler Mulde) */
+@keyframes mk-schrift{from{color:rgba(246,237,223,.7)}}
+/* (mk-spaet entfällt: die Schrift wird mit .nl-da dunkel, genau wenn das Gold sie erreicht) */
+/* Robert 05.12.2026: «die ganzen geilen Effekte … Bitte stell das wieder her» (vorher «zu langsam … wie so ein edles Apple-Produkt»): jeder Auftritt wie im Bezugsstand
+   03be6975 (Weg, Art, Kurve, Reihenfolge), nur kürzer: Titel 0,7 s, Kopfzeilen 0,75 s, Kopffoto 0,9 s, Kacheln 0,65 s, Staffel 45–60 ms. Balken 0,9 s (Robert: «noch 'n bisschen langsamer»).
+   Tagesknöpfe in der Kopfkarte steigen nicht mit, sie stünden sonst beim Wechsel unter den steigenden Knöpfen: sie erscheinen, wenn die Knöpfe oben sind. */
+@keyframes fd-blende{from{opacity:0}}
+.vx .wkopf[data-fd-z]:not(.da) .wkst>.seg.zeitraum{opacity:0}
+.vx .wkopf[data-fd-z].da:not(.gespielt) .wkst>.seg.zeitraum{animation:fd-blende 1.3s cubic-bezier(.16,1,.3,1) backwards;animation-delay:630ms}
+@media (prefers-reduced-motion:reduce){.vx .wkopf[data-fd-z] .wkst>.seg.zeitraum{opacity:1!important;animation:none!important}}
+
+/* ---------- Bereichswechsel mit Richtung (Robert 05.12.2026), registre.js abflug/ankunft ----------
+   Der Geist ist das stille Bild des alten Inhalts: gleiche Anordnung wie #ansicht, keine eigenen Auftritte, kein Weichzeichner (er läge sonst über dem neuen Inhalt),
+   Kopfkarte ohne Fläche, Reiter unsichtbar (die echten Reiter und ihr Gold bleiben stehen). */
+.wx-geist{display:flex;flex-direction:column;gap:18px;min-width:0}
+.wx-geist>*{margin-top:0;margin-bottom:0}
+@media (max-width:620px){.wx-geist{gap:14px}}
+.wx-geist *,.wx-geist *::before,.wx-geist *::after{animation:none!important;transition:none!important}
+.wx-geist .p,.wx-geist .blatt{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.wx-geist .wkopf{background:none!important;border-color:transparent!important;box-shadow:none!important}
+/* nur die Reiter stehen im Geist nicht (sie bleiben echt stehen, ihr Gold fliesst dort); Zeitraum und Filter gehen samt Goldknopf und Schrift mit hinaus */
+.wx-geist .tabs{visibility:hidden!important}
+
+/* Knopfleiste wechseln ohne Springen (Robert 05.12.2026), registre.js weich(): im Geist verlieren Tafeln, die eine Knopfleiste tragen, ihre Fläche
+   (die neue Tafel steht schon an ihrem Platz), die Leisten selbst sind im Geist unsichtbar (ihr Gold fliesst in der echten Leiste) */
+.wx-geist .wx-traeger{background:none!important;box-shadow:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.wx-geist .wx-traeger::before,.wx-geist .wx-traeger::after{display:none!important}
+.wx-blende .tabs,.wx-blende .mulde,.wx-blende .seg,.wx-blende .wahl3{visibility:hidden}
+
+/* Bereichswechsel (Robert 06.12.2026, 00:05): solange der alte Bereich im Geist hinausgeht, zeigt die echte Ansicht nur die Kopfkarte mit den Reitern */
+#ansicht.wx-leer>:not(.wkopf),#ansicht.wx-leer>.wkopf>:not(.tabs){visibility:hidden}
+/* Flüssig (FLUESSIG.md, 06.12.2026): der alte Inhalt gleitet an Ort und Stelle hinaus (registre.js abflug);
+   das alte Kopffoto liegt unter dem neuen, bis dieses ganz eingeblendet ist (fotoUeber), ohne eigene Bewegung */
+.vx .wkopf .wkb.wkb-alt{animation:none!important;transition:none!important;scale:none!important;translate:none!important;opacity:1!important;pointer-events:none}
+.wx-geist .wkopf>.tabs{visibility:hidden!important}
+/* To the top schmal (Oberchat 06.12.2026, ZURUECK.md): in der Kopfleiste neben dem Knopf zum Control panel. Die Kopfleiste bleibt dafür oben stehen, als gefüllte
+   Leiste im Grundton (LEISTE-FEST.md: kein leerer Streifen); nie eine Pille über dem Inhalt */
+@media (max-width:900px){
+  .vx-kopf{position:sticky;top:0;z-index:30;background:#12110a;padding-bottom:12px}
+  .vx-kopf .kopf-r{display:flex;align-items:center;gap:10px;flex:none}
+  .vx-kopf .kopf-hoch[hidden]{display:none}
+  .vx-kopf .kopf-hoch{white-space:nowrap;cursor:pointer;font:500 14px/1 var(--sans)}
+  .vx-kopf .kopf-hoch svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+}
+@media (max-width:520px){.vx-kopf .kopf-hoch{padding:0 13px}.vx-kopf .kopf-hoch span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* To the top oben rechts am Rechner (Oberchat 06.12.2026, alle Werkzeuge gleich): schmale gefüllte Leiste über der Inhaltsspalte im Grundton der Kopfleiste
+   (wie am Handy, LEISTE-FEST.md), erscheint ab 400 px gescrollt; Knopf wie .cg-hoch in Menus: Pfeil in Gold, «To the top» in einer Zeile, 14 px, 500, Textfarbe */
+.zo-leiste{display:none}
+@media (min-width:901px){
+  .zo-leiste{position:fixed;top:0;left:var(--zo-l,0);right:0;z-index:40;height:76px;padding:0 var(--zo-r,35px) 0 24px;display:flex;align-items:center;justify-content:flex-end;
+    background:#12110a;box-shadow:0 1px 0 rgba(248,236,217,.08);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s}
+  .zo-leiste.zo-an{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s}
+  .zo-leiste .zo-oben{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;cursor:pointer;font:500 14px/1 var(--sans);color:var(--tx)}
+  .zo-leiste .zo-oben svg{width:16px;height:16px;stroke:var(--gold1);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+}
+@media (prefers-reduced-motion:reduce){.zo-leiste{transition:none!important}}
+.vx-kopf .kopf-hoch svg{stroke:var(--gold1)}
+/* registre-F15: die Reiterreihe steht in jeder Ansicht an derselben Stelle. Der kleinere Titel (Visits, Trend, Pages …) hält die Höhe des grossen (Overview),
+   der Kopfsatz die Höhe von vier Zeilen (so lang ist der längste, On the way). Nur der zweizeilige Titel von How counting works steht tiefer. */
+@media (min-width:1181px){
+  .vx .wkopf.klein .wki h2{min-height:calc(124px * .95)}
+  .vx .wkopf:not([data-a="zaehlung"]) .wki > p{min-height:calc(19px * 1.5 * 4)}
+}
+@media (min-width:1181px) and (max-width:1300px){.vx .wkopf.klein .wki h2{min-height:calc(104px * .95)}}
+/* registre-F22: in der Kopfkarte beginnt die erste Zeile im ersten Bild der neuen Ansicht (ohne die 100 ms Vorlauf der übrigen Stücke); sonst stand beim Reiterwechsel
+   nach dem Ausblenden der alten Ansicht etwa ein Zehntel Sekunde nur Foto und Reiterreihe da. Staffel (110 ms), Weg und Kurve bleiben. */
+.vx .wkopf [data-fd-a].da:not(.gespielt){animation-delay:calc(var(--i,0)*110ms)}
+/* KINILAW (11.12.2026): deutsche Ländernamen sind länger («Grossbritannien»): in der schmalen Kachel nach Silben trennen statt mitten im Wort brechen */
+.vx .kk__t b{hyphens:auto;-webkit-hyphens:auto}
+/* KINILAW: «2 Min. 27 Sek.» ist länger als «2 min 27 s»: die Zeit in der Seitenliste bleibt auf einer Zeile */
+.vx .sz-k{white-space:nowrap}
+
+/* ---------- TIDE (13.12.2026): Kleid der TIDE-Zentrale (_Zentrale-Luxushotel/universal/stil.css) ----------
+   Olive und Stein: Grund #1F1C0D, Fläche #2A2614, Tafel #332E19, Schrift #F7EEE0, Leise #C9BBA5, Akzent #D9C7B0, Gold der Leisten #C9A15E.
+   Titel Marcellus (eine Stärke, nie fett, nie kursiv), Text Jost, Etiketten Jost 500 in Grossbuchstaben mit .12em Sperrung, Zahlen Marcellus.
+   Mulden-Leisten mit Goldtropfen wie in der Zentrale (.mulde, mk-schrift), Goldknopf #F1DCAA → #B98B50, Balken Gold #C9A15E → #F1DCAA.
+   «Website ansehen» als Kalk-Pille mit dunkler runder Platte und Pfeil (stil.css .wl-website). */
+:root{--gold1:#F1DCAA;--gold2:#B98B50;--vrot:#C9A15E;--vgruen:#C9A15E;
+  --tx:#F7EEE0;--tx2:rgba(247,238,224,.74);--tx3:#C9BBA5;--li:rgba(217,199,176,.16);--li2:rgba(217,199,176,.24);--akz:#D9C7B0;
+  --papier:#1F1C0D}
+html,body.vx{background:#1F1C0D}
+.vx h1,.vx h2,.vx h3,.vx h4,.vx h2 em,.vx h3 em{font-weight:400;font-style:normal}
+.vx .mono{font-weight:500;letter-spacing:.12em}
+/* Mulde wie in der Zentrale (stil.css .mulde): Knöpfe in der Vertiefung, der gewählte erhaben in Gold */
+.vx .mulde>:not(.mk),body.vx .wahl3.wahl3.mulde>button{color:rgba(246,236,214,.8)}
+.vx .mulde>:not(.an):not(.mk):hover,body.vx .wahl3.wahl3.mulde>button:not(.an):hover{color:#fff}
+.vx .mulde>.nl-da,body.vx .wahl3.wahl3.mulde>button.nl-da{color:#1a120c}
+.vx .mk{background:repeating-linear-gradient(45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),linear-gradient(150deg,#F1DCAA,#B98B50)}
+/* Kalk-Pille «Website ansehen» */
+.vx .wk.wk--kalk{position:relative;gap:12px;height:46px;padding:1px 6px 0 18px;border:0;border-radius:999px;overflow:hidden;
+  font:500 13px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#19100b;
+  background:linear-gradient(180deg,#fcf9f2 0%,#f6f0e5 52%,#eee2ca 100%);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(77,35,13,.28),0 16px 30px -16px rgba(12,7,4,.6),0 3px 8px -3px rgba(12,7,4,.3);transition:transform .5s cubic-bezier(.32,.72,0,1)}
+.vx .wk.wk--kalk::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(246,240,229,.4) 48%,transparent 66%);transform:translateX(-120%);pointer-events:none}
+.vx .wk.wk--kalk:hover{transform:translateY(-2px);background:linear-gradient(180deg,#fcf9f2 0%,#f6f0e5 52%,#eee2ca 100%)}
+.vx .wk.wk--kalk:hover::after{transform:translateX(120%);transition:transform 1.1s cubic-bezier(.32,.72,0,1)}
+.vx .wk.wk--kalk:active{transform:translateY(1px) scale(.985)}
+.vx .wk.wk--kalk i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(180deg,#6c5f57,#4d230d 50%,#221610);color:#f6f0e5;box-shadow:inset 0 1px 0 rgba(246,240,229,.3),0 6px 12px -6px rgba(0,0,0,.6)}
+.vx .wk.wk--kalk i .ico{width:15px;height:15px;color:#f6f0e5;stroke-width:1.4}
+/* Der Name des Werkzeugs («Besucherbuch») ist länger als «Visitors»: der Titel der Übersicht wird mit der Kopfkarte kleiner, damit er vor dem Foto endet */
+/* TIDE: «Besucherbuch» ist länger als «Visitors»; der Titel richtet sich nach der Breite seiner Textspalte (Marcellus: Wortbreite ≈ 6,1 × Schriftgrösse) */
+.vx .wkopf[data-a="start"] .wki{container-type:inline-size}.vx .wkopf[data-a="start"] .wki h2{font-size:min(124px,15.8cqi)}
+/* TIDE: Länderkürzel in Jost ohne Sperrung, damit «CH» im Kreis bleibt */
+.besuch__b .besuch__l{letter-spacing:0}
+
+/* TIDE Titelgrösse (Robert 15.12.2026): ein Mass für den Haupttitel aller Werkzeuge, 100 px bei 1440, im selben Verhältnis bei anderen Breiten, nie unter 52 px (390). */
+/* «Besucherbuch» ist ein Wort ohne Trennung: bei 100 px wäre es breiter als die Spalte und stiesse ans Bild, darum höchstens so gross, wie es in die Spalte passt (16,4cqi). */
+body.vx .wkopf:not(.klein) .wki h2{font-size:min(max(52px, 6.9444vw), 16.4cqi)!important}

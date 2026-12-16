@@ -1,0 +1,24 @@
+# name | url-catgun | url-tide   (Fenster und Schubladen: Ansicht öffnen, dann den genannten Knopf)
+Übersicht | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#start | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#start
+Farben ändern (Einfach) | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#farben | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#farben
+Farben ändern (Mehr Optionen: Paletten, Abstufungen, Kontrast) | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#farben | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#farben
+Fenster Farbe (Klick auf eine Farbe, «Farbe ändern») | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#farben | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#farben
+Fenster Farbe · Farben aus einem Foto | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#farben | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#farben
+Fenster Neue Palette (Mehr Optionen, «Palette bearbeiten» / «Neue Palette») | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#farben | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#farben
+Schriften (Einfach) | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#schriften | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#schriften
+Schriften (Mehr Optionen: Schrift hochladen, Google Fonts) | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#schriften | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#schriften
+Auswahl Schrift je Einsatz (Schublade) | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#schriften | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#schriften
+Fotos | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#fotos | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#fotos
+Fenster Foto (Klick auf ein Foto) | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#fotos | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#fotos
+Sätze | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#texte | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#texte
+Fenster Satz (Klick auf einen Satz) | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#texte | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#texte
+Logo & Elemente | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#elemente | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#elemente
+Fenster Element (Klick auf ein Element, Teile und Farben) | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#elemente | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#elemente
+Frühere Fassungen | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#verlauf | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#verlauf
+Fenster Vorher / nachher | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#start | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#start
+Fenster Veröffentlichen | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#start | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#start
+Leiste unten (Speichern, Veröffentlichen) nach einer Änderung | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#farben | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#farben
+Rundgang | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#start | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#start
+Anleitung | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/anleitung.html | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/anleitung.html
+Musterseite des Fundus | http://127.0.0.1:9729/_werkzeuge/fundus/probe.html | http://127.0.0.1:9800/_werkzeuge/fundus/probe.html
+Handy 390: Übersicht und «Abschnitte» | http://127.0.0.1:9729/_werkzeuge/markenbuch-editor/#start | http://127.0.0.1:9800/_werkzeuge/markenbuch-editor/#start

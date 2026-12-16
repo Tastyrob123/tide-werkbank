@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" class="re-html" data-wo-titel="{name} · TIDE">
+<head>
+<meta charset="utf-8">
+<script src="../../_schicht/ts-sicher.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_schicht/sprache.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_haus/demo/demo.js?v=1797358180"></script>
+<script src="../../_schicht/wechsel.js?v=1797358180"></script>   <!-- markenbuch-editor-N03: gemeinsame Schicht für den Werkzeugwechsel, relativ, lädt auch ohne Tor -->
+<style id="nl-erst">/* Erster Stil, vor jedem Skript (Robert 05.12.2026: «nie schwarz» beim Werkzeugwechsel, «diese Kante, wenn ich hochziehe»): Grund und Foto des Werkzeugs liegen schon auf html und body, das Gummiband am Seitenende ist aus */html,body{overscroll-behavior:none;background-color:#0d0d09}html{background:#0d0d09}body{background:linear-gradient(180deg,rgba(15,14,8,.7),rgba(15,14,8,.15) 18%,rgba(15,14,8,.35) 70%,rgba(15,14,8,.85)),radial-gradient(110% 70% at 50% 0%,rgba(15,14,8,.1),rgba(15,14,8,.62) 75%),#0d0d09 url(neu/b14-weich.webp) center/cover no-repeat fixed}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guests · TIDE</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0d09">
+<script>/* Leistung (Vorlage 29.10.2026): die Daten der ersten Ansicht sofort holen, alle zugleich, während Stil und Skript noch laden (reception.js nimmt sie einmal in api() auf) */window.__vorab={};["ueberblick","anfragen","fragen","wissen"].forEach(function(w){window.__vorab[w]=fetch("api/"+w,{cache:"no-store"}).then(function(r){var k=r.clone();return k.arrayBuffer().then(function(){return r},function(){return r})});window.__vorab[w].catch(function(){})});/* ohne Server-Teil (reception-F26): ein abgebrochener Vorab-Abruf, den api() nicht mehr abholt, meldet keinen Startfehler *//* ganz gelesen, auch wenn die Ansicht die Daten nicht braucht: sonst bleibt die Verbindung offen und die Seite kommt nie zur Ruhe (Oberflächen-Prüfung, 23.11.2026) */</script>
+<link rel="icon" href="../../_werkzeuge/reception/_ob/kleid/catgun-zeichen.svg?v=4dc79ff15a" type="image/svg+xml">
+<link rel="preload" href="neu/b14-weich.webp?v=2669414e05" as="image">
+<link rel="preload" as="image" href='neu/wortmarke-weiss.svg'><!-- einfache Anführung: fassungen.py hängt keine Fassung an, gleiche Adresse wie das Bild der Seitenleiste -->
+<link rel="preload" href="../../assets/schrift/Gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/schrift/InstrumentSans-normal-400_600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/schrift/DMMono-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<script src="studio/fehlermelder.js?v=1797358180"></script>
+<script src="../../_werkzeuge/reception/_ob/kleid/catgun.js?v=1797358180"></script>
+<script src="studio/auftakt.js?v=1797358180"></script>
+<link rel="stylesheet" href="studio/studio.css?v=1797358180">
+<link rel="stylesheet" href="reception.css?v=1797358180">
+<link rel="stylesheet" href="studio/schweben.css?v=1797358180">
+<link rel="stylesheet" href="studio/hell.css?v=1797358180" media="print" data-nach-auftakt>   <!-- reception-F04: die Startansicht nutzt keine Regel aus hell.css (Stilvergleich je Ansicht 09.12.2026); studio/auftakt.js schaltet sie vor jeder anderen Ansicht ein -->
+<link rel="stylesheet" href="catgun-reception.css?v=1797358180">
+<link rel="stylesheet" href="../../_werkzeuge/reception/_ob/grund.css?v=1797358180">
+<link rel="stylesheet" href="../../_werkzeuge/reception/_ob/rahmen-buehne.css?v=1797358180">
+<link rel="stylesheet" href="../../_werkzeuge/reception/_ob/kleid/catgun.css?v=1797358180">
+<link rel="stylesheet" href="chat/chat.css?v=1797358180">
+<link rel="stylesheet" href="gastgeber.css?v=1797358180">
+<link rel="stylesheet" href="oberflaeche-mindestschrift.css?v=1797358180">
+<script src="../../_schicht/goldtropfen.js?v=1797358180"></script>
+<script src="haus.js?v=1797358180"></script>   <!-- reception-F72: Name, Themen, Fotos aus der Hausdatei; TIDE: vor der Leiste (Lage und Fähre im Fuss der Leiste) -->
+<script src="neu/leiste.js?v=1797358180"></script>
+<link rel="stylesheet" href="neuer-look.css?v=1797358180">
+<link rel="expect" href="#rand-da" blocking="render">
+<link rel="stylesheet" href="../../_schicht/wechsel.css?v=1797358180">
+</head>
+<body class="bu re nl">
+<div class="nl-bg" aria-hidden="true"></div>
+<header class="nl-kopf" id="kopf"></header>
+<div class="nl-lay">
+<aside class="nl-rail" id="rand" aria-label="Tools"></aside>
+<script>/* Leiste schon im ersten Bild (Seitenübergang, Robert 05.12.2026) */NL_LEISTE.fuelle(document.getElementById('rand'), NL_LEISTE.html({ imWerkzeug: true }));</script><i id="rand-da" hidden></i>
+<main class="nl-main" id="haupt">
+  <div class="nl-oben" id="oben"></div>
+  <div class="start-tuer" id="tuer" hidden>
+    <h1><span data-wo-name="gaeste">The tool</span> does not start.</h1>
+    <p id="tuer-t">The connection to the server part is missing.</p>
+    <p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 0"><a class="kn kn--gold" href="pruefung.html?v=57056935d1">Open the check</a><a class="kn kn--linie" href="">Reload</a></p>
+  </div>
+  <div id="ansicht"></div>
+  <footer class="nl-p nl-leiste" id="leiste" aria-live="polite"></footer>
+</main>
+</div>
+<div class="fenster" id="fenster" hidden></div>
+<div class="meldung" id="meldung" aria-live="polite"></div>
+<!-- reception-F04: die Skripte am Ende laufen mit defer (Reihenfolge bleibt); WebKit zeichnet so zwischen Einlesen der Seite und Ausführen ein Bild, das längste Bild beim Öffnen sinkt von rund 50 auf rund 38 ms -->
+<script defer src="../../_werkzeuge/reception/_ob/oberflaeche.js?v=1797358180"></script>
+<script defer src="studio/namen.js?v=1797358180"></script>
+<script src="studio/auswahl.js?v=1797358180" defer></script>
+<script defer src="chat/suche.js?v=1797358180"></script>
+<script defer src="chat/chat.js?v=1797358180" data-nur-werkzeug></script>
+<script type="text/plain" data-re-ohne src="ohne-server.js?v=1797358180"></script>   <!-- Guests ohne Server-Teil (Regel R25, reception-F26); reception-F04: wird erst geladen, wenn der Server-Teil fehlt (reception.js ohneLaden) -->
+<script defer src="reception.js?v=1797358180"></script>
+<script defer src="studio/wiederkehr.js?v=1797358180"></script>
+<script defer src="studio/schweben.js?v=1797358180" data-wurzel="#ansicht" data-blaetter="#ansicht .nl-stitel, #ansicht .nl-gweg, #ansicht .nl-gsp, #ansicht h2.wo-zw, #ansicht .wo-lage, #ansicht .re-zahlen, #ansicht .re-leer, #ansicht .so-chat, #ansicht .re-nliste__bsp, #ansicht .re-angaben" data-kacheln="#ansicht .re-gr, #ansicht .wo-ag, #ansicht .nl-gwk, #ansicht .nl-wk2, #ansicht .nl-wve, #ansicht .nl-env" data-zeilen="#ansicht .re-liste .re-a" data-zahlen="#ansicht .re-zahlen b"></script>
+<script src="studio/zur-werkbank.js?v=1797358180" defer data-zw data-neben="#rand" data-luft="40" data-ueber="#leiste"></script>
+<script src="studio/rundgang.js?v=1797358180" defer data-werkzeug="reception"></script>
+<script src="../../_schicht/besuch.js?v=1797358180" defer></script>   <!-- Besuchs-Melder des Hauses (SICHER.md Punkt 6) -->
+</body>
+</html>

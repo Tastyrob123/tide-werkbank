@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-wo-titel="Check · {name} · TIDE">
+<head><script src="/tide-werkbank/werkzeuge/_schicht/wechsel.js?v=1797358180"></script>
+<meta charset="utf-8">
+<script src="../../_schicht/ts-sicher.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_schicht/sprache.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_haus/demo/demo.js?v=1797358180"></script>
+<style id="nl-erst">/* Erster Stil, vor jedem Skript (Robert 05.12.2026: «nie schwarz» beim Werkzeugwechsel, «diese Kante, wenn ich hochziehe»): Grund und Foto des Werkzeugs liegen schon auf html und body, das Gummiband am Seitenende ist aus */html,body{overscroll-behavior:none;background-color:#0d0d09}html{background:#0d0d09}body{background:linear-gradient(180deg,rgba(15,14,8,.7),rgba(15,14,8,.15) 18%,rgba(15,14,8,.35) 70%,rgba(15,14,8,.85)),radial-gradient(110% 70% at 50% 0%,rgba(15,14,8,.1),rgba(15,14,8,.62) 75%),#0d0d09 url(neu/b14-weich.webp) center/cover no-repeat fixed}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check · Guests · TIDE</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0d09">
+<link rel="icon" href="../../_werkzeuge/reception/_ob/kleid/catgun-zeichen.svg?v=4dc79ff15a">
+<!-- Prüfseite von Guests (Master R23, E20; Kopie der Prüfseite von La Réception des Culinarium). Läuft ohne das Werkzeug:
+     prüft Browser, Server-Teil, Ablage, Antworten und Antwortdatei, zeigt die mitgeschriebenen Browserfehler und erklärt jedes Stichwort (See · Why · Do). -->
+<style>
+@font-face{font-family:'Gloock';font-style:normal;font-weight:100 900;font-display:swap;src:url('../../assets/schrift/Gloock.woff2') format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url('../../assets/schrift/InstrumentSans-normal-400_600.woff2') format('woff2');size-adjust:106%}
+:root{--navy:#28261a;--nacht:#181710;--papier:#e9e3d9;--weiss:#f7f4ee;--gold:#e2caa3;--messing:#b09058;--taupe:#826f3e;--tinte:#181710;--gut:#5a5339;--gelb:#9a8048;--rot:#84703e;
+  --serif:'Gloock',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.6 var(--sans);color:var(--tinte);background:linear-gradient(rgba(233,227,217,.86),rgba(233,227,217,.86)),var(--papier)}
+.kopf{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px clamp(16px,4vw,56px);color:var(--weiss);background:linear-gradient(rgba(40,38,26,.5),rgba(40,38,26,.5)),var(--navy);box-shadow:0 0 0 1px rgba(226,202,163,.35)}
+.kopf img{width:58px;height:auto}
+.kopf b{display:block;font:400 22px/1.1 var(--serif)}
+.kopf small{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.kopf .re{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.kn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 18px;border:0;border-radius:999px;font:500 13px var(--sans);text-decoration:none;cursor:pointer;color:var(--nacht);background:linear-gradient(180deg,#e5d0ad,#b09058);box-shadow:0 8px 18px -10px rgba(24,23,16,.6)}
+.kn--linie{color:var(--weiss);background:transparent;box-shadow:inset 0 0 0 1px rgba(226,202,163,.5)}
+main{max-width:1080px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 64px}
+h1{font:400 clamp(30px,4vw,44px)/1.1 var(--serif);color:var(--navy);margin:0 0 6px}
+h2{font:400 26px/1.2 var(--serif);color:var(--navy);margin:38px 0 12px}
+.satz{max-width:70ch;color:#343122;margin:0 0 18px}
+.blatt{background:var(--weiss);border-radius:14px;box-shadow:0 0 0 1px rgba(130,111,62,.25),0 16px 30px -22px rgba(24,23,16,.5);overflow:hidden}
+.z{display:grid;grid-template-columns:14px minmax(0,1.1fr) minmax(0,2fr) auto;gap:14px;align-items:center;padding:12px 18px;border-top:1px solid rgba(130,111,62,.18)}
+.z:first-child{border-top:0}
+.z i{width:12px;height:12px;border-radius:50%;background:var(--gut)}
+.z.gelb i{background:var(--gelb)}.z.rot i{background:var(--rot)}
+.z b{font-weight:500}
+.z span{color:#46412e;overflow-wrap:anywhere}
+.z a{font-size:13px;color:var(--taupe)}
+.gr{font:600 13px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--taupe);padding:14px 18px 4px;background:rgba(227,215,196,.35)}
+.lex{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}   /* KINILAW 11.12.2026: Stichwörter untereinander, jede Tafel so hoch wie ihr Inhalt (die deutschen Texte sind ungleich lang; nie auto-fill) */
+.lex article{padding:16px 18px;background:var(--weiss);border-radius:14px;box-shadow:0 0 0 1px rgba(130,111,62,.25);scroll-margin-top:20px}
+.lex article:target{box-shadow:0 0 0 2px var(--messing),0 16px 30px -18px rgba(24,23,16,.5)}
+.lex h3{margin:0 0 6px;font:600 13px var(--sans);letter-spacing:.16em;color:var(--navy)}
+.lex p{margin:4px 0;font-size:14px}.lex p b{font-weight:600;color:var(--taupe)}
+.fl{margin:0;padding:0;list-style:none}
+.fl li{padding:10px 18px;border-top:1px solid rgba(130,111,62,.18);font-size:13px;overflow-wrap:anywhere}
+.fl li:first-child{border-top:0}
+.fl time{color:var(--taupe);margin-right:10px}
+.rep{display:flex;gap:10px;flex-wrap:wrap}
+.rep .kn{background:var(--weiss);box-shadow:inset 0 0 0 1px rgba(130,111,62,.45)}
+.rep .kn.scharf{color:var(--weiss);background:var(--rot);box-shadow:none}
+.leer{padding:14px 18px;color:#4c4a41}
+@media (max-width:640px){.z{grid-template-columns:12px minmax(0,1fr);row-gap:2px}.z span,.z a{grid-column:2}.kopf .re{margin-left:0}}
+/* Auftritt wie im Werkzeug («re-auf»): Blöcke unterhalb des ersten Bildschirms schweben beim Hereinscrollen an ihren Platz (Oberflächen-Prüfung Punkt 11) */
+.re-auf{animation:re-auf .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 55ms + 60ms)}
+@keyframes re-auf{from{transform:translate3d(0,18px,0)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.re-auf{animation:none}}
+</style>
+<script src="../../_werkzeuge/reception/_ob/kleid/catgun.js?v=1797358180"></script>
+<script src="../../_werkzeuge/reception/_ob/oberflaeche.js?v=1797358180" defer></script>
+<script src="studio/namen.js?v=1797358180" defer></script>
+<link rel="stylesheet" href="neuer-look.css?v=1797358180">
+<link rel="stylesheet" href="neuer-look-seiten.css?v=1797358180">
+<script src="../../_schicht/goldtropfen.js?v=1797358180"></script>
+<script src="haus.js?v=1797358180"></script>   <!-- reception-F72: Name, Themen, Fotos aus der Hausdatei; TIDE: vor der Leiste (Lage und Fähre im Fuss der Leiste) -->
+<script src="neu/leiste.js?v=1797358180"></script>
+<link rel="expect" href="#rand-da" blocking="render">
+<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_schicht/wechsel.css?v=1797358180"></head>
+<body class="nl-seiten">
+<div class="nl-lay nl-lay--seite">
+<aside class="nl-rail" id="rand" aria-label="Tools" data-nl-selbst></aside>
+<script>/* Leiste schon im ersten Bild (Seitenübergang, Robert 05.12.2026) */NL_LEISTE.fuelle(document.getElementById('rand'), NL_LEISTE.html({}));</script><i id="rand-da" hidden></i>
+<div class="nl-seite">
+<header class="kopf">
+  <img src="zeichen-haus.svg?v=2956b3c041" width="24" height="12" alt="" style="width:34px;height:auto">
+  <div><b>Check</b><small><span data-wo-name="gaeste">Guests</span> · TIDE</small></div>
+  <div class="re"><a class="kn kn--linie" href="./">To the tool</a><button class="kn" type="button" id="neu">Check again</button></div>
+</header>
+<main>
+  <h1>Is everything all right?</h1>
+  <p class="satz" id="satz">This page checks the browser, the server part, the storage, the answers and the answers file. It also works when the tool itself does not start.</p>
+  <div class="blatt" id="punkte"><p class="leer">Checking …</p></div>
+
+  <h2>Errors the browser noted</h2>
+  <div class="blatt"><ul class="fl" id="fehler"><li>Loading …</li></ul></div>
+
+  <h2>Repairs</h2>
+  <p class="satz">Each repair only after a second click. None of them touches the data of the house (inquiries, replies, answers). «Download all data» gives inquiries with your replies, questions and all answers as one file.</p>
+  <div class="rep">
+    <button class="kn" type="button" data-rep="fehler">Clear the error list</button>
+    <button class="kn" type="button" data-rep="geraet">Reset the view in this browser</button>
+    <a class="kn" href="api/export" download>Download all data</a>
+  </div>
+  <p class="satz" id="export-meldung" role="status" hidden></p>
+
+  <h2>Keywords</h2>
+  <p class="satz">Each message of the tool has a keyword. «What to do?» in the message leads here.</p>
+  <div class="lex" id="lex"></div>
+</main>
+</div>
+</div>
+<script type="text/plain" data-re-ohne src="ohne-server.js?v=1797358180"></script>
+<script src="pruefung.js?v=1797358180"></script>
+<script src="../../_schicht/besuch.js?v=1797358180" defer></script>   <!-- Besuchs-Melder des Hauses (SICHER.md Punkt 6, reception-F17) -->
+</body>
+</html>

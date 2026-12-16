@@ -1,0 +1,135 @@
+/* Seitenleiste von Visitors · KINILAW, gemeinsam für das Werkzeug (index.html) und den Guide (anleitung.html), Robert 27.11.2026.
+   Genau wie bei Edit website (bureau: aside.wo-rand.dx-rail.dx-lack6, dash.css + dash-eigen.css, gemessen 27.11.2026 bei 1440 × 900):
+   280 px breit, Rand 8 px, Rahmen innen 20/8/14, Wortmarke 118 px, Einträge 12 px Innenabstand, Titel 15 px, Untertitel 12,5 px.
+   So hoch wie ihr Inhalt; ab 1200 px steht sie fest im Fenster und scrollt für sich (unten). Unter 901 px steht sie nicht (Handy wie bisher). */
+.dx-rail{--serif:'Gloock',Georgia,serif;--sans:'Catgun Sans','Instrument Sans',system-ui,sans-serif;--mono:'Catgun Mono','DM Mono',ui-monospace,monospace;--gold1:#e6d1ae;--gold2:#927d50;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.dx-rail{position:relative;top:auto;align-self:start;display:flex;flex-direction:column;padding:8px;border-radius:30px;
+  background:linear-gradient(170deg,#1e1c13,#12110a 60%,#0f0e08);border:1px solid rgba(230,209,174,.35);box-shadow:0 40px 80px -50px rgba(0,0,0,.95);
+  --li:rgba(230,209,174,.16);--li2:rgba(230,209,174,.32);--tx:#f6eddf;--tx2:rgba(246,237,223,.7);--tx3:rgba(246,237,223,.46);color:var(--tx);font-size:15px;line-height:1.55}
+/* Robert 06.12.2026 (LEISTE-FEST.md): «… ich sehe es nicht mehr in der Seitenleiste, weil ich wieder hochgedrückt werde.» Ab 1200 px steht die Leiste fest
+   im Fenster, oben auf der Höhe des Inhalts, unten 28 px über dem Fensterrand, und scrollt für sich (Scrollbalken unsichtbar). Ein Klick in der Leiste
+   bewegt sie nie; beim Werkzeugwechsel hält die Schicht am Tor ihre Lage (scrollTop). Ihre Spalte im Raster bleibt frei, rechts beginnt der Inhalt. */
+@media (min-width:1200px){
+  .dx-rail{position:fixed;align-self:stretch;top:clamp(20px,2.4vw,44px);bottom:28px;left:max(clamp(16px,2.4vw,44px),calc(50% - 764px + clamp(16px,2.4vw,44px)));width:280px;
+    overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+  .dx-rail::-webkit-scrollbar{display:none}
+  .dx-rail>.dx-s6rahmen{flex:1 0 auto}
+  .vx-lay>main,.anl-lay>.anl-spalte{grid-column:2;grid-row:1}
+}
+.dx-rail *{box-sizing:border-box}
+.dx-rail a{color:inherit;text-decoration:none}
+.dx-rail .dx-ico{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dx-rail .dx-mono{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);display:flex;align-items:center;gap:9px}
+.dx-rail .dx-s6rahmen{flex:1;display:flex;flex-direction:column;border:1px solid rgba(230,209,174,.22);border-radius:23px;padding:20px 8px 14px}
+.dx-rail .dx-marke{display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 0 22px;border-bottom:1px solid var(--li)}
+.dx-rail .dx-marke a{display:block}
+.dx-rail .dx-marke img{display:block;width:118px;height:auto}
+.dx-rail .dx-marke .dx-mono{font-size:13px;letter-spacing:.22em}
+/* Abnahme 28.11.2026: «Tools · keys 1–8» 13 px (Projektregel Schrift mindestens 13 px), vorher 12,5 px */
+.dx-rail .dx-rk{justify-content:space-between;padding:18px 10px 8px;font-size:13px;letter-spacing:.15em;color:rgba(230,209,174,.7)}
+.dx-rail .dx-rk span{letter-spacing:.08em;font-size:13px}
+.dx-rail nav{display:block}
+.dx-rail nav a,.dx-rail .dx-rfuss a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:13px;color:var(--tx2);position:relative;transition:background-color .3s}
+.dx-rail nav a{padding:12px;border-radius:15px}
+.dx-rail nav a:not(.dx-jetzt):hover,.dx-rail .dx-rfuss a:hover{background:rgba(250,241,227,.06)}
+.dx-rail nav a b,.dx-rail .dx-rfuss a b{display:block;font-weight:500;font-size:14px;color:var(--tx)}
+.dx-rail nav a b{font-size:15px}
+.dx-rail nav a i,.dx-rail .dx-rfuss a i{display:block;font-style:normal;font-size:13px;color:var(--tx3);margin-top:1px}
+.dx-rail nav a .dx-ico,.dx-rail .dx-rfuss .dx-ico{color:var(--gold1)}
+/* Gold der Seitenleiste (Robert 05.12.2026): ein Körper je Liste, die Goldmasse aus goldtropfen.js (senkrecht), gleiches Gold und Material wie die Reiter
+   (look.css .vx .mk). Schichten wie bei den Reitern: Einträge 1, Gold 2, der gewählte Eintrag 3 (seine Schrift über dem Gold). Die Schrift des neuen Eintrags
+   wird erst dunkel, wenn das Gold ankommt (0,28 s), die des alten gleich hell. */
+.dx-rail nav{position:relative}
+.dx-rail nav>a{z-index:1}
+.dx-rail nav>a.nl-an,.dx-rail nav>a.nl-da{z-index:3}
+.dx-rail .nl-knopf{position:absolute;left:0;top:0;z-index:2;border-radius:15px;pointer-events:none;
+  background:repeating-linear-gradient(45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px),linear-gradient(150deg,var(--gold1),var(--gold2));
+  box-shadow:0 2px 4px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5);transition:none}
+.dx-rail nav>a b,.dx-rail nav>a i,.dx-rail nav>a kbd,.dx-rail nav>a .dx-ico{transition:color .12s,border-color .12s,stroke .12s}
+/* Schrift dunkel nur, solange Gold über dem Eintrag liegt (.nl-da setzt goldtropfen.js): nie dunkel auf dunklem Grund, nie hell auf Gold */
+.dx-rail nav>a.nl-da b{color:#1a180c}
+.dx-rail nav>a.nl-da i{color:rgba(26,24,12,.7)}
+.dx-rail nav>a.nl-da kbd{color:#1a180c;border-color:rgba(26,24,12,.35)}
+.dx-rail nav>a.nl-da .dx-ico{color:#1a180c;stroke:#1a180c}
+.dx-rail nav>a.nl-an:hover{background:none}
+.dx-rail kbd{font-family:var(--mono);font-size:13px;line-height:1.55;width:24px;height:24px;border-radius:6px;border:1px solid var(--li2);display:grid;place-items:center;color:var(--tx3);flex:none}
+.dx-rail .dx-rhaus{margin-top:14px;border-top:1px solid var(--li);padding:16px 10px 2px;display:flex;flex-direction:column;gap:9px;font-size:13px;color:var(--tx2)}
+.dx-rail .dx-rhaus span{display:flex;gap:9px;align-items:center}
+.dx-rail .dx-rhaus .dx-ico{width:14px;height:14px;color:var(--gold1)}
+.dx-rail .dx-rfuss{margin-top:8px;border-top:1px solid var(--li);padding-top:10px;display:block}
+.dx-rail nav,.dx-rail p,.dx-rail span,.dx-rail b,.dx-rail i{margin:0}
+@media (max-width:900px){.dx-rail{display:none}}   /* wie Menus: bis 901 px sichtbar (Robert 05.12.2026) */
+/* Guide: Leiste links, der Guide rechts daneben (Raster wie im Werkzeug) */
+.anl-lay{display:grid;grid-template-columns:280px minmax(0,1fr);column-gap:22px;align-items:start;max-width:1528px;margin:0 auto;padding:clamp(20px,2.4vw,44px) clamp(16px,2.4vw,44px) 28px}
+.anl-lay>.anl-spalte{min-width:0}
+@media (max-width:900px){.anl-lay{display:block;max-width:none;padding:0}}
+/* ---------- einklappen (Robert 03.12.2026), gleich in allen neun Werkzeugen ----------
+   Eingeklappt 88 px, nur die Symbole der acht Werkzeuge und des Fussblocks, der Name als kleiner Hinweis beim Darüberfahren; Übergang 250 ms.
+   Knopf wie in der internen Zentrale (Robert 05.12.2026, Vorlage tasty-intern-fertig/zentrale/zentrale.css .m-leiste__klapp): im Kopf neben der Wortmarke,
+   rund 30 px, ohne Rand und Schatten, Fläche Weiss 7 % (darüber 14 %), Linienpfeil 14 px in Papierton 76 % (darüber voll).
+   Unter 1200 px bleibt alles wie bisher (leiste.js setzt die Klassen am <html>). */
+.dx-rail .dx-mreihe{display:grid;grid-template-columns:30px minmax(0,1fr) 30px;align-items:center;justify-items:center;width:100%}
+.dx-rail .dx-mreihe>i{display:block;width:30px}
+.dx-rail .dx-klapp{display:none}
+@media (min-width:1200px){
+  .dx-rail{z-index:6}   /* die Namensschilder liegen über der Inhaltskarte rechts */
+  .dx-rail .dx-klapp{display:grid;place-items:center;position:relative;width:30px;height:30px;padding:0;margin:0;border:0;border-radius:50%;box-shadow:none;cursor:pointer;
+    color:color-mix(in srgb,var(--tx) 76%,transparent);background:color-mix(in srgb,white 7%,transparent);transition:background-color .2s,color .2s}
+  .dx-rail .dx-klapp svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .dx-rail .dx-klapp:hover{color:var(--tx);background:color-mix(in srgb,white 14%,transparent)}
+  .leiste-weich .vx-lay,.leiste-weich .anl-lay{transition:grid-template-columns .25s ease}
+  .leiste-weich .dx-rail{transition:width .25s ease}
+  .leiste-zu .vx-lay,.leiste-zu .anl-lay{grid-template-columns:88px minmax(0,1fr)}
+  .leiste-zu .dx-rail{width:88px}
+  .leiste-schmal .dx-rail{overflow:visible}   /* eingeklappt passt sie ins Fenster; die Namen als Hinweis stehen rechts daneben */
+  .leiste-schmal .dx-rail .dx-rk,.leiste-schmal .dx-rail .dx-rhaus,.leiste-schmal .dx-rail kbd{display:none}
+  /* eingeklappt: vom Kopf bleibt nur der Knopf, mittig */
+  .leiste-schmal .dx-rail .dx-marke{padding:2px 0 12px;gap:0}
+  .leiste-schmal .dx-rail .dx-marke .dx-mono,.leiste-schmal .dx-rail .dx-mreihe>i,.leiste-schmal .dx-rail .dx-mreihe>a{display:none}
+  .leiste-schmal .dx-rail .dx-mreihe{grid-template-columns:30px;justify-content:center}
+  .leiste-schmal .dx-rail .dx-s6rahmen{padding:14px 8px}
+  .leiste-schmal .dx-rail nav{margin-top:8px}
+  .leiste-schmal .dx-rail nav a,.leiste-schmal .dx-rail .dx-rfuss a{justify-content:center;padding:12px 0}
+  .leiste-schmal .dx-rail .dx-rfuss{margin-top:10px}
+  /* Name nur als Hinweis; für Vorlese-Programme setzt leiste.js eingeklappt aria-label */
+  .leiste-schmal .dx-rail nav a>span,.leiste-schmal .dx-rail .dx-rfuss a>span{display:none}
+  .leiste-schmal .dx-rail [data-tipp]::after,.dx-rail .dx-klapp::after{content:attr(data-tipp);position:absolute;z-index:5;left:calc(100% + 24px);top:50%;transform:translateY(-50%);white-space:nowrap;pointer-events:none;
+    padding:6px 11px;border-radius:9px;background:#1e1c13;border:1px solid rgba(230,209,174,.4);color:#f6eddf;font:500 13px/1.3 var(--sans);box-shadow:0 10px 24px -12px rgba(0,0,0,.9);opacity:0;visibility:hidden;transition:opacity .15s}
+  .dx-rail .dx-klapp::after{left:auto;right:0;top:calc(100% + 8px);transform:none}   /* offen: Hinweis unter dem Knopf, in der Leiste (sie scrollt für sich und schneidet ab, was rechts hinausragt) */
+  .leiste-schmal .dx-rail .dx-klapp::after{left:calc(100% + 36px);right:auto;top:50%;transform:translateY(-50%)}
+  .leiste-schmal .dx-rail [data-tipp]:hover::after,.leiste-schmal .dx-rail [data-tipp]:focus-visible::after,.dx-rail .dx-klapp:hover::after,.dx-rail .dx-klapp:focus-visible::after{opacity:1;visibility:visible}
+}
+/* ---------- Werkzeugwechsel (Robert 05.12.2026), gleich in allen neun Werkzeugen ----------
+   Weggehen: Inhalt rechts 220 ms aus (Deckkraft, 8 px nach unten), Seitenleiste und Hintergrund bleiben stehen. Ankommen: 280 ms ein, sobald die Bilder da sind. */
+/* ---------- Bereiche unter «Visitors» (Robert 05.12.2026), Vorlage Menus (carte look/leiste.css .r-unter, .r-ur) ----------
+   Linie links, gewählter Bereich mit feinem Rand; eingeklappt (88 px) ausgeblendet. */
+.dx-rail .dx-unter{position:relative;list-style:none;margin:4px 0 6px 34px;padding:0 0 0 10px;border-left:1px solid rgba(230,209,174,.22);display:flex;flex-direction:column;gap:2px}
+.dx-rail .dx-unter li{margin:0}
+.dx-rail .dx-ur{position:relative;z-index:1;display:flex;align-items:center;width:100%;min-height:0;padding:9px 12px;border:0;border-radius:15px;background:none;text-align:left;cursor:pointer;font:500 15px/1.3 var(--sans);color:var(--tx2);transition:background-color .3s,color .15s}
+.dx-rail .dx-ur:not(.an):hover{background:rgba(250,241,227,.06);color:var(--tx)}
+/* gewählter Bereich: dunkel mit feinem Rand wie in Print & feed (Robert 06.12.2026: «Nein, überall dunkel»; die Gold-Fassung ist verworfen). Die Markierung
+   ist weiter der Knopf aus goldtropfen.js und wandert auf demselben Weg von Bereich zu Bereich; die Schrift bleibt hell. Nur der Werkzeug-Eintrag oben bleibt gold. */
+.dx-rail .dx-ur.an,.dx-rail .dx-ur.nl-da{z-index:3;color:var(--tx);background:none;box-shadow:none}
+.dx-rail .dx-ur{transition:background-color .3s,color .12s}
+.dx-rail .dx-unter>.nl-knopf{border-radius:15px;background:rgba(250,241,227,.07);box-shadow:inset 0 0 0 1px rgba(230,209,174,.32)}
+/* während des Wanderns ist die Form ein Pfad (clip-path): der Rand würde nur in Stücken an den Kanten des Rechtecks stehen, er erscheint, wenn die Markierung ankommt */
+.dx-rail .dx-unter>.nl-knopf[style*="path("]{box-shadow:none}
+.dx-rail .dx-unter--alt .dx-ur{cursor:default}
+@media (min-width:1200px){.leiste-schmal .dx-rail .dx-unter{display:none}}
+/* Seitenübergang beim Werkzeugwechsel: die gemeinsame Schicht am Tor (/tide-werkbank/werkzeuge/_schicht/wechsel.css, wechsel.js) setzt Namen, Richtung und Bewegung (Oberchat 06.12.2026).
+   Visitors hat dafür keine eigenen view-transition-Namen mehr. */
+/* ---------- To the top (Oberchat 06.12.2026, ZURUECK.md «Knöpfe liegen nie übereinander») ----------
+   Letzte Zeile der Seitenleiste, in der Schrift ihrer Einträge (wie der Fussblock), Pfeil nach oben; erscheint ab 400 px gescrollt (registre.js › zoKnoepfe). */
+.dx-rail .dx-hoch{display:flex;align-items:center;gap:12px;width:100%;margin-top:auto;padding:10px;border:0;border-radius:13px;background:none;color:var(--tx2);font:inherit;text-align:left;cursor:pointer;position:relative;white-space:nowrap;transition:background-color .3s}
+.dx-rail .dx-hoch[hidden]{display:none}
+.dx-rail .dx-hoch:hover{background:rgba(250,241,227,.06)}
+.dx-rail .dx-hoch:focus-visible{outline:1px solid var(--gold1);outline-offset:2px}
+.dx-rail .dx-hoch b{display:block;font-weight:500;font-size:14px;color:var(--tx)}
+.dx-rail .dx-hoch .dx-ico{color:var(--gold1)}
+@media (min-width:1200px){
+  .leiste-schmal .dx-rail .dx-hoch{justify-content:center;padding:12px 0}
+  .leiste-schmal .dx-rail .dx-hoch>span{display:none}
+}
+/* Nachprüfung 08.12.2026, reception-N7 (alle-119): seit die Leiste seitlich nicht mehr schiebt, schnitt sie das Namensschild des Einklapp-Knopfs ab.
+   Beim Zeigen steht das Schild fest im Fenster an seiner gewohnten Stelle neben dem Knopf; es ragt so nicht in die Leiste und macht sie nicht breiter. */
+html.leiste-schmal .dx-rail .dx-klapp:is(:hover,:focus-visible)::after{position:fixed;inset:auto;justify-self:start;align-self:start;margin:15px 0 0 66px;transform:translateY(-50%)}

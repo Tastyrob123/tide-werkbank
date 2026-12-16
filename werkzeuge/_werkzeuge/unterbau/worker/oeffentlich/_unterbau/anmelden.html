@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head><script src="/tide-werkbank/werkzeuge/_schicht/wechsel.js?v=1797358180"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Anmeldung · TIDE</title>
+<script src="/_unterbau/ts-sicher.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_schicht/sprache.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_haus/demo/demo.js?v=1797358180"></script>
+<style>
+  :root { --grund: #f6efe4; --tinte: #201e15; --linie: #cfc5b6; --rot: #96782c; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--grund); color: var(--tinte); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { min-height: 100%; display: grid; place-items: center; padding: 24px; }
+  form { width: min(420px, 100%); background: #ffffff; border: 1px solid var(--linie); border-radius: 14px; padding: 32px 28px; }
+  h1 { margin: 0 0 6px; font-size: 26px; font-weight: 650; }
+  p { margin: 0 0 22px; color: #5a574e; font-size: 15px; }
+  label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  input { width: 100%; font: inherit; padding: 12px 14px; border: 1px solid var(--linie); border-radius: 10px; background: #ffffff; }
+  input:focus { outline: 2px solid var(--tinte); outline-offset: 1px; }
+  button { margin-top: 18px; width: 100%; font: inherit; font-weight: 600; padding: 12px; border: 0; border-radius: 10px; background: var(--tinte); color: #ffffff; cursor: pointer; }
+  button[disabled] { opacity: .6; cursor: wait; }
+  #meldung { min-height: 22px; margin: 14px 0 0; color: var(--rot); font-size: 15px; }
+</style>
+<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_schicht/wechsel.css?v=1797358180"></head>
+<body>
+<main>
+  <form id="f" autocomplete="on">
+    <h1>TIDE</h1>
+    <p>Werkzeuge des Hauses. Bitte melden Sie sich an.</p>
+    <label for="pw">Passwort</label>
+    <input id="pw" name="password" type="password" autocomplete="current-password" required maxlength="200" autofocus>
+    <button id="los" type="submit">Anmelden</button>
+    <div id="meldung" role="alert"></div>
+  </form>
+</main>
+<script>
+(function () {
+  var f = document.getElementById('f'), pw = document.getElementById('pw'), los = document.getElementById('los'), meldung = document.getElementById('meldung');
+  function weiter() {
+    var w = new URLSearchParams(location.search).get('weiter') || '/tide-werkbank/werkzeuge/_werkzeuge/maison/';
+    return /^\/(?!\/)[^\\]*$/.test(w) ? w : '/tide-werkbank/werkzeuge/_werkzeuge/maison/';   // nur Wege dieser Adresse
+  }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    los.disabled = true; meldung.textContent = '';
+    fetch('/_unterbau/api/anmelden', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ passwort: pw.value }), credentials: 'same-origin' })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { r: r, d: d }; }); })
+      .then(function (x) {
+        if (x.r.ok) {
+          try { localStorage.setItem('catgun-nicht-zaehlen', '1'); } catch (e) {}   // dieses Gerät gehört zum Haus: das Besucherbuch zählt seine Besuche der Website nicht
+          location.replace(weiter()); return;
+        }
+        /* Meldungen auf Deutsch nach der Antwort des Worker (anmeldung.js: 401 falsches Passwort, 429 gesperrt mit Retry-After) */
+        var min = Math.max(1, Math.ceil(Number(x.r.headers.get('Retry-After') || 60) / 60));
+        meldung.textContent = x.r.status === 401 ? 'Das Passwort stimmt nicht.'
+          : x.r.status === 429 ? 'Zu viele falsche Versuche. Versuchen Sie es in ' + min + (min === 1 ? ' Minute' : ' Minuten') + ' noch einmal.'
+          : 'Die Anmeldung hat nicht geklappt. Versuchen Sie es noch einmal.';
+        los.disabled = false; pw.select();
+      })
+      .catch(function () { meldung.textContent = 'Keine Verbindung. Versuchen Sie es noch einmal, wenn das Netz wieder da ist.'; los.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

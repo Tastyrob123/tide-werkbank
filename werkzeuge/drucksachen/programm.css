@@ -1,0 +1,37 @@
+/* Drucksachen · TIDE (13.12.2026). Aufbau wie die Drucksachen-Seiten von KINILAW, Kleid der TIDE-Zentrale (F4 «Olive und Stein»):
+   Kalk #F7EEE0 Grund, Kiefer #25210F Schrift und Knopf, Stein #D9C7B0 Karton, Titel Marcellus (ein Schnitt), Lauftext Jost.
+   Die Schriftdateien des Kleids tragen alte Namen (werk/kleid_tide.py): Gloock.woff2 = Marcellus, InstrumentSans = Jost. */
+@font-face{font-family:'Marcellus';src:url(/tide-werkbank/werkzeuge/assets/schrift/Gloock.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Jost';src:url(/tide-werkbank/werkzeuge/assets/schrift/InstrumentSans-normal-400_600.woff2) format('woff2');font-weight:400 600;font-display:swap;size-adjust:106%}
+:root{--kiefer:#25210f;--kalk:#f7eee0;--karton:#e6d8c4;--linie:rgba(37,33,15,.18);--tief:#efe3d1;--olive:#63512f;--muster:url(/tide-werkbank/werkzeuge/assets/oberflaeche/kleid/tapete-hell.svg)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kalk);color:var(--kiefer);font:400 17px/1.5 'Jost',system-ui,sans-serif;font-synthesis:none;font-kerning:normal;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.leiste{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1280px;margin:0 auto;padding:18px 40px;border-bottom:1px solid var(--linie)}
+.leiste .logo{height:46px;width:auto;display:block}
+.leiste a.zur{font:500 14px/1 'Jost';letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.auftakt{max-width:1280px;margin:0 auto;padding:80px 40px 40px;text-align:center}
+.auftakt h1{font:400 clamp(44px,8vw,112px)/1 'Marcellus',serif;margin:0 auto 24px;max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
+.auftakt p{font-size:20px;max-width:640px;margin:0 auto;text-wrap:balance;color:var(--olive)}
+.gruppe{max-width:1280px;margin:0 auto;padding:48px 40px 8px}
+.stueck{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:52px;align-items:center;margin:0 0 64px}
+.karton{background-color:var(--karton);background-image:var(--muster);background-size:46px 46px;border-radius:10px;padding:7% 6%;display:flex;justify-content:center;align-items:center;gap:5%;min-width:0}
+.karton img{width:auto;max-width:100%;max-height:460px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(37,33,15,.18))}
+.karton--2 img{max-width:47.5%}
+.text h3{font:400 clamp(28px,2.4vw,38px)/1.1 'Marcellus',serif;margin:0 0 10px}
+.text .mass{margin:0 0 22px;font:500 13px/1.4 'Jost';letter-spacing:.12em;text-transform:uppercase;color:var(--olive)}
+.knopf{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:var(--kiefer);color:var(--kalk);border-radius:999px;padding:13px 18px;font:500 15px/1 'Jost';transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.knopf svg{width:16px;height:16px}
+.knopf:hover{transform:translateY(-1px)}
+.wege{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:14px}   /* Spalten = Zahl der Wege, nie eine halbe Reihe */
+.weg{display:flex;flex-direction:column;gap:14px;padding:18px 20px 20px;border-radius:10px;background:var(--tief);text-decoration:none;font:400 21px/1.2 'Marcellus',serif}
+.weg[aria-current=page]{box-shadow:inset 0 0 0 1px var(--kiefer)}
+.weg img{width:100%;height:clamp(140px,17vw,230px);object-fit:contain}
+.weiter{max-width:1280px;margin:24px auto 72px;padding:0 40px}
+@media (max-width:900px){.stueck{grid-template-columns:1fr;gap:26px;margin-bottom:56px}.wege{grid-template-columns:repeat(2,minmax(0,1fr))}.wege--ungerade{grid-template-columns:1fr}}
+[data-auftritt]{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform 1.2s cubic-bezier(.16,1,.3,1)}
+[data-auftritt="sichtbar"]{opacity:1;transform:none}
+@media (max-width:600px){.leiste,.weiter,.auftakt,.gruppe{padding-right:16px;padding-left:16px}.auftakt{padding-top:48px}.auftakt p{font-size:18px}.leiste .logo{height:38px}.wege{grid-template-columns:1fr}.text h3{font-size:28px}}
+@media (prefers-reduced-motion:reduce){[data-auftritt]{opacity:1;transform:none;transition:none}}

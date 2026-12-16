@@ -1,0 +1,55 @@
+/* Schweben, Pulsieren, Zoom für die Werkzeuge (Gefühl der Carlton-Seiten, wie in Le Registre). Gehört zu schweben.js.
+   Jedes Blatt trägt data-sw. Wo der Browser Scroll-Zeitachsen kann, wird es am Scrollen aus der Tiefe hochgeführt (sw-zug, gebunden an den Einzug
+   entry 0% bis 100%, nichts bleibt am Seitenende hängen); im Bild (.sw-da) federt es zusätzlich nach der Uhr in seine Grösse (sw-puls).
+   Viele gleiche Zeilen (data-sw="z") blenden nur sanft ein. Nur translate, scale, opacity. Muss nach studio.css geladen werden. */
+:root{--sw-feder:cubic-bezier(.3,1.26,.4,1)}
+@keyframes sw-zug{from{translate:0 var(--weg,100px)}}
+@keyframes sw-puls{from{scale:var(--kl,.93)}}
+@keyframes sw-zoom{from{scale:1.05}}
+[data-sw]{--weg:clamp(60px,7vw,110px)}
+h2[data-sw],[data-sw="k"]{--weg:clamp(30px,3.2vw,48px);--kl:.97}
+/* Nach der Uhr, nicht am Scrollen (Robert 16.10.2026): sobald ein Blatt auftaucht, schwebt es in 1,5 s mit leichter Feder an seinen Platz, immer deckend */
+/* Rezeptur der Carlton-Landingpage (Robert 16.10.2026: «hochgeschwebt mit diesem Reinzoomen, leicht federnd, das will ich haben»):
+   Blatt aus clamp(80px,9vw,140px) Tiefe und 93 %, 2,7 s Feder (.28,1.42,.42,1), Staffel 100 ms; das Foto darin zoomt gleichzeitig von 108 % in Ruhe */
+/* Weg (Robert 05.12.2026: «wie weit unten diese Buttons sind … viel zu weit», Oberchat 06.12.2026: Effekte deutlich, Tafeln 32–48 px): jedes Stück startet 40 px
+   unter seinem Platz (Überschriften 32 px) bei 94 %, unsichtbar, und blendet beim Steigen ein; der Platz steht von Anfang an fest. Die Reihenfolge läuft von oben
+   nach unten, ein späteres Stück ist unsichtbar, solange ein früheres steigt, darum liegt nichts sichtbar über einem anderen. Foto darin zoomt von 110 %. */
+/* TEMPO.md (06.12.2026): Karten und Kacheln 48 px, .94, 1,3 s, Kurve (.16,1,.3,1), Staffel 110 ms (bis 800 ms); Kacheln zusätzlich unscharf (8 px) in den ersten 60 %
+   (.sw-u, höchstens 8 zugleich, schweben.js); Fotos zoomen von 1,15 in 1,8 s, ohne Aufdecken; Zeilen 1 s; Überschriften 1,4 s */
+@keyframes sw-feder{from{translate:0 calc(var(--sw-dir,1) * var(--sw-weg,48px));scale:var(--sw-kl,.94);opacity:0}}
+@keyframes sw-feder-u{0%{translate:0 calc(var(--sw-dir,1) * var(--sw-weg,48px));scale:var(--sw-kl,.94);opacity:0;filter:blur(8px)}60%{filter:blur(0)}100%{filter:none}}
+@keyframes sw-bild{from{scale:1.05}}
+[data-sw]:not(.sw-da){translate:0 calc(var(--sw-dir,1) * var(--sw-weg,48px));scale:var(--sw-kl,.94);opacity:0}
+h2[data-sw],[data-sw="k"]{--sw-weg:32px;--sw-kl:.97}
+/* Robert 05.12.2026 («schneller und eleganter … die Effekte nicht verlieren»): Weg, Zoom und Reihenfolge wie bisher, nur kürzer und ohne langes Nachfedern:
+   Blatt 0,8 s, Foto darin 0,9 s, Staffel 50 ms. Beim Bereichswechsel kommen die Blätter aus der Richtung des Klicks (--sw-dir, reception.js abflug). */
+[data-sw].sw-da{animation:sw-feder 1.3s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--sw-vor,0ms) + var(--i,0) * 110ms)}
+[data-sw].sw-da.sw-u{animation-name:sw-feder-u}
+h2[data-sw].sw-da{animation-duration:1.4s}
+[data-sw].sw-da img{animation:sw-bild .9s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--sw-vor,0ms) + var(--i,0) * 110ms)}
+/* Zahlen zoomen aus einer Vergrösserung herein; schmale Box, damit nichts seitlich überläuft */
+[data-swz]{width:fit-content;max-width:100%;transform-origin:0 70%}
+[data-swz].sw-da{animation:sw-zoom .8s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--sw-vor,0ms) + var(--i,0) * 110ms + 80ms)}
+/* Viele gleiche Zeilen: nur sanft einblenden, kein Weg, keine Feder */
+/* :not(.sw-da) dazu (PRUEFUNG.md zweite Runde, Hinweis Inbox): sonst gewinnt «[data-sw]:not(.sw-da)» mit 130 px Weg; in einer Spalte mit eigenem Scrollen
+   (.re-spalte) rutscht die Zeile damit aus dem Bild, der Beobachter meldet sie nie, und sie bleibt unsichtbar unter dem Tagestitel stehen */
+[data-sw="z"],[data-sw="z"]:not(.sw-da),[data-sw="z"].sw-da{animation:none;translate:none;--weg:0px}
+[data-sw="z"]{--sw-kl:.985;scale:.985;transition:opacity 1s cubic-bezier(.16,1,.3,1),scale 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--sw-vor,0ms) + var(--i,0) * 110ms)}
+[data-sw="z"].sw-da{opacity:1;scale:1}
+/* Später dazugekommene Teile (Eingabe, Neuzeichnen): sofort ruhig an ihrem Platz */
+.sw-ruhig,.sw-ruhig.sw-da{animation:none!important;transition:none!important;translate:none!important;scale:none!important;opacity:1!important}
+@media (prefers-reduced-motion:reduce){[data-sw] img,[data-sw].sw-da img{animation:none!important;scale:none!important}   /* auch das Foto im Blatt zoomt dann nicht (Bewegungs-Tor 30.10.2026) */
+  [data-sw],[data-swz]{animation:none!important;transition:none!important;translate:none!important;scale:none!important;opacity:1!important}}
+
+/* zurück auf den Anfang (Wiederkehr): Zeilen ohne Übergang zurück, damit sie beim nächsten Eintritt wieder einblenden */
+[data-sw="z"]:not(.sw-da){transition:none}
+
+/* Fotos ab dem ersten Bild voll da (Oberchat 06.12.2026, Robert: «Die Bilder … erscheinen aus dem Nichts, überblenden sich»): Ein Stück mit Foto (.sw-foto,
+   schweben.js) steht im Wartestand deckend da und kommt mit Weg, Grösse, Unschärfe, Dauer und Staffel wie bisher an seinen Platz; das Foto darin zoomt wie bisher.
+   Nur das Einblenden aus Deckkraft 0 fällt für Stücke mit Foto weg. Gestartet wird es, sobald es ins Bild ragt (wiederkehr.js «sofort»). */
+@keyframes sw-feder-f{from{translate:0 calc(var(--sw-dir,1) * var(--sw-weg,48px));scale:var(--sw-kl,.94)}}
+@keyframes sw-feder-fu{0%{translate:0 calc(var(--sw-dir,1) * var(--sw-weg,48px));scale:var(--sw-kl,.94);filter:blur(8px)}60%{filter:blur(0)}100%{filter:none}}
+[data-sw].sw-foto:not(.sw-da){opacity:1}
+[data-sw].sw-foto.sw-da{animation-name:sw-feder-f}
+[data-sw].sw-foto.sw-da.sw-u{animation-name:sw-feder-fu}
+[data-sw="z"].sw-foto,[data-sw="z"].sw-foto:not(.sw-da){opacity:1}

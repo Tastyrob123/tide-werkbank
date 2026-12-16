@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head><script src="/tide-werkbank/werkzeuge/_schicht/wechsel.js?v=1797358180"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Musterseite · TIDE</title><meta name="robots" content="noindex, nofollow">
+<!-- Musterseite des Pakets: jeder Baustein einmal, im Kleid des Hauses. Im Haus unter /tide-werkbank/werkzeuge/_werkzeuge/oberflaeche/muster.html?haus=catgun (/tide-werkbank/werkzeuge/assets/oberflaeche/muster.html leitet dorthin).
+     So wird auch jedes Werkzeug eingebunden: 1. kleid/<haus>.js  2. grund.css  3. rahmen-<inseln|buehne>.css  4. kleid/<haus>.css  5. oberflaeche.js -->
+<script src="/tide-werkbank/werkzeuge/_schicht/ts-sicher.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_haus/demo/demo.js?v=1797358180"></script>
+<script src="/tide-werkbank/werkzeuge/_schicht/sprache.js?v=1797358180"></script>
+<script src="kleid/catgun.js?v=1797358180"></script>
+<link rel="stylesheet" href="grund.css?v=1797358180">
+<link rel="stylesheet" href="rahmen-buehne.css?v=1797358180">
+<link rel="stylesheet" href="kleid/catgun.css?v=1797358180">
+<style>@media (max-width:600px){#kopf .wo-marke-w b{white-space:normal;overflow-wrap:anywhere}}</style>
+<script src="oberflaeche.js?v=1797358180"></script>
+<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_schicht/wechsel.css?v=1797358180"></head>
+<body class="wo-app">
+<header class="wo-kopf" id="kopf"></header>
+<nav class="wo-rand" id="rand" aria-label="Abschnitte"></nav>
+<main class="wo-raum" id="raum"></main>
+<footer class="wo-leiste" id="leiste"></footer>
+<script>
+(function () {
+  var H = WO.haus, n = 0;
+  /* Jede Zeile ein eigenes Foto der Website (oberflaeche_pruefen.js Punkt 5), nie sechsmal dasselbe */
+  var fotos = ['b08', 'b11', 'b14', 'b17', 'b20', 'b26', 'b29', 'b32', 'b19', 'b24'].map(function (k) { return '/tide-werkbank/werkzeuge/assets/bild/' + k + '-800.webp'; });
+  var fo = function () { return fotos[n++ % fotos.length]; };
+  document.getElementById('kopf').innerHTML = WO.kopf({ werkzeug: 'website', unter: 'Website', titel: 'Musterseite', stand: 'Bausteine', pruefung: '#', anleitung: H.guides.adresse, website: '/website/' });
+  document.getElementById('rand').innerHTML = WO.rand([
+    { eintraege: [{ text: 'Übersicht', an: true, href: '#' }] },
+    { titel: 'Gruppe', eintraege: [{ text: 'Eintrag', href: '#' }, { text: 'Eintrag mit Zahl', zahl: 3, href: '#' }, { text: 'Weiterer Eintrag', href: '#' }] },
+    { titel: 'Für alle Seiten', eintraege: [{ text: 'Hausangaben', href: '#' }, { text: 'Öffnungszeiten und Preise', href: '#' }] }
+  ], { website: '/website/', anleitung: H.guides.adresse, pruefung: '#' });
+  document.getElementById('leiste').innerHTML = WO.leiste({ titel: 'Entwurf mit einer Änderung', satz: 'Lokal gespeichert.', entwurf: true,
+    knoepfe: WO.knopf('Vorher/Nachher', 'auge', 'glas', { klein: true }) + WO.knopf('Speichern', 'haken', 'glas', { klein: true }) + WO.knopf('Veröffentlichen', 'hoch', 'gold', { klein: true }) });
+  var kachel = function (t, s, z) { return '<a class="wo-ag" href="#"><span class="wo-ag__b"><img src="' + fo() + '" alt=""></span><span class="wo-ag__t"><i class="wo-ag__z">' + WO.ic(z) + '</i><b>' + t + '</b><span>' + s + '</span></span></a>'; };
+  var bereich = function (t, n, s) { return '<a class="wo-bk" href="#"><span class="wo-bk__b"><img src="' + fo() + '" alt=""></span><span class="wo-bk__t"><b>' + t + '</b><small>' + n + '</small><span>' + s + '</span></span><i class="wo-bk__p">' + WO.ic('pfeil') + '</i></a>'; };
+  var an = function (n, d, st, neu) { return '<a class="wo-an' + (neu ? ' wo-an--neu' : '') + '" href="#"><span class="wo-an__b"><img src="' + fo() + '" alt=""></span><span class="wo-an__t"><span class="wo-an__k"><i class="wo-sp">DE</i>Tisch · 2 Personen</span><b>' + n + '</b><small>' + d + '</small></span><span class="wo-an__st"><em>' + st + '</em><small>Vor einem Tag</small></span></a>'; };
+  document.getElementById('raum').innerHTML =
+    WO.startbild({ werkzeug: 'website', zier: H.leistennamen.bureau + ' · ' + H.name + ', ' + H.ort, h1: '<span>Guten Tag.</span> <em>' + H.leistennamen.bureau + '</em>', satz: 'Kopf mit Begrüssung, Werkzeugbeschreibung und Link zur Anleitung.',
+      knoepfe: WO.knopf('Anleitungen', 'buch', 'gold', { href: H.guides.adresse }) })
+    + '<div class="wo-lage"><div class="wo-lg"><i class="wo-lg__z">' + WO.ic('stift') + '</i><span class="wo-mk">Leer</span><b>Keine offenen Einträge</b><p>Hier erscheinen gespeicherte Einträge.</p></div>'
+    + '<div class="wo-lg"><i class="wo-lg__z">' + WO.ic('welt') + '</i><span class="wo-mk">Status</span><b>Aktueller Stand</b><p>Stand der Website.</p><a class="wo-lk" href="#">Öffnen</a></div>'
+    + '<div class="wo-lg"><i class="wo-lg__z">' + WO.ic('karte') + '</i><span class="wo-mk">Status</span><b>Drei Karten</b><p>Am Handy stehen die Karten untereinander.</p><a class="wo-lk" href="#">Öffnen</a></div></div>'
+    + '<h2 class="wo-zw">Kacheln <em>mit Foto</em></h2><div class="wo-aufg">' + kachel('Text ändern', 'Auf der Seite bearbeiten.', 'stift') + kachel('Foto ersetzen', 'Auf der Seite bearbeiten.', 'foto') + kachel('Hinweis für Gäste', 'Auf der Seite bearbeiten.', 'glocke') + kachel('Telefon oder E-Mail', 'Auf der Seite bearbeiten.', 'tel') + '</div>'
+    + '<h2 class="wo-zw">Abschnitte <em>als Liste</em></h2><div class="wo-ber">' + bereich('Startseite', '1 Seite', 'Beispiel für einen Abschnitt.') + bereich('Restaurants', '1 Seite', 'Beispiel für einen Abschnitt.') + bereich('Anreise', '1 Seite', 'Beispiel für einen Abschnitt.') + '</div>'
+    + '<h2 class="wo-zw">Liste, Filter <em>und Detail</em></h2><div class="wo-eing"><div class="wo-eing__leiste"><div class="wo-seg" role="group"><button type="button" aria-pressed="true">Alle <b>3</b></button><button type="button" aria-pressed="false">Offen <b>2</b></button><button type="button" aria-pressed="false">Erledigt <b>1</b></button></div>'
+    + '<label class="wo-such">' + WO.ic('suche') + '<input type="search" placeholder="Suchen"></label><span class="wo-hinw">Beispiele</span></div>'
+    + '<div class="wo-eing__liste">' + an('Beispielanfrage', '14.–17. November', 'Neu', true) + an('Zweite Anfrage', 'Samstag, 19.30 Uhr', 'Offen') + an('Dritte Anfrage', '3. und 4. März', 'Erledigt') + '</div>'
+    + '<article class="wo-det"><header class="wo-det__kopf"><span class="wo-mk">Tisch · Beispiel</span><h3>Beispielanfrage</h3><dl class="wo-det__daten"><div><dt>Zeitraum</dt><dd>14.–17. November</dd></div><div><dt>Personen</dt><dd>2</dd></div></dl></header>'
+    + '<div class="wo-det__brief"><div class="wo-brief"><div class="wo-brief__kopf">' + WO.zeichen() + '<b>' + H.voll + '</b><span>Briefbogen</span></div><div class="wo-brief__text"><p>Guten Tag</p><p>Ein Brief mit <mark class="wo-lu">markierter Textstelle</mark>.</p></div></div>'
+    + '<div class="wo-det__kn">' + WO.knopf('Als PDF speichern', 'pdf', 'dunkel') + WO.knopf('Text kopieren', 'kopie', 'hell') + '</div></div></article></div>'
+    + '<h2 class="wo-zw">Felder <em>und Auswahl</em></h2><div class="wo-fe"><div class="wo-fe__kopf"><span class="wo-mk">Eintrag ändern</span><b>Beispiel</b></div><div class="wo-fe__reihe"><label class="wo-feld"><span>Name</span><input value="Beispiel"></label><label class="wo-feld"><span>Zusatz</span><input value=""></label></div>'
+    + '<div class="wo-fe__reihe wo-fe__reihe--u"><div class="wo-feld"><span>Art</span><div class="wo-wahl" role="group"><button type="button" aria-pressed="false">Eins</button><button type="button" aria-pressed="true">Zwei</button><button type="button" aria-pressed="false">Drei</button></div></div><div class="wo-fe__kn">' + WO.knopf('Abbrechen', 'x', 'hell', { klein: true }) + WO.knopf('Übernehmen', 'haken', 'dunkel', { klein: true }) + '</div></div></div>'
+    + '<div class="wo-quittung" role="status"><i>' + WO.ic('haken') + '</i><span><b>Gespeichert</b>Der Eintrag wurde geändert.</span><a href="#">Vorher/Nachher</a><a href="#">Rückgängig</a><button type="button" aria-label="Schliessen">' + WO.ic('x') + '</button></div>';
+  document.addEventListener('click', function (e) { var b = e.target.closest('.wo-seg button, .wo-wahl button'); if (b) b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); if (e.target.closest('a[href="#"]')) e.preventDefault(); });
+})();
+</script>
+</body></html>
