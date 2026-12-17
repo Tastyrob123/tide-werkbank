@@ -1470,3 +1470,4 @@ html.dx-zu .dx-root.dx-auf .dx-oben2:not(.dx-auf-an) .dx-rail{transform:none}
 .dx-rail .dx-r-lade:not(.dx-lade-offen){visibility:hidden;transition:height .45s cubic-bezier(.4,0,.2,1),visibility 0s .45s}
 .dx-rail .dx-r-lade.dx-lade-offen{visibility:visible;transition:height .45s cubic-bezier(.4,0,.2,1),visibility 0s}
 .dx-root .dx-lspalte:has(.dx-r-lade.dx-lade-offen) .dx-bew{flex:0 0 auto}
+.dx-root::after{position:fixed}

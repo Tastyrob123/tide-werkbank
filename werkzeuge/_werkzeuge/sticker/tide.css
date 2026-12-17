@@ -35,3 +35,19 @@ html.nl .sk-schnitt{stroke:#63512f}
 .ev-raster .wo--voll{grid-column:1/-1}
 .ev-raster .wo--voll .wo__k{aspect-ratio:16/6}
 @media (max-width:700px){.ev-raster .wo--voll .wo__k{aspect-ratio:16/9.4}}
+/* TIDE Logo in der Leiste (Robert 16.12.2026: «viel zu klein»): die Wortmarke füllt die Breite neben dem Pfeil-Knopf (164 px statt 118 px, Seitenverhältnis der TIDE-Wortmarke). Das Feld behält seine Höhe, Ortszeile und Liste bleiben stehen. */
+html body .dx-marke img[src$="/wortmarke-weiss.svg"]{width:164px!important;max-width:none!important;height:auto!important;aspect-ratio:3300/1062!important;margin-block:calc((101.47px - 52.78px) / 2)!important}
+/* Prüfpunkt 36 (16.12.2026): in «Neuer Sticker» ragten Formknöpfe und Markenelemente über die Tafel (1280: «Zeichen: das D mit der Welle», 390: «Quadratisch»).
+   Die Spalten der Tafel und die Knopfreihen dürfen schmaler werden als ihr breitester Inhalt; Bilder passen sich an, Text bricht um. */
+html body .nl-sneu>*{min-width:0}
+html body .nl-sneu .nl-formen{grid-auto-columns:minmax(0,1fr)}
+html body .nl-sneu .nl-fo{min-width:0;width:auto;max-width:100%}
+html body .nl-sneu .nl-fo span,html body .nl-sneu .nl-fo-bild{min-width:0;max-width:100%}
+html body .nl-sneu .nl-fo img{max-width:100%;height:auto}
+@media (min-width:1600px){html body .nl-sneu{grid-template-columns:minmax(0,5fr) minmax(0,3fr)}}   /* fünf Formen, drei Elemente: jede Form so breit, dass ihr Name ganz bleibt */
+@media (min-width:901px) and (max-width:1599px){html body .nl-sneu{grid-template-columns:minmax(0,1fr)}html body .nl-sneu .nl-formen{grid-auto-flow:column}}   /* darunter stehen Formen und Elemente untereinander, jede Reihe über die ganze Tafel */
+@media (max-width:900px){html body .nl-sneu .nl-formen{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+/* Schnelles Scrollen (Oberchat 17.12.2026, Regel 55): die Karten der Übersicht werden erst beim Hereinscrollen gezeichnet (content-visibility), dabei spielten
+   Format, Satz und Schild ihren Auftritt jedes Mal neu. In der Übersicht stehen sie fertig da. */
+html body :is(#startWahl, #startVorlagen, .vb__block) :is(.schild, .stueck__format, .stueck__satztext){animation:none}

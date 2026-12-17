@@ -189,6 +189,7 @@
        übereinander (Robert 05.12.2026, «Chalkboards for the room»). Bilder bleiben mit zoom scharf. */
     if (sa.querySelector('.blatt')) { if (sa.style.zoom) sa.style.zoom = ''; if (sa.style.getPropertyValue('--s') !== z) sa.style.setProperty('--s', z, 'important'); }
     else { if (sa.style.getPropertyValue('--s')) sa.style.removeProperty('--s'); if (sa.style.zoom !== z) sa.style.zoom = z; if (sa.style.getPropertyValue('--nl-z') !== z) sa.style.setProperty('--nl-z', z); }   // imprimerie-F23: «New design», «Blank page» gleichen den zoom aus (nacht.css)
+    sa.__nlZ = z;   // gemerkt für kacheln(): stimmt der Massstab nicht mehr, wird neu eingepasst (16.12.2026, aus KINILAW 20e8221)
     return true;
   }
   /* Dunkle Stücke auf dunkler Kachel (Robert 05.12.2026: «dass man die Sticker mit den ähnlich farbenen Hintergründen auch noch sehen kann»): Die Helligkeit
@@ -276,7 +277,10 @@
           if (k[j].style.getPropertyValue('--nl-span') !== span) k[j].style.setProperty('--nl-span', span);
           /* imprimerie-F24: Helligkeit und Einpassung nur neu, wenn sich Breite, Höhe der Bühne oder die Blätter der Karte geändert haben (vorher je Durchgang alle Karten) */
           var kk = k[j], sa = kk.querySelector('.stueck__satz'), sch = w + '|' + bh + '|' + (sa ? sa.children.length : 0) + '|' + kk.classList.contains('nl-frei');
-          if (kk.__nlFit === sch && kk.__nlSa === sa) continue;
+          /* Fehlerbuch 10a (Robert 16.12.2026, «Sowas darf grundsätzlich niemals passieren»): nach Editor → Übersicht ragten Stücke weit aus ihren Karten.
+             start.js baut «Last edited» neu, nimmt dem Raster kurz nl-kacheln und setzt in reihen() einen eigenen Massstab; die wiederverwendete Karte trug
+             noch __nlFit und wurde hier übersprungen. Übersprungen wird darum nur, wenn der Massstab noch der von einpassen() ist (aus KINILAW 20e8221). */
+          if (kk.__nlFit === sch && kk.__nlSa === sa && sa && sa.__nlZ === (sa.style.getPropertyValue('--s') || sa.style.zoom)) continue;
           var hellOk = dunkleStuecke(kk), passOk = einpassen(kk, w - 28, parseFloat(bh));
           if (hellOk && passOk) { kk.__nlFit = w + '|' + bh + '|' + (sa ? sa.children.length : 0) + '|' + kk.classList.contains('nl-frei'); kk.__nlSa = sa; } }
       });

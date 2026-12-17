@@ -51,7 +51,9 @@
     if (!window.__wsUnTakt) { window.__wsUnTakt = 1; window.__wsUnscharf = 0; requestAnimationFrame(function () { window.__wsUnTakt = 0; }); }
     return (window.__wsUnscharf = (window.__wsUnscharf || 0) + 1) <= 8;
   }
-  function an(el, dir) {
+  function an(el, dir, i, sofort) {
+    /* Oberchat 17.12.2026 (schnelles Scrollen): liegt beim Laden ausserhalb des Bilds, steht ruhig fertig da und spielt nicht beim Hereinscrollen */
+    if (sofort) { el._swRuhe = 0; el.classList.add('sw-da', 'sw-ruhig'); return; }
     if (el._swRuhe && performance.now() - el._swRuhe < 600) { el._swRuhe = 0; return; }
     el._swRuhe = 0;
     if (performance.now() - (window.__wsWechsel || -1e9) < 1500) dir = 1;

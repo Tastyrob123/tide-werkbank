@@ -1171,4 +1171,7 @@ body.nl .re-n__kopf{white-space:normal;flex-wrap:wrap;text-align:center;letter-s
 #leiste:empty{display:none}
 
 /* TIDE Titelgrösse (Robert 15.12.2026): ein Mass für den Haupttitel aller Werkzeuge, 100 px bei 1440, im selben Verhältnis bei anderen Breiten, nie unter 52 px (390). */
-html body .nl-held:not(.nl-held--klein) .nl-h.nl-h{font-size:max(52px, 6.9444vw)!important}
+/* «Anfragen-Postfach»: «Anfragen-» ist bei 100 px breiter als die Spalte und ragte übers Feld, darum höchstens so gross, wie es in die Spalte passt (20,8cqi). */
+html body .nl-held:not(.nl-held--klein) .nl-h.nl-h{font-size:min(max(52px, 6.9444vw), 20.8cqi)!important}
+/* TIDE Logo in der Leiste (Robert 16.12.2026: «viel zu klein»): die Wortmarke füllt die Breite neben dem Pfeil-Knopf (164 px statt 118 px, Seitenverhältnis der TIDE-Wortmarke). Das Feld behält seine Höhe, Ortszeile und Liste bleiben stehen. */
+html body .nl-marke__w img[src$="/wortmarke-weiss.svg"]{width:164px!important;max-width:none!important;height:auto!important;aspect-ratio:3300/1062!important;margin-block:calc((101.47px - 52.78px) / 2)!important}

@@ -941,3 +941,6 @@ html,body.vx{background:#1F1C0D}
 /* TIDE Titelgrösse (Robert 15.12.2026): ein Mass für den Haupttitel aller Werkzeuge, 100 px bei 1440, im selben Verhältnis bei anderen Breiten, nie unter 52 px (390). */
 /* «Besucherbuch» ist ein Wort ohne Trennung: bei 100 px wäre es breiter als die Spalte und stiesse ans Bild, darum höchstens so gross, wie es in die Spalte passt (16,4cqi). */
 body.vx .wkopf:not(.klein) .wki h2{font-size:min(max(52px, 6.9444vw), 16.4cqi)!important}
+/* Robert 16.12.2026: «bei dem Bild, ist da dieser Schatten. Das darf bei keinem so sein. In keinem Abschnitt, bei keinem Bild»: die Abdunklung neben dem
+   Kopffoto (.wkopf::after, Rechteck ab 42 % der Breite) zeichnete eine harte Kante auf die Tafel. Sie entfällt überall, am Rechner und am Handy. */
+.vx .wkopf::after{display:none!important}

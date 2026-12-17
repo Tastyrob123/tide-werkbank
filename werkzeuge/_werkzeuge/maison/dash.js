@@ -302,7 +302,7 @@ dxSpaeter(function () {
     [].slice.call(e.target.querySelectorAll('img')).forEach(function (i) { if (i.loading === 'lazy') i.loading = 'eager'; if (i.decode) i.decode().catch(function () {}); }); }); }, { rootMargin: '0px 0px 900px 0px' });
   teile.forEach(function (t) { vor.observe(t); });
   var k = document.querySelector('.dx-kulisse');
-  if (!k || !k.classList.contains('dx-zieht')) r.classList.add('dx-los');
+  r.classList.add('dx-los');
 })();
 (function () {
   'use strict';
@@ -768,6 +768,7 @@ dxSpaeter(function () {
 (function () {
   'use strict';
   var r = document.querySelector('.dx-root'), o = document.querySelector('.dx-oben2'); if (!r || !o) return;
+  return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window) || !window.Wiederkehr) return;
   var rail = o.querySelector('.dx-rail');
   if (rail) {

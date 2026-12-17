@@ -11,10 +11,267 @@
    Kriterium 34: nur translate, scale (eigene Eigenschaften, stört kein transform der Werkzeuge), nie unsichtbar: was man schon sieht, springt nie
    zurück; was unter dem Rand liegt, wartet dort deckend und nur verschoben. Was eine eigene Bewegung hat (data-sw, data-r, laufende Animation),
    bleibt unberührt. prefers-reduced-motion: nichts bewegt sich. Kein Messen von Layout, nur IntersectionObserver. */
+/* ROLLEN-ANFANG · Robert 16.12.2026 («dass die Buchstaben so hochrollen, dass die Zahlen hochrollen … dieses ganz immersive»), gleicher Block in allen Kopien
+   von bewegung.js. Beim Öffnen eines Werkzeugs, auch im ersten Bild:
+   - Haupttitel (grösster h1/h2 ab 44 px im ersten Bild): die Buchstaben rollen gestaffelt aus einer festen Maske von unten hoch, ganzer Titel unter 1 s.
+     Der echte Titel bleibt unverändert im Dokument (Grösse, Silbentrennung, Vorleser, Sprachwechsel); seine Schrift ist während der Bewegung durchsichtig,
+     darüber liegt eine Ebene mit den Buchstaben an ihren gemessenen Stellen (aria-hidden). Danach fällt die Ebene weg und der echte Titel steht da.
+     Ändert sich der Titel währenddessen (sprache.js) oder die Fenstergrösse, fällt die Ebene sofort weg.
+   - Grosse Zahlen (ab 36 px) im ersten Bild: zählen von null auf ihren Wert, Breite steht vorher fest, Format bleibt (1.404, 1,641, 2:56, 12 %).
+   Nur translate. prefers-reduced-motion: nichts. data-nur-rollen am Skript: nur dieser Teil läuft (Werkzeuge ohne die übrige Bewegung). */
+(function () {
+  'use strict';
+  if (window.__woRollen) return; window.__woRollen = true;
+  if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches || !('requestAnimationFrame' in window)) return;
+  var T0 = performance.now(), OFFEN = 4000, KURVE = 'cubic-bezier(.16,1,.3,1)';
+  var st = document.createElement('style'); st.id = 'wo-rollen';
+  st.textContent = '@keyframes wo-ro-hoch{from{translate:0 var(--wo-ro-d)}}'
+    + '[data-wo-ro="still"],[data-wo-ro="still"] :not(svg):not(svg *):not(.wo-ro *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}'
+    + '.wo-ro{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;user-select:none}'
+    + '.wo-ro>i{position:absolute;overflow:hidden;font-style:normal}'
+    + '.wo-ro>i>i{position:absolute;white-space:pre;font-style:inherit;animation:wo-ro-hoch .62s ' + KURVE + ' backwards}'
+    + '.wo-ro-z{display:inline-grid;justify-items:end;position:relative}.wo-ro-z>*{grid-area:1/1}.wo-ro-z>[aria-hidden]:first-child{visibility:hidden}'
+    + '.wo-ro-vl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}';
+  (document.head || document.documentElement).appendChild(st);
+
+  function deckend(el) {   /* zu sehen: nicht verborgen, nicht durchsichtig (das Werkzeug blendet die Seite erst ein, wenn die Bilder da sind) */
+    if (getComputedStyle(el).visibility !== 'visible') return false;
+    for (var op = 1, e = el; e && e.nodeType === 1; e = e.parentElement) { op *= +getComputedStyle(e).opacity; if (op < 0.15) return false; }
+    return true;
+  }
+  function imBild(r) { return r.width > 0 && r.height > 0 && r.top < innerHeight && r.bottom > 0 && r.left < innerWidth && r.right > 0; }
+
+  /* ---------- Haupttitel ---------- */
+  var titel = null, ebene = null, ende = 0, wache = null, runde = 0, gemalt = false, schriftWache = null;
+  function finde() {
+    var best = null, bs = 0;
+    document.querySelectorAll('h1, h2').forEach(function (h) {
+      if (h.closest('dialog, [aria-modal], [hidden], svg') || h.hasAttribute('data-wo-ro')) return;
+      var fs = parseFloat(getComputedStyle(h).fontSize); if (fs < 44 || fs <= bs) return;
+      if (!/\S/.test(h.textContent) || !imBild(h.getBoundingClientRect())) return;
+      best = h; bs = fs;
+    });
+    return best;
+  }
+  function text(el) { var t = el.textContent; return ebene && ebene.parentNode === el ? t.slice(0, t.length - ebene.textContent.length) : t; }
+  function weg() {
+    if (!titel) return;
+    if (ebene && ebene.parentNode) ebene.parentNode.removeChild(ebene);
+    ebene = null; clearTimeout(ende); if (wache) wache.disconnect(); wache = null;
+    titel.setAttribute('data-wo-ro', 'fertig');
+    if (titel._woRoPos !== undefined) titel.style.position = titel._woRoPos;
+    removeEventListener('resize', weg);
+    if (schriftWache && document.fonts && document.fonts.removeEventListener) document.fonts.removeEventListener('loadingdone', schriftWache);
+  }
+  function zeichen(el) {   /* jedes Zeichen des echten Titels mit seiner Stelle (Range), ohne Ebene und ohne Symbole */
+    var o = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), t;
+    while ((t = tw.nextNode())) {
+      var p = t.parentElement; if (!p || p.closest('svg, .wo-ro')) continue;
+      for (var i = 0; i < t.data.length; i++) {
+        var c = t.data.charAt(i); if (/\s/.test(c)) { o.push(null); continue; }
+        var r = document.createRange(); r.setStart(t, i); r.setEnd(t, i + 1);
+        var rs = r.getClientRects(); if (!rs.length) continue;
+        var q = rs[rs.length - 1]; if (c === '­') { if (q.width < 1) continue; c = '-'; }
+        o.push({ c: c, r: q, p: p, t: t, f: rs.length > 1 ? rs[0] : null });
+      }
+    }
+    return o;
+  }
+  function rolle() {
+    var el = titel;
+    el.setAttribute('data-wo-ro', 'mess');   /* Farben und Stellen der echten Schrift lesen (im selben Bild wieder durchsichtig, nichts wird dazwischen gemalt) */
+    /* eigene Bewegungen der Wörter im Titel (das Werkzeug) gleich ans Ende: gemessen wird die Ruhelage; der Titel selbst darf weiter schweben */
+    if (el.getAnimations) el.getAnimations({ subtree: true }).forEach(function (a) { if (a.effect && a.effect.target !== el) try { a.finish(); } catch (e) {} });
+    var tr = el.getBoundingClientRect(), s = el.offsetWidth ? tr.width / el.offsetWidth : 1;
+    var zs = zeichen(el), n = 0, ok = true;
+    zs.forEach(function (z) { if (z) { n++; if (/text/.test(getComputedStyle(z.p).backgroundClip || getComputedStyle(z.p).webkitBackgroundClip || '')) ok = false; } });
+    if (!n || n > 80 || !ok || !(s > 0.2)) { el.setAttribute('data-wo-ro', 'fertig'); return; }
+    if (getComputedStyle(el).position === 'static') { el._woRoPos = el.style.position; el.style.position = 'relative'; }
+    var bx = el.clientLeft, by = el.clientTop;
+    ebene = document.createElement('span'); ebene.className = 'wo-ro'; ebene.setAttribute('aria-hidden', 'true');
+    var schritt = n > 1 ? Math.min(42, 300 / (n - 1)) : 0, k = 0, stile = new Map(), vor = null;
+    function stil(p) {
+      if (stile.has(p)) return stile.get(p);
+      var cs = getComputedStyle(p), v = {
+        fontFamily: cs.fontFamily, fontSize: cs.fontSize, fontWeight: cs.fontWeight, fontStyle: cs.fontStyle, fontStretch: cs.fontStretch,
+        fontVariationSettings: cs.fontVariationSettings, fontFeatureSettings: cs.fontFeatureSettings, fontKerning: cs.fontKerning,
+        textTransform: cs.textTransform, color: cs.webkitTextFillColor && cs.webkitTextFillColor !== cs.color && !/rgba\(0, 0, 0, 0\)|transparent/.test(cs.webkitTextFillColor) ? cs.webkitTextFillColor : cs.color,
+        textShadow: cs.textShadow, fs: parseFloat(cs.fontSize)
+      };
+      stile.set(p, v); return v;
+    }
+    /* Schatten wie im echten Titel: alle Schatten liegen unter allen Buchstaben (eigene Reihe darunter, gleiche Masken und gleiche Bewegung).
+       Die Maske schneidet nur unten (dort kommen die Buchstaben herauf); oben und seitlich lässt sie Platz für Schatten und Überhänge. */
+    var schatten = [];
+    function weite(ts) {   /* wie weit der Schatten über den Buchstaben reicht (px) */
+      if (!ts || ts === 'none') return 0;
+      return ts.replace(/rgba?\([^)]*\)|#[0-9a-f]+|[a-z-]+\(/gi, ' ').split(',').reduce(function (mx, t) {
+        var n = (t.match(/-?[\d.]+px/g) || []).map(parseFloat); return Math.max(mx, Math.max(Math.abs(n[0] || 0), Math.abs(n[1] || 0)) + (n[2] || 0));
+      }, 0);
+    }
+    function setze(c, r, p, i) {
+      var v = stil(p), h = r.height / s, w = r.width / s, ext = Math.min(weite(v.textShadow), v.fs * 0.6);
+      var seit = Math.max(v.fs * 0.3, ext), unten = Math.max(v.fs * 0.14, ext);
+      var x = (r.left - tr.left) / s - bx, y = (r.top - tr.top) / s - by;
+      function eins(sch) {
+        var m = document.createElement('i'), b = document.createElement('i');
+        m.style.cssText = 'left:' + (x - seit) + 'px;top:' + (y - seit) + 'px;width:' + (w + 2 * seit) + 'px;height:' + (h + seit + unten) + 'px';
+        b.textContent = c;
+        b.style.cssText = 'left:' + seit + 'px;top:' + seit + 'px;line-height:' + h + 'px;--wo-ro-d:' + (h + unten + ext + 1) + 'px;animation-delay:' + Math.round(i * schritt) + 'ms;letter-spacing:0'
+          + ';font-family:' + v.fontFamily + ';font-size:' + v.fontSize + ';font-weight:' + v.fontWeight + ';font-style:' + v.fontStyle + ';font-stretch:' + v.fontStretch
+          + ';font-variation-settings:' + v.fontVariationSettings + ';font-feature-settings:' + v.fontFeatureSettings + ';font-kerning:' + v.fontKerning
+          + ';text-transform:' + v.textTransform + ';text-shadow:' + (sch ? v.textShadow : 'none');
+        var f = sch ? 'transparent' : v.color;
+        b.style.setProperty('color', f, 'important'); b.style.setProperty('-webkit-text-fill-color', f, 'important');
+        m.appendChild(b); return m;
+      }
+      if (ext) schatten.push(eins(true));
+      ebene.appendChild(eins(false));
+    }
+    zs.forEach(function (z) {
+      if (!z) { vor = null; return; }
+      /* Silbentrennung: steht das nächste Zeichen desselben Worts eine Zeile tiefer, kommt der Trennstrich an das Zeilenende */
+      if (vor && vor.t === z.t && z.r.top > vor.r.top + vor.r.height / 2 && vor.c !== '-') setze('-', { left: vor.r.right, top: vor.r.top, width: stil(vor.p).fs * 0.34, height: vor.r.height }, vor.p, k);
+      if (z.f) setze(z.c, z.f, z.p, k);
+      setze(z.c, z.r, z.p, k++); vor = z;
+    });
+    schatten.reverse().forEach(function (m) { ebene.insertBefore(m, ebene.firstChild); });
+    el.appendChild(ebene);
+    el.setAttribute('data-wo-ro', 'still');
+    /* kam die Titelschrift doch noch nach und stehen die Buchstaben dadurch anders: der echte Titel steht da */
+    var z0 = zs.filter(Boolean), a0 = z0[0], b0 = z0[z0.length - 1];
+    schriftWache = function () {
+      if (!ebene) return;
+      var neu = zeichen(el).filter(Boolean), t2 = el.getBoundingClientRect(), s2 = el.offsetWidth ? t2.width / el.offsetWidth : 1;
+      if (neu.length !== z0.length) { weg(); return; }
+      var d = Math.max(Math.abs((neu[0].r.left - t2.left) / s2 - (a0.r.left - tr.left) / s), Math.abs((neu[neu.length - 1].r.right - t2.left) / s2 - (b0.r.right - tr.left) / s));
+      if (d > 1.5) weg();
+    };
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', schriftWache);
+    /* teilt das Werkzeug den Titel erst jetzt in Wörter und lässt sie schweben (Control panel), stehen sie unter der Ebene gleich in Ruhelage */
+    (function ruhe() {
+      if (!ebene || !el.getAnimations) return;
+      el.getAnimations({ subtree: true }).forEach(function (a) { var t = a.effect && a.effect.target; if (t && t !== el && !(t.closest && t.closest('.wo-ro'))) try { a.finish(); } catch (e) {} });
+      requestAnimationFrame(ruhe);
+    })();
+    var soll = text(el);
+    wache = new MutationObserver(function () { if (text(el) !== soll) weg(); });
+    wache.observe(el, { childList: true, characterData: true, subtree: true });
+    addEventListener('resize', weg);
+    ende = setTimeout(weg, Math.round((k - 1) * schritt) + 680);
+  }
+  /* bis der Titel zu sehen ist: Schrift durchsichtig, dann im selben Bild rollen; spätestens nach 5 s ohne Rollen frei */
+  function warte() {
+    if (!titel.isConnected) { titel = null; return; }
+    if (deckend(titel) && (schriftDa(titel) || performance.now() - T0 > 1500)) { rolle(); return; }
+    if (performance.now() - T0 > 5000) { titel.setAttribute('data-wo-ro', 'fertig'); return; }
+    requestAnimationFrame(warte);
+  }
+  function schriftDa(el) {   /* die Titelschrift ist geladen (sonst stimmen die gemessenen Stellen nach dem Laden nicht mehr) */
+    if (!document.fonts || !document.fonts.forEach) return true;
+    var cs = getComputedStyle(el);
+    /* nur die erste Schrift der Liste (Ersatzschriften laden nie); ist eine ihrer Fassungen geladen, steht der Titel richtig. Ohne eigene Fassung: Systemschrift, gleich da */
+    var fam = cs.fontFamily.split(',')[0].replace(/["']/g, '').trim(), da = false, eigene = false;
+    try { document.fonts.forEach(function (f) { if (f.family.replace(/["']/g, '').trim() === fam) { eigene = true; if (f.status === 'loaded') da = true; } }); } catch (e) { return true; }
+    return da || !eigene;
+  }
+  function suche() {
+    if (titel) return;
+    var h = finde();
+    if (h) {
+      /* schon gemalt und zu sehen, bevor dieses Skript lief: bleibt stehen (kein Aufblitzen) */
+      if (!runde && gemalt && deckend(h)) { h.setAttribute('data-wo-ro', 'fertig'); titel = h; return; }
+      titel = h; h.setAttribute('data-wo-ro', 'still'); h.setAttribute('data-wo-bw-nie', ''); warte(); return;
+    }
+    runde++;
+    if (performance.now() - T0 < 3000) requestAnimationFrame(suche);
+  }
+  try { gemalt = performance.getEntriesByType('paint').some(function (e) { return e.name === 'first-contentful-paint'; }); } catch (e) {}
+
+  /* ---------- Grosse Zahlen ---------- */
+  var ZAHL = /^(\s*)(\d{1,3}(?:[.,’' ]\d{3})+|\d{1,7})([.,]\d{1,2})?(\s*%)?\s*$/, ZEIT = /^\s*(\d{1,2}):([0-5]\d)\s*$/;
+  var ZNIE = 'svg, input, textarea, select, button, [contenteditable], .wo-ro, .wo-ro-z, .wo-zl-z, [data-ko-zahl], [data-wo-zl-nie], dialog, [aria-modal]';
+  var warten = [], zi = 0, zplan = 0;
+  function pruefe(el) {
+    if (el.nodeType !== 1 || el.children.length || el._woRoAus || el.hasAttribute('data-wo-zahl') || el.hasAttribute('data-wo-ro-z')) return;
+    var t = el.textContent; if (!t || t.length > 14 || !/\d/.test(t)) return;
+    var m = ZAHL.exec(t), z = !m && ZEIT.exec(t); if (!m && !z) return;
+    if (m && !m[3] && /^(19|20)\d\d$/.test(m[2])) return;   /* Jahreszahl */
+    if (el.closest(ZNIE)) return;
+    if (parseFloat(getComputedStyle(el).fontSize) < 36) return;
+    el.setAttribute('data-wo-zahl', 'rollen');   /* Vorrang: die übrige Bewegung zählt sie nicht (auch nicht unsichtbar vor dem Einblenden) */
+    el._woRoText = t; warten.push(el); plan();
+  }
+  function zurueck(el) {   /* nicht im ersten Bild: zurück an die übrige Bewegung (zählt beim Scrollen, wo es sie gibt) */
+    el._woRoAus = true; el.removeAttribute('data-wo-zahl');
+    if (el.isConnected && !el.children.length) el.textContent = el.textContent;   /* meldet sich so bei ihr neu */
+  }
+  function plan() { if (!zplan) zplan = requestAnimationFrame(zaehleSichtbare); }
+  function zaehleSichtbare() {
+    zplan = 0;
+    if (performance.now() - T0 > OFFEN) { warten.forEach(zurueck); warten = []; return; }
+    warten.forEach(function (el) {
+      if (!el.isConnected || el.children.length || el.textContent !== el._woRoText) { el._woRoAus = true; return; }   /* das Werkzeug zählt selbst oder hat neu geschrieben: sein Wert gilt */
+      if (!imBild(el.getBoundingClientRect())) { zurueck(el); return; }
+      zaehle(el, zi++);   /* steht gleich auf null; zählt, sobald die Seite eingeblendet ist (nie ein Bild mit dem Endwert vorher) */
+    });
+    warten = []; zi = 0;
+  }
+  function zaehle(el, i) {
+    var roh = el.textContent, m = ZAHL.exec(roh), z = !m && ZEIT.exec(roh), ziel, form;
+    if (m) {
+      var trenn = (m[2].match(/[.,’' ]/) || [''])[0], dz = m[3] ? m[3].charAt(0) : '', dez = m[3] ? m[3].length - 1 : 0;
+      ziel = parseFloat(m[2].split(trenn || ' ').join('') + (m[3] ? '.' + m[3].slice(1) : ''));
+      var vor = m[1], nach = m[4] || '';
+      form = function (v) {
+        var t = v.toFixed(dez).split('.'), g = t[0];
+        if (trenn) g = g.replace(/\B(?=(\d{3})+(?!\d))/g, trenn);
+        return vor + g + (dez ? dz + t[1] : '') + nach;
+      };
+    } else if (z) {
+      ziel = +z[1] * 60 + +z[2];
+      form = function (v) { var s = Math.round(v); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
+    }
+    if (!(ziel > 0)) return;
+    var hut = document.createElement('span'), zw = document.createElement('span'), w = document.createElement('span');
+    hut.className = 'wo-ro-z'; zw.setAttribute('aria-hidden', 'true'); zw.textContent = roh; w.textContent = form(0); w.setAttribute('aria-hidden', 'true');
+    var vl = document.createElement('span'); vl.className = 'wo-ro-vl'; vl.textContent = roh;   /* Vorleser hören den Endwert, nicht die Zwischenwerte */
+    el.setAttribute('data-wo-ro-z', '');
+    hut.appendChild(zw); hut.appendChild(w); hut.appendChild(vl); el.textContent = ''; el.appendChild(hut); el.setAttribute('data-wo-zl-laeuft', '');
+    var t0 = 0, D = 1300;
+    (function schritt(jetzt) {
+      if (!w.isConnected) { el.removeAttribute('data-wo-zl-laeuft'); return; }   /* das Werkzeug hat neu geschrieben: sein Wert gilt */
+      if (!t0) {
+        if (deckend(el)) t0 = jetzt + i * 85;
+        else if (jetzt - T0 > OFFEN + 2000) t0 = jetzt - D;   /* nie eingeblendet: Wert stehen lassen */
+        else { requestAnimationFrame(schritt); return; }
+      }
+      var x = Math.min(1, Math.max(0, (jetzt - t0) / D));
+      if (x < 1) { w.textContent = form(ziel * (1 - Math.pow(1 - x, 4))); requestAnimationFrame(schritt); }
+      else { el.textContent = roh; el.removeAttribute('data-wo-zl-laeuft'); }
+    })(performance.now());
+  }
+  function alleZahlen(w) { if (w.nodeType !== 1) return; pruefe(w); if (w.firstElementChild) w.querySelectorAll('*').forEach(pruefe); }
+  var zbeob = new MutationObserver(function (ms) {
+    if (performance.now() - T0 > OFFEN) { zbeob.disconnect(); return; }
+    ms.forEach(function (r) {
+      var t = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+      if (!t || t.closest('[data-wo-zl-laeuft], .wo-ro')) return;
+      if (r.type === 'characterData') pruefe(t);
+      else for (var j = 0; j < r.addedNodes.length; j++) { var x = r.addedNodes[j]; if (x.nodeType === 1) alleZahlen(x); else if (x.nodeType === 3) pruefe(t); }
+    });
+  });
+
+  /* sofort, auch während die Seite noch lädt: der Titel wird im Bild vor seinem ersten Malen gefunden */
+  suche();
+  alleZahlen(document.documentElement); zbeob.observe(document.documentElement, { childList: true, characterData: true, subtree: true });
+})();
+/* ROLLEN-ENDE */
 /* Robert 05.12.2026 (Visitors): «noch zu weit weg … 30 % weniger»: alle Wege 30 % kürzer, Dauer und Kurve bleiben */
 /* Robert 05.12.2026 («Bitte stell das wieder her»): Auftritte wie im Bezugsstand 03be6975, nur kürzer: 0,75 s, Foto 0,9 s, Staffel 55 ms, Zahlen zählen in 0,85 s */
 (function () {
   'use strict';
+  if (document.currentScript && document.currentScript.hasAttribute('data-nur-rollen')) return;   /* nur der Teil oben (ROLLEN) */
   if (window.__woBewegung) return; window.__woBewegung = true;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
 
@@ -146,6 +403,7 @@
     });
   }
   function zaehle(el, i) {
+    if (el.hasAttribute('data-wo-ro-z')) return;   /* zählt schon im ersten Bild (ROLLEN) */
     var lauf = el.querySelector(':scope > .wo-zl-z > [aria-hidden]');
     var roh = lauf ? lauf.textContent : el.textContent, m = ZAHL.exec(roh); if (!m) return;
     var trenn = (m[1].match(/[.’'\u202f]/) || [''])[0], dez = m[2] ? m[2].length - 1 : 0;

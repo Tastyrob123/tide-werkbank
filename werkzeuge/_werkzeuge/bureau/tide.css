@@ -30,3 +30,5 @@ html body.dx-root .dx-wk:not(.dx-gold):active{transform:translateY(2px);box-shad
   .dx-root .dx-wkopf > .dx-tabs > .dx-tab{min-width:0;white-space:normal;text-align:center}
   .dx-root .dx-wkopf > .dx-tabs > .dx-tab:last-of-type:nth-of-type(odd){grid-column:span 2}
 }
+/* TIDE Logo in der Leiste (Robert 16.12.2026: «viel zu klein»): die Wortmarke füllt die Breite neben dem Pfeil-Knopf (164 px statt 118 px, Seitenverhältnis der TIDE-Wortmarke). Das Feld behält seine Höhe, Ortszeile und Liste bleiben stehen. */
+html body .dx-rail .dx-marke img[src$="/wortmarke-weiss.svg"]{width:164px!important;max-width:none!important;height:auto!important;aspect-ratio:3300/1062!important;margin-block:calc((101.47px - 52.78px) / 2)!important}

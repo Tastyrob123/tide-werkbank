@@ -45,6 +45,7 @@
 (function () {
   'use strict';
   var t = document.querySelector('.titel'); if (!t || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  return;   /* Titel-Ebenen stehen (Oberchat 16.12.2026, Regel 55) */
   var uhr = 0, sichtbar = true;
   var setze = function () { uhr = 0; if (sichtbar) t.style.setProperty('--sy', Math.min(window.scrollY, t.offsetHeight)); };
   addEventListener('scroll', function () { if (!uhr) uhr = requestAnimationFrame(setze); }, { passive: true });
@@ -68,10 +69,10 @@
   'use strict';
   var e = document.querySelector('.ende'); if (!e) return;
   var b = e.querySelector('.ende__buehne'); if (!b) return;
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { e.classList.toggle('laeuft', es[0].isIntersecting); }).observe(b);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { e.classList.toggle('laeuft', es[0].isIntersecting); if (es[0].isIntersecting && typeof setze === 'function') setze(); }).observe(b);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var uhr = 0;
-  var setze = function () { uhr = 0; var r = e.getBoundingClientRect(), d = r.top + r.height / 2 - innerHeight / 2; b.style.setProperty('--ey', Math.round(Math.max(-innerHeight, Math.min(innerHeight, d)))); };   /* höchstens eine Bildschirmhöhe, sonst rutschen die Ebenen weit weg */
+  var setze = function () { uhr = 0; if ('IntersectionObserver' in window && !e.classList.contains('laeuft')) return; var r = e.getBoundingClientRect(), d = r.top + r.height / 2 - innerHeight / 2; b.style.setProperty('--ey', Math.round(Math.max(-innerHeight, Math.min(innerHeight, d)))); };   /* höchstens eine Bildschirmhöhe, sonst rutschen die Ebenen weit weg */
   addEventListener('scroll', function () { if (!uhr) uhr = requestAnimationFrame(setze); }, { passive: true });
   setze();
 })();
@@ -144,6 +145,7 @@
   'use strict';
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
+  return;   /* einmal, dann steht er (Oberchat 16.12.2026) */
   var KL = ['da', 'st-da', 'ko-da', 'frei'];
   var els = $$('main [data-r], main [data-g], .her__st, .ko, .fenster__t').filter(function (el) { return !el.closest('.titel'); });
   var zahlen = function (el) { return $$('[data-zahl], [data-ko-zahl]', el).concat(el.matches('[data-zahl], [data-ko-zahl]') ? [el] : []); };

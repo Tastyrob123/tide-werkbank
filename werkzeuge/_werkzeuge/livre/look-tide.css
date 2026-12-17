@@ -77,3 +77,5 @@ body.li .li-kopf .dx-wki h2{font-size:clamp(58px,6.4vw,106px)}
 .li-fgr__k,.li-fg__t,.li-fk2,.li-f__n,.li-sz__n,.li-sz__p,.li-feld__name,.li-erg__bild figcaption{min-width:0;overflow-wrap:anywhere}
 .li-zieh{text-align:right}
 .li-rahmen:focus-visible{outline:2px solid var(--gold1);outline-offset:3px}
+/* TIDE Logo in der Leiste (Robert 16.12.2026: «viel zu klein»): die Wortmarke füllt die Breite neben dem Pfeil-Knopf (164 px statt 118 px, Seitenverhältnis der TIDE-Wortmarke). Das Feld behält seine Höhe, Ortszeile und Liste bleiben stehen. */
+html body .li-rkopf .dx-marke .li-wm{width:164px!important;max-width:none!important;height:auto!important;aspect-ratio:3300/1062!important;margin-block:calc((48.27px - 52.78px) / 2)!important}

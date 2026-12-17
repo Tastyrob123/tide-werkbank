@@ -60,3 +60,5 @@ html body.cg-dk .mb-welt__k>div,html body.cg-dk .sw-weg__nav button,html body.cg
 html body.cg-dk .sw-fakt__k>span{max-width:100%}
 html body.cg-dk .mb-welt__k h3,html body.cg-dk .mb-welt__k .leise,html body.cg-dk .sw-weg__nav button{overflow-wrap:anywhere}
 html body.cg-dk .dk-tzeil,html body.cg-dk .li-f__n,html body.cg-dk .sw-schild,html body.cg-dk .sw-lade,html body.cg-dk .sw-flade,html body.cg-dk .sw-st__t,html body.cg-dk .mb-vl__z,html body.cg-dk .dk-es,html body.cg-dk .sw-fakt__k{overflow-wrap:break-word}
+/* TIDE Logo in der Leiste (Robert 16.12.2026: «viel zu klein»): die Wortmarke füllt die Breite neben dem Pfeil-Knopf (164 px statt 118 px, Seitenverhältnis der TIDE-Wortmarke). Das Feld behält seine Höhe, Ortszeile und Liste bleiben stehen. */
+html body .dx-rail .dx-marke img[src$="/wortmarke-weiss.svg"]{width:164px!important;max-width:none!important;height:auto!important;aspect-ratio:3300/1062!important;margin-block:calc((101.47px - 52.78px) / 2)!important}

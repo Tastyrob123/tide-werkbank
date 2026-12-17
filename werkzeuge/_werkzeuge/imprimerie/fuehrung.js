@@ -204,6 +204,9 @@
       ${kapitel.length ? `<div class="hk__kapitel">${kapitel.map(k => `<button data-hk="kapitel" data-t="${+k.t || 0}"><b>${rein(k.titel)}</b><span>${fmt(+k.t || 0)}</span></button>`).join('')}</div>` : ''}
       <div class="hk__knoepfe hk__knoepfe--zeile"><button class="knopf" data-hk="los">Try it yourself${PFEIL}</button></div>
     </div>`, true);
+    /* KINILAW-Fund 16.12.2026 (Leerraum-Regel): die Kapitel stehen in vollen Reihen, feste Spaltenzahl nach Anzahl statt auto-fit (4 = 4, am Handy 2 + 2) */
+    const kap = ebene.querySelector('.hk__kapitel');
+    if (kap && DS.vollesRaster) { const reihe = () => kap.isConnected ? DS.vollesRaster(kap, [...kap.children], kap.clientWidth < 330 ? 1 : kap.clientWidth < 620 ? 2 : 4) : removeEventListener('resize', reihe); reihe(); addEventListener('resize', reihe); }
     const v = ebene.querySelector('video');
     v.addEventListener('error', () => {
       v.replaceWith(Object.assign(document.createElement('p'), { className: 'hk__unter', textContent: 'Das Video konnte nicht geladen werden. Die Führung zeigt die einzelnen Schritte.' }));

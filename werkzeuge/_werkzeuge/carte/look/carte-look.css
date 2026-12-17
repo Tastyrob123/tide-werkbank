@@ -548,6 +548,10 @@ html body.cgl .r__t .mark{width:21px;height:21px}
  .cgl .mkarte:hover .mkbl.n1 .b0{transform:rotate(-1deg) translateY(-12px) rotateX(6deg) scale(1.05)}
 }
 @media (prefers-reduced-motion:reduce){.cgl .mkbl .blatt{transition:none}}
+/* Robert 16.12.2026 (Gedruckte Karten): «die sollen gerade sein. Und wenn ich drüber gehe, dann kommt sie so ein bisschen nach vorne» — ein einzelnes Blatt steht gerade,
+   beim Überfahren hebt es sich leicht und kommt nach vorn, ohne Drehen und ohne Kippen */
+.cgl .mkbl.n1 .b0{transform:none}
+@media (hover:hover){.cgl .mkarte:hover .mkbl.n1 .b0{transform:translateY(-8px) scale(1.04)}}
 /* Fenster eines Gerichts: «Where it shows» unter der Vorschau (Robert 05.12.2026) */
 .cgl .stellen{margin-top:16px;padding:16px 18px;border-radius:16px;background:rgba(250,241,227,.04);border:1px solid var(--li)}
 .cgl .stellen .mono{margin:0 0 10px;color:var(--gold1)}

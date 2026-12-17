@@ -1020,7 +1020,16 @@ function schweben(el, still) {
   if (still) ziele.forEach(x => { if (imBild.has(x)) x.classList.add('rg-da', 'rg-los', 'rg-ruhig'); else x.classList.remove('rg-da', 'rg-ruhig'); });
   wkAlle();
   /* Balken füllen sich, sobald knapp die Hälfte ihres Blatts sichtbar ist; zurückgesetzt werden sie mit dem Blatt (aus) */
-  IO_LOS = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && (e.intersectionRatio >= .45 || e.intersectionRect.height >= innerHeight * .45)) e.target.classList.add('rg-los'); }), { threshold: [0, .15, .3, .45] });
+  /* Oberchat 17.12.2026 (schnelles Scrollen, Regel 55): eine Tafel mit Balken, die beim ersten Bericht nicht zur Hälfte im Bild steht, ist sofort voll
+     (Balken auf ihrem Wert, ohne Wachsen); vorher wuchsen alle Säulen beim Hereinscrollen */
+  IO_LOS = new IntersectionObserver(es => es.forEach(e => {
+    const t = e.target, voll = e.isIntersecting && (e.intersectionRatio >= .45 || e.intersectionRect.height >= innerHeight * .45);
+    if (!t.__losErst && (e.boundingClientRect.width > 0 || e.boundingClientRect.height > 0)) {
+      t.__losErst = 1;
+      if (!voll) { t.classList.add('rg-los'); IO_LOS.unobserve(t); try { t.getAnimations({ subtree: true }).forEach(a => { try { a.finish(); } catch (x) {} }); } catch (x) {} return; }
+    }
+    if (voll) t.classList.add('rg-los');
+  }), { threshold: [0, .15, .3, .45] });
   ziele.forEach(x => { if (balken(x)) { x.__los = true; IO_LOS.observe(x); } else x.classList.add('rg-los'); });
   ziele.forEach(x => { wkMerke(x); R_ZIELE.push(x); WK_R.beobachte(x); });
   balkenFuellen(el, still, imBild);

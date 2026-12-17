@@ -103,13 +103,21 @@
       }
       return out;
     },
+    /* KINILAW-Fund 16.12.2026: zählt, was nicht ging (fehlt: Foto nicht lesbar; fluechtig: lesbar, aber im Browser nicht ablegbar), damit die Meldung keinen Erfolg vortäuscht */
     async einlesen(M, daten) {
+      const r = { fehlt: 0, fluechtig: 0 };
       for (const [k, f] of Object.entries(daten || {})) {
         if (M.bildIndex[k]) continue;
-        if (!/^eigen-[\w-]{1,60}$/.test(k) || !f || !/^data:image\/(jpeg|png|webp);base64,/.test(f.blob || '') || !/^data:image\/(jpeg|png|webp);base64,/.test(f.mini || '')) continue;   // imprimerie-F34: nur Fotos als Daten aus der Datei, nie eine Adresse
-        const e = { key: k, name: f.name, w: f.w, h: f.h, datum: f.datum || Date.now(), blob: await (await fetch(f.blob)).blob(), mini: await (await fetch(f.mini)).blob() };
-        await ablegen(e); eintragen(M, e);
+        if (!/^eigen-[\w-]{1,60}$/.test(k) || !f || !/^data:image\/(jpeg|png|webp);base64,/.test(f.blob || '') || !/^data:image\/(jpeg|png|webp);base64,/.test(f.mini || '')) { r.fehlt++; continue; }   // imprimerie-F34: nur Fotos als Daten aus der Datei, nie eine Adresse
+        let e;
+        try {
+          e = { key: k, name: f.name, w: f.w, h: f.h, datum: f.datum || Date.now(), blob: await (await fetch(f.blob)).blob(), mini: await (await fetch(f.mini)).blob() };
+          if (window.createImageBitmap) (await createImageBitmap(e.blob)).close();   // lässt sich das Foto überhaupt zeigen?
+        } catch (x) { r.fehlt++; continue; }
+        try { await ablegen(e); } catch (x) { e.fluechtig = true; r.fluechtig++; }
+        eintragen(M, e);
       }
+      return r;
     },
   };
   const blobZuText = b => new Promise((ok, nein) => {

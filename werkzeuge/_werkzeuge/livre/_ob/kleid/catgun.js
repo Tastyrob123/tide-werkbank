@@ -50,7 +50,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
 /* Bewegung der Werkzeuge: bewegung.js neben oberflaeche.js, async und mit wenig Vorrang nachgeladen, damit es nie vor dem ersten Knopf steht */
 (function () {
   var me = document.currentScript, s = document.createElement('script');
-  s.src = (me && me.src ? new URL('../bewegung.js', me.src).href : '/tide-werkbank/werkzeuge/_werkzeuge/livre/_ob/bewegung.js') + '?v=abae4e84';   /* sticker-geteilt bewegung.js: Nummer = Anfang der sha1 von ../bewegung.js (nach jeder Änderung an bewegung.js neu setzen) */
+  s.src = (me && me.src ? new URL('../bewegung.js', me.src).href : '/tide-werkbank/werkzeuge/_werkzeuge/livre/_ob/bewegung.js') + '?v=d4bab73b14';   /* sticker-geteilt bewegung.js: Nummer = Anfang der sha1 von ../bewegung.js (nach jeder Änderung an bewegung.js neu setzen) */
   s.async = true; s.setAttribute('fetchpriority', 'low'); document.head.appendChild(s);
 })();
 /* Titel fliegen zeilenweise hoch. WO_ZEILEN(el) setzt jedes Wort eines Titels in <span class="wo-w"> und schreibt die Zeile als --z daran;

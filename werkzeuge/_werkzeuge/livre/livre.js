@@ -897,7 +897,7 @@ function staffel() {
   if (STAFFEL.length) STAFFEL.uhr = requestAnimationFrame(staffel);
 }
 const WK = window.Wiederkehr ? Wiederkehr({
-  an(el, dir, i) {
+  an(el, dir, i, sofort) {   /* sofort: liegt beim Laden ausserhalb des Bilds, steht ohne Staffel gleich fertig (Oberchat 17.12.2026) */
     if (performance.now() - (BEOBACHTET.get(el) || 0) < 600) dir = 1;
     /* Prüfung 07.12.2026, livre-F35, F02: Grösse zuerst lesen und je Stück und Fensterbreite merken; bisher wurde erst geschrieben (--wk-dir, Klassen) und
        dann offsetWidth/offsetHeight gelesen, das erzwang bei jedem Auftritt beim Scrollen ein neues Layout. Kacheln ändern ihre Grösse nur mit dem Fenster. */
@@ -916,6 +916,7 @@ const WK = window.Wiederkehr ? Wiederkehr({
        Browser-Zurück je ein Bild über 50 ms). Die Karten kommen mit opacity, Weg und Grösse wie bisher; im Stillstand gleich. */
     if (false && el.hasAttribute('data-r') && ow * oh < innerWidth * innerHeight * .2) { UNSCHARF.forEach(x => { if (!x.isConnected) UNSCHARF.delete(x); }); if (UNSCHARF.size < 8) { UNSCHARF.add(el); el.classList.add('wk-b'); } }
     /* Stücke des Kopfs warten nie in der Schlange «höchstens 8 Starts je Bild»: sie beginnen im ersten Bild der neuen Ansicht */
+    if (sofort) { el.__wkq = 0; el.classList.add('da', 'steht'); return; }   /* steht: ohne Auftritt, auch was der Browser erst beim Hereinscrollen zeichnet (Farbfüllung) */
     if (imKopf) { el.__wkq = 0; el.classList.add('da'); return; }
     el.__wkq = 1; STAFFEL.push(el);
     if (!STAFFEL.uhr) staffel();

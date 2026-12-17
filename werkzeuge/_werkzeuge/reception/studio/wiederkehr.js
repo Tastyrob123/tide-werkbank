@@ -37,7 +37,7 @@
     var quelle = o.wurzel || window, richtung = 1;
     function lage() { return o.wurzel ? o.wurzel.scrollTop : (window.scrollY || document.documentElement.scrollTop); }
     var zuletzt = lage();
-    quelle.addEventListener('scroll', function () { var y = lage(); if (y !== zuletzt) { richtung = y > zuletzt ? 1 : -1; zuletzt = y; } }, { passive: true });
+    var rfR = 0; quelle.addEventListener('scroll', function () { if (!rfR) rfR = requestAnimationFrame(function () { rfR = 0; var y = lage(); if (y !== zuletzt) { richtung = y > zuletzt ? 1 : -1; zuletzt = y; } }); }, { passive: true });   /* Richtung einmal je Bild lesen (Oberchat 16.12.2026, Ruckeln): scrollY im Scroll-Ereignis liess den Browser vor jedem Bild zusätzlich neu rechnen */
     ALLE.push(function (dir) { zuletzt = lage(); richtung = dir < 0 ? -1 : 1; });
 
     if (RUHIG) return {
@@ -47,7 +47,34 @@
 
     /* Zwei Beobachter. «rein» spielt ab 15 % im Bild. «raus» setzt erst zurück, wenn das Stück 160 px jenseits des Rands liegt: ein Beobachter misst
        die verschobene Startlage (48 px, .94) mit; ohne den Abstand würde ein Stück am Rand zwischen Spielen und Zurück hin und her springen. */
+    /* Schnelles Scrollen (Oberchat 17.12.2026, Robert: «wenn ein Mensch … schneller scrollt», Regel 55): keine Auftritte beim Hereinscrollen.
+       Was beim ersten Bericht des Beobachters schon Platz hat, aber ausserhalb des Bilds liegt, steht sofort fertig da (Auftritt gesetzt und an sein Ende gesprungen).
+       Nur was im ersten Bild steht, spielt beim Öffnen. Versteckte Stücke (ohne Grösse, z. B. andere Ansicht) zählen erst, wenn sie Platz haben. */
+    var gesehen = new WeakSet();
+    /* Stücke ohne Platz (noch nicht auf der Seite, andere Ansicht) meldet der Beobachter erst wieder, wenn sie ins Bild kommen: sobald sie Platz haben, neu fragen */
+    var platz = 'ResizeObserver' in window ? new ResizeObserver(function (l) { l.forEach(function (x) { var el = x.target;
+      if (gesehen.has(el) || stand.get(el) === 'an') { platz.unobserve(el); return; }
+      if (x.contentRect.width > 0 || x.contentRect.height > 0 || el.getClientRects().length) { platz.unobserve(el); rein.unobserve(el); rein.observe(el); } }); }) : null;
+    function zuEnde(l) { l.forEach(function (el) { try { el.getAnimations({ subtree: true }).forEach(function (a) { try { var t = a.effect && a.effect.getComputedTiming(); if (t && isFinite(t.endTime)) a.finish(); } catch (x) {} }); } catch (x) {} }); }
+    function erst(es) {
+      var rest = [], fe = [], nachher = [];
+      es.forEach(function (e) {
+        var el = e.target, r = e.boundingClientRect;
+        if (!gesehen.has(el) && !(r.width > 0 || r.height > 0) && platz && stand.get(el) !== 'an') platz.observe(el);
+        if (!gesehen.has(el) && (r.width > 0 || r.height > 0)) {
+          gesehen.add(el);
+          if (!e.isIntersecting && stand.get(el) !== 'an') { stand.set(el, 'an'); rein.unobserve(el); an(el, 1, 0, true); fe.push(el); return;   /* viertes Zeichen «sofort»: ohne Staffel, gleich fertig */ }
+          nachher.push(el);
+        }
+        rest.push(e);
+      });
+      if (fe.length) zuEnde(fe);
+      /* im Bild, aber zu wenig für den Auftritt (Rand, Schwelle des Werkzeugs): spielt nicht später beim Scrollen, sondern steht gleich nach diesem Bericht fertig */
+      if (nachher.length) Promise.resolve().then(function () { var l = []; nachher.forEach(function (el) { if (stand.get(el) !== 'an') { stand.set(el, 'an'); rein.unobserve(el); an(el, 1, 0, true); l.push(el); } }); if (l.length) zuEnde(l); });
+      return rest;
+    }
     var rein = new IntersectionObserver(function (es) {
+      es = erst(es);
       var neu = [];
       es.forEach(function (e) {
         if (!e.isIntersecting || stand.get(e.target) === 'an') return;
@@ -58,7 +85,7 @@
       /* Staffel in Leserichtung des Scrollens: nach unten von oben nach unten, nach oben von unten nach oben */
       var dir = richtung;
       neu.sort(function (a, b) { return dir === 1 ? a.top - b.top : b.top - a.top; });
-      neu.forEach(function (x, k) { stand.set(x.el, 'an'); an(x.el, dir, Math.min(k, 7)); });
+      neu.forEach(function (x, k) { stand.set(x.el, 'an'); rein.unobserve(x.el); an(x.el, dir, Math.min(k, 7)); });
     }, { root: o.wurzel || null, threshold: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.35, 0.5] });
     /* Ruhelage (übernommen aus Edit website 83ff2f3b, Oberchat 06.12.2026): Der Beobachter misst die verschobene Lage. Ein Stück, das gerade aus seiner Startlage
        (48 px, .94) einfliegt, kann als «draussen» gemeldet werden, obwohl es an seinem Platz im Bild steht. Zurück geht es darum nur, wenn seine Ruhelage (ohne
@@ -78,8 +105,9 @@
         var el = e.target;
         clearTimeout(nachsehen.get(el)); nachsehen.delete(el);
         if (e.isIntersecting) nah.add(el); else nah.delete(el);
-        if (e.isIntersecting || stand.get(el) !== 'an') return;
-        if (ruheDraussen(el)) { stand.set(el, 'aus'); aus(el); return; }
+        /* einmal, dann steht er (Oberchat 16.12.2026, Ruckeln, Regel 55): ein gespieltes Stück wird nie zurückgesetzt und nicht mehr beobachtet */
+        if (stand.get(el) === 'an') { nah.delete(el); raus.unobserve(el); return; }
+        return;
         nachsehen.set(el, setTimeout(function () { nachsehen.delete(el); if (stand.get(el) === 'an') { raus.unobserve(el); raus.observe(el); } }, 200));
       });
     }, { root: o.wurzel || null, rootMargin: '160px 0px 160px 0px', threshold: 0 });
@@ -100,7 +128,7 @@
         if (sicht > 0 && (sicht / r.height >= 0.15 || sicht >= rh * 0.25 || (o.sofort && o.sofort(el)))) neu.push({ el: el, top: r.top });
       });
       neu.sort(function (a, b) { return richtung === 1 ? a.top - b.top : b.top - a.top; });
-      neu.forEach(function (x, k) { stand.set(x.el, 'an'); an(x.el, richtung, Math.min(k, 7)); });
+      neu.forEach(function (x, k) { stand.set(x.el, 'an'); rein.unobserve(x.el); an(x.el, richtung, Math.min(k, 7)); });
     }
     quelle.addEventListener('scroll', function () { clearTimeout(halt); halt = setTimeout(nachHalt, 120); }, { passive: true });
 

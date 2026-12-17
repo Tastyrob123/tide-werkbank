@@ -8,15 +8,33 @@
 
   /* je Fassung: Grund, Licht oben (weicher Schein wie heute), Tiefe unten. Ein heller Lindgrund fiel weg: Glastafeln und Abschnittstitel
      liegen hell direkt auf dem Grund und wären darauf nicht lesbar, ohne dass sich Tafeln oder Schrift ändern. */
+  /* Robert 16.12.2026: zehn Farbwelten statt der vier Flächen vom 15.12. Alles bleibt dunkel genug für die helle Schrift, die direkt auf dem Grund
+     steht (Abschnittstitel). Muster liegen fest im Grund (kein Weichzeichner, nichts bewegt sich). */
+  const svg = (w, h, inhalt) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'>${inhalt}</svg>`)}")`;
+  const WELLE = svg(220, 34, `<path d='M0 17 Q27.5 5 55 17 T110 17 T165 17 T220 17' fill='none' stroke='rgba(214,190,140,.075)' stroke-width='1'/>`);
   const F = [
-    { name: 'Heute · Oliv' },
-    { name: 'Dunkles Elbblau', grund: '#021c2c', licht: 'rgba(40,98,132,.42)', tief: '#000e19' },
-    { name: 'Nachtblau wie die Agenturseite', grund: '#131426', licht: 'rgba(66,70,118,.42)', tief: '#080915' },
-    { name: 'Fast Schwarz · Kiefer', grund: '#050a07', licht: 'rgba(36,54,44,.5)', tief: '#020403' },
-    { name: 'Kühles Graugrün', grund: '#273732', licht: 'rgba(84,112,104,.45)', tief: '#16221f' },
+    { name: 'Heute · Oliv mit Foto' },
+    { name: 'Elbe bei Nacht · Nachtblau, Hafenlicht unten rechts', grund: '#07131f', licht: 'rgba(52,96,138,.38)', tief: '#020810',
+      bild: f => `radial-gradient(55% 45% at 92% 100%, rgba(214,150,70,.22), transparent 70%), radial-gradient(120% 80% at 50% 0%, ${f.licht}, transparent 70%), linear-gradient(180deg, ${f.grund} 35%, ${f.tief})` },
+    { name: 'Dämmerung · Blau oben, warmes Licht am Boden', grund: '#0c1a2c', licht: 'rgba(60,84,128,.32)', tief: '#3b2716',
+      bild: f => `radial-gradient(120% 60% at 50% 0%, ${f.licht}, transparent 70%), linear-gradient(180deg, #0a1626 0%, #141d31 40%, #2a2228 72%, #3d2a18 100%)` },
+    { name: 'Moos · tiefes Grün, Olivlicht oben links', grund: '#0b1811', licht: 'rgba(120,128,62,.30)', tief: '#040a06',
+      bild: f => `radial-gradient(70% 60% at 12% 0%, ${f.licht}, transparent 70%), radial-gradient(120% 80% at 50% 0%, rgba(40,72,52,.35), transparent 70%), linear-gradient(180deg, ${f.grund} 35%, ${f.tief})` },
+    { name: 'Petrol · dunkles Blaugrün', grund: '#05201f', licht: 'rgba(40,110,108,.36)', tief: '#020d0d' },
+    { name: 'Ochsenblut · tiefes Rotbraun', grund: '#1d0b0c', licht: 'rgba(110,40,36,.34)', tief: '#0b0405' },
+    { name: 'Tabak & Messing · warmes Braun, zwei Lichter', grund: '#1a120a', licht: 'rgba(200,150,80,.20)', tief: '#090603',
+      bild: f => `radial-gradient(90% 60% at 50% 0%, ${f.licht}, transparent 70%), radial-gradient(50% 40% at 0% 100%, rgba(190,130,60,.14), transparent 70%), radial-gradient(50% 40% at 100% 100%, rgba(190,130,60,.14), transparent 70%), linear-gradient(180deg, ${f.grund} 35%, ${f.tief})` },
+    { name: 'Schiefer · Blaugrau mit feinem Leinen', grund: '#171e24', licht: 'rgba(110,128,146,.26)', tief: '#0a0e12',
+      bild: f => `repeating-linear-gradient(45deg, rgba(255,255,255,.018) 0 1px, transparent 1px 5px), repeating-linear-gradient(-45deg, rgba(0,0,0,.10) 0 1px, transparent 1px 5px), radial-gradient(120% 80% at 50% 0%, ${f.licht}, transparent 70%), linear-gradient(180deg, ${f.grund} 35%, ${f.tief})` },
+    { name: 'Gezeiten · Wellenlinien auf Dunkeloliv', grund: '#11130c', licht: 'rgba(150,140,90,.22)', tief: '#060704',
+      bild: f => `${WELLE}, radial-gradient(120% 80% at 50% 0%, ${f.licht}, transparent 70%), linear-gradient(180deg, ${f.grund} 35%, ${f.tief})` },
+    { name: 'Messing-Raster · Anthrazit mit feinem Goldgitter', grund: '#101112', licht: 'rgba(200,170,110,.16)', tief: '#060607',
+      bild: f => `repeating-linear-gradient(0deg, rgba(214,190,140,.045) 0 1px, transparent 1px 56px), repeating-linear-gradient(90deg, rgba(214,190,140,.045) 0 1px, transparent 1px 56px), radial-gradient(120% 80% at 50% 0%, ${f.licht}, transparent 70%), linear-gradient(180deg, ${f.grund} 35%, ${f.tief})` },
+    { name: 'Pflaume · Dunkelviolett, warmes Licht', grund: '#170f1b', licht: 'rgba(120,70,110,.30)', tief: '#08050a',
+      bild: f => `radial-gradient(60% 45% at 85% 100%, rgba(200,140,90,.14), transparent 70%), radial-gradient(120% 80% at 50% 0%, ${f.licht}, transparent 70%), linear-gradient(180deg, ${f.grund} 35%, ${f.tief})` },
   ];
   const stil = f => {
-    const bild = `radial-gradient(120% 80% at 50% 0%, ${f.licht}, transparent 70%), linear-gradient(180deg, ${f.grund} 35%, ${f.tief})`;
+    const bild = f.bild ? f.bild(f) : `radial-gradient(120% 80% at 50% 0%, ${f.licht}, transparent 70%), linear-gradient(180deg, ${f.grund} 35%, ${f.tief})`;
     const G = `background-color: ${f.grund} !important; background-image: ${bild} !important;`;
     /* hohe Gewichtung, weil einzelne Werkzeuge ihren Grund mit !important und langen Wählern setzen */
     return `
@@ -26,6 +44,8 @@ html:root body .bg.cg-gebacken.cg-gebacken, html:root body .nl-bg.nl-bg, html:ro
 html:root body .bg.cg-gebacken *, html:root body .nl-bg *, html:root body .dx-bg *, html:root body .vx-bg *, html:root body .nl-grund * { visibility: hidden !important; }
 html:root body .nl-grund.nl-grund::before, html:root body .nl-grund.nl-grund::after { display: none !important; }
 html:root body #start.start.start.start { ${G} }
+html:root body [data-gw-tafel] { background-color: #1c1911 !important; }
+html:root body .dx-band > .dx-band__v.dx-band__v { background: radial-gradient(110% 70% at 50% 0%, transparent, rgba(0,0,0,.38) 80%) !important; }
 html:root body #start.start.start.start::before { background: radial-gradient(110% 70% at 50% 0%, ${f.licht}, transparent 72%) !important; }`;
   };
 
@@ -61,13 +81,29 @@ html:root body #start.start.start.start::before { background: radial-gradient(11
     };
     tafel.addEventListener('click', e => { const b = e.target.closest('button[data-r]'); if (b) zeige(i + +b.dataset.r); });
     addEventListener('keydown', e => {
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (e.defaultPrevented || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;   // Pfeile, die ein Werkzeug schon nutzt (Rundgang, Vorschau blättern), bleiben beim Werkzeug
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       const z = e.target; if (z && (z.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(z.tagName))) return;
       if (document.querySelector('#ueber .auswahl')) return;   // Druck & Instagram: Pfeile schieben das gewählte Teil
-      e.preventDefault(); e.stopPropagation(); zeige(i + (e.key === 'ArrowRight' ? 1 : -1));
-    }, true);
+      if (z && z.closest && z.closest('[role="dialog"],dialog,[aria-modal="true"]')) return;
+      e.preventDefault(); zeige(i + (e.key === 'ArrowRight' ? 1 : -1));
+    });
     zeige(i);
+    /* Robert 16.12.2026: «die Kacheln … sollen alle in der Farbe bleiben». Die Tafeln sind durchscheinendes Glas und nahmen bisher die Farbe des
+       Grundes an; jede äusserste durchscheinende Tafel bekommt darum den olivfarbenen Grund von heute (#1c1911) als eigenen Boden. */
+    const durch = c => { const m = /rgba\([^)]*,\s*([\d.]+)\)/.exec(c); return m && +m[1] < .92; };
+    const markiere = () => {
+      for (const e of document.querySelectorAll('body *')) {
+        if (e.hasAttribute('data-gw-tafel') || e.closest('#grundWahl')) continue;
+        const c = getComputedStyle(e); if (parseFloat(c.borderTopLeftRadius) < 10 || c.position === 'fixed') continue;
+        const R = e.getBoundingClientRect(); if (R.width < 100 || R.height < 50) continue;
+        if (!(durch(c.backgroundColor) || (c.backgroundImage !== 'none' && durch(c.backgroundImage)) || c.backdropFilter !== 'none')) continue;
+        if (e.parentElement && e.parentElement.closest('[data-gw-tafel]')) continue;
+        e.setAttribute('data-gw-tafel', '');
+      }
+    };
+    let warte = 0; const bald = () => { clearTimeout(warte); warte = setTimeout(markiere, 250); };
+    markiere(); addEventListener('load', bald); new MutationObserver(bald).observe(document.body, { childList: true, subtree: true });
   }
   if (document.body) los(); else addEventListener('DOMContentLoaded', los);
 })();

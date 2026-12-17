@@ -195,6 +195,9 @@
       im.parentNode.replaceChild(sv, im);
       var zur = function () { if (sv.parentNode) sv.parentNode.replaceChild(im, sv); };
       if (im.decode) im.decode().then(zur, zur); else { im.addEventListener('load', zur); im.addEventListener('error', zur); }
+      /* Robert 16.12.2026 («dieses Logo entsprechend gross … wenn ich zwischen den Kategorien wechsle»): Safari löste decode() nicht immer auf, der Platzhalter blieb
+         in alter Grösse stehen. Jetzt kommt das echte Logo spätestens nach 1,2 s zurück, sofort, sobald die Seite seine Quelle ändert. */
+      try { new MutationObserver(zur).observe(im, { attributes: true, attributeFilter: ['src'] }); } catch (x) {} setTimeout(zur, 1200);
     };
     var wmMo = new MutationObserver(function (rs) {
       for (var i = 0; i < rs.length; i++) for (var j = 0; j < rs[i].addedNodes.length; j++) {
@@ -1281,9 +1284,15 @@
       document.querySelectorAll(p[0]).forEach(function (el) {
         if (el.closest('aside')) return;
         if (!el.offsetWidth) return;
-        var alt = ani.get(el), von = '0 0';
-        if (alt) { try { von = getComputedStyle(el).translate; if (!von || von === 'none') von = '0 0'; alt.cancel(); } catch (x) {} }
-        var a = el.animate([{ translate: von }, { translate: an ? p[1] : '0 0' }], { duration: an ? 320 : 380, easing: an ? 'cubic-bezier(.4,0,1,1)' : 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
+        /* Robert 16./17.12.2026 («alle Seiten … ruckelig und wackelig»): kein getComputedStyle mehr beim Richtungswechsel (rechnete den Stil der ganzen Seite neu,
+           20–75 ms je Wechsel). Läuft das Gleiten noch, kehrt es einfach um; sonst beginnt es an seinem bekannten Endpunkt. */
+        var alt = ani.get(el), ziel = an ? p[1] : '0 0';
+        if (alt && alt.playState === 'running' && alt.__schZiel !== ziel) { try { alt.reverse(); alt.__schZiel = ziel; return; } catch (x) {} }
+        if (alt && alt.__schZiel === ziel) return;
+        var von = alt ? alt.__schZiel || '0 0' : '0 0';
+        if (alt) { try { alt.cancel(); } catch (x) {} }
+        var a = el.animate([{ translate: von }, { translate: ziel }], { duration: an ? 320 : 380, easing: an ? 'cubic-bezier(.4,0,1,1)' : 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
+        a.__schZiel = ziel;
         ani.set(el, a);
         /* carte-F68 (09.12.2026): kommt in eine weggeglittene Meldung ein neuer Text, steht sie sofort wieder da (vorher blieb die neue Meldung verborgen) */
         if (an && el.matches('.meldung, #ws-quittung') && !neuText.has(el)) { try { var mo = new MutationObserver(function () { var x = ani.get(el); if (x) { try { x.cancel(); } catch (y) {} ani.delete(el); } }); mo.observe(el, { childList: true, characterData: true, subtree: true }); neuText.set(el, mo); } catch (x) {} }

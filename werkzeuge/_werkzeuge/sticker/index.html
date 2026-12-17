@@ -2,8 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="../../_schicht/ts-sicher.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_haus/demo/demo.js?v=1797358180"></script>
-<script src="/tide-werkbank/werkzeuge/_schicht/sprache.js?v=1797358180"></script>
+<script src="../../_schicht/ts-sicher.js?v=1797466854"></script><script src="/tide-werkbank/werkzeuge/_haus/demo/demo.js?v=1797466854"></script>
+<script src="/tide-werkbank/werkzeuge/_schicht/sprache.js?v=1797466854"></script>
 <script>/* R25 (Robert 02.12.2026, SICHER.md): der Sticker editor startet immer. Alle Einträge «catgun-sticker…» (eigener Bereich) und «cg-leiste» (Seitenleiste, gemeinsam-F49: derselbe Name in allen neun Werkzeugen) liegen über ts-sicher
    (Arbeitsspeicher zuerst, Browser-Speicher nur Ablage, wirft nie): ein gesperrter oder voller Speicher hält nichts auf. Der Start hängt nie am Browser-Speicher,
    die Sticker kommen vom Stand des Hauses, die Beispiele liegen fest im Werkzeug (beispiele.js). Die Wache meldet die Tür «The Sticker editor does not start.»,
@@ -19,7 +19,7 @@ addEventListener('storage',function(e){try{var s=!e.key?null:e.key.indexOf('catg
 window.SK_SPEICHER={lies:function(k){try{var x=s(k);return x?x.getItem(k):localStorage.getItem(k)}catch(e){return null}},
 schreib:function(k,v){try{var x=s(k);if(x)x.setItem(k,v);else localStorage.setItem(k,v)}catch(e){}},
 weg:function(k){try{var x=s(k);if(x)x.removeItem(k);else localStorage.removeItem(k)}catch(e){}}}})();</script>
-<script src="../../_schicht/wechsel.js?v=1797358180"></script><!-- gemeinsame Schicht am Tor gleich nach ts-sicher (das Tor setzt sie sonst vor alles andere) -->
+<script src="../../_schicht/wechsel.js?v=1797466854"></script><!-- gemeinsame Schicht am Tor gleich nach ts-sicher (das Tor setzt sie sonst vor alles andere) -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <!-- Erstes Bild (Robert 05.12.2026 über den Oberchat, Übergang zwischen den Werkzeugen und Seitenende): Grundton und Hintergrund stehen, bevor irgendein Skript
@@ -30,13 +30,13 @@ weg:function(k){try{var x=s(k);if(x)x.removeItem(k);else localStorage.removeItem
 html body,html.nl body{background:radial-gradient(70% 60% at 16% 28%,rgba(78,70,36,.5),transparent 70%),radial-gradient(80% 70% at 72% 36%,rgba(85,78,51,.5),transparent 72%),#13110a fixed!important;min-height:100%}
 html{background:#13110a}
 html.sk-kommt body{visibility:hidden}</style>
-<script src="erstbild.js?v=1797358180"></script>
+<script src="erstbild.js?v=1797466854"></script>
 <link rel="expect" href="#rand-da" blocking="render">   <!-- Chrome zeigt das erste Bild erst, wenn die Seitenleiste steht (Werkzeugwechsel ohne Dunkel, 05.12.2026) -->
 <link rel="preload" href="/tide-werkbank/werkzeuge/assets/bild/b16-1800.webp" as="image">
 <title>Ihre Sticker · TIDE</title>
 <!-- Gerüst aus der Vorlage (Culinarium Hannover, _werkzeuge/imprimerie/index.html): Kopf, Arbeitsfläche mit Platten links/rechts, Übersicht #start mit Seitenleiste.
      Geändert: Kleid (TIDE-Zentrale, tide.css), Inhalt (Sticker des Hauses aus dem Markenfundus TIDE), Sprache (Englisch), Umfang (AUFTRAG.md Sticker editor). Ohne KI. -->
-<script src="/tide-werkbank/werkzeuge/_werkzeuge/sticker/_ob/kleid/catgun.js?v=1797358180"></script>
+<script src="/tide-werkbank/werkzeuge/_werkzeuge/sticker/_ob/kleid/catgun.js?v=1797466854"></script>
 <link rel="preload" href="/tide-werkbank/werkzeuge/_werkzeuge/fundus/fundus.json" as="fetch" crossorigin>
 <link rel="preload" href="/tide-werkbank/werkzeuge/assets/schrift/Gloock.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/tide-werkbank/werkzeuge/assets/schrift/DMMono-normal-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -64,22 +64,24 @@ html.sk-kommt body{visibility:hidden}</style>
 .startfehler a{display:inline-block;margin:6px;padding:9px 18px;border-radius:999px;background:#c9ad7f;color:#0d0d09;text-decoration:none}</style>
 <script>document.documentElement.classList.add('start-gleich')</script>
 <script>addEventListener('DOMContentLoaded',function(){setTimeout(function(){var s=document.getElementById('start');if(s)s.classList.add('bereit')},5000)});</script>
-<link rel="stylesheet" href="lib/auswahl.css?v=1797358180">
-<link rel="stylesheet" href="studio.css?v=1797358180">
-<link rel="stylesheet" href="ms-bureau.css?v=1797358180">
-<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_werkzeuge/sticker/_ob/grund.css?v=1797358180">
-<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_werkzeuge/sticker/_ob/rahmen-buehne.css?v=1797358180">
-<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_werkzeuge/sticker/_ob/kleid/catgun.css?v=1797358180">
-<link rel="stylesheet" href="haus.css?v=1797358180">
-<link rel="stylesheet" href="sticker.css?v=1797358180">
-<link rel="stylesheet" href="feder.css?v=1797358180">   <!-- Effekte-Standard 23.11.2026: Kacheln, Sticker, Listen schweben herein, Fotos zoomen, Farbfelder füllen sich von links (Kopie aus Print & feed) -->
-<link rel="stylesheet" href="neu.css?v=1797358180">   <!-- Neuer Look wie das Control panel (Robert 26.11.2026): Vorlage _entwurf-dashboard/stickers-bereich, helle Schicht hell.css entfällt -->
-<link rel="stylesheet" href="leiste.css?v=1797358180">   <!-- Seitenleiste wie bei Edit website (Robert 27.11.2026) -->
-<link rel="stylesheet" href="mulde.css?v=1797358180">   <!-- Reiter als Mulden ohne Kasten (Robert 05.12.2026) -->
-<link rel="stylesheet" href="auftritt.css?v=1797358180">   <!-- Robert 05.12.2026: Titel rollen hoch, Tafeln schweben herein (neuer Look) -->
-<script src="/tide-werkbank/werkzeuge/_werkzeuge/sticker/_ob/oberflaeche.js?v=1797358180"></script>
-<link rel="stylesheet" href="../../_schicht/wechsel.css?v=1797358180">
-<link rel="stylesheet" href="tide.css?v=1797358180">   <!-- TIDE 13.12.2026: Knöpfe im Kleid der TIDE-Zentrale (Kalk-Pille, Rundteller mit Pfeil) -->
+<link rel="stylesheet" href="lib/auswahl.css?v=1797466854">
+<link rel="stylesheet" href="studio.css?v=1797466854">
+<link rel="stylesheet" href="ms-bureau.css?v=1797466854">
+<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_werkzeuge/sticker/_ob/grund.css?v=1797466854">
+<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_werkzeuge/sticker/_ob/rahmen-buehne.css?v=1797466854">
+<link rel="stylesheet" href="/tide-werkbank/werkzeuge/_werkzeuge/sticker/_ob/kleid/catgun.css?v=1797466854">
+<link rel="stylesheet" href="haus.css?v=1797466854">
+<link rel="stylesheet" href="sticker.css?v=1797466854">
+<link rel="stylesheet" href="feder.css?v=1797466854">   <!-- Effekte-Standard 23.11.2026: Kacheln, Sticker, Listen schweben herein, Fotos zoomen, Farbfelder füllen sich von links (Kopie aus Print & feed) -->
+<link rel="stylesheet" href="neu.css?v=1797466854">   <!-- Neuer Look wie das Control panel (Robert 26.11.2026): Vorlage _entwurf-dashboard/stickers-bereich, helle Schicht hell.css entfällt -->
+<link rel="stylesheet" href="leiste.css?v=1797466854">   <!-- Seitenleiste wie bei Edit website (Robert 27.11.2026) -->
+<link rel="stylesheet" href="mulde.css?v=1797466854">   <!-- Reiter als Mulden ohne Kasten (Robert 05.12.2026) -->
+<link rel="stylesheet" href="auftritt.css?v=1797466854">   <!-- Robert 05.12.2026: Titel rollen hoch, Tafeln schweben herein (neuer Look) -->
+<script src="/tide-werkbank/werkzeuge/_werkzeuge/sticker/_ob/oberflaeche.js?v=1797466854"></script>
+<link rel="stylesheet" href="../../_schicht/wechsel.css?v=1797466854">
+<link rel="stylesheet" href="../oberflaeche/gezeiten.css?v=1797466854"><script src="../oberflaeche/gezeiten.js?v=1797466854" defer></script>   <!-- Robert 16.12.2026: Grund «Gezeiten» hinter den Tafeln -->
+<script src="../oberflaeche/ruhig.js?v=1797466854" defer></script>   <!-- Oberchat 16.12.2026: Auftritte ohne Weichzeichner -->
+<link rel="stylesheet" href="tide.css?v=1797466854">   <!-- TIDE 13.12.2026: Knöpfe im Kleid der TIDE-Zentrale (Kalk-Pille, Rundteller mit Pfeil) -->
 </head>
 <body>
 <header class="kopf">
@@ -291,27 +293,27 @@ html.sk-kommt body{visibility:hidden}</style>
 </div>
 <div class="sk-meldung-anker"><div class="meldung" id="meldung" role="status" aria-live="polite" hidden></div></div>
 
-<script src="/tide-werkbank/werkzeuge/_werkzeuge/fundus/fundus.js?v=1797358180"></script>
-<script src="lib/auswahl.js?v=1797358180"></script>
-<script src="kern.js?v=1797358180"></script>
-<script src="ablage.js?v=1797358180"></script>
-<script src="druck.js?v=1797358180"></script>
-<script src="editor.js?v=1797358180"></script>
-<script src="beispiele.js?v=1797358180"></script>   <!-- Probedaten zum Anschauen (Robert 05.12.2026), entfernen: beispiele_entfernen.py -->
-<script src="karten.js?v=1797358180"></script>   <!-- Karten ruhen in verborgenen Ansichten (06.12.2026) -->
-<script src="start.js?v=1797358180"></script>
-<script src="uebergang.js?v=1797358180"></script>   <!-- Übergang zwischen den Werkzeugen (Robert 05.12.2026) -->
-<script src="leisten.js?v=1797358180"></script>   <!-- Leisten beim Scrollen, Zurück-Knopf, To the top (Robert 05.12.2026) -->
-<script src="../../_schicht/goldtropfen.js?v=1797358180"></script>   <!-- Goldknopf als Goldmasse, Vorlage aus Visitors (Robert 05.12.2026) -->
-<script src="mulde.js?v=1797358180"></script>   <!-- Reiter als Mulden ohne Kasten (Robert 05.12.2026) -->
-<script src="baukasten.js?v=1797358180"></script>   <!-- Robert 05.12.2026: eigener Sticker Schritt für Schritt -->
-<script src="haus.js?v=1797358180"></script>
-<script src="rundgang.js?v=1797358180"></script>
-<script src="reihen.js?v=1797358180"></script>
-<script src="wiederkehr.js?v=1797358180"></script>
-<script src="feder.js?v=1797358180" defer></script>
-<script src="auftritt.js?v=1797358180" defer></script>
-<script src="neu.js?v=1797358180"></script><i id="rand-da" hidden></i>
-<script src="../../_schicht/besuch.js?v=1797358180" defer></script>
+<script src="/tide-werkbank/werkzeuge/_werkzeuge/fundus/fundus.js?v=1797466854"></script>
+<script src="lib/auswahl.js?v=1797466854"></script>
+<script src="kern.js?v=1797466854"></script>
+<script src="ablage.js?v=1797466854"></script>
+<script src="druck.js?v=1797466854"></script>
+<script src="editor.js?v=1797466854"></script>
+<script src="beispiele.js?v=1797466854"></script>   <!-- Probedaten zum Anschauen (Robert 05.12.2026), entfernen: beispiele_entfernen.py -->
+<script src="karten.js?v=1797466854"></script>   <!-- Karten ruhen in verborgenen Ansichten (06.12.2026) -->
+<script src="start.js?v=1797466854"></script>
+<script src="uebergang.js?v=1797466854"></script>   <!-- Übergang zwischen den Werkzeugen (Robert 05.12.2026) -->
+<script src="leisten.js?v=1797466854"></script>   <!-- Leisten beim Scrollen, Zurück-Knopf, To the top (Robert 05.12.2026) -->
+<script src="../../_schicht/goldtropfen.js?v=1797466854"></script>   <!-- Goldknopf als Goldmasse, Vorlage aus Visitors (Robert 05.12.2026) -->
+<script src="mulde.js?v=1797466854"></script>   <!-- Reiter als Mulden ohne Kasten (Robert 05.12.2026) -->
+<script src="baukasten.js?v=1797466854"></script>   <!-- Robert 05.12.2026: eigener Sticker Schritt für Schritt -->
+<script src="haus.js?v=1797466854"></script>
+<script src="rundgang.js?v=1797466854"></script>
+<script src="reihen.js?v=1797466854"></script>
+<script src="wiederkehr.js?v=1797466854"></script>
+<script src="feder.js?v=1797466854" defer></script>
+<script src="auftritt.js?v=1797466854" defer></script>
+<script src="neu.js?v=1797466854"></script><i id="rand-da" hidden></i>
+<script src="../../_schicht/besuch.js?v=1797466854" defer></script>
 </body>
 </html>

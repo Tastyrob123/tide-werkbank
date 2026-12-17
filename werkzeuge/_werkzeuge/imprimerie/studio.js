@@ -354,7 +354,7 @@
   function zeichneSeitenwahl() {
     const n = ST.doc.seiten.length;
     const so = sozial();
-    $('#seitenwahl').innerHTML = ST.doc.seiten.map((_, i) => `<button data-seite="${i}" class="${i === ST.seite ? 'an' : ''}">${so ? 'Image ' + (i + 1) : n === 2 ? (i ? 'Back' : 'Front') : 'Page ' + (i + 1)}</button>`).join('') +
+    $('#seitenwahl').innerHTML = ST.doc.seiten.map((_, i) => `<button data-seite="${i}" class="${i === ST.seite ? 'an' : ''}">${so ? 'Image ' + (i + 1) : n === 2 ? (i ? 'Back side' : 'Front') : 'Page ' + (i + 1)}</button>`).join('') +
       `<button data-seite="neu" title="${so ? 'Add an image in the same style' : 'Add a page'}">+</button>`;
   }
   function zeichnePruefung() {
@@ -452,7 +452,7 @@
     if (schl !== rechtsSchluessel) { rechtsSchluessel = schl; if (eTextVor) { const vor = eTextVor; eTextVor = null; ST.hist.push(vor); ST.zukunft = []; speichern(); } R.classList.remove('wechsel'); void R.offsetWidth; R.classList.add('wechsel'); }
     if (!el) {
       const s = seite(), q = s.quelle;
-      R.innerHTML = `<div class="rechts__kopf"><small>Design</small>${ZU_KNOPF}</div><h2>${sozial() ? (ST.doc.seiten.length > 1 ? 'Image ' + (ST.seite + 1) + ' of ' + ST.doc.seiten.length : 'The post') : ST.doc.seiten.length > 1 ? (ST.doc.seiten.length === 2 ? (ST.seite ? 'Back' : 'Front') : 'Page ' + (ST.seite + 1)) : 'The page'}</h2>
+      R.innerHTML = `<div class="rechts__kopf"><small>Design</small>${ZU_KNOPF}</div><h2>${sozial() ? (ST.doc.seiten.length > 1 ? 'Image ' + (ST.seite + 1) + ' of ' + ST.doc.seiten.length : 'The post') : ST.doc.seiten.length > 1 ? (ST.doc.seiten.length === 2 ? (ST.seite ? 'Back side' : 'Front') : 'Page ' + (ST.seite + 1)) : 'The page'}</h2>
         <p class="klein">Click a part to change it. Double-click text to write on the page, double-click a photo to move what shows.</p>
         <div class="gruppe"><label>Pages</label><div class="knoepfe">${sozial() ? '' : '<button data-tu="rueckseite">Add a back</button>'}<button data-tu="seiteKopie">${sozial() ? 'Copy image' : 'Copy page'}</button>
           ${ST.doc.seiten.length > 1 ? `<button data-tu="seiteWeg" class="weg">${sozial() ? 'Delete this image' : 'Delete this page'}</button>` : ''}</div></div>
@@ -634,7 +634,7 @@
         if (tu === 'teileZurueck') { aendern(() => { delete el.teile; }); return; }
         if (tu === 'eintragNeu' || tu === 'eintragWeg') { eintragAendern(el, tu === 'eintragNeu'); return; }
         if (tu === 'weg') { aendern(() => { s.el = s.el.filter(x => x !== el); }); ST.sel = null; zeichne(); }
-        else if (tu === 'kopie') { const k = JSON.parse(JSON.stringify(el)); k.id = DS.neueId(); k.x += 4; k.y += 4; delete k.slot; aendern(() => { if (el.typ === 'schatten') s.el.splice(s.el.indexOf(el) + 1, 0, k); else s.el.push(k); }); ST.sel = k.id; zeichne(); }
+        else if (tu === 'kopie') { const k = JSON.parse(JSON.stringify(el)); k.id = DS.neueId(); k.x += 4; k.y += 4; delete k.slot; k.zugefuegt = 1; aendern(() => { if (el.typ === 'schatten') s.el.splice(s.el.indexOf(el) + 1, 0, k); else s.el.push(k); }); ST.sel = k.id; zeichne(); }
         else if (tu === 'vorn') aendern(() => { const i = s.el.indexOf(el); if (i < s.el.length - 1) { s.el.splice(i, 1); s.el.splice(i + 1, 0, el); } });
         else if (tu === 'hinten') aendern(() => { const i = s.el.indexOf(el); if (i > 0) { s.el.splice(i, 1); s.el.splice(i - 1, 0, el); } });
         else if (tu === 'ganzHinten') aendern(() => { const i = s.el.indexOf(el); if (i > 0) { s.el.splice(i, 1); s.el.unshift(el); } });
@@ -712,7 +712,7 @@
     aendern(() => {
       if (dazu) {
         let t = 0;   // Kopie des Eintrags mit Platzhaltern: Name und eine Zeile Text (weitere Textzeilen der Vorlage fallen weg)
-        const kopie = eg.posten[eg.i].map(e => { const k = JSON.parse(JSON.stringify(e)); k.id = DS.neueId(); delete k.slot; return k; })
+        const kopie = eg.posten[eg.i].map(e => { const k = JSON.parse(JSON.stringify(e)); k.id = DS.neueId(); delete k.slot; k.zugefuegt = 1; return k; })
           .filter(k => { if (k.typ !== 'text') return true; if (t > 1) return false; k.text = NEU_TEXT[t]; t++; k.h = DS.mess(k).h; return true; });
         neuesId = kopie.find(k => k.typ === 'text')?.id || null;
         const nach = s.el.indexOf(eg.posten[eg.i][eg.posten[eg.i].length - 1]); s.el.splice(nach + 1, 0, ...kopie);
@@ -757,8 +757,19 @@
     const alt = ST.doc.format, nf = DS.FORMATE[fk], alteAufbauten = ST.doc.seiten.map(s => s.quelle && s.quelle.vorlage);
     if (ST.doc.seiten.some(s => s.frei && s.quelle) && !(await frag('All pages are set again in the new size. Texts and photos stay, what you moved goes back.'))) return zeichne();
     aendern(() => {
-      ST.doc.seiten = ST.doc.seiten.map(s => {
-        if (s.quelle) return DS.setze(ST.M, fk, s.quelle.wunsch || s.quelle.vorlage, s.quelle.ton, s.quelle.inhalt, s.quelle.stil);
+      ST.doc.seiten = ST.doc.seiten.map((s, i) => {
+        if (s.quelle) {
+          const neu = DS.setze(ST.M, fk, s.quelle.wunsch || s.quelle.vorlage, s.quelle.ton, s.quelle.inhalt, s.quelle.stil);
+          /* KINILAW-Fund 16.12.2026: was der Kunde auf die Seite gelegt hat (Text, Foto, Zeichen …), geht beim neuen Format nicht verloren:
+             es kommt mit, Lage und Grösse im selben Verhältnis zur Seite */
+          const dazu = s.el.filter(e => e.zugefuegt);
+          if (dazu.length) {
+            const fa = s.fmt || DS.FORMATE[DS.blattK(ST.doc, i)] || alt, kx = nf.b / fa.b, ky = nf.h / fa.h, k = Math.sqrt(kx * ky);
+            dazu.forEach(e => { e.x *= kx; e.y *= ky; e.w *= kx; if (e.h) e.h *= ky; if (e.gr) e.gr *= k; if (e.typ === 'text') e.h = DS.mess(e).h; neu.el.push(e); });
+            DS.lesbar(ST.M, neu);
+          }
+          return neu;
+        }
         const fa = s.fmt || alt; delete s.fmt;   // Seite mit eigenem Format (Stück des Hauses): ab jetzt im Format des Dokuments
         const kx = nf.b / fa.b, ky = nf.h / fa.h, k = Math.sqrt(kx * ky);
         s.el.forEach(e => { e.x *= kx; e.y *= ky; e.w *= kx; if (e.h) e.h *= ky; if (e.gr) e.gr *= k; if (e.typ === 'text') e.h = DS.mess(e).h; });
@@ -794,7 +805,7 @@
       schatten: { typ: 'schatten', art: 'hinter', x: f.b * .15, y: f.h * .38, w: f.b * .7, h: f.h * .24, weich: .6 },
       fundus: (() => { const fe = DS.fundusElement(bildKey) || { b: 40, h: 40 }; let w = Math.min(f.b, f.h) * .45, h = w * fe.h / fe.b; if (h > f.h * .6) { h = f.h * .6; w = h * fe.b / fe.h; } return { typ: 'fundus', fid: bildKey, x: (f.b - w) / 2, y: (f.h - h) / 2, w, h }; })(),
     }[art];
-    E.id = id; E.deck = 1;
+    E.id = id; E.deck = 1; E.zugefuegt = 1;   // KINILAW-Fund 16.12.2026: vom Kunden dazugelegt, bleibt beim Formatwechsel
     if (E.typ === 'text') E.h = DS.mess(E).h;
     if (art === 'zeichen' && an && an.z) { E.z = an.z; E.w = Math.min(f.b, f.h) * (an.z === 1 ? .2 : .4); E.x = (f.b - E.w) / 2; }
     if (art === 'bild' && bildKey && ST.M.bildIndex[bildKey]?.datei) { const bb = ST.M.bildIndex[bildKey]; E.w = f.b * (bb.w / bb.h > 3 ? .7 : .45); E.h = E.w * bb.h / bb.w; E.x = (f.b - E.w) / 2; E.y = (f.h - E.h) / 2; }   // Logo, Wortmarke
@@ -1055,7 +1066,7 @@
       if (e.key === 'Escape') { if (ST.modus === 'ausschnitt') { ST.modus = null; zeichne(); } else if (ST.sel || ST.seitePanel) { ST.sel = null; ST.seitePanel = false; zeichne(); } }
       const el = ST.sel && elById(ST.sel); if (!el) return;
       if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); aendern(() => { seite().el = seite().el.filter(x => x !== el); }); ST.sel = null; zeichne(); }
-      if (cmd && e.key.toLowerCase() === 'd') { e.preventDefault(); const k = JSON.parse(JSON.stringify(el)); k.id = DS.neueId(); k.x += 4; k.y += 4; delete k.slot; aendern(() => seite().el.push(k)); ST.sel = k.id; zeichne(); }
+      if (cmd && e.key.toLowerCase() === 'd') { e.preventDefault(); const k = JSON.parse(JSON.stringify(el)); k.id = DS.neueId(); k.x += 4; k.y += 4; delete k.slot; k.zugefuegt = 1; aendern(() => seite().el.push(k)); ST.sel = k.id; zeichne(); }
       const schritt = e.shiftKey ? 5 : .5;
       const pfeil = { ArrowLeft: [-schritt, 0], ArrowRight: [schritt, 0], ArrowUp: [0, -schritt], ArrowDown: [0, schritt] }[e.key];
       if (pfeil) { e.preventDefault(); aendern(() => { el.x += pfeil[0]; el.y += pfeil[1]; }); }
@@ -1143,7 +1154,7 @@
     box.innerHTML = '';
     for (const doc of d) {
       const r = document.createElement('div'); r.className = 'ab' + (ST.doc && doc.id === ST.doc.id ? ' an' : ''); r.style.animationDelay = Math.min(box.children.length, 12) * 50 + 'ms';
-      r.innerHTML = `<div class="ab__bild" data-oeffne="${doc.id}"></div><div><b data-oeffne="${doc.id}" data-sprache-nicht>${esc(doc.name)}</b><small>${esc(DS.FORMATE[doc.formatKey]?.name || '')} · ${doc.seiten.length} ${doc.seiten.length === 1 ? 'page' : 'pages'} · ${Number.isFinite(doc.geaendert) ? DS_HAUS.datum(doc.geaendert, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Datum unbekannt'}</small>
+      r.innerHTML = `<div class="ab__bild" data-oeffne="${doc.id}"></div><div><b data-oeffne="${doc.id}" tabindex="0" role="button" data-sprache-nicht>${esc(doc.name)}</b><small>${esc(DS.FORMATE[doc.formatKey]?.name || '')} · ${doc.seiten.length} ${doc.seiten.length === 1 ? 'page' : 'pages'} · ${Number.isFinite(doc.geaendert) ? DS_HAUS.datum(doc.geaendert, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Datum unbekannt'}</small>
         <div class="ab__knoepfe"><button data-kopie="${doc.id}">Copy</button><button data-loesch="${doc.id}">Delete</button></div></div>`;
       try { r.firstChild.appendChild(miniBox(doc, 0, 70)); } catch (e) { }
       box.appendChild(r);
@@ -1170,7 +1181,7 @@
     fl.addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) { e.preventDefault(); fl.classList.add('ablegen'); } });
     fl.addEventListener('dragleave', e => { if (!fl.contains(e.relatedTarget)) fl.classList.remove('ablegen'); });
     fl.addEventListener('drop', e => { e.preventDefault(); fl.classList.remove('ablegen'); hochladen(e.dataTransfer.files, true); });
-    $('#fotos').addEventListener('keydown', e => { if (e.key === 'Enter') { const b = e.target.closest('[data-bild]'); if (b) b.click(); } });
+    $('#fotos').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.target.closest('[data-weg]')) { const b = e.target.closest('[data-bild]'); if (b) b.click(); } });   // KINILAW-Fund 16.12.2026: Enter auf dem Löschknopf löscht nur, setzt das Foto nicht zuerst auf die Seite
     $('#fotos').addEventListener('click', e => {
       const w = e.target.closest('[data-weg]');
       if (w) {
@@ -1187,16 +1198,18 @@
       else neuesElement('bild', key);
       markiereFoto();
     });
+    $('#ablage').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('b[data-oeffne]')) { e.preventDefault(); e.target.click(); } });   // KINILAW-Fund 16.12.2026: gespeicherte Entwürfe auch mit der Tastatur öffnen
     $('#ablage').addEventListener('click', e => {
       const t = e.target.closest('[data-oeffne],[data-kopie],[data-loesch]'); if (!t) return;
       const d = alleDocs();
       if (t.dataset.oeffne) oeffne(d[t.dataset.oeffne]);
       else if (t.dataset.kopie) { const k = DSStudio.kopie(t.dataset.kopie); if (k) oeffne(k); }   // imprimerie-F58: die Kopie liegt sofort in «Saved», nicht erst nach der ersten Änderung
       else if (t.dataset.loesch) {
+        const bekannt = d[t.dataset.loesch].geaendert || 0;
         dialog(`<h2>Delete?</h2><p>«${esc(d[t.dataset.loesch].name)}» is removed from this browser.</p>`, [{ t: 'Keep', v: false }, { t: 'Delete', v: true, haupt: true }]).then(ja => {
           if (!ja) return;
           const id = t.dataset.loesch, offenWar = ST.doc.id === id;
-          if (!DSStudio.loeschen(id) || !offenWar) return;
+          if (!DSStudio.loeschen(id, bekannt) || !offenWar) return;
           const rest = Object.values(alleDocs()).sort((a, b) => b.geaendert - a.geaendert);
           oeffne(rest[0] || leer());
         });
@@ -1211,29 +1224,35 @@
     const putzen = o => { if (!o || typeof o !== 'object') return; for (const k of Object.keys(o)) { const v = o[k];
       if (typeof v === 'string') { if (!FREI.has(k) && BOES.test(v)) delete o[k]; }
       else if (v && typeof v === 'object' && !FREI.has(k)) putzen(v); } };
+    /* KINILAW-Fund 16.12.2026: Fotos der Sicherung, die nicht lesbar oder nicht ablegbar waren, stehen in der Meldung statt eines blossen Erfolgs */
+    let fotoStand = { fehlt: 0, fluechtig: 0 };
+    const fotoEinlesen = async daten => { const r = await DS.eigene.einlesen(ST.M, daten) || {}; fotoStand.fehlt += r.fehlt || 0; fotoStand.fluechtig += r.fluechtig || 0; };
+    const fotoHinweis = () => (fotoStand.fehlt ? (fotoStand.fehlt === 1 ? ' 1 photo of the backup could not be read. Its place stays empty.' : ` ${fotoStand.fehlt} photos of the backup could not be read. Their places stay empty.`) : '')
+      + (fotoStand.fluechtig ? (fotoStand.fluechtig === 1 ? ' 1 photo could not be stored in this browser. It shows until you close this window.' : ` ${fotoStand.fluechtig} photos could not be stored in this browser. They show until you close this window.`) : '');
     const sauberDoc = (x, neuId) => {
       if (neuId || typeof x.id !== 'string' || !KENN.test(x.id)) x.id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
       if (typeof x.name !== 'string') x.name = 'Entwurf';
       (x.seiten || []).forEach(sx => { if (!sx || !Array.isArray(sx.el)) return; putzen(sx);
         sx.el = sx.el.filter(el => el && typeof el === 'object'); sx.el.forEach(el => { if (typeof el.id !== 'string' || !KENN.test(el.id)) el.id = 'e' + Math.random().toString(36).slice(2, 10); if (el.bild != null && !(typeof el.bild === 'string' && KENN.test(el.bild))) delete el.bild; }); });
-      if (x.eigeneFotos) for (const [k, ft] of Object.entries(x.eigeneFotos)) if (!/^eigen-[\w-]{1,60}$/.test(k) || !ft || !/^data:image\/(jpeg|png|webp);base64,/.test(ft.blob || '') || !/^data:image\/(jpeg|png|webp);base64,/.test(ft.mini || '')) delete x.eigeneFotos[k];
+      if (x.eigeneFotos) for (const [k, ft] of Object.entries(x.eigeneFotos)) if (!/^eigen-[\w-]{1,60}$/.test(k) || !ft || !/^data:image\/(jpeg|png|webp);base64,/.test(ft.blob || '') || !/^data:image\/(jpeg|png|webp);base64,/.test(ft.mini || '')) { delete x.eigeneFotos[k]; fotoStand.fehlt++; }
       return x;
     };
     $('#dateiLaden').addEventListener('change', async e => {
       const f = e.target.files[0]; if (!f) return;
+      fotoStand = { fehlt: 0, fluechtig: 0 };
       try { const doc = JSON.parse(await f.text());
         if (doc && !doc.seiten && typeof doc === 'object' && Object.values(doc).length && Object.values(doc).every(dokGueltig)) {   // Sicherung aller Drucksachen (pruefung.html)
           const importiert = [];
           for (const x0 of Object.values(doc)) {
             const x = sauberDoc(x0);
-            if (x.eigeneFotos) { await DS.eigene.einlesen(ST.M, x.eigeneFotos); delete x.eigeneFotos; }
+            if (x.eigeneFotos) { await fotoEinlesen(x.eigeneFotos); delete x.eigeneFotos; }
             importiert.push(x);
           }
           const d = { ...alleDocs() };
           let n = 0;
           for (const x of importiert) if (!d[x.id] || (d[x.id].geaendert || 0) < (x.geaendert || 0)) { d[x.id] = x; n++; }   // imprimerie-F42: eigene Fotos der Sicherung zurück in den Fotospeicher
-          if (!schreib(LS.docs, d)) { melde(ablageHinweis(), 8000); e.target.value = ''; return; } zeichneAblage(); melde(n ? `${n} designs read from the backup. They are in My designs.` : 'All designs of the backup are already here.', 6000); e.target.value = ''; return; }
-        if (!dokGueltig(doc)) throw 0; sauberDoc(doc, true); if (doc.eigeneFotos) { await DS.eigene.einlesen(ST.M, doc.eigeneFotos); delete doc.eigeneFotos; } oeffne(doc); melde('Work file opened.'); }
+          if (!schreib(LS.docs, d)) { melde(ablageHinweis(), 8000); e.target.value = ''; return; } zeichneAblage(); melde((n ? `${n} designs read from the backup. They are in My designs.` : 'All designs of the backup are already here.') + fotoHinweis(), fotoHinweis() ? 12000 : 6000); e.target.value = ''; return; }
+        if (!dokGueltig(doc)) throw 0; sauberDoc(doc, true); if (doc.eigeneFotos) { await fotoEinlesen(doc.eigeneFotos); delete doc.eigeneFotos; } oeffne(doc); melde('Work file opened.' + fotoHinweis(), fotoHinweis() ? 12000 : 3200); }
       catch (x) { melde('This file is not a work file of Print & feed.'); }
       e.target.value = '';
     });
@@ -1433,13 +1452,16 @@
         if (!d[id]) return null;
         const k = structuredClone(d[id]);
         k.id = neueDokId(); k.name += ' (Kopie)'; k.geaendert = Date.now();
+        delete k.freigabe;   // KINILAW-Fund 16.12.2026: die Kopie ist nicht freigegeben
         d[k.id] = k;
         if (!schreib(LS.docs, d)) { melde(ablageHinweis(), 8000); return null; }
         return k;
       },
-      loeschen(id) {
+      loeschen(id, bekannt) {
         const d = { ...alleDocs() };
         if (!d[id]) return true;
+        /* KINILAW-Fund 16.12.2026: wurde der Entwurf in einem zweiten Fenster geändert, seit er hier zum Löschen gezeigt wurde, bleibt er (sonst wären die Änderungen weg) */
+        if (bekannt !== undefined && (d[id].geaendert || 0) > bekannt) { melde('This design was changed in another window in the meantime. It was not deleted.', 8000); zeichneAblage(); return false; }
         delete d[id];
         if (!schreib(LS.docs, d)) { melde(ablageHinweis(), 8000); return false; }
         if (ST.doc?.id === id) { offen = 0; oeffne(leer('a5h', true)); }

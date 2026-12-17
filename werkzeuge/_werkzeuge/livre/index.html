@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data: https://ntfy.sh https://get.geojs.io; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">   <!-- Prüfung 07.12.2026, livre-F57: dieselbe Regel wie die Kopfzeile von server.py, gilt auch online ohne Server -->
-<script src="../../_schicht/ts-sicher.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_schicht/sprache.js?v=1797358180"></script><script src="/tide-werkbank/werkzeuge/_haus/demo/demo.js?v=1797358180"></script>   <!-- R25 (SICHER.md), Prüfung 07.12.2026 livre-F47: Sicherung zuerst, Startfehler gehen an den Fehler-Kanal -->
-<script src="../../_schicht/wechsel.js?v=1797358180"></script>   <!-- markenbuch-editor-N03: gemeinsame Schicht für den Werkzeugwechsel, relativ, lädt auch ohne Tor -->
+<script src="../../_schicht/ts-sicher.js?v=1797466854"></script><script src="/tide-werkbank/werkzeuge/_schicht/sprache.js?v=1797466854"></script><script src="/tide-werkbank/werkzeuge/_haus/demo/demo.js?v=1797466854"></script>   <!-- R25 (SICHER.md), Prüfung 07.12.2026 livre-F47: Sicherung zuerst, Startfehler gehen an den Fehler-Kanal -->
+<script src="../../_schicht/wechsel.js?v=1797466854"></script>   <!-- markenbuch-editor-N03: gemeinsame Schicht für den Werkzeugwechsel, relativ, lädt auch ohne Tor -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Logo &amp; Farben · TIDE</title>
 <meta name="description" content="Logo &amp; Farben von TIDE: alle Fotos in fertigen Grössen, das Logo und das Zeichen als Dateien, die Farben mit ihren Werten, die Schriften und eine Farbprüfung für Entwürfe.">
@@ -20,21 +20,23 @@ html.li-js body.dx-root{background:radial-gradient(55% 45% at 18% 22%,rgba(66,58
 /* Hintergrund als fertiges weiches Bild (LEISTUNG.md Regel 1, 06.12.2026): blur(22px) saturate(1.1) brightness(.5) aus b24, halb im Grund der Zentrale (grund_tide.py), kein filter im Browser; schmal mit der Unschärfe für das Handy */
 body.dx-root>.dx-bg{position:fixed;inset:-60px;background:url(grund.webp) center/cover}
 @media (max-width:900px){body.dx-root>.dx-bg{background-image:url(grund-schmal.webp)}}</style>
-<script src="start.js?v=1797358180" data-v="d93a987751"></script>
-<script src="../../_werkzeuge/livre/_ob/kleid/catgun.js?v=1797358180"></script>
-<script src="wege.js?v=1797358180"></script>
+<script src="start.js?v=1797466854" data-v="d93a987751"></script>
+<script src="../../_werkzeuge/livre/_ob/kleid/catgun.js?v=1797466854"></script>
+<script src="wege.js?v=1797466854"></script>
 <link rel="preload" href="../../assets/schrift/Gloock.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/schrift/InstrumentSans-normal-400_600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/schrift/DMMono-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="grund.webp" as="image" fetchpriority="high" media="(min-width:901px)">
 <link rel="preload" href="grund-schmal.webp" as="image" fetchpriority="high" media="(max-width:900px)">
 <link rel="preload" href="../../assets/bild/b24-800.webp" as="image" fetchpriority="high">   <!-- Prüfung 07.12.2026 livre-F05: Kopffoto der Overview (erste Ansicht nach dem Control panel) lädt mit dem Grund, nicht erst nach livre.js -->
-<link rel="stylesheet" href="look.css?v=1797358180">
+<link rel="stylesheet" href="look.css?v=1797466854">
 <link rel="expect" href="#rand-da" blocking="render">
-<link rel="stylesheet" href="look-werkzeug.css?v=1797358180">
-<link rel="stylesheet" href="oben.css?v=1797358180">
-<link rel="stylesheet" href="look-tide.css?v=1797358180">   <!-- TIDE 13.12.2026: Kleid der TIDE-Zentrale, letztes Stilblatt des Werkzeugs -->
-<link rel="stylesheet" href="../../_schicht/wechsel.css?v=1797358180">
+<link rel="stylesheet" href="look-werkzeug.css?v=1797466854">
+<link rel="stylesheet" href="oben.css?v=1797466854">
+<link rel="stylesheet" href="look-tide.css?v=1797466854">   <!-- TIDE 13.12.2026: Kleid der TIDE-Zentrale, letztes Stilblatt des Werkzeugs -->
+<link rel="stylesheet" href="../../_schicht/wechsel.css?v=1797466854">
+<link rel="stylesheet" href="../oberflaeche/gezeiten.css?v=1797466854"><script src="../oberflaeche/gezeiten.js?v=1797466854" defer></script>   <!-- Robert 16.12.2026: Grund «Gezeiten» hinter den Tafeln -->
+<script src="../oberflaeche/ruhig.js?v=1797466854" defer></script>   <!-- Oberchat 16.12.2026: Auftritte ohne Weichzeichner -->
 </head>
 <body class="li dx-root dx-t-glas">
 <div class="dx-bg" aria-hidden="true"></div>
@@ -46,15 +48,15 @@ body.dx-root>.dx-bg{position:fixed;inset:-60px;background:url(grund.webp) center
 <div class="fenster" id="fenster" hidden></div>
 <div class="meldung" id="meldung" aria-live="polite"></div>
 <noscript><p class="li-noscript">«Logo &amp; Farben» braucht JavaScript.</p></noscript>
-<script src="../../_werkzeuge/livre/_ob/oberflaeche.js?v=1797358180"></script>
-<script src="../fundus/fundus.js?v=1797358180"></script>
-<script src="klein.js?v=1797358180"></script>
-<script src="wiederkehr.js?v=1797358180"></script>
-<script src="../../_schicht/goldtropfen.js?v=1797358180"></script>
-<script src="haus-livre.js?v=1797358180"></script>   <!-- livre-F64, F65: Hausdatei -->
-<script src="livre.js?v=1797358180"></script>
-<script src="oben.js?v=1797358180"></script>
+<script src="../../_werkzeuge/livre/_ob/oberflaeche.js?v=1797466854"></script>
+<script src="../fundus/fundus.js?v=1797466854"></script>
+<script src="klein.js?v=1797466854"></script>
+<script src="wiederkehr.js?v=1797466854"></script>
+<script src="../../_schicht/goldtropfen.js?v=1797466854"></script>
+<script src="haus-livre.js?v=1797466854"></script>   <!-- livre-F64, F65: Hausdatei -->
+<script src="livre.js?v=1797466854"></script>
+<script src="oben.js?v=1797466854"></script>
 <i id="rand-da" hidden></i>
-<script src="../../_schicht/besuch.js?v=1797358180" defer></script>
+<script src="../../_schicht/besuch.js?v=1797466854" defer></script>
 </body>
 </html>
