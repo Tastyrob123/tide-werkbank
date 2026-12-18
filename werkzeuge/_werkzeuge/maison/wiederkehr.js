@@ -12,34 +12,63 @@
     var quelle = o.wurzel || window, richtung = 1;
     function lage() { return o.wurzel ? o.wurzel.scrollTop : (window.scrollY || document.documentElement.scrollTop); }
     var zuletzt = 0; requestAnimationFrame(function () { zuletzt = lage(); });
-    var rfR = 0; quelle.addEventListener('scroll', function () { if (!rfR) rfR = requestAnimationFrame(function () { rfR = 0; var y = lage(); if (y !== zuletzt) { richtung = y > zuletzt ? 1 : -1; zuletzt = y; } }); }, { passive: true });
+    /* Richtung ohne Scroll-Lauscher (Oberchat 18.12.2026): der Beobachter sagt sie selbst, an der Kante, über die ein Stück hereinkommt (unten = nach unten gescrollt) */
     if (RUHIG) return {
       beobachte: function (el) { if (stand.get(el) !== 'an') { stand.set(el, 'an'); an(el, 1, 0); } },
       lass: function () {}
     };
-    var gesehen = new WeakSet();
-    var platz = 'ResizeObserver' in window ? new ResizeObserver(function (l) { l.forEach(function (x) { var el = x.target;
-      if (gesehen.has(el) || stand.get(el) === 'an') { platz.unobserve(el); return; }
-      if (x.contentRect.width > 0 || x.contentRect.height > 0 || el.getClientRects().length) { platz.unobserve(el); rein.unobserve(el); rein.observe(el); } }); }) : null;
+    /* Staffel mit Obergrenze (Oberchat 18.12.2026 nach Robert: «weder flüssig noch vorhandene Animationen»; ersetzt das Fertig-Stehen vom 17.12.2026):
+       Ein Stück spielt seinen Auftritt, sobald es wirklich ins Bild kommt, einmal. Bei schnellem Rad bewegen sich höchstens sechs Stücke zugleich, in Staffel;
+       die übrigen warten in der Reihe. Ist ein wartendes Stück schon wieder aus dem Bild, wenn es dran ist, steht es ohne Bewegung fertig da.
+       Kein Messen im Scrollen: der Beobachter meldet, die Reihe zählt nur. */
+    var SECHS = 6;
+    /* eine Reihe für alle Beobachter der Seite (mehrere Wiederkehr-Aufrufe teilen sich die sechs Plätze) */
+    var G = window.__wkStaffel || (window.__wkStaffel = { laeuft: 0, reihe: [] });
+    if (!G.los) G.los = function () {
+      var k = 0;
+      while (G.laeuft < SECHS && G.reihe.length) {
+        var x = G.reihe.shift(); if (!x.start(k)) continue;
+        k++; G.laeuft++;
+        (function (el) {
+          var zu = false, ende = function () { if (zu) return; zu = true; G.laeuft--; G.los(); };
+          setTimeout(ende, 4000);   /* Netz: ein Platz bleibt nie belegt */
+          requestAnimationFrame(function () { requestAnimationFrame(function () {   /* zwei Bilder: Werkzeuge mit eigener Staffel (Menus) setzen ihre Klassen ein Bild später */
+            try {
+              var l = el.getAnimations({ subtree: true }).filter(function (a) { var t = a.effect && a.effect.getComputedTiming(); return t && isFinite(t.endTime) && a.playState !== 'finished'; });
+              if (!l.length) return ende();
+              /* der Platz wird frei, sobald der grösste Teil des Wegs gegangen ist (40 % der Dauer, höchstens 600 ms): der Rest ist ein kurzer Auslauf. Vorher wartete
+                 bei einem ganzen Bild voller Stücke (Brand book, Fotos) das letzte über drei Sekunden versetzt im Bild. */
+              var bis = 0; l.forEach(function (a) { var t = a.effect.getComputedTiming(), z = (t.delay || 0) + (t.activeDuration || 0) * 0.4 - (+a.currentTime || 0); if (z > bis) bis = z; });
+              setTimeout(ende, Math.min(bis, 600));
+            } catch (e) { ende(); }
+          }); });
+        })(x.el);
+      }
+    };
+    var wartet = new WeakMap(), drin = new WeakSet(), bekannt = new WeakSet();
     function zuEnde(l) { l.forEach(function (el) { try { el.getAnimations({ subtree: true }).forEach(function (a) { try { var t = a.effect && a.effect.getComputedTiming(); if (t && isFinite(t.endTime)) a.finish(); } catch (x) {} }); } catch (x) {} }); }
-    function erst(es) {
-      var rest = [], fe = [], nachher = [];
-      es.forEach(function (e) {
-        var el = e.target, r = e.boundingClientRect;
-        if (!gesehen.has(el) && !(r.width > 0 || r.height > 0) && platz && stand.get(el) !== 'an') platz.observe(el);
-        if (!gesehen.has(el) && (r.width > 0 || r.height > 0)) {
-          gesehen.add(el);
-          if (!e.isIntersecting && stand.get(el) !== 'an') { stand.set(el, 'an'); rein.unobserve(el); an(el, 1, 0, true); fe.push(el); return;    }
-          nachher.push(el);
-        }
-        rest.push(e);
+    function einreihen(l, dir) {
+      l.forEach(function (x) {
+        var el = x.el; if (wartet.has(el)) return;   /* schon in der Reihe (mehrere Meldungen in einem Bericht) */
+        var e = { el: el };
+        stand.set(el, 'an'); wartet.set(el, e); el.__wkWartet = 1; if (!bekannt.has(el)) drin.add(el);   /* sonst gilt die letzte Meldung des Beobachters */
+        e.start = function (k) {   /* true: das Stück bewegt sich und belegt einen Platz */
+          if (wartet.get(el) !== e) return false;   /* abgemeldet (lass) oder neu eingereiht */
+          wartet.delete(el); el.__wkWartet = 0; rein.unobserve(el);
+          if (!el.isConnected) return false;
+          if (!drin.has(el)) { an(el, dir, 0, true); zuEnde([el]); return false; }   /* schon wieder draussen: steht fertig da, ohne Bewegung */
+          an(el, dir, k); return true;
+        };
+        G.reihe.push(e);
       });
-      if (fe.length) zuEnde(fe);
-      if (nachher.length) Promise.resolve().then(function () { var l = []; nachher.forEach(function (el) { if (stand.get(el) !== 'an') { stand.set(el, 'an'); rein.unobserve(el); an(el, 1, 0, true); l.push(el); } }); if (l.length) zuEnde(l); });
-      return rest;
+      G.los();
     }
     var rein = new IntersectionObserver(function (es) {
-      es = erst(es);
+      es.forEach(function (e) {
+        var el = e.target; bekannt.add(el); if (e.isIntersecting) drin.add(el); else drin.delete(el);   /* noch im Bild? (für wartende Stücke) */
+        /* am Rand, unter der Schwelle, und dort stehen geblieben: kommt nach 700 ms trotzdem (vorher blieb es unsichtbar, bis wieder gescrollt wurde) */
+        if (e.isIntersecting && stand.get(el) !== 'an' && !el.__wkRand) el.__wkRand = setTimeout(function () { el.__wkRand = 0; if (drin.has(el) && stand.get(el) !== 'an' && el.isConnected) einreihen([{ el: el }], richtung); }, 700);
+      });
       var neu = [];
       es.forEach(function (e) {
         if (!e.isIntersecting || stand.get(e.target) === 'an') return;
@@ -47,9 +76,11 @@
         if (e.intersectionRatio >= 0.15 || e.intersectionRect.height >= rh * 0.25) neu.push({ el: e.target, top: e.boundingClientRect.top });
       });
       if (!neu.length) return;
-      var dir = richtung;
+      var rb = es[0].rootBounds || { top: 0, bottom: innerHeight }, unten = 0, oben = 0;
+      es.forEach(function (e) { if (!e.isIntersecting) return; var r = e.boundingClientRect; if (r.bottom > rb.bottom + 1) unten++; else if (r.top < rb.top - 1) oben++; });
+      var dir = unten || oben ? (unten >= oben ? 1 : -1) : richtung; richtung = dir;   /* ganz im Bild (Öffnen, Sprung): bleibt die letzte Richtung */
       neu.sort(function (a, b) { return dir === 1 ? a.top - b.top : b.top - a.top; });
-      neu.forEach(function (x, k) { stand.set(x.el, 'an'); rein.unobserve(x.el); an(x.el, dir, Math.min(k, 7)); });
+      einreihen(neu, dir);
     }, { root: o.wurzel || null, threshold: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.35, 0.5] });
     function ruheDraussen(el) {
       if (!el.isConnected || !el.offsetParent) return true;
@@ -74,8 +105,8 @@
       spaeter.forEach(function (el) { nachsehen.set(el, setTimeout(function () { nachsehen.delete(el); if (stand.get(el) === 'an') { raus.unobserve(el); raus.observe(el); } }, 200)); });
     }, { root: o.wurzel || null, rootMargin: '160px 0px 160px 0px', threshold: 0 });
     return {
-      beobachte: function (el) { if (el && el.nodeType === 1) { rein.observe(el);    } },
-      lass: function (el) { rein.unobserve(el); raus.unobserve(el); stand.delete(el); clearTimeout(nachsehen.get(el)); nachsehen.delete(el); }
+      beobachte: function (el) { if (el && el.nodeType === 1) { rein.observe(el);   /* einmal, dann steht er (Oberchat 18.12.2026) */ } },
+      lass: function (el) { wartet.delete(el); el.__wkWartet = 0; clearTimeout(el.__wkRand); el.__wkRand = 0; drin.delete(el); bekannt.delete(el); rein.unobserve(el); raus.unobserve(el); stand.delete(el); clearTimeout(nachsehen.get(el)); nachsehen.delete(el); }
     };
   };
 })();

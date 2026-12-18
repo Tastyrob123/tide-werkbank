@@ -152,7 +152,7 @@ dxSpaeter(function () {
     });
   };
   var liste = function (x) { return (Array.isArray(x) ? x : []).filter(function (e) { return e && Number(e.n) > 0; }).sort(function (a, b) { return b.n - a.n; }); };
-  var leerstand = function (el, leer) {
+  var leerstand = function (el, leer, text) {
     if (!el) return;
     el.hidden = leer;
     var satz = el.nextElementSibling;
@@ -161,6 +161,7 @@ dxSpaeter(function () {
       satz = document.createElement('p'); satz.className = 'dx-lx-cleer'; satz.textContent = 'Nothing counted yet';
       el.after(satz);
     }
+    if (leer) satz.textContent = text || 'Nothing counted yet';
     satz.hidden = !leer;
   };
   var zq = $$('.dx-lx-q'), zeichen = Object.create(null), neutral = lx.querySelector('.dx-lx-quellenzeichen');
@@ -169,14 +170,15 @@ dxSpaeter(function () {
   try { if (rangBox) Object.assign(fotos, JSON.parse(rangBox.getAttribute('data-fotos') || '{}')); } catch (e) {}
   var fuelle = function (m, bsp) {
     datumBalken();
+    var z14 = Number(m.tage) === 14 || !(m.herkunft || m.geraete || m.seiten || m.stunden), z14satz = z14 ? '' : 'The 14-day figures cannot be read right now.';
     var t14 = m.je_tag.slice(-14), tage = t14.map(function (x) { return Math.max(0, Number(x && x.besuche) || 0); });
     var sum = tage.reduce(function (a, b) { return a + b; }, 0);
     while (tage.length < 14) tage.unshift(0);
     var mx = Math.max.apply(null, tage) || 1;
     $$('.dx-lx-b').forEach(function (b, i) { b.style.setProperty('--h', (100 * tage[i] / mx).toFixed(1) + '%'); b.setAttribute('data-v', tage[i]); });
     balken(); summen.forEach(function (x) { x.setAttribute('data-ziel', sum); });
-    var hk = liste(m.herkunft), hg = hk.reduce(function (a, x) { return a + Number(x.n); }, 0);
-    leerstand(lx.querySelector('.dx-lx-qs'), !hk.length);
+    var hk = z14 ? liste(m.herkunft) : [], hg = Math.max(hk.reduce(function (a, x) { return a + Number(x.n); }, 0), Number(m.summe && m.summe.besuche) || 0);
+    leerstand(lx.querySelector('.dx-lx-qs'), !hk.length, z14satz);
     zq.forEach(function (r, i) {
       var x = hk[i]; r.hidden = !x; if (!x) return;
       var p = Math.round(100 * x.n / hg), s = r.querySelector('svg'), nm = r.querySelector('.dx-lx-qn2'), b = r.querySelector('b');
@@ -185,17 +187,17 @@ dxSpaeter(function () {
       r.style.setProperty('--w', Math.round(100 * x.n / hk[0].n) + '%');
       r.setAttribute('data-marke', x.k);
     });
-    var ge = {}, gg = 0; (Array.isArray(m.geraete) ? m.geraete : []).forEach(function (x) { if (x && Number(x.n) > 0) { ge[x.k] = Number(x.n); gg += Number(x.n); } });
+    var ge = {}, gg = 0; (z14 && Array.isArray(m.geraete) ? m.geraete : []).forEach(function (x) { if (x && Number(x.n) > 0) { ge[x.k] = Number(x.n); gg += Number(x.n); } });
     var teil = $$('.dx-lx-split i'), leg = $$('.dx-lx-gl b'), gt = lx.querySelector('.dx-lx-split');
     if (gt) gt.hidden = !gg;
-    leerstand(lx.querySelector('.dx-lx-gls'), !gg);
+    leerstand(lx.querySelector('.dx-lx-gls'), !gg, z14satz);
     if (gg) ['handy', 'rechner', 'tablet'].forEach(function (k, i) {
       var p = Math.round(100 * (ge[k] || 0) / gg);
       if (teil[i]) teil[i].style.setProperty('--w', p + '%'); if (leg[i]) leg[i].innerHTML = p + '<small>%</small>';
     });
     var namen = Object.create(null); $$('.dx-lx-tab').forEach(function (t) { namen[t.getAttribute('data-s')] = t.textContent; });
-    var st = liste(m.seiten), sg = st.reduce(function (a, x) { return a + Number(x.n); }, 0), rang = $$('.dx-lx-rang li');
-    leerstand(rangBox, !st.length);
+    var st = z14 ? liste(m.seiten) : [], sg = st.reduce(function (a, x) { return a + Number(x.n); }, 0), rang = $$('.dx-lx-rang li');
+    leerstand(rangBox, !st.length, z14satz);
     rang.forEach(function (li, i) {
       var x = st[i]; li.hidden = !x; if (!x) return;
       var b = li.querySelector('b'), rp = li.querySelector('.dx-lx-rp');
@@ -204,10 +206,11 @@ dxSpaeter(function () {
       li.style.setProperty('--w', Math.round(100 * x.n / st[0].n) + '%');
       var rb = li.querySelector('.dx-lx-rb'); if (rb) { rb.hidden = !fotos[sk]; if (fotos[sk]) rb.src = fotos[sk]; }
     });
-    var std = Array.from({ length: 24 }, function (_, i) { return Math.max(0, Number(m.stunden && m.stunden[i]) || 0); });
+    var std = Array.from({ length: 24 }, function (_, i) { return Math.max(0, Number(z14 && m.stunden && m.stunden[i]) || 0); });
     var add = function (a, b) { return a + b; }, sg2 = std.reduce(add, 0), nacht = std.slice(0, 6).reduce(add, 0), uz = $$('.dx-lx-uhr > div');
     var ant = uz.map(function (_, j) { var anfang = 6 + 3 * j; return std.slice(anfang, anfang + 3).reduce(add, 0) + (j === 5 ? nacht : 0); });
     var mxa = Math.max.apply(null, ant) || 1;
+    leerstand(lx.querySelector('.dx-lx-uhr'), !z14, z14satz);   /* Codex-Gegenprüfung 17.12.2026: andere Zeitspanne als 14 Tage: Satz statt sechs Striche */
     uz.forEach(function (u, j) {
       u.querySelector('i').style.setProperty('--h', Math.round(100 * ant[j] / mxa) + '%');
       u.querySelector('b').textContent = sg2 ? Math.round(100 * ant[j] / sg2) + ' %' : '–';
@@ -777,8 +780,10 @@ dxSpaeter(function () {
   [].slice.call(o.querySelectorAll('.dx-f5k')).forEach(function (k, i) { k.style.setProperty('--ak', i); });
   r.classList.add('dx-auf');
   var sicht = false, frei = r.classList.contains('dx-los');
-  var spiel = function () { if (sicht && frei) o.classList.add('dx-auf-an'); };
-  var zurueck = function () { window.dxZurueck(o, ['dx-auf-an']); };
+  /* einmal (Oberchat 18.12.2026: «Jedes Stück bewegt sich einmal»): nach dem ersten Auftakt bleibt alles stehen, auch wenn der Vorhang wieder zu- und aufgeht */
+  var gespielt = false;
+  var spiel = function () { if (sicht && frei && !gespielt) { gespielt = true; o.classList.add('dx-auf-an'); } };
+  var zurueck = function () { if (!gespielt) window.dxZurueck(o, ['dx-auf-an']); };
   document.addEventListener('dx-vorhang-auf', function () { frei = true; if (o.classList.contains('dx-auf-an')) zurueck(); requestAnimationFrame(spiel); });
   document.addEventListener('dx-vorhang-zu', function () { frei = false; zurueck(); });
   Wiederkehr({ an: function () { sicht = true; if (!frei) frei = r.classList.contains('dx-los'); spiel(); }, aus: function () { sicht = false; zurueck(); } }).beobachte(o);

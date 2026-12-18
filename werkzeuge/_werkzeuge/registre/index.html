@@ -2,35 +2,35 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script src="../../_schicht/ts-sicher.js?v=1797466854"></script><script src="/tide-werkbank/werkzeuge/_haus/demo/demo.js?v=1797466854"></script>   <!-- R25 (SICHER.md), Prüfung 07.12.2026 registre-F12: Sicherung zuerst, Startfehler gehen an den Fehler-Kanal -->
-<script src="../../_schicht/sprache.js?v=1797466854"></script>
-<script src="../../_schicht/wechsel.js?v=1797466854"></script>   <!-- markenbuch-editor-N03: gemeinsame Schicht für den Werkzeugwechsel, relativ, lädt auch ohne Tor -->
+<script src="../../_schicht/ts-sicher.js?v=1797535201"></script><script src="/tide-werkbank/werkzeuge/_haus/demo/demo.js?v=1797535201"></script>   <!-- R25 (SICHER.md), Prüfung 07.12.2026 registre-F12: Sicherung zuerst, Startfehler gehen an den Fehler-Kanal -->
+<script src="../../_schicht/sprache.js?v=1797535201"></script>
+<script src="../../_schicht/wechsel.js?v=1797535201"></script>   <!-- markenbuch-editor-N03: gemeinsame Schicht für den Werkzeugwechsel, relativ, lädt auch ohne Tor -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style id="wx-grund">html,body{background:#12110a;overscroll-behavior:none}body{margin:0;min-height:100vh}.vx-bg{position:fixed;inset:-60px;z-index:-3;overflow:hidden}.vx-bg picture{display:contents}.vx-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.05)}</style><!-- Robert 05.12.2026: nie schwarz beim Werkzeugwechsel, kein Gummiband am Seitenende; Grundton steht vor jedem Skript -->
 <title>Besucherbuch · TIDE</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#12110a">
-<script src="start.js?v=1797466854"></script>
-<script src="fehler.js?v=1797466854"></script>
-<script src="../../_werkzeuge/registre/_ob/kleid/catgun.js?v=1797466854"></script>
-<script src="auftakt.js?v=1797466854"></script>
+<script src="start.js?v=1797535201"></script>
+<script src="fehler.js?v=1797535201"></script>
+<script src="../../_werkzeuge/registre/_ob/kleid/catgun.js?v=1797535201"></script>
+<script src="auftakt.js?v=1797535201"></script>
 <link rel="icon" href="../../_werkzeuge/registre/_ob/kleid/catgun-zeichen.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/schrift/Gloock.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/schrift/InstrumentSans-normal-400_600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/schrift/DMMono-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Kleid (Schriften und Töne des Hauses), dann die Inhalte des Werkzeugs (registre.css, catgun.css), zuletzt der neue Look des Control panels (look.css, 26.11.2026) -->
-<link rel="stylesheet" href="../../_werkzeuge/registre/_ob/kleid/catgun.css?v=1797466854">
-<link rel="stylesheet" href="registre.css?v=1797466854">
-<link rel="stylesheet" href="catgun.css?v=1797466854">
-<link rel="stylesheet" href="look.css?v=1797466854">
+<link rel="stylesheet" href="../../_werkzeuge/registre/_ob/kleid/catgun.css?v=1797535201">
+<link rel="stylesheet" href="registre.css?v=1797535201">
+<link rel="stylesheet" href="catgun.css?v=1797535201">
+<link rel="stylesheet" href="look.css?v=1797535201">
 <!-- Seitenleiste schon im ersten Bild (Seitenübergang beim Werkzeugwechsel, Vorlage Guests html-schnipsel.html, Robert 05.12.2026) -->
-<script src="../../_schicht/goldtropfen.js?v=1797466854"></script>
-<script src="leiste.js?v=1797466854"></script>
-<link rel="stylesheet" href="leiste.css?v=1797466854">
+<script src="../../_schicht/goldtropfen.js?v=1797535201"></script>
+<script src="leiste.js?v=1797535201"></script>
+<link rel="stylesheet" href="leiste.css?v=1797535201">
 <link rel="expect" href="#rand-da" blocking="render">
-<link rel="stylesheet" href="../../_schicht/wechsel.css?v=1797466854">
-<link rel="stylesheet" href="../oberflaeche/gezeiten.css?v=1797466854"><script src="../oberflaeche/gezeiten.js?v=1797466854" defer></script>   <!-- Robert 16.12.2026: Grund «Gezeiten» hinter den Tafeln -->
-<script src="../oberflaeche/ruhig.js?v=1797466854" defer></script>   <!-- Oberchat 16.12.2026: Auftritte ohne Weichzeichner -->
+<link rel="stylesheet" href="../../_schicht/wechsel.css?v=1797535201">
+<link rel="stylesheet" href="../oberflaeche/gezeiten.css?v=1797535201"><script src="../oberflaeche/gezeiten.js?v=1797535201" defer></script>   <!-- Robert 16.12.2026: Grund «Gezeiten» hinter den Tafeln -->
+<script src="../oberflaeche/ruhig.js?v=1797535201" defer></script>   <!-- Oberchat 16.12.2026: Auftritte ohne Weichzeichner -->
 </head>
 <body class="rg vx">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="zeichen"></g></defs></svg>
@@ -50,10 +50,10 @@
   </main>
 </div>
 <div class="meldung" id="meldung" aria-live="polite"></div>
-<script src="wiederkehr.js?v=1797466854"></script>
-<script src="../../_werkzeuge/registre/_ob/oberflaeche.js?v=1797466854"></script>
-<script src="registre.js?v=1797466854"></script>
-<script src="rundgang.js?v=1797466854" defer></script>
-<script src="../../_schicht/besuch.js?v=1797466854" defer></script>   <!-- Besuchs-Melder des Hauses (SICHER.md Punkt 6) -->
+<script src="wiederkehr.js?v=1797535201"></script>
+<script src="../../_werkzeuge/registre/_ob/oberflaeche.js?v=1797535201"></script>
+<script src="registre.js?v=1797535201"></script>
+<script src="rundgang.js?v=1797535201" defer></script>
+<script src="../../_schicht/besuch.js?v=1797535201" defer></script>   <!-- Besuchs-Melder des Hauses (SICHER.md Punkt 6) -->
 </body>
 </html>

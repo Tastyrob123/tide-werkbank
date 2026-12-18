@@ -1854,13 +1854,21 @@ function messe(d) {
 /* Anteil und Satz in Alltagswörtern (Robert 23.11.2026: «sowas versteht keiner»): keine Codes, kein ΔE, keine Prozentspalte */
 function anteilWort(x, rahmen) { return t(rahmen && x < .01 ? 'a_nichts' : x >= .65 ? 'a_fast_alles' : x >= .35 ? 'a_haelfte' : x >= .18 ? 'a_viertel' : x >= .06 ? 'a_etwas' : 'a_klein'); }
 const tonSatz = x => t('p_' + x.urteil, x.name);
+/* Codex-Gegenprüfung 17.12.2026: «Colour by colour» zeigt die acht grössten Töne und dazu jeden kleineren, der nicht zum Haus gehört oder nur nahe dran ist
+   (vorher fiel z. B. ein fremdes Blau mit 6,6 % als neunter Ton heraus). Bei ungerader Zahl kommt der nächste kleinere Ton dazu, damit die zwei Spalten voll bleiben. */
+function toeneTeilen(m) {
+  const haupt = m.toene.slice(0, 8), rest = [];
+  m.toene.slice(8).forEach(x => (x.urteil !== 'gleich' ? haupt : rest).push(x));
+  if (haupt.length > 8 && haupt.length % 2 && rest.length) haupt.push(rest.shift());
+  return { haupt, rest };
+}
 function ergebnis(j, ziel) {
   const Z = ziel || $('#li-pr');
   if (!ziel) fehlerWeg();
   const m = j.messung;
   /* Anteilsband: die Füllung läuft beim Hereinscrollen von links ein, jedes Mal wieder (FLUESSIG.md Punkt 3), der Rahmen steht */
   const band = `<p class="li-fband" aria-hidden="true"><span class="li-fband__f">${m.toene.map(x => `<i style="flex:${Math.max(.004, x.anteil)};background:${x.hex}"></i>`).join('')}</span></p>`;
-  const HAUPT = m.toene.slice(0, 8), REST = m.toene.slice(8);
+  const { haupt: HAUPT, rest: REST } = toeneTeilen(m);
   const schwarzName = (S.d.farben.find(f => f.k === V_ID('schwarz')) || {}).n || 'Black';   // KINILAW: dunkelste Hausfarbe aus der Hausdatei (Tablea)
   const sonder = [m.schwarz > .01 ? t('p_schwarz', anteilWort(m.schwarz), schwarzName) : '', j.groesse && j.groesse[0] < 900 ? t('p_klein', zahl(j.groesse[0])) : ''].filter(Boolean);
   /* Prüfung 07.12.2026, livre-F12: «Most of the draft is in the colours of the house» nur, wenn keine fremde Farbe einen sichtbaren Teil (ab 6 %) hat */
@@ -1924,7 +1932,7 @@ function ausgleich(Z) {
 /* Was tun mit dem Ergebnis (Robert 05.12.2026: «ich weiß immer noch nicht, was ich jetzt mit den Ergebnissen anfangen soll»): die Farben, die nicht
    zum Haus gehören oder nur nahe dran sind, als Liste zum Ersetzen (Farbe im Entwurf → Farbe des Hauses mit Wert), fertig zum Kopieren für den Gestalter,
    und die zwei Schritte danach. Passt alles, steht dort, dass nichts zu ändern ist. */
-const aendern = j => j.messung.toene.slice(0, 8).filter(x => x.urteil !== 'gleich').sort((a, b) => b.anteil - a.anteil);
+const aendern = j => j.messung.toene.filter(x => x.urteil !== 'gleich').sort((a, b) => b.anteil - a.anteil);   /* alle Töne, nicht nur die acht grössten (Codex-Gegenprüfung 17.12.2026) */
 function wasTun(j) {
   const liste = aendern(j);
   if (!liste.length) return `${st('check', esc(t('w_titel')), esc(t('w_unter')))}<section class="dx-p li-tun" data-r><ol class="li-tun__s"><li><span class="li-tun__n">${ic('check')}</span><div><b>${esc(t('w_gut'))}</b><p>${esc(t('w_guts'))}</p></div></li></ol></section>`;
@@ -1951,8 +1959,9 @@ function alsText(j) {
   const z = [`${tt(t('name'))} · ${tt(t('pruefung'))} · ${j.name}`, ''];
   if (j.beispiel) z.push(tt(t('p_beispiel_h')), '');
   z.push(tt(t('p_rahmen', anteilWort(m.im_rahmen, true))), '', tt(t('p_liste')) + ':');
-  m.toene.slice(0, 8).forEach(x => z.push(`  ${tt(anteilWort(x.anteil))}: ${tt(tonSatz(x))}`));
-  if (m.toene.length > 8) z.push('  ' + tt(t('p_rest', m.toene.length - 8)));
+  const { haupt, rest } = toeneTeilen(m);
+  haupt.forEach(x => z.push(`  ${tt(anteilWort(x.anteil))}: ${tt(tonSatz(x))}`));
+  if (rest.length) z.push('  ' + tt(t('p_rest', rest.length)));
   return z.join('\n');
 }
 async function sichere(j) {

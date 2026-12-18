@@ -40,7 +40,7 @@ h2[data-sw],[data-sw="k"]{--weg:28px;--kl:.97}
 /* Scrollen ohne Hängen in Safari (Oberchat 07.12.2026, Robert: «wenn ich so runterscrolle, dann hängt die und dann lädt die so ganz schnell nach»): jedes Stück behält
    seine eigene Ebene. Safari zeichnet es damit einmal, bevor es ins Bild kommt; vorher bekam es bei jedem Einflug eine neue Ebene und wurde samt seinen
    Innenschatten (Kanten, Ringe) in voller Retina-Auflösung neu gezeichnet, bis 68 ms in einem Bild. Bewegung, Unschärfe und Aussehen bleiben gleich. */
-[data-sw]{will-change:translate,scale,opacity,filter}
+[data-sw].sw-da:not(.sw-fertig):not(.sw-ruhig){will-change:translate,scale,opacity,filter}   /* Oberchat 18.12.2026: will-change nur während der Bewegung (jedes Stück spielt einmal) */
 [data-sw]:not(.sw-da) :is(img:not(.dx-zb img),.dx-zb){scale:1.05;opacity:0}
 [data-sw].sw-da :is(img:not(.dx-zb img),.dx-zb){animation:sw-bild .9s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(min(var(--i,0),7) * 110ms)}
 /* Zahlen zoomen aus einer Vergrösserung herein; schmale Box, damit nichts seitlich überläuft */

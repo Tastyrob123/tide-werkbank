@@ -326,7 +326,7 @@
       if (k && k !== haltK && window.ResizeObserver) { haltK = k; if (haltRO) haltRO.disconnect(); haltRO = new ResizeObserver(function () { if (!haltAus && !selbst) leisteHalten(); }); haltRO.observe(k); Array.prototype.forEach.call(k.children, function (c) { haltRO.observe(c); }); }
     };
     var haltRollen = function (ev) { if (haltAus || selbst) return; var k = leisteHalten.k; if (k && ev.target === k && Math.abs(k.scrollTop - leistenLage) > 1) leisteHalten(); };
-    document.addEventListener('scroll', haltRollen, true);
+    document.addEventListener('scroll', haltRollen, { capture: true, passive: true });
     var haltPlan = 0; haltUhr = setInterval(function () { if (haltPlan) return; haltPlan = 1; requestAnimationFrame(function () { haltPlan = 0; haltPruef(); }); }, 100);   /* am Anfang eines Bildes: das Layout dieses Bildes wird ohnehin gerechnet */
     document.addEventListener('DOMContentLoaded', haltPruef);
     window.addEventListener('load', function () { haltPruef(); setTimeout(function () { haltPruef(); haltEnde(); }, 500); });
@@ -1299,16 +1299,28 @@
       });
     });
   }
-  addEventListener('scroll', function (ev) {
-    var t = ev.target, el = (t === document || t === document.documentElement || t === document.body) ? null : t;
-    if (el && (el.closest('aside') || el.scrollHeight - el.clientHeight < 200)) return;
+  /* Oberchat 18.12.2026 (flüssig beim schnellen Rad): das Scroll-Ereignis merkt sich nur, welcher Kasten rollt; gerechnet wird einmal je Bild am Anfang des Bildes.
+     Die Höhe des Kastens (scrollHeight) wird höchstens alle 500 ms neu gelesen, nicht bei jedem Ereignis. */
+  var rollt = new Set(), rollRf = 0, hoehe = new WeakMap();
+  function maxVon(el) {
+    var k = el || document.documentElement, h = hoehe.get(k), t = performance.now();
+    if (!h || t - h.t > 500) { var m = el ? el.scrollHeight - el.clientHeight : document.documentElement.scrollHeight - innerHeight; h = { t: t, m: m, w: el ? m : 0 }; hoehe.set(k, h); }
+    return h;
+  }
+  function rollen() {
+    rollRf = 0; var l = rollt; rollt = new Set(); l.forEach(rolle);
+  }
+  function rolle(t) {
+    var el = (t === document || t === document.documentElement || t === document.body) ? null : t;
+    if (el && (el.closest('aside') || maxVon(el).w < 200)) return;
     var y = el ? el.scrollTop : scrollY, k = el || window, alt = lage.get(k);
     if (alt === undefined) { lage.set(k, y); return; }
-    var d = y - alt, max = el ? el.scrollHeight - el.clientHeight : document.documentElement.scrollHeight - innerHeight;
+    var d = y - alt, max = maxVon(el).m;
     if (y < 80 || y >= max - 4) { lage.set(k, y); if (weg) setze(false); return; }
     if (d > 8) { lage.set(k, y); if (!weg) setze(true); }
     else if (d < -8) { lage.set(k, y); if (weg) setze(false); }
-  }, { capture: true, passive: true });
+  }
+  addEventListener('scroll', function (ev) { rollt.add(ev.target); if (!rollRf) rollRf = requestAnimationFrame(rollen); }, { capture: true, passive: true });
   document.addEventListener('focusin', function (e) { if (weg && e.target.closest && e.target.closest(UNTEN + ',' + OBEN)) setze(false); });
   /* Firefox-Durchgang 10.12.2026: ein Rundgang, der auf eine weggeglittene Leiste zeigt, holt sie damit zurück */
   window.schLeistenZeigen = function () { if (weg) setze(false); };

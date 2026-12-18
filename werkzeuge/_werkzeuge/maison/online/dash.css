@@ -1156,8 +1156,8 @@ html.dx-zu,html.dx-zu body{overflow:hidden}
 @keyframes aStrich{0%{transform:scaleX(0);opacity:1}62%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
 @keyframes aZeile{from{opacity:0;transform:translate3d(0,30px,0)}}
 @keyframes aPunkt{from{opacity:0;transform:scale(.4) rotate(-24deg)}}
-@keyframes aZeichne{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
-@keyframes aTitel{from{opacity:0;transform:translate3d(0,.55em,0);clip-path:inset(-20% -6% 100% -6%)}to{clip-path:inset(-20% -6% -30% -6%)}}
+@keyframes aZeichne{from{opacity:0}}
+@keyframes aTitel{from{opacity:0;transform:translate3d(0,.55em,0)}}
 @keyframes aBogen{from{opacity:0;transform:translate3d(0,96px,0) scale(.9)}}
 @keyframes aBild{from{transform:scale(1.05)}}
 @keyframes aSchleier{from{opacity:.45}to{opacity:0}}

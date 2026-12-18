@@ -41,5 +41,5 @@
   /* am Seitenende: was im Bild ist, aber nie zu einem Fünftel hineinkommt, kommt trotzdem */
   var ende = function () { if (window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 4) return;
     $$('.wb-nach:not(.wb-da)').forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('wb-da'); }); };   /* nur was im Bild ist; was oben draussen liegt, kommt beim Hochscrollen */
-  window.addEventListener('scroll', ende, { passive: true });
+  var endeRf = 0; window.addEventListener('scroll', function () { if (!endeRf) endeRf = requestAnimationFrame(function () { endeRf = 0; ende(); }); }, { passive: true });   /* einmal je Bild, nicht bei jedem Ereignis (Oberchat 18.12.2026) */
 })();

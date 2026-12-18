@@ -36,7 +36,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
 /* Bewegung der Werkzeuge (29.10.2026): bewegung.js neben oberflaeche.js, async und mit wenig Vorrang nachgeladen, damit es nie vor dem ersten Knopf steht */
 (function () {
   var me = document.currentScript, s = document.createElement('script');
-  s.src = (me && me.src ? new URL('../bewegung.js', me.src).href : '/tide-werkbank/werkzeuge/_werkzeuge/carte/_ob/bewegung.js') + '?v=d4bab73b14';   /* Fassung hochzählen, wenn bewegung.js sich ändert */
+  s.src = (me && me.src ? new URL('../bewegung.js', me.src).href : '/tide-werkbank/werkzeuge/_werkzeuge/carte/_ob/bewegung.js') + '?v=2fe55b0302';   /* Fassung hochzählen, wenn bewegung.js sich ändert */
   s.async = true; s.setAttribute('fetchpriority', 'low'); document.head.appendChild(s);
 })();
 /* Titel fliegen zeilenweise hoch (Kriterium 37, 30.10.2026). WO_ZEILEN(el) setzt jedes Wort eines Titels in <span class="wo-w"> und schreibt die Zeile als --z daran;

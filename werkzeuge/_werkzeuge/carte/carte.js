@@ -96,6 +96,28 @@ const ABLAGE = window.TS_SICHER ? TS_SICHER.speicher('catgun-carte:') : null;
 const ablageSchl = z => 'catgun-carte:offen:' + z;   // voller Schlüssel mit Vorsilbe (ts-sicher liest beim Start nur Schlüssel mit der Vorsilbe)
 let ABLAGE_T = 0;
 let SPEICHERT = null;
+/* Codex-Gegenprüfung 17.12.2026: ein zweiter Tab ohne Eingaben löschte beim Verlassen die Eingaben des ersten aus dem gemeinsamen Speicher. Jede Ablage trägt
+   die Kennung ihres Tabs; ein Tab räumt nur seine eigene weg (eine fremde bleibt für das nächste Öffnen). */
+const NEUE_TAB = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+const TAB_SS = window.TS_SICHER && TS_SICHER.sitzung ? TS_SICHER.sitzung() : null;
+let TAB = (() => {   // bleibt beim Neuladen desselben Tabs gleich (Sitzungs-Speicher des Tabs), ein neuer Tab bekommt eine neue Kennung
+  let t = null; try { t = TAB_SS && TAB_SS.getItem('catgun-carte-tab'); } catch (e) { t = null; }
+  if (!t) { t = NEUE_TAB(); try { if (TAB_SS) TAB_SS.setItem('catgun-carte-tab', t); } catch (e) { /* nie aufhalten */ } }
+  return t;
+})();
+/* Ein duplizierter Tab erbt den Sitzungs-Speicher und damit die Kennung: er fragt beim Start, ob ein anderer offener Tab sie schon hat, und nimmt dann eine neue */
+let TAB_KANAL = null, TAB_FRAGE = TAB, TAB_BEREIT = Promise.resolve();
+try { TAB_KANAL = new BroadcastChannel('catgun-carte-tab');
+  let fertig = null; TAB_BEREIT = new Promise(r => { fertig = r; setTimeout(r, 250); });   // lade() wartet darauf, bevor es eine Fenster-Ablage liest
+  TAB_KANAL.onmessage = ev => { const d = ev.data || {};
+    if (d.frage === TAB) TAB_KANAL.postMessage({ belegt: TAB });
+    else if (d.belegt && d.belegt === TAB_FRAGE && TAB === TAB_FRAGE) { TAB = NEUE_TAB(); try { if (TAB_SS) TAB_SS.setItem('catgun-carte-tab', TAB); } catch (e) { /* nie aufhalten */ } fertig(); } };
+  TAB_KANAL.postMessage({ frage: TAB }); } catch (e) { TAB_KANAL = null; }
+/* weg: der Tab wurde verlassen (pagehide). Nur die Fenster-Ablage eines verlassenen Tabs übernimmt ein anderer Tab, nie die eines noch offenen */
+let TAB_WEG = false;
+addEventListener('pageshow', ev => { if (ev.persisted && TAB_WEG) { TAB_WEG = false;   // zurück aus dem Seitenspeicher: nur neu ablegen, wenn kein anderer Tab die Ablage übernommen hat
+  try { if (FENSTER_ABLAGE && ABLAGE) { const y = lsLies(fensterSchl(FENSTER_Z || Z)); if (y && y.zeit === FENSTER_ZEIT) fensterSchreiben(); else if (!$('#fenster').hidden) zu(true); } } catch (e) { /* nie aufhalten */ } } });   // übernommen oder inzwischen neuer abgelegt: das Fenster gilt dort
+function eigeneWeg(schl) { try { const x = JSON.parse(ABLAGE.getItem(schl) || 'null'); if (!x || !x.tab || x.tab === TAB) ABLAGE.removeItem(schl); } catch (e) { /* nie aufhalten */ } }
 /* carte-F24: kann der Browser die Eingaben nicht mehr dauerhaft ablegen (Speicher voll oder gesperrt), sagt Menus das einmal: sie liegen dann nur noch in diesem Tab */
 let ABLAGE_GEWARNT = false;
 function ablageDauerhaftPruefen() {
@@ -103,32 +125,95 @@ function ablageDauerhaftPruefen() {
   ABLAGE_GEWARNT = true;
   sag('Please save now', 'The browser cannot keep your input any more (its storage is full). It stays only as long as this tab is open.', [{ t: 'Save', f: () => speichern('Saved in the draft') }], true, 20000);
 }
-function ablageSchreiben() {
+let NEU_PFAD = null;   // Pfad des neuen oder kopierten Eintrags, solange sein Fenster offen ist
+function ohneNeu() {
+  if (!NEU_PFAD) return D;
+  try { const k = NEU_PFAD.split('.'), i = +k.pop(), dd = { seiten: kopie(D.seiten), css: D.css }, arr = liesPfad(dd, k.join('.'));
+    if (Array.isArray(arr) && i >= 0 && i < arr.length) { arr.splice(i, 1); return dd; } } catch (e) { /* nie aufhalten */ }
+  return D;
+}
+function ablageSchreiben(ohneFenster) {
   clearTimeout(ABLAGE_T); if (!ABLAGE || !Z || !D) return;
   const vorgemerkt = SPEICHERT && inhalt(D) !== SPEICHERT;
   try { if (OFFEN || vorgemerkt) { let o = null; try { o = JSON.parse(vorgemerkt ? SPEICHERT : BASIS); } catch (e) { o = null; }
       /* carte-F07: dazu der Entwurf, auf dem getippt wurde (o, oc), damit die Eingaben nach einem Konflikt auf den neuen Entwurf gelegt werden können */
-      ABLAGE.setItem(ablageSchl(Z), JSON.stringify({ basis: ERWARTET || '', s: D.seiten, c: D.css, o: o ? o.s : null, oc: o ? o.c : null })); }
-    else ABLAGE.removeItem(ablageSchl(Z)); } catch (e) { /* nie aufhalten */ }
-  fensterSchreiben();
+      const dd = ohneNeu();   // Codex-Gegenprüfung 17.12.2026: der neue Eintrag im offenen Fenster ist noch nicht gespeichert und gehört nur in die Fenster-Ablage dieses Tabs
+      ABLAGE.setItem(ablageSchl(Z), JSON.stringify({ basis: ERWARTET || '', s: dd.seiten, c: dd.css, o: o ? o.s : null, oc: o ? o.c : null, tab: TAB })); }
+    else eigeneWeg(ablageSchl(Z)); } catch (e) { /* nie aufhalten */ }
+  if (!ohneFenster) fensterSchreiben();
   ablageDauerhaftPruefen();
 }
 /* carte-F12 (Korrekturliste alle-097): Eingaben im offenen Fenster «Edit item» liegen ebenfalls in der Ablage und stehen beim Zurückkommen wieder im Fenster, weiter als «Not saved yet» */
-let FENSTER_ABLAGE = null;
-const fensterSchl = z => 'catgun-carte:fenster:' + z;
+let FENSTER_ABLAGE = null, FENSTER_Z = '', FENSTER_ZEIT = 0;   // FENSTER_Z: die Karte, zu der das offene Fenster gehört
+/* Codex-Gegenprüfung 17.12.2026: jeder Tab legt sein offenes Fenster unter einem eigenen Schlüssel ab (fenster:<Karte>:<Tab>), so überschreibt ein zweiter Tab nichts.
+   Beim Neuladen holt der Tab seine eigene Ablage zurück, ein neuer Tab die jüngste eines verlassenen Tabs. Ein neuer Eintrag steht nur in dieser Ablage, nie in der gemeinsamen der Karte. */
+const FENSTER_VOR = 'catgun-carte:fenster:';
+const fensterSchl = z => FENSTER_VOR + z + ':' + TAB;
 function fensterSchreiben() {
   if (!ABLAGE || !Z) return;
-  try { const x = FENSTER_ABLAGE && FENSTER_ABLAGE(); if (x) ABLAGE.setItem(fensterSchl(Z), JSON.stringify(x)); } catch (e) { /* nie aufhalten */ }
+  try { const x = FENSTER_ABLAGE && FENSTER_ABLAGE();
+    if (x) { FENSTER_ZEIT = Date.now(); ABLAGE.setItem(fensterSchl(FENSTER_Z || Z), JSON.stringify({ ...x, tab: TAB, zeit: FENSTER_ZEIT, weg: TAB_WEG })); } } catch (e) { /* nie aufhalten */ }
   ablageDauerhaftPruefen();
 }
-function fensterWeg() { FENSTER_ABLAGE = null; if (!ABLAGE || !Z) return; try { ABLAGE.removeItem(fensterSchl(Z)); } catch (e) { /* nie aufhalten */ } }
+function fensterWeg() { const z = FENSTER_Z || Z; FENSTER_ABLAGE = null; NEU_PFAD = null; FENSTER_Z = ''; if (!ABLAGE || !z) return; try { ABLAGE.removeItem(fensterSchl(z)); } catch (e) { /* nie aufhalten */ } }
+/* Ablagen direkt aus dem dauerhaften Speicher lesen: der Arbeitsspeicher von ts-sicher kann nach der Rückkehr aus dem Seitenspeicher veraltet sein */
+function lsLies(k) { try { const v = localStorage.getItem(k); return v == null ? null : JSON.parse(v); } catch (e) { try { return JSON.parse(ABLAGE.getItem(k) || 'null'); } catch (f) { return null; } } }
+function lsSchluessel() { try { return Object.keys(localStorage); } catch (e) { return ABLAGE && ABLAGE.alle ? ABLAGE.alle() : []; } }
 function fensterWieder() {
   if (!ABLAGE || !Z || !D) return;
-  let x = null; try { x = JSON.parse(ABLAGE.getItem(fensterSchl(Z)) || 'null'); } catch (e) { x = null; }
-  if (!x || typeof x.pfad !== 'string' || !x.pfad) return;
+  /* zuerst die eigene Ablage dieses Tabs (Neuladen, auch nach einem Absturz); gibt es sie, kommen fremde nicht in Frage (sie würde sonst überschrieben).
+     Sonst die verlassener Tabs, jüngste zuerst, unter einer Sperre über alle Tabs (zwei gleichzeitig geöffnete Tabs übernehmen nie dieselbe); die erste, die sich
+     zurückholen lässt, kommt ins Fenster. Eine fremde wird erst gelöscht, wenn dieser Tab sie dauerhaft unter seinem Schlüssel abgelegt hat. Was sich nicht
+     zurückholen lässt, bleibt liegen (nach 30 Tagen geht es weg). */
+  const z = Z, eig = fensterSchl(Z);
+  const holen = () => {
+    if (z !== Z || !D || FENSTER_ABLAGE) return;
+    const ei = lsLies(eig);
+    if (ei) {
+      if (fensterZurueck(ei)) return fensterSchreiben();
+      if (ei.zeit && Date.now() - ei.zeit > 30 * 864e5) { try { ABLAGE.removeItem(eig); } catch (e) { /* nie aufhalten */ } return; }
+      /* die eigene lässt sich nicht zurückholen: sie bleibt als verlassene Ablage liegen, damit ein späteres Fenster dieses Tabs sie nicht löscht */
+      try { ABLAGE.setItem(FENSTER_VOR + z + ':liegt' + (ei.zeit || Date.now()), JSON.stringify({ ...ei, tab: 'liegt', weg: true, zeit: ei.zeit || Date.now() })); ABLAGE.removeItem(eig); } catch (e) { /* nie aufhalten */ }
+      return;
+    }
+    const kand = lsSchluessel().filter(k => k.indexOf(FENSTER_VOR + z + ':') === 0 || k === FENSTER_VOR + z).map(k => ({ k, x: lsLies(k) }))
+      .filter(o => o.k !== eig && o.x && (o.x.weg || !o.x.tab)).sort((a, b) => (b.x.zeit || 0) - (a.x.zeit || 0));
+    for (const { k, x } of kand) {
+      if (fensterZurueck(x)) {
+        fensterSchreiben();   // ab jetzt offen in diesem Tab
+        if (!ABLAGE.dauerhaft || ABLAGE.dauerhaft()) try { ABLAGE.removeItem(k); } catch (e) { /* nie aufhalten */ }
+        return;
+      }
+      if (x.zeit && Date.now() - x.zeit > 30 * 864e5) try { ABLAGE.removeItem(k); } catch (e) { /* nie aufhalten */ }
+    }
+  };
+  try { if (navigator.locks && navigator.locks.request) { navigator.locks.request('catgun-carte-fenster:' + z, holen).catch(() => {}); return; } } catch (e) { /* ohne Sperre weiter */ }
+  holen();
+}
+function fensterZurueck(x) {
+  if (typeof x.pfad !== 'string' || !x.pfad) return false;
+  /* Codex-Gegenprüfung 17.12.2026: ein neuer oder kopierter Eintrag kommt mit seinen Eingaben an dieselbe Stelle zurück (vorher gingen Text und Preis beim Schliessen
+     des Tabs verloren). */
+  if (x.neu) {
+    let v = null, k = null; try { v = vater(x.pfad); k = JSON.parse(x.n); } catch (e) { v = null; }
+    if (!v || !Array.isArray(v.arr) || !v.arr.length || !(v.idx >= 1) || !istEl(k)) return false;
+    /* Stelle: wo der Nachbar davor oder danach noch steht; sonst gleich hinter dem Nachbarn davor, wenn er genau einmal vorkommt; sonst die alte Stelle (hat sich ein
+       Nachbar inzwischen geändert, etwa sein Preis, kommt der Eintrag trotzdem zurück, die Eingaben gehen nie verloren) */
+    const J = i => JSON.stringify(v.arr[i]) || null, passt = i => i >= 1 && i <= v.arr.length && ((x.vor != null && J(i - 1) === x.vor) || (x.nach != null && J(i) === x.nach));
+    let i = Math.min(v.idx, v.arr.length);
+    if (!passt(i)) { const t = x.vor != null ? v.arr.map((_, j) => j).filter(j => J(j) === x.vor) : []; if (t.length === 1) i = t[0] + 1; }
+    const pfad = v.arrPfad + '.' + i;
+    v.arr.splice(i, 0, k); liste(); vorschau();
+    eintragFenster(pfad, true, x); return true;
+  }
   const n = liesPfad(D, x.pfad);
-  if (!istEl(n) || JSON.stringify(n) !== x.n) { try { ABLAGE.removeItem(fensterSchl(Z)); } catch (e) { /* nie aufhalten */ } return; }   // der Eintrag hat sich inzwischen geändert
-  eintragFenster(x.pfad, false, x);
+  if (istEl(n) && JSON.stringify(n) === x.n) { eintragFenster(x.pfad, false, x); return true; }
+  /* an eine andere Stelle verschoben (z. B. in einem anderen Tab): steht derselbe Eintrag genau einmal auf der Karte, öffnet das Fenster dort */
+  const treffer = [], suche = (o, p) => { if (!o || typeof o !== 'object' || treffer.length > 1) return;
+    Object.keys(o).forEach(k => { const e = o[k], q = p + '.' + k; if (Array.isArray(o) && istEl(e) && JSON.stringify(e) === x.n) treffer.push(q); suche(e, q); }); };
+  try { suche(D.seiten, 'seiten'); } catch (e) { return false; }
+  if (!x.einmal || treffer.length !== 1) return false;   // der Eintrag hat sich inzwischen geändert (oder stand beim Ablegen mehrfach auf der Karte)
+  eintragFenster(treffer[0], false, x); return true;
 }
 function ablageMerken() { clearTimeout(ABLAGE_T); ABLAGE_T = setTimeout(ablageSchreiben, 250); }
 /* carte-F07: Eingaben auf einem älteren Entwurf (nach einem Konflikt, «Put in the draft», «Change everywhere») gehen nicht verloren: was auf einer Seite getippt wurde, kommt
@@ -158,7 +243,7 @@ function zusammen(o, m, t, beide) {
   return m;
 }
 function ablageWeg(z) { if (!ABLAGE) return; try { ABLAGE.removeItem(ablageSchl(z)); } catch (e) { /* nie aufhalten */ } }
-addEventListener('pagehide', () => { try { ablageSchreiben(); } catch (e) { /* nie aufhalten */ } });
+addEventListener('pagehide', () => { TAB_WEG = true; try { ablageSchreiben(); } catch (e) { /* nie aufhalten */ } });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') try { ablageSchreiben(); } catch (e) { /* nie aufhalten */ } });
 const ZM_STD = { einfach: 1.3, frei: 1.3 };   // Robert 03.12.2026: Blatt grösser, «super klein alles … da könnt ihr echt nicht so viel» (vorher 0.62 / 0.8, dann 0.9)
    // Doldenhorn: ab dem ersten «+» darf die Vorschau breiter werden als ihr Platz (seitlich schieben)
@@ -1498,7 +1583,7 @@ function hinterFensterRuhig(f) {
   ruhig();
 }
 let BEIM_ZU = null;
-function zu() { fensterWeg(); const f = $('#fenster'); f.hidden = true; f.innerHTML = ''; f.oninput = null; f.onclick = null; if (BEIM_ZU) { const b = BEIM_ZU; BEIM_ZU = null; b(); } }
+function zu(ablageBleibt) { if (ablageBleibt) { FENSTER_ABLAGE = null; FENSTER_Z = ''; if (!NEU_PFAD) BEIM_ZU = null; NEU_PFAD = null; } else fensterWeg(); const f = $('#fenster'); f.hidden = true; f.innerHTML = ''; f.oninput = null; f.onclick = null; if (BEIM_ZU) { const b = BEIM_ZU; BEIM_ZU = null; b(); } }
 /* carte-F10: «Put in the draft» ersetzt einen wartenden Entwurf nur nach einer Frage; ungespeicherte Eingaben werden vorher gespeichert, der Entwurf bleibt unter
    «Earlier versions» (der Server legt ihn dort ab) */
 async function zurueckholenMitFrage(z, datei, danach) {
@@ -1569,9 +1654,13 @@ function eintragFenster(pfad, neu, wieder) {
   miniLos(() => ({ knoten: bauen(false), kette: kette(pfad), seite: D.seiten[+pfad.split('.')[1]].a[0] }));
   if (!neu) stellenZeigen(n);
   $('#fenster').oninput = () => { sende(); clearTimeout(ABLAGE_T); ABLAGE_T = setTimeout(ablageSchreiben, 250); };
-  if (!neu) {
+  {
     const nJ = JSON.stringify(n), felder = () => [...$('#fenster').querySelectorAll('.felder input[id], .felder textarea[id]')];
-    FENSTER_ABLAGE = () => ({ pfad, n: nJ, werte: Object.fromEntries(felder().map(e => [e.id, e.value])), z: zWahl, zeigen: zs ? zs.getAttribute('aria-checked') : null });
+    let vorJ = null, nachJ = null; if (neu) { try { const v = vater(pfad); vorJ = JSON.stringify(v.arr[v.idx - 1]); nachJ = JSON.stringify(v.arr[v.idx + 1]) || null; } catch (e) { vorJ = null; } NEU_PFAD = pfad; }
+    FENSTER_Z = Z;
+    let einmal = false; if (!neu) { let z2 = 0; const zaehle = o => { if (!o || typeof o !== 'object' || z2 > 1) return; Object.keys(o).forEach(k => { if (Array.isArray(o) && istEl(o[k]) && JSON.stringify(o[k]) === nJ) z2++; zaehle(o[k]); }); };
+      try { zaehle(D.seiten); einmal = z2 === 1; } catch (e) { einmal = false; } }
+    FENSTER_ABLAGE = () => ({ pfad, n: nJ, einmal, neu: !!neu, vor: vorJ, nach: nachJ, werte: Object.fromEntries(felder().map(e => [e.id, e.value])), z: zWahl, zeigen: zs ? zs.getAttribute('aria-checked') : null });
     if (wieder) {
       felder().forEach(e => { if (wieder.werte && e.id in wieder.werte) e.value = wieder.werte[e.id]; });
       if (Array.isArray(wieder.z) && cz) { zWahl = wieder.z.slice(); cz.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-pressed', zWahl.includes(+b.dataset.t))); }
@@ -1600,7 +1689,11 @@ function eintragFenster(pfad, neu, wieder) {
       if (st && st.n > 1) {
         const aendern = {}; if (gn.name !== ga.name) aendern.name = gn.name; if (gn.beschreibung !== ga.beschreibung) aendern.beschreibung = gn.beschreibung;
         const fremd = st.stellen.filter(s => s.art === 'pdf' && s.karte !== Z);
+        /* Codex-Gegenprüfung 17.12.2026: wer bei «In … places» «Cancel» wählt, kommt in das ausgefüllte Fenster zurück; vorher war die Eingabe weg */
+        const offen = FENSTER_ABLAGE ? FENSTER_ABLAGE() : null;
         BEIM_ZU = null; zu();
+        if (offen) { FENSTER_ABLAGE = () => offen; FENSTER_Z = Z; fensterSchreiben(); }   // die Eingaben bleiben abgelegt, bis «Change everywhere» sie übernimmt (Neuladen während der Frage)
+        if (offen) setTimeout(() => { BEIM_ZU = () => { eintragFenster(pfad, false, offen); const fh = $('#f-fehler'); if (fh) fh.textContent = ''; }; }, 0);
         return frage(`In ${st.n} <em>places.</em>`, `«${ga.name}» is in ${st.n} places: ${st.text}. Change it everywhere? The website pages change when you publish.`, 'Change everywhere', async () => {
           if (!(await tun(() => { v.arr[v.idx] = x; }, `${FN[art] || 'Item'} saved`, `«${titelVon(x, art)}»`, pfad))) return;
           if (fremd.length) {
@@ -1935,7 +2028,7 @@ async function veroeffentlichen(erwartet) {
   $('#fenster').onclick = null;
   { const x = $('#fenster .fenster__zu'); if (x) x.remove(); }   // Abnahme 28.11.2026: solange Publish läuft, schliesst auch Escape das Fenster nicht (der Pfeil oben rechts tat schon nichts)
   let lauf = '';
-  try { const r0 = ONLINE() ? await veroeffentlichenOnline(i => $$('#l-s li').forEach((li, j) => { li.className = j < i ? 'fertig' : j === i ? 'jetzt' : ''; }), erwartet || '') : await api('veroeffentlichen', { z: Z, erwartet: erwartet || '' }); if (r0.geaendert === false) { zu(); await lade(Z, true); return sag('Nothing changed, nothing published.'); } lauf = r0.lauf || ''; } catch (e) { zu(); return fehlerSagen('Not published', e); }
+  try { const r0 = ONLINE() ? await veroeffentlichenOnline(i => $$('#l-s li').forEach((li, j) => { li.className = j < i ? 'fertig' : j === i ? 'jetzt' : ''; }), erwartet || '') : await api('veroeffentlichen', { z: Z, erwartet: erwartet || '' }); if (r0.geaendert === false) { zu(); await lade(Z, true, true); return sag('Nothing changed, nothing published.'); } lauf = r0.lauf || ''; } catch (e) { zu(); return fehlerSagen('Not published', e); }
   const t0 = Date.now();
   for (;;) {
     await new Promise(r => setTimeout(r, 700));
@@ -1944,13 +2037,13 @@ async function veroeffentlichen(erwartet) {
       if (Date.now() - t0 > 300000) { zu(); return sag('No answer from the tool', 'Whether the menu was published is not known. Please reload the page, the state shows at the top.', [], true); }
       continue; }
     /* carte-F21: andere Kennung = der Server ist während Publish neu gestartet; ob umgeschaltet wurde, zeigt der Entwurf (liegt er noch da, ist nichts veröffentlicht) */
-    if (lauf && s.lauf !== lauf) { zu(); await lade(Z); return geaendert() ? sag('Not published', 'The tool was restarted while publishing. The PDF is unchanged, your draft is still here. Please publish again.', [], true) : sag('Please check the menu', 'The tool was restarted while publishing. The draft is gone, so the new version is probably set. Please check «Earlier versions» and the PDF.', [], true); }
+    if (lauf && s.lauf !== lauf) { zu(); await lade(Z, false, true); return geaendert() ? sag('Not published', 'The tool was restarted while publishing. The PDF is unchanged, your draft is still here. Please publish again.', [], true) : sag('Please check the menu', 'The tool was restarted while publishing. The draft is gone, so the new version is probably set. Please check «Earlier versions» and the PDF.', [], true); }
     const k = s.schritte.indexOf(s.schritt);
     $$('#l-s li').forEach((li, i) => { li.className = s.laeuft ? (i < k ? 'fertig' : i === k ? 'jetzt' : '') : (s.fehler ? '' : 'fertig'); });
     if (!s.laeuft) {
-      if (s.fehler && s.umgeschaltet) { zu(); await lade(Z); return sag('Published, with an error at the end', 'The new version and the PDF are set. Afterwards something went wrong; it is in the error log. ' + s.fehler.slice(0, 160), [{ t: 'Open check', href: '/tide-werkbank/werkzeuge/_werkzeuge/carte/pruefung.html' }], true, 20000); }
-      if (s.fehler) { zu(); await lade(Z); return sag('Nicht veröffentlicht', 'Der Entwurf wartet weiter auf die Veröffentlichung. ' + s.fehler.slice(0, 220), [], true); }
-      await lade(Z, true);
+      if (s.fehler && s.umgeschaltet) { zu(); await lade(Z, false, true); return sag('Published, with an error at the end', 'The new version and the PDF are set. Afterwards something went wrong; it is in the error log. ' + s.fehler.slice(0, 160), [{ t: 'Open check', href: '/tide-werkbank/werkzeuge/_werkzeuge/carte/pruefung.html' }], true, 20000); }
+      if (s.fehler) { zu(); await lade(Z, false, true); return sag('Nicht veröffentlicht', 'Der Entwurf wartet weiter auf die Veröffentlichung. ' + s.fehler.slice(0, 220), [], true); }
+      await lade(Z, true, true);
       const b = s.bericht || {}, web = (/website: ([^·]*)/.exec(b.anschluss || '') || [])[1] || '';
       const webSatz = /^not copied/.test(b.anschluss || '') ? 'The website pages could not be copied to the website; it is in the error log. Publishing again does not change that, please open the check page.' : /not built/.test(b.anschluss || '') ? 'The website pages could not be built; it is in the error log.' : /no page changes/.test(web) ? 'No website page changes.' : `Website pages with the new menu: ${h(web.trim().replace(/\brestaurants\.html\b/g, 'Restaurants'))}. ${/^(demo|aus)/.test(b.anschluss || '') ? 'They are ready and go online with the website.' : 'They are now on the website.'}`;
       /* carte-F23: Listen auf den Seiten der Website, die nicht erneuert werden konnten, stehen im Fenster (vorher still) */
@@ -1998,26 +2091,31 @@ function zeitText(t) {
   const tag = `${m[1]}-${m[2]}-${m[3]}` === ortTag(new Date()) ? 'heute' : `am ${m[3]}.${m[2]}.${m[1]}`;
   return `${tag} um ${m[4]}:${m[5]} Uhr`;
 }
-async function lade(z, still) {
+async function lade(z, still, ohneFenster) {
   /* carte-F63: vorab geholte Daten nur beim Wechsel auf eine andere Karte und nur frisch; nach Publish oder Verwerfen derselben Karte (z === Z) wird immer neu geladen
      (sonst kam nach einem Besuch von Versions der alte Entwurf zurück, die Leiste blieb auf «Draft») */
   const vb = z !== Z && VORAB[z] && Date.now() - VORAB[z].t < 15000 ? VORAB[z] : null; delete VORAB[z];
   let vst = null, r;
   if (vb) { try { [r, vst] = await vb; } catch (e) { r = null; } }
   if (!r) r = await api('karte?z=' + encodeURIComponent(z));
+  await TAB_BEREIT;   // die Kennung dieses Tabs steht fest, bevor Ablagen gelesen werden (duplizierter Tab, Codex-Gegenprüfung 17.12.2026)
   if (z !== Z) { grundAnzeige(); WAHLID = null; WAHLINFO = null; GST_OFFEN = false; NEU_KARTE = true; WEBSEITE = SEITE_DER_KARTE[z] || 'restaurants.html'; }   // Demo-Check 21.10.2026: Ansicht «Website» zeigt die Seite dieser Karte, nicht die zuletzt gewählte
   HIST.length = 0; ZUK.length = 0;
   if (window.cgVersionen) cgVersionen.neu(z);
+  /* Codex-Gegenprüfung 17.12.2026: ein offenes Bearbeitungsfenster gehört zum alten Stand. Es wird abgelegt und geschlossen, bevor der neue Stand kommt; fensterWieder()
+     setzt es auf dem neuen Stand wieder ein (ein neuer Eintrag kommt dabei an seine Stelle zurück). */
+  if (FENSTER_ABLAGE && !$('#fenster').hidden) { fensterSchreiben(); zu(true); }
   Z = z; STAND = r.stand; D = kopie(r.entwurf || r.stand); BASIS = inhalt(D); OFFEN = false; UNDO = []; GESCHRIEBEN = [];
   ERWARTET = r.entwurf_zeit || STAND.veroeffentlicht;   // auch ein Entwurf, der dem Stand gleicht (nach «Rückgängig»), hat seine eigene Zeit
   const ab = ablageHolen(z); if (ab && JSON.stringify({ s: ab.s, c: ab.c }) !== BASIS) { D.seiten = ab.s; D.css = ab.c; OFFEN = true; }   // Eingaben vom letzten Besuch
+  if (ab) { if (OFFEN) ablageSchreiben(true); else ablageWeg(z); }   // Codex-Gegenprüfung 17.12.2026: die zurückgeholte Ablage gehört jetzt diesem Tab (oder geht weg, wenn nichts mehr offen ist)
   const kurz = v => typeof v === 'string' || typeof v === 'number' ? `«${String(v).replace(/<[^>]*>/g, '').slice(0, 40)}»` : 'a part of the menu';
   const beideT = ab && ab.beide && ab.beide.length ? ` Changed in both windows: ${ab.beide.slice(0, 3).map(b => `${kurz(b.ihr)} from the other window is now ${kurz(b.mein)}`).join(', ')}${ab.beide.length > 3 ? ` and ${ab.beide.length - 3} more` : ''}. Check this before you save.` : '';
   if (ab && ab.alt && OFFEN) setTimeout(() => sag('Your input is back', 'Not saved yet, marked yellow. The menu was saved in another window meanwhile; what was changed only there stays.' + beideT, [{ t: 'Discard my input', f: async () => { ablageWeg(Z); OFFEN = false; await lade(Z, true); } }], false, beideT ? 60000 : 15000), 400);
   try { const st = vst || await api('status'); LISTE = st.karten; RECHTE = st.rechte; EINST = st.einstellungen; hinweiseZeigen(st); } catch (e) { /* Liste bleibt */ }
   if (SICHT === 'karte') adresse('#' + z);
   alles(); ansichtMerken();
-  fensterWieder();
+  if (!ohneFenster) fensterWieder();   // nach Publish nicht: das Fenster mit dem Ergebnis steht im Vordergrund, die Ablage kommt beim nächsten Laden (Codex-Gegenprüfung 17.12.2026)
   if (!still && r.entwurf) sag('Draft opened', `Gespeichert ${zeitText(r.entwurf_zeit)}${r.entwurf_wer ? ' von ' + r.entwurf_wer : ''}. Die Änderung wartet auf die Veröffentlichung.`);
 }
 async function wechsel(z) {

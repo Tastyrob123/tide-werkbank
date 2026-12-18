@@ -30,7 +30,7 @@
     + '.wo-ro{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;user-select:none}'
     + '.wo-ro>i{position:absolute;overflow:hidden;font-style:normal}'
     + '.wo-ro>i>i{position:absolute;white-space:pre;font-style:inherit;animation:wo-ro-hoch .62s ' + KURVE + ' backwards}'
-    + '.wo-ro-z{display:inline-grid;justify-items:end;position:relative}.wo-ro-z>*{grid-area:1/1}.wo-ro-z>[aria-hidden]:first-child{visibility:hidden}'
+    + '.wo-ro-z{display:inline-grid;justify-items:end;position:relative}.wo-ro-z>*{grid-area:1/1}.wo-ro-z>[aria-hidden]:first-child{visibility:hidden}.wo-ro-z>:nth-child(2){font-variant-numeric:tabular-nums}'
     + '.wo-ro-vl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}';
   (document.head || document.documentElement).appendChild(st);
 
@@ -292,7 +292,7 @@
     + '[data-wo-bw="t"].wo-zl:not(.wo-bw-da) .wo-w{translate:0 .6em}'
     + '[data-wo-bw="t"].wo-zl.wo-bw-da .wo-w{animation:wo-bw-hoch 1.25s cubic-bezier(.19,1,.22,1) backwards;--wo-bw-weg:.6em;--wo-bw-kl:1;animation-delay:calc(var(--wo-bw-i,0) * 85ms + var(--z,0) * 95ms)}'
     /* Zahlen laufen hoch: ein unsichtbarer Zwilling mit dem Endwert hält die Breite */
-    + '.wo-zl-z{display:inline-grid;justify-items:end}.wo-zl-z>*{grid-area:1/1}.wo-zl-z>[aria-hidden]{visibility:hidden}'
+    + '.wo-zl-z{display:inline-grid;justify-items:end}.wo-zl-z>*{grid-area:1/1}.wo-zl-z>[aria-hidden]{visibility:hidden}.wo-zl-z>:not([aria-hidden]){font-variant-numeric:tabular-nums}'
     + '@media (prefers-reduced-motion:reduce){[data-wo-bw],[data-wo-bw] img,[data-wo-bw] .wo-w{animation:none!important;translate:none!important;scale:none!important}}';
 
   /* Was schwebt: Karten und Blätter der Werkzeuge (k, gestaffelt), Zwischentitel (t, zeilenweise), grosse Zahlen (z). Nur Klassen, die es in den
@@ -336,8 +336,7 @@
           if (!frisch && !el.hasAttribute('data-wo-bw')) return;   /* schon zu sehen, nicht frisch: bleibt, wo es ist */
           el.style.setProperty('--wo-bw-i', Math.min(k++, 5));
           el.setAttribute('data-wo-bw', art); el.classList.add('wo-bw-da');
-        } else if (e.boundingClientRect.width > 0 || e.boundingClientRect.height > 0) { io.unobserve(el); }   /* Oberchat 17.12.2026 (schnelles Scrollen): ausserhalb des Bilds steht es fertig da und steigt nicht beim Hereinscrollen */
-        else if (!el.hasAttribute('data-wo-bw')) el.setAttribute('data-wo-bw', art);   /* ohne Platz (andere Ansicht): wartet, deckend, nur verschoben */
+        } else if (!el.hasAttribute('data-wo-bw')) el.setAttribute('data-wo-bw', art);   /* unter dem Rand: wartet dort, deckend, nur verschoben */
       });
     }, { rootMargin: '0px 0px 8% 0px' });
   }

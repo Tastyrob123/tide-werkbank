@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script src="../../_schicht/ts-sicher.js?v=1797466854"></script><script src="/tide-werkbank/werkzeuge/_schicht/sprache.js?v=1797466854"></script><script src="/tide-werkbank/werkzeuge/_haus/demo/demo.js?v=1797466854"></script><!-- imprimerie-F56: gemeinsamer Baustein aus der Schicht (BAUSTEINE.md) -->
-<script src="haus.js?v=1797466854"></script><!-- imprimerie-F55: Angaben des Hauses an einer Stelle -->
+<script src="../../_schicht/ts-sicher.js?v=1797535201"></script><script src="/tide-werkbank/werkzeuge/_schicht/sprache.js?v=1797535201"></script><script src="/tide-werkbank/werkzeuge/_haus/demo/demo.js?v=1797535201"></script><!-- imprimerie-F56: gemeinsamer Baustein aus der Schicht (BAUSTEINE.md) -->
+<script src="haus.js?v=1797535201"></script><!-- imprimerie-F55: Angaben des Hauses an einer Stelle -->
 <script>/* R25 (Robert 02.12.2026, SICHER.md): Print & feed startet immer. Alle Einträge «ds-…» liegen über ts-sicher (Arbeitsspeicher zuerst, Browser-Speicher nur Ablage, wirft nie):
    gesperrter oder voller Speicher hält nichts auf, die Beispiele (katalog.js, fest im Werkzeug) stehen trotzdem. Die Wache meldet eine Fehler-Tür, setzt zurück und lädt einmal neu. */
 /* imprimerie-F01/F02 (Prüfung 07.12.2026): Ein Speichern löscht nie vorhandene Entwürfe. ts-sicher liest beim Start ein (auch wenn der Speicher voll oder gesperrt ist);
@@ -26,7 +26,7 @@ Object.defineProperty(api,'length',{get:function(){return Object.keys(M).length}
 TS_SICHER.wache({zuruecksetzen:function(){}});
 /* zweites Fenster mit Print & feed: dessen Änderungen gelten auch hier (nur übernehmen, nicht noch einmal schreiben) */
 addEventListener('storage',function(e){try{if(!e.key||e.key.indexOf('ds-')!==0)return;DS_LS.merke(e.key,e.newValue)}catch(x){}})}}catch(e){}</script>
-<script src="../../_schicht/wechsel.js?v=1797466854"></script><!-- gemeinsame Schicht am Tor gleich nach ts-sicher (das Tor setzt sie sonst vor alles andere) -->
+<script src="../../_schicht/wechsel.js?v=1797535201"></script><!-- gemeinsame Schicht am Tor gleich nach ts-sicher (das Tor setzt sie sonst vor alles andere) -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Werkzeugwechsel ohne schwarzen Moment (Robert 05.12.2026: «wird der Bildschirm so komplett schwarz … so richtig smooth, elegante Übergänge»):
      der neue Look (html.nacht, nacht.css) gilt ab dem ersten Bild, Grundton auf html und body, kein Gummiband über das Seitenende hinaus.
@@ -66,28 +66,28 @@ addEventListener('storage',function(e){try{if(!e.key||e.key.indexOf('ds-')!==0)r
 addEventListener('DOMContentLoaded',function(){setTimeout(function(){var s=document.getElementById('start');if(s)s.classList.add('bereit');document.documentElement.classList.remove('auftakt')},5000)});
 addEventListener('DOMContentLoaded',function(){setTimeout(function(){document.documentElement.classList.remove('auftakt')},2500)});   /* der Seitenübergang wartet höchstens 2,5 s auf die Übersicht (Vorlage Guests) */</script>
 <!-- Katalog früh (hängt von nichts ab) und die Kachelfotos des ersten Bildschirms gleich mit anfragen (30.10.2026: die Startseite wartet auf sie, vorher kamen sie erst ab 2,5 s). Dieselbe Auswahl wie start.js kommend()/kachel(): die nächsten vier Anlässe und die ersten drei Abteilungen, kleine Fassung. -->
-<script src="katalog.js?v=1797466854"></script>
+<script src="katalog.js?v=1797535201"></script>
 <script>(function(){try{var K=window.DSKATALOG;if(!K||DS_HAUS.haus!==DS_HAUS.schluessel)return;var h=DS_HAUS.tag();var k=K.ANLAESSE.filter(function(a){return a.bis>=h}).sort(function(x,y){return((x.von<h)-(y.von<h))||x.von.localeCompare(y.von)}).slice(0,4).map(function(a){return a.fotos[0]}).concat(K.ABTEILUNGEN.slice(0,3).map(function(a){return a.foto}));k.filter(function(f,i){return f&&k.indexOf(f)===i}).forEach(function(f){var l=document.createElement("link");l.rel="preload";l.as="image";l.href="../../assets/bild/"+f+"-480.webp";document.head.appendChild(l)})}catch(e){}})();</script>
-<link rel="stylesheet" href="lib/auswahl.css?v=1797466854">
-<link rel="stylesheet" href="studio.css?v=1797466854">
-<link rel="stylesheet" href="ms-bureau.css?v=1797466854">
-<script src="../fundus/fundus.js?v=1797466854"></script>   <!-- imprimerie-F32: Wege relativ, damit das Werkzeug auch unter einer Unteradresse sein Kleid, den Fundus und die Fotos findet -->
+<link rel="stylesheet" href="lib/auswahl.css?v=1797535201">
+<link rel="stylesheet" href="studio.css?v=1797535201">
+<link rel="stylesheet" href="ms-bureau.css?v=1797535201">
+<script src="../fundus/fundus.js?v=1797535201"></script>   <!-- imprimerie-F32: Wege relativ, damit das Werkzeug auch unter einer Unteradresse sein Kleid, den Fundus und die Fotos findet -->
 <script>/* Hauseigene Stilschicht wie in der Vorlage; Kleid = gemeinsames Kleid des Hauses (_werkzeuge/oberflaeche/, kleid/catgun.*) */
 (function(){var HAUS_STIL={},h=DS_HAUS.haus;HAUS_STIL[DS_HAUS.schluessel]=1;if(!HAUS_STIL[h])return;var b='haeuser/'+h+'/';var o='../../_werkzeuge/imprimerie/_ob/';
-document.write('<link rel="stylesheet" href="'+b+'hell.css?v=1797466854"><link rel="stylesheet" href="'+b+'feder.css?v=1797466854"><link rel="stylesheet" href="'+b+'bausteine.css?v=1797466854">'
- +'<script src="'+b+'buehne.js?v=1797466854" defer><\/script>'
- +'<script src="'+b+'wiederkehr.js?v=1797466854" defer><\/script>'
- +'<script src="'+b+'feder.js?v=1797466854" defer><\/script>'
- +'<link rel="stylesheet" href="'+o+'grund.css?v=1797466854"><link rel="stylesheet" href="'+o+'rahmen-buehne.css?v=1797466854"><link rel="stylesheet" href="'+o+'kleid/catgun.css?v=1797466854"><link rel="stylesheet" href="'+b+'oberflaeche.css?v=1797466854">'
- +'<script src="'+o+'kleid/catgun.js?v=1797466854"><\/script><script src="'+b+'nacht/leiste.js?v=1797466854"><\/script><script src="'+o+'oberflaeche.js?v=1797466854" defer><\/script><script src="'+b+'oberflaeche.js?v=1797466854" defer><\/script>'
- +'<link rel="stylesheet" href="'+b+'nacht/nacht.css?v=1797466854"><link rel="stylesheet" href="'+b+'nacht/bewegung.css?v=1797466854"><link rel="stylesheet" href="'+b+'nacht/detailkopf.css?v=1797466854"><script src="'+b+'nacht/wand/liste.js?v=1797466854" defer><\/script><script src="../../_schicht/goldtropfen.js?v=1797466854" defer><\/script><script src="'+b+'nacht/hell.js?v=1797466854" defer><\/script><script src="'+b+'nacht/nacht.js?v=1797466854" defer><\/script><script src="'+b+'nacht/laden.js?v=1797466854" defer><\/script><script src="'+b+'nacht/reiterwechsel.js?v=1797466854" defer><\/script>');})();</script>
+document.write('<link rel="stylesheet" href="'+b+'hell.css?v=1797535201"><link rel="stylesheet" href="'+b+'feder.css?v=1797535201"><link rel="stylesheet" href="'+b+'bausteine.css?v=1797535201">'
+ +'<script src="'+b+'buehne.js?v=1797535201" defer><\/script>'
+ +'<script src="'+b+'wiederkehr.js?v=1797535201" defer><\/script>'
+ +'<script src="'+b+'feder.js?v=1797535201" defer><\/script>'
+ +'<link rel="stylesheet" href="'+o+'grund.css?v=1797535201"><link rel="stylesheet" href="'+o+'rahmen-buehne.css?v=1797535201"><link rel="stylesheet" href="'+o+'kleid/catgun.css?v=1797535201"><link rel="stylesheet" href="'+b+'oberflaeche.css?v=1797535201">'
+ +'<script src="'+o+'kleid/catgun.js?v=1797535201"><\/script><script src="'+b+'nacht/leiste.js?v=1797535201"><\/script><script src="'+o+'oberflaeche.js?v=1797535201" defer><\/script><script src="'+b+'oberflaeche.js?v=1797535201" defer><\/script>'
+ +'<link rel="stylesheet" href="'+b+'nacht/nacht.css?v=1797535201"><link rel="stylesheet" href="'+b+'nacht/bewegung.css?v=1797535201"><link rel="stylesheet" href="'+b+'nacht/detailkopf.css?v=1797535201"><script src="'+b+'nacht/wand/liste.js?v=1797535201" defer><\/script><script src="../../_schicht/goldtropfen.js?v=1797535201" defer><\/script><script src="'+b+'nacht/hell.js?v=1797535201" defer><\/script><script src="'+b+'nacht/nacht.js?v=1797535201" defer><\/script><script src="'+b+'nacht/laden.js?v=1797535201" defer><\/script><script src="'+b+'nacht/reiterwechsel.js?v=1797535201" defer><\/script>');})();</script>
 <!-- Seitenleiste im ersten Bild (Vorlage Guests html-schnipsel.html): Chrome zeigt das erste Bild erst, wenn die Leiste steht -->
 <script>document.write('<link rel="preload" href="'+DS_HAUS.ordner+'nacht/goldschraffur.webp" as="image">')</script>   <!-- imprimerie-F24: Schraffur des Goldknopfs im ersten Bild -->
 <script>(function(b){document.write('<link rel="preload" href="'+b+'nacht/kulisse.webp?v=25ee3126" as="image">')})(DS_HAUS.ordner)</script>
 <link rel="expect" href="#rand-da" blocking="render">
-<link rel="stylesheet" href="../../_schicht/wechsel.css?v=1797466854">
-<link rel="stylesheet" href="../oberflaeche/gezeiten.css?v=1797466854"><script src="../oberflaeche/gezeiten.js?v=1797466854" defer></script>   <!-- Robert 16.12.2026: Grund «Gezeiten» hinter den Tafeln -->
-<script src="../oberflaeche/ruhig.js?v=1797466854" defer></script>   <!-- Oberchat 16.12.2026: Auftritte ohne Weichzeichner -->
+<link rel="stylesheet" href="../../_schicht/wechsel.css?v=1797535201">
+<link rel="stylesheet" href="../oberflaeche/gezeiten.css?v=1797535201"><script src="../oberflaeche/gezeiten.js?v=1797535201" defer></script>   <!-- Robert 16.12.2026: Grund «Gezeiten» hinter den Tafeln -->
+<script src="../oberflaeche/ruhig.js?v=1797535201" defer></script>   <!-- Oberchat 16.12.2026: Auftritte ohne Weichzeichner -->
 </head>
 <body>
 <header class="kopf">
@@ -313,23 +313,23 @@ document.write('<link rel="stylesheet" href="'+b+'hell.css?v=1797466854"><link r
 <div class="meldung" id="meldung" role="status" aria-live="polite" hidden></div>
 <div class="lader" id="lader" hidden><div class="lader__in"><span class="lader__zeichen" id="laderZeichen"></span><b id="laderText">One moment</b><small id="laderZeile">Print &amp; feed is working</small><span class="lader__band"><i></i></span></div></div>
 
-<script src="lib/auswahl.js?v=1797466854"></script>
-<script src="haeuser/catgun/marke-rueckfall.js?v=1797466854"></script>
-<script src="satz.js?v=1797466854" data-vorschau-version="b5def1a3"></script>
-<script>(function(b){document.write('<script src="'+b+'stuecke.js?v=1797466854"><\/script>')})(DS_HAUS.ordner)</script>
-<script src="eigene.js?v=1797466854"></script>
-<script src="vorlagen.js?v=1797466854"></script>
-<script>(function(b){document.write('<script src="'+b+'dokumente.js?v=1797466854"><\/script>')})(DS_HAUS.ordner)</script>
-<script src="druck.js?v=1797466854" data-vorschau-version="a73d9d9a53"></script>
-<script src="studio.js?v=1797466854"></script>
-<script src="reihen.js?v=1797466854"></script>
-<script src="vorschaubild.js?v=1797466854"></script>
-<script src="instagram.js?v=1797466854"></script>
-<script src="lelivre.js?v=1797466854"></script>
-<script src="siegel.js?v=1797466854"></script>
-<script src="start.js?v=1797466854"></script>
-<script src="vonnull.js?v=1797466854"></script>
-<script src="fuehrung.js?v=1797466854"></script>
+<script src="lib/auswahl.js?v=1797535201"></script>
+<script src="haeuser/catgun/marke-rueckfall.js?v=1797535201"></script>
+<script src="satz.js?v=1797535201" data-vorschau-version="b5def1a3"></script>
+<script>(function(b){document.write('<script src="'+b+'stuecke.js?v=1797535201"><\/script>')})(DS_HAUS.ordner)</script>
+<script src="eigene.js?v=1797535201"></script>
+<script src="vorlagen.js?v=1797535201"></script>
+<script>(function(b){document.write('<script src="'+b+'dokumente.js?v=1797535201"><\/script>')})(DS_HAUS.ordner)</script>
+<script src="druck.js?v=1797535201" data-vorschau-version="a73d9d9a53"></script>
+<script src="studio.js?v=1797535201"></script>
+<script src="reihen.js?v=1797535201"></script>
+<script src="vorschaubild.js?v=1797535201"></script>
+<script src="instagram.js?v=1797535201"></script>
+<script src="lelivre.js?v=1797535201"></script>
+<script src="siegel.js?v=1797535201"></script>
+<script src="start.js?v=1797535201"></script>
+<script src="vonnull.js?v=1797535201"></script>
+<script src="fuehrung.js?v=1797535201"></script>
 <script>/* Handy (R07, Prüfung 16.10.2026): die Seitenleiste mit den Bereichen war unter 900 px ganz weg. Der Knopf «Bereiche» klappt sie als Fach auf,
    nach der Wahl schliesst sie sich; Escape und Tippen daneben schliessen auch. */
 (function(){var k=document.getElementById('msBereiche'),s=document.getElementById('start'),l=document.getElementById('msLeiste');if(!k||!s||!l)return;
@@ -343,6 +343,6 @@ addEventListener('keydown',function(e){if(e.key==='Escape')zu();});})();</script
 <script>/* «Zur Werkbank» (R19): nur wenn aus der Werkbank geöffnet. Online liegt L’Imprimerie auf der Adresse des Hauses (werkzeuge/imprimerie/),
    lokal auf eigenem Server: dann data-fremd, die Werkbank-Adresse kommt aus dem Link. */
 (function(){var s=document.createElement('script');s.src='zur-werkbank.js?v=c152802fc0';s.defer=true;s.setAttribute('data-ueber','.ms-fuss');if(DS_HAUS.eigenerPort()||!/\/_?werkzeuge\/imprimerie\//.test(location.pathname))s.setAttribute('data-fremd','');document.body.appendChild(s);})();</script>
-<script src="../../_schicht/besuch.js?v=1797466854" defer></script>
+<script src="../../_schicht/besuch.js?v=1797535201" defer></script>
 </body>
 </html>

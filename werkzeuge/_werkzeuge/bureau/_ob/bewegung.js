@@ -30,7 +30,7 @@
     + '.wo-ro{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;user-select:none}'
     + '.wo-ro>i{position:absolute;overflow:hidden;font-style:normal}'
     + '.wo-ro>i>i{position:absolute;white-space:pre;font-style:inherit;animation:wo-ro-hoch .62s ' + KURVE + ' backwards}'
-    + '.wo-ro-z{display:inline-grid;justify-items:end;position:relative}.wo-ro-z>*{grid-area:1/1}.wo-ro-z>[aria-hidden]:first-child{visibility:hidden}'
+    + '.wo-ro-z{display:inline-grid;justify-items:end;position:relative}.wo-ro-z>*{grid-area:1/1}.wo-ro-z>[aria-hidden]:first-child{visibility:hidden}.wo-ro-z>:nth-child(2){font-variant-numeric:tabular-nums}'
     + '.wo-ro-vl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}';
   (document.head || document.documentElement).appendChild(st);
 
@@ -292,7 +292,7 @@
     + '[data-wo-bw="t"].wo-zl:not(.wo-bw-da) .wo-w{translate:0 calc(var(--wk-dir,1) * .6em)}'
     + '[data-wo-bw="t"].wo-zl.wo-bw-da .wo-w{animation:wo-bw-hoch 1.25s cubic-bezier(.19,1,.22,1) backwards;--wo-bw-weg:.6em;--wo-bw-kl:1;animation-delay:calc(var(--wo-bw-i,0) * 85ms + var(--z,0) * 95ms)}'
     /* Zahlen laufen hoch: ein unsichtbarer Zwilling mit dem Endwert hält die Breite */
-    + '.wo-zl-z{display:inline-grid;justify-items:end}.wo-zl-z>*{grid-area:1/1}.wo-zl-z>[aria-hidden]{visibility:hidden}'
+    + '.wo-zl-z{display:inline-grid;justify-items:end}.wo-zl-z>*{grid-area:1/1}.wo-zl-z>[aria-hidden]{visibility:hidden}.wo-zl-z>:not([aria-hidden]){font-variant-numeric:tabular-nums}'
     + '[data-wo-bw].wo-weg:not(.wo-bw-da),[data-wo-bw="t"].wo-zl.wo-weg:not(.wo-bw-da) .wo-w{translate:none;scale:none}'
     + '@media (prefers-reduced-motion:reduce){[data-wo-bw],[data-wo-bw] img,[data-wo-bw] .wo-w{animation:none!important;translate:none!important;scale:none!important}}';
 

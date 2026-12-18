@@ -181,11 +181,12 @@ export function stand(inhalt, tage, heute) {
     zahl(sprachen, b.sp); zahl(geraete, b.g); zahl(her, b.h);
     const h = Number(b.z.slice(0, 2));
     zahl(stunden, h); raster[wochentag(b.tag)][h] += 1;
-    const pb = platzBis(b.weg);
+    const pb = platzBis(b.weg), offen = new Set();   // Codex-Gegenprüfung 17.12.2026: je Seite auch die Besuche, die sie geöffnet haben (wie registre.py)
     b.weg.forEach((x, i) => {
-      if (!seiten.has(x.s)) seiten.set(x.s, { s: x.s, n: 0, sek: 0, gemessen: 0, buchung: 0 });
+      if (!seiten.has(x.s)) seiten.set(x.s, { s: x.s, n: 0, besuche: 0, sek: 0, gemessen: 0, buchung: 0 });
       const s = seiten.get(x.s);
       s.n += 1;
+      if (!offen.has(x.s)) { offen.add(x.s); s.besuche += 1; }
       if (x.sek > 0) { s.sek += x.sek; s.gemessen += 1; }
       const a = artVon(x.s);
       zahl(S, 'seite|' + a + '|' + b.g);
@@ -220,7 +221,7 @@ export function stand(inhalt, tage, heute) {
     raster,
     laender: rang(laender, 20), orte: orteListe,
     sprachen: rang(sprachen), geraete: rang(geraete), herkunft: rang(her, 14),
-    seiten: [...seiten.values()].map(s => ({ s: s.s, n: s.n, sek: s.gemessen ? pyRound(s.sek / s.gemessen) : null, buchung: s.buchung }))
+    seiten: [...seiten.values()].map(s => ({ s: s.s, n: s.n, besuche: s.besuche, sek: s.gemessen ? pyRound(s.sek / s.gemessen) : null, buchung: s.buchung }))
       .sort((a, b) => b.n - a.n || vergleich(a.s, b.s)),
     werte: werteAus(summe),
     besuche: B.slice().sort((a, b) => vergleich(b.tag, a.tag) || vergleich(b.zs, a.zs)).slice(0, 400),

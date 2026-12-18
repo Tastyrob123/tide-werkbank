@@ -48,6 +48,6 @@ html body .nl-sneu .nl-fo img{max-width:100%;height:auto}
 @media (min-width:901px) and (max-width:1599px){html body .nl-sneu{grid-template-columns:minmax(0,1fr)}html body .nl-sneu .nl-formen{grid-auto-flow:column}}   /* darunter stehen Formen und Elemente untereinander, jede Reihe über die ganze Tafel */
 @media (max-width:900px){html body .nl-sneu .nl-formen{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 
-/* Schnelles Scrollen (Oberchat 17.12.2026, Regel 55): die Karten der Übersicht werden erst beim Hereinscrollen gezeichnet (content-visibility), dabei spielten
-   Format, Satz und Schild ihren Auftritt jedes Mal neu. In der Übersicht stehen sie fertig da. */
-html body :is(#startWahl, #startVorlagen, .vb__block) :is(.schild, .stueck__format, .stueck__satztext){animation:none}
+/* Einmal (Oberchat 18.12.2026): die Karten der Übersicht werden erst beim Hereinscrollen gezeichnet (content-visibility), dabei spielten Format, Satz und
+   Schild ihren Auftritt jedes Mal neu. Sie spielen ihn einmal; danach trägt das Stück data-ein-mal (ruhig.js) und steht. */
+html body :is(#startWahl, #startVorlagen, .vb__block) :is(.schild, .stueck__format, .stueck__satztext)[data-ein-mal]{animation:none}

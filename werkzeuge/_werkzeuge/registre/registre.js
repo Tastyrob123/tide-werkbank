@@ -267,9 +267,9 @@ function kuerzen(d, jetzt) {
     if (b.o) minus(R.orte, b.o, b.l);
     minus(d.sprachen, b.sp); minus(d.geraete, b.g); minus(R.herkunft, b.h);
     const h = +b.z.slice(0, 2); d.stunden[h]--; d.raster[wtag][h]--;
-    const pb = platzBis(b.weg);
+    const pb = platzBis(b.weg), offen = new Set();
     b.weg.forEach((x, i) => {
-      const s = d.seiten.find(y => y.s === x.s); if (s) { s.n--; if (i <= pb) s.buchung--; }
+      const s = d.seiten.find(y => y.s === x.s); if (s) { s.n--; if (i <= pb) s.buchung--; if (!offen.has(x.s) && s.besuche != null) { offen.add(x.s); s.besuche--; } }
       if (x.sek > 0 && R.seiten_sek[x.s]) { R.seiten_sek[x.s][0] -= x.sek; R.seiten_sek[x.s][1]--; }
       const a = artVon(x.s); ['seite'].concat(x.e || [], i <= pb ? ['platz'] : []).forEach(e => { const k = e + '|' + a + '|' + b.g; SS.set(k, (SS.get(k) || 0) - 1); });
     });
@@ -1020,16 +1020,7 @@ function schweben(el, still) {
   if (still) ziele.forEach(x => { if (imBild.has(x)) x.classList.add('rg-da', 'rg-los', 'rg-ruhig'); else x.classList.remove('rg-da', 'rg-ruhig'); });
   wkAlle();
   /* Balken füllen sich, sobald knapp die Hälfte ihres Blatts sichtbar ist; zurückgesetzt werden sie mit dem Blatt (aus) */
-  /* Oberchat 17.12.2026 (schnelles Scrollen, Regel 55): eine Tafel mit Balken, die beim ersten Bericht nicht zur Hälfte im Bild steht, ist sofort voll
-     (Balken auf ihrem Wert, ohne Wachsen); vorher wuchsen alle Säulen beim Hereinscrollen */
-  IO_LOS = new IntersectionObserver(es => es.forEach(e => {
-    const t = e.target, voll = e.isIntersecting && (e.intersectionRatio >= .45 || e.intersectionRect.height >= innerHeight * .45);
-    if (!t.__losErst && (e.boundingClientRect.width > 0 || e.boundingClientRect.height > 0)) {
-      t.__losErst = 1;
-      if (!voll) { t.classList.add('rg-los'); IO_LOS.unobserve(t); try { t.getAnimations({ subtree: true }).forEach(a => { try { a.finish(); } catch (x) {} }); } catch (x) {} return; }
-    }
-    if (voll) t.classList.add('rg-los');
-  }), { threshold: [0, .15, .3, .45] });
+  IO_LOS = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && (e.intersectionRatio >= .45 || e.intersectionRect.height >= innerHeight * .45)) e.target.classList.add('rg-los'); }), { threshold: [0, .15, .3, .45] });
   ziele.forEach(x => { if (balken(x)) { x.__los = true; IO_LOS.observe(x); } else x.classList.add('rg-los'); });
   ziele.forEach(x => { wkMerke(x); R_ZIELE.push(x); WK_R.beobachte(x); });
   balkenFuellen(el, still, imBild);
@@ -1552,10 +1543,13 @@ function taps(w) {
     <ul class="uw-reihen">${reihen.map(r => `<li class="uw-r ${r.klasse}">${r.zeichen}<div class="uw-n"><b>${r.name}</b>${r.fein ? `<small>${r.fein}</small>` : ''}</div><div class="uw-bar"><i style="width:${(100 * r.z / gross).toFixed(1)}%"></i></div><b class="uw-zahl">${n(r.z)}</b><span class="uw-ant">${summe ? prozent(100 * r.z / summe, 0) : '–'}</span></li>`).join('')}</ul></div></section>`;
 }
 function trichter(w) {
-  const s = S.d.summe.besuche || 1, besuch = (S.d.seiten.find(x => x.s === 'kontakt.html') || {}), auf = Math.min(s, besuch.n || 0);
-  const stufen = [['Visits', s], ['Inquiry page opened', auf], ['Then asked for a room or a table', Math.min(auf, besuch.buchung || 0)]];
+  /* Codex-Gegenprüfung 17.12.2026: jede Stufe zählt Besuche. Wer die Seite «Anfrage» zweimal öffnet, zählt einmal (besuche je Seite aus registre.py, zaehlung.js);
+     vorher kürzte Math.min die Aufrufe der Seite auf die Zahl der Besuche. Angefragt wird nur auf dieser Seite, die dritte Stufe sind die Besuche mit Anfrage. */
+  const s = S.d.summe.besuche || 1, besuch = (S.d.seiten.find(x => x.s === 'kontakt.html') || {});
+  const auf = !besuch.s ? 0 : besuch.besuche == null ? null : Math.min(s, besuch.besuche);
+  const stufen = [['Visits', s], ['Inquiry page opened', auf], ['Then asked for a room or a table', auf == null ? null : Math.min(auf, S.d.summe.buchung || 0)]];
   return `<ol class="trichter">${stufen.map(([name, z], i) => `<li style="--i:${i};--w:${Math.max(.04, (z || 0) / s).toFixed(3)}"><i></i><span>${name}</span><b>${z == null ? '–' : n(z)}</b>${i && z != null ? `<em>${prozent(100 * z / (stufen[i - 1][1] || 1), 0)} of these</em>` : '<em>&nbsp;</em>'}</li>`).join('')}</ol>
-    <p class="fein">«Inquiry» counts every view of the page; a guest who opens it twice counts twice.</p>`;
+    <p class="fein">Each step counts visits: a guest who opens «Inquiry» twice counts once.</p>`;
 }
 
 /* registre-F01: die Website zählt selbst (unterbau/worker/src/zaehlung.js, messung.js; lokal registre.py). Was gezählt wird, steht dort. */

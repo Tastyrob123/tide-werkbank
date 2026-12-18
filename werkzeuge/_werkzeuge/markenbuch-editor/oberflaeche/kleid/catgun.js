@@ -46,7 +46,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
 /* Bewegung der Werkzeuge: bewegung.js neben oberflaeche.js, async und mit wenig Vorrang nachgeladen */
 (function () {
   var me = document.currentScript, s = document.createElement('script');
-  s.src = (me && me.src ? new URL('../bewegung.js', me.src).href : '/tide-werkbank/werkzeuge/_werkzeuge/markenbuch-editor/_ob/bewegung.js') + '?v=d4bab73b14';
+  s.src = (me && me.src ? new URL('../bewegung.js', me.src).href : '/tide-werkbank/werkzeuge/_werkzeuge/markenbuch-editor/_ob/bewegung.js') + '?v=2fe55b0302';
   s.async = true; s.setAttribute('fetchpriority', 'low'); document.head.appendChild(s);
 })();
 /* Titel fliegen zeilenweise hoch (wie die Vorlage): WO_ZEILEN(el) setzt jedes Wort in <span class="wo-w"> mit seiner Zeile --z */

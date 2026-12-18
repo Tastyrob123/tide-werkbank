@@ -55,6 +55,9 @@
   }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] }); } catch (x) {}
 })();
 
-/* Kennzeichen für oberflaeche_pruefen Punkt 11 (Oberchat 17.12.2026, schnelles Scrollen, Regel 55): in den Werkzeugen gibt es absichtlich keine Auftritte beim Hereinscrollen.
-   Kein Abschalten des Hovers beim Scrollen: pointer-events wird vererbt, das Umschalten rechnete die ganze Seite neu (ein Bild bis 95 ms). */
-window.__stillBeimScrollen = 1;
+
+/* Einmal (Oberchat 18.12.2026): Stücke der Sticker-Übersicht, die erst beim Hereinscrollen gezeichnet werden (content-visibility), spielten ihren Auftritt jedes
+   Mal neu. Nach dem ersten Ende trägt das Stück data-ein-mal und steht (sticker/tide.css). */
+['animationend', 'animationcancel'].forEach(function (art) { document.addEventListener(art, function (e) {
+  var t = e.target; if (t && t.nodeType === 1 && !t.hasAttribute('data-ein-mal') && t.closest && t.closest('#startWahl, #startVorlagen, .vb__block')) t.setAttribute('data-ein-mal', '');
+}, true); });   /* auch abgebrochen (Suche blendet aus): läuft nicht noch einmal */

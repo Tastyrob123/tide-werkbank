@@ -84,7 +84,7 @@
     else { neu.forEach(function (x) { x.classList.add('sw-da'); }); return; }
     /* Rückfall (Robert 06.12.2026: nie eine leere Fläche): was nach 1,2 s im Bild steht und noch nicht gemeldet wurde (ein hohes Stück, das nur am unteren Rand
        hereinragt), kommt mit seinem gewohnten Auftritt aus dem Wartestand; vorher stand es mit einem Schlag 48 px höher da (Sprung, 06.12.2026) */
-    setTimeout(function () { var h = innerHeight; neu.forEach(function (x) { if (x.classList.contains('sw-da') || !x.isConnected) return; var r = x.getBoundingClientRect(); if (r.bottom > 0 && r.top < h && r.width) { x.style.removeProperty('--sw-vor'); x.__swFall = true; x.classList.add('sw-da'); } }); }, 1200);
+    setTimeout(function () { var h = innerHeight; neu.forEach(function (x) { if (x.classList.contains('sw-da') || x.__wkWartet || !x.isConnected) return; var r = x.getBoundingClientRect(); if (r.bottom > 0 && r.top < h && r.width) { x.style.removeProperty('--sw-vor'); x.__swFall = true; x.classList.add('sw-da'); } }); }, 1200);
   }
   function plane() { if (!plan) plan = requestAnimationFrame(lauf); }
   function los() {

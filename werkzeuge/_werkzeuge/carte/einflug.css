@@ -10,12 +10,12 @@
 @keyframes ef-karte{from{translate:0 calc(var(--wk-dir,1) * 48px);scale:.94}}
 @keyframes ef-hoch{from{translate:0 calc(var(--wk-dir,1) * 48px)}}
 @keyframes ef-hell{from{opacity:0}}
-@keyframes ef-scharf{from{filter:blur(8px)}}
+@keyframes ef-scharf{}   /* Oberchat 18.12.2026: kein Weichzeichner in Bewegung */
 @keyframes ef-roll{from{transform:translateY(calc(var(--wk-dir,1) * 105%))}}
 /* Fotos ab dem ersten Bild voll sichtbar, sie zoomen nur (Auftrag Leerbleiben 06.12.2026: «Bilder sind ab dem ersten Bild voll sichtbar und zoomen nur»; vorher blendeten
    sie dabei von 0 ein, durch die Glastafel sah man solange nur den verschwommenen Grund). Zoom 1,15 → 1, Dauer 1,8 s und Kurve bleiben. */
 @keyframes ef-zoom{from{scale:1.05}}
-@keyframes ef-rand{from{border-color:transparent;box-shadow:none}}
+@keyframes ef-rand{}   /* Oberchat 18.12.2026: Rand und Schatten nicht animiert, sie fliegen mit der Karte */
 @keyframes ef-balken{from{transform:scaleX(0)}}
 
 /* Startlage (unter oder über dem Bildschirm, bis 15 % zu sehen sind): steht im Anfangsbild der Bewegung */
@@ -29,7 +29,7 @@
 
 /* Karten und Kacheln */
 .ef-los.ef-karte{will-change:translate,scale,opacity;animation:ef-karte 1.3s var(--ef-e) var(--ef-d,0ms) both,ef-hell .78s var(--ef-e) var(--ef-d,0ms) both}
-.ef-los.ef-karte.ef-blur{will-change:translate,scale,opacity,filter;animation:ef-karte 1.3s var(--ef-e) var(--ef-d,0ms) both,ef-hell .78s var(--ef-e) var(--ef-d,0ms) both,ef-scharf .78s var(--ef-e) var(--ef-d,0ms) both}
+.ef-los.ef-karte.ef-blur{will-change:translate,scale,opacity;animation:ef-karte 1.3s var(--ef-e) var(--ef-d,0ms) both,ef-hell .78s var(--ef-e) var(--ef-d,0ms) both,ef-scharf .78s var(--ef-e) var(--ef-d,0ms) both}
 /* Teile der Kopfkarte (Zeile, Satz, Knöpfe) wie Karten, ohne Verkleinern; Zeilen der Liste 700 ms */
 .ef-los.ef-stueck{will-change:translate,opacity;animation:ef-hoch 1.3s var(--ef-e) var(--ef-d,0ms) both,ef-hell .78s var(--ef-e) var(--ef-d,0ms) both}
 .ef-los.ef-zeile{will-change:translate,opacity;animation:ef-hoch 1s var(--ef-e) var(--ef-d,0ms) both,ef-hell .6s var(--ef-e) var(--ef-d,0ms) both}
@@ -45,7 +45,7 @@
 .ef-los.ef-zeile.ef-mitbild{will-change:translate;animation:ef-hoch 1s var(--ef-e) var(--ef-d,0ms) both,ef-rand .6s var(--ef-e) var(--ef-d,0ms) both}
 .ef-los.ef-mitbild .ef-teil,.ef-los.ef-mitbild>.ef-rahmen{will-change:opacity;animation:ef-hell .78s var(--ef-e) var(--ef-d,0ms) both}
 .ef-los.ef-zeile.ef-mitbild .ef-teil,.ef-los.ef-zeile.ef-mitbild>.ef-rahmen{animation-duration:.6s}
-.ef-los.ef-blur.ef-mitbild .ef-teil,.ef-los.ef-blur.ef-mitbild>.ef-rahmen{will-change:opacity,filter;animation:ef-hell .78s var(--ef-e) var(--ef-d,0ms) both,ef-scharf .78s var(--ef-e) var(--ef-d,0ms) both}
+.ef-los.ef-blur.ef-mitbild .ef-teil,.ef-los.ef-blur.ef-mitbild>.ef-rahmen{will-change:opacity;animation:ef-hell .78s var(--ef-e) var(--ef-d,0ms) both,ef-scharf .78s var(--ef-e) var(--ef-d,0ms) both}
 
 /* Bilder: das Foto (eigene Ebene ::before mit demselben Bild) zoomt im Rahmen und blendet ein; der Rahmen zeigt solange nur seine Farbe */
 .ef-bild{isolation:isolate;overflow:hidden;background-image:none!important}
